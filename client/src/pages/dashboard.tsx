@@ -158,16 +158,7 @@ function GoalProgressCard() {
                 SAT Prep
               </Button>
             </div>
-            {selectedCourse === 'sat' && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setShowSettings(!showSettings)}
-                className="text-xs"
-              >
-                <Settings className="w-4 h-4" />
-              </Button>
-            )}
+
           </div>
         </CardTitle>
       </CardHeader>
@@ -232,6 +223,65 @@ function GoalProgressCard() {
             <div>
               <h3 className="text-2xl font-bold mb-1 text-edu-gray-800">{currentData.target}</h3>
               <p className="text-edu-gray-600">Current Level: {currentData.level}</p>
+              
+              {/* SAT Goal Selection - Compact Inline Version */}
+              {selectedCourse === 'sat' && (
+                <div className="bg-white border border-edu-gray-200 rounded-lg p-3 mt-3">
+                  <div className="text-sm font-medium text-edu-gray-700 mb-2">Goal Settings</div>
+                  <div className="grid grid-cols-2 gap-3 text-sm">
+                    <div>
+                      <Label htmlFor="quick-score" className="text-xs">Target Score</Label>
+                      <Input
+                        id="quick-score"
+                        type="number"
+                        min="400"
+                        max="1600"
+                        value={targetScore}
+                        onChange={(e) => handleTargetScoreChange(Number(e.target.value))}
+                        className="h-8 text-sm"
+                        disabled={goalType === 'time'}
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="quick-months" className="text-xs">Study Time (months)</Label>
+                      <Input
+                        id="quick-months"
+                        type="number"
+                        min="1"
+                        max="24"
+                        value={studyMonths}
+                        onChange={(e) => handleStudyTimeChange(Number(e.target.value))}
+                        className="h-8 text-sm"
+                        disabled={goalType === 'score'}
+                      />
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-4 mt-2 text-xs">
+                    <label className="flex items-center space-x-1">
+                      <input
+                        type="radio"
+                        name="goalType"
+                        value="score"
+                        checked={goalType === 'score'}
+                        onChange={() => setGoalType('score')}
+                        className="w-3 h-3"
+                      />
+                      <span>Set by score</span>
+                    </label>
+                    <label className="flex items-center space-x-1">
+                      <input
+                        type="radio"
+                        name="goalType"
+                        value="time"
+                        checked={goalType === 'time'}
+                        onChange={() => setGoalType('time')}
+                        className="w-3 h-3"
+                      />
+                      <span>Set by time</span>
+                    </label>
+                  </div>
+                </div>
+              )}
             </div>
             <div className="space-y-2">
               <div className="flex justify-between text-sm text-edu-gray-700">

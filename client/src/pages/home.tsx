@@ -17,7 +17,7 @@ import {
   Clock,
   Calendar,
   Trophy,
-
+  Triangle,
   Flame,
   Brain,
   CheckCircle,
@@ -196,59 +196,173 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            {/* Overall Learning Progress Summary - Bigger and More Appealing */}
-            <Card className="border-2 border-edu-purple bg-gradient-to-br from-purple-50 to-blue-50 shadow-lg">
-              <CardHeader className="pb-6">
-                <CardTitle className="flex items-center justify-between text-edu-gray-800">
-                  <div className="flex items-center space-x-4">
-                    <div className="bg-edu-purple rounded-full p-3">
-                      <Target className="w-8 h-8 text-white" />
+            {/* Enhanced Learning Progress Dashboard */}
+            <div className="relative">
+              <Card className="border-0 bg-gradient-to-br from-indigo-50 via-white to-cyan-50 shadow-2xl overflow-hidden">
+                {/* Decorative Background Elements */}
+                <div className="absolute inset-0 bg-gradient-to-br from-purple-600/5 to-blue-600/5"></div>
+                <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-purple-200/20 to-blue-200/20 rounded-full -translate-y-32 translate-x-32"></div>
+                <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-green-200/20 to-purple-200/20 rounded-full translate-y-24 -translate-x-24"></div>
+                
+                <div className="relative z-10">
+                  <CardHeader className="pb-8 pt-8">
+                    <div className="text-center">
+                      <div className="inline-flex items-center space-x-3 bg-white/70 backdrop-blur-sm px-6 py-3 rounded-full shadow-lg mb-4">
+                        <div className="bg-gradient-to-r from-purple-600 to-blue-600 rounded-full p-2">
+                          <Target className="w-6 h-6 text-white" />
+                        </div>
+                        <span className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+                          Learning Progress Dashboard
+                        </span>
+                      </div>
+                      <p className="text-lg text-gray-600">Master Mathematics with AI-Powered Insights</p>
                     </div>
-                    <div>
-                      <span className="text-3xl font-bold">Overall Learning Progress</span>
-                      <p className="text-lg text-edu-gray-600 mt-1">Master Mathematics with Comprehensive Tracking</p>
-                    </div>
-                  </div>
-                  <Badge className="bg-edu-purple text-white text-lg px-4 py-2">
-                    All Courses
-                  </Badge>
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-8">
-                {/* Overall Progress Indicator */}
-                <div className="text-center bg-white rounded-xl p-6 shadow-md">
-                  <div className="text-5xl font-bold text-edu-purple mb-2">68%</div>
-                  <div className="text-xl text-edu-gray-700 mb-4">Overall Progress</div>
-                  <Progress value={68} className="h-4 mb-3" />
-                  <p className="text-edu-gray-600">You're doing great! Keep up the excellent work.</p>
-                </div>
+                  </CardHeader>
 
-                {/* Course Progress Grid */}
-                <div className="grid md:grid-cols-3 gap-6">
-                  <div className="bg-blue-100 rounded-xl p-6 text-center shadow-md hover:shadow-lg transition-shadow">
-                    <h4 className="font-bold text-xl text-edu-blue mb-3">Algebra</h4>
-                    <div className="text-4xl font-bold text-edu-blue mb-3">72%</div>
-                    <Progress value={72} className="h-3 mb-3" />
-                    <p className="text-sm text-edu-gray-600 font-medium">8/12 topics completed</p>
-                    <p className="text-xs text-edu-gray-500 mt-1">Linear Functions in progress</p>
-                  </div>
-                  <div className="bg-green-100 rounded-xl p-6 text-center shadow-md hover:shadow-lg transition-shadow">
-                    <h4 className="font-bold text-xl text-edu-green mb-3">Geometry</h4>
-                    <div className="text-4xl font-bold text-edu-green mb-3">85%</div>
-                    <Progress value={85} className="h-3 mb-3" />
-                    <p className="text-sm text-edu-gray-600 font-medium">10/12 topics completed</p>
-                    <p className="text-xs text-edu-gray-500 mt-1">Triangle Theorems mastered</p>
-                  </div>
-                  <div className="bg-purple-100 rounded-xl p-6 text-center shadow-md hover:shadow-lg transition-shadow">
-                    <h4 className="font-bold text-xl text-purple-600 mb-3">SAT Prep</h4>
-                    <div className="text-4xl font-bold text-purple-600 mb-3">45%</div>
-                    <Progress value={45} className="h-3 mb-3" />
-                    <p className="text-sm text-edu-gray-600 font-medium">6/14 topics completed</p>
-                    <p className="text-xs text-edu-gray-500 mt-1">Target Score: 1450</p>
-                  </div>
+                  <CardContent className="space-y-10 pb-10">
+                    {/* Overall Progress Ring */}
+                    <div className="flex justify-center">
+                      <div className="relative">
+                        <svg className="w-48 h-48 transform -rotate-90" viewBox="0 0 200 200">
+                          {/* Background circle */}
+                          <circle
+                            cx="100"
+                            cy="100"
+                            r="80"
+                            stroke="currentColor"
+                            strokeWidth="20"
+                            fill="transparent"
+                            className="text-gray-200"
+                          />
+                          {/* Progress circle */}
+                          <circle
+                            cx="100"
+                            cy="100"
+                            r="80"
+                            stroke="url(#gradient)"
+                            strokeWidth="20"
+                            fill="transparent"
+                            strokeDasharray={`${2 * Math.PI * 80}`}
+                            strokeDashoffset={`${2 * Math.PI * 80 * (1 - 0.68)}`}
+                            className="transition-all duration-1000 ease-out"
+                            strokeLinecap="round"
+                          />
+                          <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                              <stop offset="0%" stopColor="#8B5CF6" />
+                              <stop offset="100%" stopColor="#06B6D4" />
+                            </linearGradient>
+                          </defs>
+                        </svg>
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <div className="text-center">
+                            <div className="text-5xl font-bold bg-gradient-to-r from-purple-600 to-cyan-600 bg-clip-text text-transparent mb-2">
+                              68%
+                            </div>
+                            <div className="text-sm font-medium text-gray-600">Overall Progress</div>
+                            <div className="text-xs text-gray-500 mt-1">24/38 topics mastered</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Course Progress Cards */}
+                    <div className="grid md:grid-cols-3 gap-6">
+                      {/* Algebra Card */}
+                      <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-blue-50 to-indigo-100 hover:from-blue-100 hover:to-indigo-200 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-indigo-600/10"></div>
+                        <CardContent className="relative p-6 text-center">
+                          <div className="flex justify-center mb-4">
+                            <div className="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full p-3 shadow-lg">
+                              <Calculator className="w-6 h-6 text-white" />
+                            </div>
+                          </div>
+                          <h4 className="font-bold text-xl text-gray-800 mb-3">Algebra</h4>
+                          <div className="relative mb-4">
+                            <div className="text-4xl font-bold text-blue-600 mb-2">72%</div>
+                            <div className="w-full bg-white/50 rounded-full h-3 shadow-inner">
+                              <div className="bg-gradient-to-r from-blue-500 to-indigo-600 h-3 rounded-full transition-all duration-1000" style={{width: '72%'}}></div>
+                            </div>
+                          </div>
+                          <p className="text-sm text-gray-700 font-medium">8/12 topics completed</p>
+                          <div className="flex items-center justify-center mt-2 text-xs text-gray-600">
+                            <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                            Linear Functions in progress
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Geometry Card */}
+                      <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-green-50 to-emerald-100 hover:from-green-100 hover:to-emerald-200 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                        <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 to-emerald-600/10"></div>
+                        <CardContent className="relative p-6 text-center">
+                          <div className="flex justify-center mb-4">
+                            <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-full p-3 shadow-lg">
+                              <Triangle className="w-6 h-6 text-white" />
+                            </div>
+                          </div>
+                          <h4 className="font-bold text-xl text-gray-800 mb-3">Geometry</h4>
+                          <div className="relative mb-4">
+                            <div className="text-4xl font-bold text-green-600 mb-2">85%</div>
+                            <div className="w-full bg-white/50 rounded-full h-3 shadow-inner">
+                              <div className="bg-gradient-to-r from-green-500 to-emerald-600 h-3 rounded-full transition-all duration-1000" style={{width: '85%'}}></div>
+                            </div>
+                          </div>
+                          <p className="text-sm text-gray-700 font-medium">10/12 topics completed</p>
+                          <div className="flex items-center justify-center mt-2 text-xs text-gray-600">
+                            <div className="w-2 h-2 bg-yellow-500 rounded-full mr-2"></div>
+                            Triangle Theorems mastered
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* SAT Prep Card */}
+                      <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-purple-50 to-violet-100 hover:from-purple-100 hover:to-violet-200 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                        <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-violet-600/10"></div>
+                        <CardContent className="relative p-6 text-center">
+                          <div className="flex justify-center mb-4">
+                            <div className="bg-gradient-to-r from-purple-500 to-violet-600 rounded-full p-3 shadow-lg">
+                              <Target className="w-6 h-6 text-white" />
+                            </div>
+                          </div>
+                          <h4 className="font-bold text-xl text-gray-800 mb-3">SAT Prep</h4>
+                          <div className="relative mb-4">
+                            <div className="text-4xl font-bold text-purple-600 mb-2">45%</div>
+                            <div className="w-full bg-white/50 rounded-full h-3 shadow-inner">
+                              <div className="bg-gradient-to-r from-purple-500 to-violet-600 h-3 rounded-full transition-all duration-1000" style={{width: '45%'}}></div>
+                            </div>
+                          </div>
+                          <p className="text-sm text-gray-700 font-medium">6/14 topics completed</p>
+                          <div className="flex items-center justify-center mt-2 text-xs text-gray-600">
+                            <div className="w-2 h-2 bg-blue-500 rounded-full mr-2"></div>
+                            Target Score: 1450
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    {/* Achievement Banner */}
+                    <div className="bg-gradient-to-r from-amber-100 to-orange-100 rounded-2xl p-6 border border-amber-200">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-4">
+                          <div className="bg-gradient-to-r from-amber-500 to-orange-500 rounded-full p-3">
+                            <Award className="w-6 h-6 text-white" />
+                          </div>
+                          <div>
+                            <h4 className="font-bold text-lg text-gray-800">Great Progress!</h4>
+                            <p className="text-gray-600">You're ahead of 78% of students at your level</p>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-2xl font-bold text-amber-600">Level 7</div>
+                          <div className="text-sm text-gray-600">Math Explorer</div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
                 </div>
-              </CardContent>
-            </Card>
+              </Card>
+            </div>
 
             {/* Progress Summary Widget */}
             <Card>

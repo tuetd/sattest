@@ -88,14 +88,14 @@ export default function Dashboard() {
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-6">
             {/* Goal Progress Tracking */}
-            <Card className="bg-gradient-to-br from-edu-blue via-edu-green to-teal-500 text-white">
+            <Card className="border-2 border-edu-blue bg-edu-light-blue">
               <CardHeader className="pb-4">
-                <CardTitle className="flex items-center justify-between text-white">
+                <CardTitle className="flex items-center justify-between text-edu-gray-800">
                   <div className="flex items-center space-x-3">
-                    <Target className="w-6 h-6" />
+                    <Target className="w-6 h-6 text-edu-blue" />
                     <span className="text-xl">Your Learning Goal</span>
                   </div>
-                  <Badge className="bg-white/20 text-white border-white/30">
+                  <Badge className="bg-edu-blue text-white">
                     6 months left
                   </Badge>
                 </CardTitle>
@@ -104,39 +104,39 @@ export default function Dashboard() {
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="space-y-3">
                     <div>
-                      <h3 className="text-2xl font-bold mb-1">Target SAT Score: 1450</h3>
-                      <p className="text-white/80">Current Level: Intermediate</p>
+                      <h3 className="text-2xl font-bold mb-1 text-edu-gray-800">Target SAT Score: 1450</h3>
+                      <p className="text-edu-gray-600">Current Level: Intermediate</p>
                     </div>
                     <div className="space-y-2">
-                      <div className="flex justify-between text-sm">
+                      <div className="flex justify-between text-sm text-edu-gray-700">
                         <span>Progress</span>
                         <span className="font-semibold">68% Complete</span>
                       </div>
-                      <Progress value={68} className="h-4 bg-white/20 [&>div]:bg-white" />
+                      <Progress value={68} className="h-4" />
                     </div>
                   </div>
                   
                   <div className="space-y-4">
-                    <div className="bg-white/10 rounded-lg p-4 text-center">
+                    <div className="bg-edu-blue rounded-lg p-4 text-center text-white">
                       <div className="text-3xl font-bold mb-1">68%</div>
-                      <div className="text-sm opacity-90">Goal Achievement</div>
+                      <div className="text-sm">Goal Achievement</div>
                     </div>
-                    <div className="flex items-center justify-center space-x-2 text-sm">
-                      <CheckCircle className="w-4 h-4" />
+                    <div className="flex items-center justify-center space-x-2 text-sm text-edu-gray-700">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
                       <span className="font-medium">You're ahead of schedule!</span>
                     </div>
                   </div>
                 </div>
                 
-                <div className="bg-white/10 rounded-lg p-4">
+                <div className="bg-white border border-edu-gray-200 rounded-lg p-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="font-semibold mb-1">Next Milestone</h4>
-                      <p className="text-sm opacity-90">Complete 5 more algebra topics</p>
+                      <h4 className="font-semibold mb-1 text-edu-gray-800">Next Milestone</h4>
+                      <p className="text-sm text-edu-gray-600">Complete 5 more algebra topics</p>
                     </div>
                     <div className="text-right">
-                      <div className="text-lg font-bold">85%</div>
-                      <div className="text-xs opacity-75">to next level</div>
+                      <div className="text-lg font-bold text-edu-blue">85%</div>
+                      <div className="text-xs text-edu-gray-500">to next level</div>
                     </div>
                   </div>
                 </div>

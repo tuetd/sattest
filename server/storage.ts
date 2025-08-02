@@ -123,6 +123,7 @@ export class MemStorage implements IStorage {
     const subjects: Subject[] = [
       { id: "algebra", name: "Algebra", description: "Algebraic concepts, equations, and problem solving", icon: "calculator", color: "blue" },
       { id: "geometry", name: "Geometry", description: "Geometric shapes, theorems, and spatial reasoning", icon: "shape", color: "green" },
+      { id: "sat-prep", name: "SAT Prep", description: "Comprehensive SAT test preparation", icon: "graduation-cap", color: "purple" },
     ];
 
     subjects.forEach(subject => this.subjects.set(subject.id, subject));
@@ -149,6 +150,17 @@ export class MemStorage implements IStorage {
         duration: "8 weeks",
         level: "beginner",
         totalLessons: 18,
+        createdAt: new Date(),
+      },
+      {
+        id: "sat-prep-math",
+        title: "SAT Math Preparation",
+        description: "Complete SAT math section preparation covering algebra, geometry, and data analysis.",
+        subjectId: "sat-prep",
+        imageUrl: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
+        duration: "12 weeks",
+        level: "intermediate",
+        totalLessons: 24,
         createdAt: new Date(),
       },
     ];
@@ -203,7 +215,31 @@ export class MemStorage implements IStorage {
       },
     ];
 
-    [...algebraLessons, ...geometryLessons].forEach(lesson => this.lessons.set(lesson.id, lesson));
+    // Create lessons for SAT Prep course
+    const satLessons: Lesson[] = [
+      {
+        id: "sat-1",
+        courseId: "sat-prep-math",
+        title: "SAT Math Overview",
+        description: "Introduction to SAT math sections and strategy",
+        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        duration: "22:30",
+        orderIndex: 1,
+        content: "Understand the structure and format of the SAT math section.",
+      },
+      {
+        id: "sat-2",
+        courseId: "sat-prep-math",
+        title: "Algebra for SAT",
+        description: "Key algebraic concepts tested on the SAT",
+        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        duration: "28:15",
+        orderIndex: 2,
+        content: "Master the algebraic skills needed for SAT success.",
+      },
+    ];
+
+    [...algebraLessons, ...geometryLessons, ...satLessons].forEach(lesson => this.lessons.set(lesson.id, lesson));
 
     // Create mock tests and practice quizzes
     const quizzes: Quiz[] = [
@@ -272,6 +308,40 @@ export class MemStorage implements IStorage {
             options: ["14", "21", "28", "49"],
             correctAnswer: 2,
             explanation: "Perimeter of a square = 4 × side length = 4 × 7 = 28"
+          }
+        ]
+      },
+      // SAT Prep Mock Test
+      {
+        id: "sat-mock-test",
+        lessonId: null,
+        title: "SAT Math Practice Test",
+        type: "mock_test",
+        subject: "sat-prep",
+        difficulty: "medium",
+        category: "general",
+        timeLimit: 60,
+        questions: [
+          {
+            id: "q1",
+            question: "If 3x + 5 = 17, what is the value of x?",
+            options: ["x = 3", "x = 4", "x = 5", "x = 6"],
+            correctAnswer: 1,
+            explanation: "Subtract 5 from both sides: 3x = 12, then divide by 3: x = 4"
+          },
+          {
+            id: "q2",
+            question: "What is the area of a circle with radius 6?",
+            options: ["12π", "36π", "72π", "144π"],
+            correctAnswer: 1,
+            explanation: "Area = πr² = π(6)² = 36π"
+          },
+          {
+            id: "q3",
+            question: "If f(x) = 2x + 3, what is f(5)?",
+            options: ["8", "10", "13", "15"],
+            correctAnswer: 2,
+            explanation: "f(5) = 2(5) + 3 = 10 + 3 = 13"
           }
         ]
       },

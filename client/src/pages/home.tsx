@@ -196,56 +196,50 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            {/* Goal Progress Tracking - Enhanced and Moved Up */}
-            <Card className="border-2 border-edu-blue bg-edu-light-blue">
+            {/* Overall Learning Progress Summary */}
+            <Card className="border-2 border-edu-purple bg-purple-50">
               <CardHeader className="pb-4">
                 <CardTitle className="flex items-center justify-between text-edu-gray-800">
                   <div className="flex items-center space-x-3">
-                    <Target className="w-6 h-6 text-edu-blue" />
-                    <span className="text-xl">Your Learning Goal</span>
+                    <Target className="w-6 h-6 text-edu-purple" />
+                    <span className="text-xl">Overall Learning Progress</span>
                   </div>
-                  <Badge className="bg-edu-blue text-white">
-                    {dashboardData.monthsToTarget} months left
+                  <Badge className="bg-edu-purple text-white">
+                    All Courses
                   </Badge>
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="space-y-3">
-                    <div>
-                      <h3 className="text-2xl font-bold mb-1 text-edu-gray-800">Target SAT Score: 1450</h3>
-                      <p className="text-edu-gray-600">Current Level: {dashboardData.currentLevel}</p>
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-sm text-edu-gray-700">
-                        <span>Progress</span>
-                        <span className="font-semibold">{dashboardData.goalProgress}% Complete</span>
-                      </div>
-                      <Progress value={dashboardData.goalProgress} className="h-4" />
-                    </div>
+                <div className="grid md:grid-cols-3 gap-4">
+                  <div className="bg-blue-100 rounded-lg p-4 text-center">
+                    <h4 className="font-semibold text-edu-blue mb-2">Algebra</h4>
+                    <div className="text-2xl font-bold text-edu-blue mb-1">72%</div>
+                    <Progress value={72} className="h-2 mb-2" />
+                    <p className="text-xs text-edu-gray-600">8/12 topics completed</p>
                   </div>
-                  
-                  <div className="space-y-4">
-                    <div className="bg-edu-blue rounded-lg p-4 text-center text-white">
-                      <div className="text-3xl font-bold mb-1">{dashboardData.goalProgress}%</div>
-                      <div className="text-sm">Goal Achievement</div>
-                    </div>
-                    <div className="flex items-center justify-center space-x-2 text-sm text-edu-gray-700">
-                      <CheckCircle className="w-4 h-4 text-green-500" />
-                      <span className="font-medium">You're ahead of schedule!</span>
-                    </div>
+                  <div className="bg-green-100 rounded-lg p-4 text-center">
+                    <h4 className="font-semibold text-edu-green mb-2">Geometry</h4>
+                    <div className="text-2xl font-bold text-edu-green mb-1">85%</div>
+                    <Progress value={85} className="h-2 mb-2" />
+                    <p className="text-xs text-edu-gray-600">10/12 topics completed</p>
+                  </div>
+                  <div className="bg-purple-100 rounded-lg p-4 text-center">
+                    <h4 className="font-semibold text-purple-600 mb-2">SAT Prep</h4>
+                    <div className="text-2xl font-bold text-purple-600 mb-1">45%</div>
+                    <Progress value={45} className="h-2 mb-2" />
+                    <p className="text-xs text-edu-gray-600">6/14 topics completed</p>
                   </div>
                 </div>
                 
                 <div className="bg-white border border-edu-gray-200 rounded-lg p-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="font-semibold mb-1 text-edu-gray-800">Next Milestone</h4>
-                      <p className="text-sm text-edu-gray-600">Complete 5 more algebra topics</p>
+                      <h4 className="font-semibold mb-1 text-edu-gray-800">Current Focus</h4>
+                      <p className="text-sm text-edu-gray-600">Continue with Quadratic Functions in Algebra</p>
                     </div>
                     <div className="text-right">
-                      <div className="text-lg font-bold text-edu-blue">85%</div>
-                      <div className="text-xs text-edu-gray-500">to next level</div>
+                      <div className="text-lg font-bold text-edu-purple">68%</div>
+                      <div className="text-xs text-edu-gray-500">overall progress</div>
                     </div>
                   </div>
                 </div>

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import Navigation from "@/components/navigation";
 import CourseCard from "@/components/course-card";
@@ -27,6 +28,135 @@ interface DashboardData {
 }
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+// Goal Progress Card Component with Course Filter
+function GoalProgressCard() {
+  const [selectedCourse, setSelectedCourse] = useState<'algebra' | 'geometry' | 'sat'>('algebra');
+
+  const courseData = {
+    algebra: {
+      name: 'Algebra',
+      bgClass: 'bg-blue-50',
+      borderClass: 'border-edu-blue',
+      iconColorClass: 'text-edu-blue',
+      progressColorClass: 'bg-edu-blue',
+      textColorClass: 'text-edu-blue',
+      progress: 72,
+      target: 'Master Linear Functions',
+      level: 'Intermediate',
+      milestone: 'Complete 3 more algebra topics',
+      milestoneProgress: 85
+    },
+    geometry: {
+      name: 'Geometry',
+      bgClass: 'bg-green-50',
+      borderClass: 'border-edu-green',
+      iconColorClass: 'text-edu-green',
+      progressColorClass: 'bg-edu-green',
+      textColorClass: 'text-edu-green',
+      progress: 85,
+      target: 'Master Triangle Theorems',
+      level: 'Advanced',
+      milestone: 'Complete 2 more geometry topics',
+      milestoneProgress: 90
+    },
+    sat: {
+      name: 'SAT Prep',
+      bgClass: 'bg-purple-50',
+      borderClass: 'border-purple-600',
+      iconColorClass: 'text-purple-600',
+      progressColorClass: 'bg-purple-600',
+      textColorClass: 'text-purple-600',
+      progress: 45,
+      target: 'Target SAT Score: 1450',
+      level: 'Beginner',
+      milestone: 'Complete 8 more SAT topics',
+      milestoneProgress: 45
+    }
+  };
+
+  const currentData = courseData[selectedCourse];
+
+  return (
+    <Card className={`border-2 ${currentData.borderClass} ${currentData.bgClass}`}>
+      <CardHeader className="pb-4">
+        <CardTitle className="flex items-center justify-between text-edu-gray-800">
+          <div className="flex items-center space-x-3">
+            <Target className={`w-6 h-6 ${currentData.iconColorClass}`} />
+            <span className="text-xl">Learning Progress</span>
+          </div>
+          <div className="flex space-x-2">
+            <Button
+              variant={selectedCourse === 'algebra' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setSelectedCourse('algebra')}
+              className="text-xs"
+            >
+              Algebra
+            </Button>
+            <Button
+              variant={selectedCourse === 'geometry' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setSelectedCourse('geometry')}
+              className="text-xs"
+            >
+              Geometry
+            </Button>
+            <Button
+              variant={selectedCourse === 'sat' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setSelectedCourse('sat')}
+              className="text-xs"
+            >
+              SAT Prep
+            </Button>
+          </div>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="space-y-3">
+            <div>
+              <h3 className="text-2xl font-bold mb-1 text-edu-gray-800">{currentData.target}</h3>
+              <p className="text-edu-gray-600">Current Level: {currentData.level}</p>
+            </div>
+            <div className="space-y-2">
+              <div className="flex justify-between text-sm text-edu-gray-700">
+                <span>Progress</span>
+                <span className="font-semibold">{currentData.progress}% Complete</span>
+              </div>
+              <Progress value={currentData.progress} className="h-4" />
+            </div>
+          </div>
+          
+          <div className="space-y-4">
+            <div className={`${currentData.progressColorClass} rounded-lg p-4 text-center text-white`}>
+              <div className="text-3xl font-bold mb-1">{currentData.progress}%</div>
+              <div className="text-sm">Goal Achievement</div>
+            </div>
+            <div className="flex items-center justify-center space-x-2 text-sm text-edu-gray-700">
+              <CheckCircle className="w-4 h-4 text-green-500" />
+              <span className="font-medium">On track!</span>
+            </div>
+          </div>
+        </div>
+        
+        <div className="bg-white border border-edu-gray-200 rounded-lg p-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h4 className="font-semibold mb-1 text-edu-gray-800">Next Milestone</h4>
+              <p className="text-sm text-edu-gray-600">{currentData.milestone}</p>
+            </div>
+            <div className="text-right">
+              <div className={`text-lg font-bold ${currentData.textColorClass}`}>{currentData.milestoneProgress}%</div>
+              <div className="text-xs text-edu-gray-500">to next level</div>
+            </div>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
 
 export default function Dashboard() {
   const { data: dashboardData, isLoading } = useQuery<DashboardData>({
@@ -87,61 +217,8 @@ export default function Dashboard() {
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-6">
-            {/* Goal Progress Tracking */}
-            <Card className="border-2 border-edu-blue bg-edu-light-blue">
-              <CardHeader className="pb-4">
-                <CardTitle className="flex items-center justify-between text-edu-gray-800">
-                  <div className="flex items-center space-x-3">
-                    <Target className="w-6 h-6 text-edu-blue" />
-                    <span className="text-xl">Your Learning Goal</span>
-                  </div>
-                  <Badge className="bg-edu-blue text-white">
-                    6 months left
-                  </Badge>
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="space-y-3">
-                    <div>
-                      <h3 className="text-2xl font-bold mb-1 text-edu-gray-800">Target SAT Score: 1450</h3>
-                      <p className="text-edu-gray-600">Current Level: Intermediate</p>
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-sm text-edu-gray-700">
-                        <span>Progress</span>
-                        <span className="font-semibold">68% Complete</span>
-                      </div>
-                      <Progress value={68} className="h-4" />
-                    </div>
-                  </div>
-                  
-                  <div className="space-y-4">
-                    <div className="bg-edu-blue rounded-lg p-4 text-center text-white">
-                      <div className="text-3xl font-bold mb-1">68%</div>
-                      <div className="text-sm">Goal Achievement</div>
-                    </div>
-                    <div className="flex items-center justify-center space-x-2 text-sm text-edu-gray-700">
-                      <CheckCircle className="w-4 h-4 text-green-500" />
-                      <span className="font-medium">You're ahead of schedule!</span>
-                    </div>
-                  </div>
-                </div>
-                
-                <div className="bg-white border border-edu-gray-200 rounded-lg p-4">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h4 className="font-semibold mb-1 text-edu-gray-800">Next Milestone</h4>
-                      <p className="text-sm text-edu-gray-600">Complete 5 more algebra topics</p>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-lg font-bold text-edu-blue">85%</div>
-                      <div className="text-xs text-edu-gray-500">to next level</div>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            {/* Goal Progress Tracking with Filter */}
+            <GoalProgressCard />
 
             {/* Progress Summary */}
             <Card>

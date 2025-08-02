@@ -65,7 +65,7 @@ Preferred communication style: Simple, everyday language.
 ### Personalized Dashboard (Home Page)
 - **Welcome Header**: Personalized greeting with user's name and motivational message
 - **Progress Summary Widget**: Key metrics display (overall accuracy, average score, topics mastered, study streak)
-- **Enhanced Goal Progress Tracking**: Prominent gradient card with target SAT score, milestone tracking, and visual progress indicators (moved above weekly progress)
+- **Enhanced Goal Progress Tracking**: Prominent card with target SAT score, milestone tracking, and visual progress indicators (appears on both Home and Dashboard pages)
 - **Weekly Progress Chart**: Visual bar chart showing daily study hours over the past week
 - **Quick Links**: Action buttons for "Take a Mock Test", "Continue Practice", and "Review Mistakes"
 - **Leaderboard/Ranking**: User's current rank among peers with level badge and streak counter (star ratings removed)

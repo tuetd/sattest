@@ -90,9 +90,10 @@ export default function AchievementBadge({
 
   const classes = sizeClasses[size];
   
-  const formatDate = (date: Date) => {
+  const formatDate = (date: Date | string) => {
     const now = new Date();
-    const diffInHours = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60));
+    const earnedDate = new Date(date);
+    const diffInHours = Math.floor((now.getTime() - earnedDate.getTime()) / (1000 * 60 * 60));
     
     if (diffInHours < 1) {
       return "Just now";

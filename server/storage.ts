@@ -15,9 +15,17 @@ import {
   type InsertAchievement,
   type Certificate,
   type InsertCertificate,
+  type MockTestResult,
+  type InsertMockTestResult,
+  type StudyPlan,
+  type InsertStudyPlan,
+  type PracticeResult,
+  type InsertPracticeResult,
   type CourseWithSubject,
   type LessonWithProgress,
-  type DashboardStats
+  type DashboardStats,
+  type QuizWithResults,
+  type StudyPlanWithProgress
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -46,13 +54,29 @@ export interface IStorage {
 
   // Quizzes
   getQuizByLesson(lessonId: string): Promise<Quiz | undefined>;
+  getQuizzesByType(type: string, subject: string): Promise<QuizWithResults[]>;
+  getQuizzesByCategory(category: string, difficulty?: string): Promise<Quiz[]>;
   createQuiz(quiz: InsertQuiz): Promise<Quiz>;
+  generateQuiz(subject: string, category: string, difficulty: string, count: number): Promise<Quiz>;
 
   // User Progress
   getUserProgress(userId: string): Promise<UserProgress[]>;
   getCourseProgress(userId: string, courseId: string): Promise<{ completed: number; total: number }>;
   updateLessonProgress(progress: InsertUserProgress): Promise<UserProgress>;
   markLessonComplete(userId: string, lessonId: string, courseId: string, quizScore?: number): Promise<void>;
+
+  // Mock Tests
+  getMockTestResults(userId: string, subject?: string): Promise<MockTestResult[]>;
+  createMockTestResult(result: InsertMockTestResult): Promise<MockTestResult>;
+
+  // Study Plans
+  getStudyPlan(userId: string, subject: string): Promise<StudyPlanWithProgress | undefined>;
+  createStudyPlan(plan: InsertStudyPlan): Promise<StudyPlan>;
+  updateStudyPlan(userId: string, subject: string, plan: Partial<InsertStudyPlan>): Promise<StudyPlan>;
+
+  // Practice Results
+  getPracticeResults(userId: string, category?: string): Promise<PracticeResult[]>;
+  createPracticeResult(result: InsertPracticeResult): Promise<PracticeResult>;
 
   // Achievements
   getUserAchievements(userId: string): Promise<Achievement[]>;
@@ -75,6 +99,9 @@ export class MemStorage implements IStorage {
   private userProgress: Map<string, UserProgress> = new Map();
   private achievements: Map<string, Achievement> = new Map();
   private certificates: Map<string, Certificate> = new Map();
+  private mockTestResults: Map<string, MockTestResult> = new Map();
+  private studyPlans: Map<string, StudyPlan> = new Map();
+  private practiceResults: Map<string, PracticeResult> = new Map();
 
   constructor() {
     this.initializeData();
@@ -92,147 +119,192 @@ export class MemStorage implements IStorage {
     };
     this.users.set(demoUser.id, demoUser);
 
-    // Create subjects
+    // Create subjects - Focus on Algebra and Geometry
     const subjects: Subject[] = [
-      { id: "math", name: "Mathematics", description: "Mathematical concepts and problem solving", icon: "calculator", color: "blue" },
-      { id: "science", name: "Science", description: "Scientific principles and experiments", icon: "flask", color: "green" },
-      { id: "programming", name: "Programming", description: "Software development and coding", icon: "code", color: "purple" },
-      { id: "languages", name: "Languages", description: "Foreign language learning", icon: "language", color: "orange" },
-      { id: "business", name: "Business", description: "Business and entrepreneurship", icon: "chart-line", color: "red" },
-      { id: "arts", name: "Arts", description: "Creative arts and design", icon: "paint-brush", color: "indigo" },
+      { id: "algebra", name: "Algebra", description: "Algebraic concepts, equations, and problem solving", icon: "calculator", color: "blue" },
+      { id: "geometry", name: "Geometry", description: "Geometric shapes, theorems, and spatial reasoning", icon: "shape", color: "green" },
     ];
 
     subjects.forEach(subject => this.subjects.set(subject.id, subject));
 
-    // Create courses
+    // Create courses - Algebra and Geometry focused
     const courses: Course[] = [
       {
-        id: "python-beginners",
-        title: "Python for Beginners",
-        description: "Learn Python programming from scratch with hands-on projects and real-world examples.",
-        subjectId: "programming",
-        imageUrl: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
+        id: "algebra-basics",
+        title: "Algebra Fundamentals",
+        description: "Master basic algebraic concepts including variables, equations, and linear functions.",
+        subjectId: "algebra",
+        imageUrl: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
+        duration: "6 weeks",
+        level: "beginner",
+        totalLessons: 15,
+        createdAt: new Date(),
+      },
+      {
+        id: "geometry-foundations",
+        title: "Geometry Foundations",
+        description: "Explore geometric shapes, area, perimeter, and basic geometric theorems.",
+        subjectId: "geometry",
+        imageUrl: "https://images.unsplash.com/photo-1509228468518-180dd4864904?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
         duration: "8 weeks",
         level: "beginner",
-        totalLessons: 24,
-        createdAt: new Date(),
-      },
-      {
-        id: "advanced-calculus",
-        title: "Advanced Calculus",
-        description: "Master differential and integral calculus with step-by-step explanations and practice problems.",
-        subjectId: "math",
-        imageUrl: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
-        duration: "12 weeks",
-        level: "advanced",
-        totalLessons: 30,
-        createdAt: new Date(),
-      },
-      {
-        id: "chemistry-fundamentals",
-        title: "Chemistry Fundamentals",
-        description: "Explore the building blocks of matter through interactive experiments and clear explanations.",
-        subjectId: "science",
-        imageUrl: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=200",
-        duration: "10 weeks",
-        level: "beginner",
-        totalLessons: 20,
+        totalLessons: 18,
         createdAt: new Date(),
       },
     ];
 
     courses.forEach(course => this.courses.set(course.id, course));
 
-    // Create lessons for Python course
-    const pythonLessons: Lesson[] = [
+    // Create lessons for Algebra course
+    const algebraLessons: Lesson[] = [
       {
-        id: "python-1",
-        courseId: "python-beginners",
-        title: "Getting Started",
-        description: "Introduction to Python and setting up your development environment",
+        id: "algebra-1",
+        courseId: "algebra-basics",
+        title: "Variables and Expressions",
+        description: "Understanding variables and algebraic expressions",
         videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        duration: "8:45",
+        duration: "12:30",
         orderIndex: 1,
-        content: "In this lesson, you'll learn how to install Python and set up your first development environment.",
+        content: "Learn the basics of variables and how to write algebraic expressions.",
       },
       {
-        id: "python-2",
-        courseId: "python-beginners",
-        title: "Python Basics",
-        description: "Basic syntax, variables, and data types in Python",
+        id: "algebra-2",
+        courseId: "algebra-basics",
+        title: "Solving Linear Equations",
+        description: "Methods for solving linear equations step by step",
         videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        duration: "15:22",
+        duration: "18:45",
         orderIndex: 2,
-        content: "Learn about Python's basic syntax and fundamental concepts.",
-      },
-      {
-        id: "python-3",
-        courseId: "python-beginners",
-        title: "Introduction to Variables",
-        description: "Understanding variables and data types",
-        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        duration: "12:34",
-        orderIndex: 3,
-        content: "Variables are fundamental in programming. Learn how to create and use them effectively.",
-      },
-      {
-        id: "python-4",
-        courseId: "python-beginners",
-        title: "Data Types",
-        description: "Working with different data types in Python",
-        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        duration: "18:15",
-        orderIndex: 4,
-        content: "Explore Python's built-in data types and how to work with them.",
-      },
-      {
-        id: "python-5",
-        courseId: "python-beginners",
-        title: "Working with Strings",
-        description: "String manipulation and formatting",
-        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        duration: "22:08",
-        orderIndex: 5,
-        content: "Master string operations and formatting techniques in Python.",
+        content: "Master the techniques for solving linear equations systematically.",
       },
     ];
 
-    pythonLessons.forEach(lesson => this.lessons.set(lesson.id, lesson));
+    // Create lessons for Geometry course
+    const geometryLessons: Lesson[] = [
+      {
+        id: "geometry-1",
+        courseId: "geometry-foundations",
+        title: "Basic Shapes and Properties",
+        description: "Introduction to geometric shapes and their properties",
+        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        duration: "15:20",
+        orderIndex: 1,
+        content: "Explore different geometric shapes and understand their fundamental properties.",
+      },
+      {
+        id: "geometry-2",
+        courseId: "geometry-foundations",
+        title: "Area and Perimeter",
+        description: "Calculating area and perimeter of various shapes",
+        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        duration: "20:15",
+        orderIndex: 2,
+        content: "Learn formulas and methods for calculating area and perimeter.",
+      },
+    ];
 
-    // Create a sample quiz
-    const sampleQuiz: Quiz = {
-      id: "python-3-quiz",
-      lessonId: "python-3",
-      title: "Variables Quiz",
-      questions: [
-        {
-          id: "q1",
-          question: "Which of the following is the correct way to create a variable in Python?",
-          options: [
-            "var my_variable = 10",
-            "my_variable = 10",
-            "let my_variable = 10;",
-            "int my_variable = 10;"
-          ],
-          correctAnswer: 1,
-          explanation: "In Python, you create variables by simply assigning a value using the = operator."
-        },
-        {
-          id: "q2",
-          question: "What data type would the variable 'age = 25' be?",
-          options: [
-            "String",
-            "Float",
-            "Integer",
-            "Boolean"
-          ],
-          correctAnswer: 2,
-          explanation: "25 is a whole number, so Python automatically assigns it the integer data type."
-        }
-      ]
-    };
+    [...algebraLessons, ...geometryLessons].forEach(lesson => this.lessons.set(lesson.id, lesson));
 
-    this.quizzes.set(sampleQuiz.id, sampleQuiz);
+    // Create mock tests and practice quizzes
+    const quizzes: Quiz[] = [
+      // Algebra Mock Test
+      {
+        id: "algebra-mock-test",
+        lessonId: null,
+        title: "Algebra Assessment Test",
+        type: "mock_test",
+        subject: "algebra",
+        difficulty: "medium",
+        category: "general",
+        timeLimit: 45,
+        questions: [
+          {
+            id: "q1",
+            question: "Solve for x: 2x + 5 = 13",
+            options: ["x = 3", "x = 4", "x = 5", "x = 6"],
+            correctAnswer: 1,
+            explanation: "Subtract 5 from both sides: 2x = 8, then divide by 2: x = 4"
+          },
+          {
+            id: "q2", 
+            question: "Simplify: 3x + 2x - x",
+            options: ["4x", "5x", "6x", "2x"],
+            correctAnswer: 0,
+            explanation: "Combine like terms: 3x + 2x - x = 4x"
+          },
+          {
+            id: "q3",
+            question: "What is the slope of the line y = 2x + 3?",
+            options: ["2", "3", "2x", "5"],
+            correctAnswer: 0,
+            explanation: "In the form y = mx + b, the coefficient of x (m) is the slope, which is 2"
+          }
+        ]
+      },
+      // Geometry Mock Test
+      {
+        id: "geometry-mock-test",
+        lessonId: null,
+        title: "Geometry Assessment Test",
+        type: "mock_test",
+        subject: "geometry",
+        difficulty: "medium",
+        category: "general",
+        timeLimit: 45,
+        questions: [
+          {
+            id: "q1",
+            question: "What is the area of a rectangle with length 8 and width 5?",
+            options: ["13", "26", "40", "80"],
+            correctAnswer: 2,
+            explanation: "Area = length × width = 8 × 5 = 40 square units"
+          },
+          {
+            id: "q2",
+            question: "How many sides does a hexagon have?",
+            options: ["5", "6", "7", "8"],
+            correctAnswer: 1,
+            explanation: "A hexagon is a polygon with 6 sides"
+          },
+          {
+            id: "q3",
+            question: "What is the perimeter of a square with side length 7?",
+            options: ["14", "21", "28", "49"],
+            correctAnswer: 2,
+            explanation: "Perimeter of a square = 4 × side length = 4 × 7 = 28"
+          }
+        ]
+      },
+      // Practice quizzes
+      {
+        id: "algebra-basics-easy",
+        lessonId: null,
+        title: "Basic Equations Practice",
+        type: "practice",
+        subject: "algebra",
+        difficulty: "easy",
+        category: "linear_equations",
+        timeLimit: 20,
+        questions: [
+          {
+            id: "q1",
+            question: "Solve: x + 3 = 7",
+            options: ["x = 3", "x = 4", "x = 10", "x = 21"],
+            correctAnswer: 1,
+            explanation: "Subtract 3 from both sides: x = 7 - 3 = 4"
+          },
+          {
+            id: "q2",
+            question: "Solve: 2x = 10",
+            options: ["x = 5", "x = 8", "x = 12", "x = 20"],
+            correctAnswer: 0,
+            explanation: "Divide both sides by 2: x = 10 ÷ 2 = 5"
+          }
+        ]
+      }
+    ];
+
+    quizzes.forEach(quiz => this.quizzes.set(quiz.id, quiz));
 
     // Create some progress for demo user
     const progress: UserProgress[] = [
@@ -514,13 +586,148 @@ export class MemStorage implements IStorage {
     // Mock weekly progress (lessons per day)
     const weeklyProgress = [3, 2, 1, 4, 2, 0, 5];
 
+    // Get mock test and practice stats
+    const mockTestResults = Array.from(this.mockTestResults.values()).filter(r => r.userId === userId);
+    const practiceResults = Array.from(this.practiceResults.values()).filter(r => r.userId === userId);
+
     return {
       totalHours: completedLessons.length * 0.5, // Assume 30 min per lesson
       completedCourses: completedCourses.size,
       currentStreak: 7, // Mock streak
       certificates: certificates.length,
       weeklyProgress,
+      mockTestsCompleted: mockTestResults.length,
+      practiceQuestions: practiceResults.length,
     };
+  }
+
+  // Mock Tests
+  async getQuizzesByType(type: string, subject: string): Promise<QuizWithResults[]> {
+    const quizzes = Array.from(this.quizzes.values()).filter(quiz => 
+      quiz.type === type && quiz.subject === subject
+    );
+    
+    return quizzes.map(quiz => ({
+      ...quiz,
+      lastScore: 0, // Would calculate from results
+      attempts: 0,
+      averageScore: 0,
+    }));
+  }
+
+  async getQuizzesByCategory(category: string, difficulty?: string): Promise<Quiz[]> {
+    return Array.from(this.quizzes.values()).filter(quiz => {
+      if (category !== "all" && quiz.category !== category) return false;
+      if (difficulty && difficulty !== "all" && quiz.difficulty !== difficulty) return false;
+      return quiz.type === "practice";
+    });
+  }
+
+  async generateQuiz(subject: string, category: string, difficulty: string, count: number): Promise<Quiz> {
+    // In a real app, this would generate questions from a question bank
+    const id = randomUUID();
+    const quiz: Quiz = {
+      id,
+      lessonId: null,
+      title: `${subject} ${category} Practice`,
+      type: "practice",
+      subject,
+      difficulty,
+      category,
+      timeLimit: count * 2, // 2 minutes per question
+      questions: this.generateSampleQuestions(subject, category, difficulty, count),
+    };
+    
+    this.quizzes.set(id, quiz);
+    return quiz;
+  }
+
+  private generateSampleQuestions(subject: string, category: string, difficulty: string, count: number): any[] {
+    // Sample question generation logic
+    const questions = [];
+    for (let i = 0; i < count; i++) {
+      questions.push({
+        id: `q${i + 1}`,
+        question: `Sample ${subject} ${category} question ${i + 1}`,
+        options: ["Option A", "Option B", "Option C", "Option D"],
+        correctAnswer: Math.floor(Math.random() * 4),
+        explanation: `This is the explanation for question ${i + 1}`,
+      });
+    }
+    return questions;
+  }
+
+  async getMockTestResults(userId: string, subject?: string): Promise<MockTestResult[]> {
+    return Array.from(this.mockTestResults.values())
+      .filter(result => 
+        result.userId === userId && 
+        (!subject || result.subject === subject)
+      )
+      .sort((a, b) => b.completedAt.getTime() - a.completedAt.getTime());
+  }
+
+  async createMockTestResult(insertResult: InsertMockTestResult): Promise<MockTestResult> {
+    const id = randomUUID();
+    const result: MockTestResult = { ...insertResult, id };
+    this.mockTestResults.set(id, result);
+    return result;
+  }
+
+  // Study Plans
+  async getStudyPlan(userId: string, subject: string): Promise<StudyPlanWithProgress | undefined> {
+    const plan = Array.from(this.studyPlans.values()).find(p => 
+      p.userId === userId && p.subject === subject
+    );
+    
+    if (!plan) return undefined;
+
+    // Calculate progress
+    const totalTopics = (plan.recommendedTopics as string[]).length;
+    const completedTopics = Math.floor(totalTopics * 0.3); // Mock 30% completion
+    
+    return {
+      ...plan,
+      completedTopics,
+      totalTopics,
+      progressPercentage: Math.round((completedTopics / totalTopics) * 100),
+    };
+  }
+
+  async createStudyPlan(insertPlan: InsertStudyPlan): Promise<StudyPlan> {
+    const id = randomUUID();
+    const plan: StudyPlan = { ...insertPlan, id };
+    this.studyPlans.set(id, plan);
+    return plan;
+  }
+
+  async updateStudyPlan(userId: string, subject: string, updates: Partial<InsertStudyPlan>): Promise<StudyPlan> {
+    const existingPlan = Array.from(this.studyPlans.values()).find(p => 
+      p.userId === userId && p.subject === subject
+    );
+    
+    if (!existingPlan) {
+      throw new Error("Study plan not found");
+    }
+
+    Object.assign(existingPlan, updates);
+    return existingPlan;
+  }
+
+  // Practice Results
+  async getPracticeResults(userId: string, category?: string): Promise<PracticeResult[]> {
+    return Array.from(this.practiceResults.values())
+      .filter(result => 
+        result.userId === userId && 
+        (!category || result.category === category)
+      )
+      .sort((a, b) => b.completedAt.getTime() - a.completedAt.getTime());
+  }
+
+  async createPracticeResult(insertResult: InsertPracticeResult): Promise<PracticeResult> {
+    const id = randomUUID();
+    const result: PracticeResult = { ...insertResult, id };
+    this.practiceResults.set(id, result);
+    return result;
   }
 }
 

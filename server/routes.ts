@@ -191,6 +191,117 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
+  // Mock Tests
+  app.get("/api/mock-tests", async (req, res) => {
+    const { subject } = req.query;
+    const mockTests = await storage.getQuizzesByType("mock_test", subject as string);
+    res.json(mockTests);
+  });
+
+  app.get("/api/mock-test-results", async (req, res) => {
+    const userId = getCurrentUser();
+    const { subject } = req.query;
+    const results = await storage.getMockTestResults(userId, subject as string);
+    res.json(results);
+  });
+
+  app.post("/api/mock-test-results", async (req, res) => {
+    try {
+      const userId = getCurrentUser();
+      const resultData = {
+        ...req.body,
+        userId,
+        completedAt: new Date(),
+      };
+      
+      const result = await storage.createMockTestResult(resultData);
+      
+      // Generate study plan based on weak areas
+      if (result.weakAreas && (result.weakAreas as string[]).length > 0) {
+        const studyPlan = {
+          userId,
+          subject: result.subject,
+          weakAreas: result.weakAreas,
+          recommendedTopics: result.weakAreas,
+          estimatedHours: Math.max(10, (result.weakAreas as string[]).length * 3),
+          createdAt: new Date(),
+        };
+        
+        await storage.createStudyPlan(studyPlan);
+      }
+      
+      res.json(result);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid data" });
+    }
+  });
+
+  // Practice Questions
+  app.get("/api/practice-quizzes", async (req, res) => {
+    const { subject, category, difficulty } = req.query;
+    const quizzes = await storage.getQuizzesByCategory(
+      category as string || "all", 
+      difficulty as string
+    );
+    
+    // Filter by subject if specified
+    const filteredQuizzes = subject ? 
+      quizzes.filter(quiz => quiz.subject === subject) : 
+      quizzes;
+    
+    res.json(filteredQuizzes);
+  });
+
+  app.post("/api/generate-quiz", async (req, res) => {
+    try {
+      const { subject, category, difficulty, count } = req.body;
+      const quiz = await storage.generateQuiz(subject, category, difficulty, count);
+      res.json(quiz);
+    } catch (error) {
+      res.status(400).json({ message: "Failed to generate quiz" });
+    }
+  });
+
+  app.get("/api/practice-results", async (req, res) => {
+    const userId = getCurrentUser();
+    const { category } = req.query;
+    const results = await storage.getPracticeResults(userId, category as string);
+    res.json(results);
+  });
+
+  app.post("/api/practice-results", async (req, res) => {
+    try {
+      const userId = getCurrentUser();
+      const resultData = {
+        ...req.body,
+        userId,
+        completedAt: new Date(),
+      };
+      
+      const result = await storage.createPracticeResult(resultData);
+      res.json(result);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid data" });
+    }
+  });
+
+  // Study Plans
+  app.get("/api/study-plans/:subject", async (req, res) => {
+    const userId = getCurrentUser();
+    const studyPlan = await storage.getStudyPlan(userId, req.params.subject);
+    res.json(studyPlan);
+  });
+
+  app.put("/api/study-plans/:subject", async (req, res) => {
+    try {
+      const userId = getCurrentUser();
+      const updatedPlan = await storage.updateStudyPlan(userId, req.params.subject, req.body);
+      res.json(updatedPlan);
+    } catch (error) {
+      res.status(400).json({ message: "Failed to update study plan" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

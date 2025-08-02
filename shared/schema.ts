@@ -45,9 +45,14 @@ export const lessons = pgTable("lessons", {
 
 export const quizzes = pgTable("quizzes", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  lessonId: varchar("lesson_id").references(() => lessons.id).notNull(),
+  lessonId: varchar("lesson_id").references(() => lessons.id),
   title: text("title").notNull(),
   questions: jsonb("questions").notNull(), // array of question objects
+  type: text("type").notNull().default("lesson"), // lesson, mock_test, practice
+  subject: text("subject").notNull(),
+  difficulty: text("difficulty").notNull().default("medium"), // easy, medium, hard
+  category: text("category"), // algebra_basics, quadratic_equations, etc
+  timeLimit: integer("time_limit").default(30), // minutes
 });
 
 export const userProgress = pgTable("user_progress", {
@@ -75,6 +80,40 @@ export const certificates = pgTable("certificates", {
   userId: varchar("user_id").references(() => users.id).notNull(),
   courseId: varchar("course_id").references(() => courses.id).notNull(),
   issuedAt: timestamp("issued_at").defaultNow(),
+});
+
+export const mockTestResults = pgTable("mock_test_results", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  subject: text("subject").notNull(),
+  score: integer("score").notNull(),
+  totalQuestions: integer("total_questions").notNull(),
+  timeSpent: integer("time_spent").notNull(), // seconds
+  weakAreas: jsonb("weak_areas").notNull(), // array of category strings
+  completedAt: timestamp("completed_at").defaultNow(),
+});
+
+export const studyPlans = pgTable("study_plans", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  subject: text("subject").notNull(),
+  weakAreas: jsonb("weak_areas").notNull(), // array of categories
+  recommendedTopics: jsonb("recommended_topics").notNull(), // array of topics
+  targetScore: integer("target_score").default(80),
+  dailyGoal: integer("daily_goal").default(30), // minutes
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const practiceResults = pgTable("practice_results", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  category: text("category").notNull(),
+  difficulty: text("difficulty").notNull(),
+  score: integer("score").notNull(),
+  totalQuestions: integer("total_questions").notNull(),
+  timeSpent: integer("time_spent").notNull(),
+  completedAt: timestamp("completed_at").defaultNow(),
 });
 
 // Insert schemas
@@ -112,6 +151,22 @@ export const insertCertificateSchema = createInsertSchema(certificates).omit({
   id: true,
 });
 
+export const insertMockTestResultSchema = createInsertSchema(mockTestResults).omit({
+  id: true,
+  completedAt: true,
+});
+
+export const insertStudyPlanSchema = createInsertSchema(studyPlans).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertPracticeResultSchema = createInsertSchema(practiceResults).omit({
+  id: true,
+  completedAt: true,
+});
+
 // Types
 export type User = typeof users.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
@@ -137,6 +192,15 @@ export type InsertAchievement = z.infer<typeof insertAchievementSchema>;
 export type Certificate = typeof certificates.$inferSelect;
 export type InsertCertificate = z.infer<typeof insertCertificateSchema>;
 
+export type MockTestResult = typeof mockTestResults.$inferSelect;
+export type InsertMockTestResult = z.infer<typeof insertMockTestResultSchema>;
+
+export type StudyPlan = typeof studyPlans.$inferSelect;
+export type InsertStudyPlan = z.infer<typeof insertStudyPlanSchema>;
+
+export type PracticeResult = typeof practiceResults.$inferSelect;
+export type InsertPracticeResult = z.infer<typeof insertPracticeResultSchema>;
+
 // Extended types for frontend
 export type CourseWithSubject = Course & {
   subject: Subject;
@@ -155,4 +219,18 @@ export type DashboardStats = {
   currentStreak: number;
   certificates: number;
   weeklyProgress: number[];
+  mockTestsCompleted: number;
+  practiceQuestions: number;
+};
+
+export type QuizWithResults = Quiz & {
+  lastScore?: number;
+  attempts?: number;
+  averageScore?: number;
+};
+
+export type StudyPlanWithProgress = StudyPlan & {
+  completedTopics: number;
+  totalTopics: number;
+  progressPercentage: number;
 };

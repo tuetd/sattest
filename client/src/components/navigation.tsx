@@ -9,7 +9,8 @@ import {
   Menu, 
   BookOpen, 
   BarChart3, 
-  Trophy,
+  Target,
+  Zap,
   User
 } from "lucide-react";
 
@@ -26,8 +27,9 @@ export default function Navigation() {
 
   const navItems = [
     { path: "/courses", label: "Courses", icon: BookOpen },
+    { path: "/mock-tests", label: "Mock Tests", icon: Target },
+    { path: "/practice", label: "Practice", icon: Zap },
     { path: "/dashboard", label: "Dashboard", icon: BarChart3 },
-    { path: "/achievements", label: "Achievements", icon: Trophy },
   ];
 
   return (

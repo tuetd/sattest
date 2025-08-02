@@ -196,51 +196,85 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            {/* Overall Learning Progress Summary */}
-            <Card className="border-2 border-edu-purple bg-purple-50">
-              <CardHeader className="pb-4">
+            {/* Overall Learning Progress Summary - Bigger and More Appealing */}
+            <Card className="border-2 border-edu-purple bg-gradient-to-br from-purple-50 to-blue-50 shadow-lg">
+              <CardHeader className="pb-6">
                 <CardTitle className="flex items-center justify-between text-edu-gray-800">
-                  <div className="flex items-center space-x-3">
-                    <Target className="w-6 h-6 text-edu-purple" />
-                    <span className="text-xl">Overall Learning Progress</span>
+                  <div className="flex items-center space-x-4">
+                    <div className="bg-edu-purple rounded-full p-3">
+                      <Target className="w-8 h-8 text-white" />
+                    </div>
+                    <div>
+                      <span className="text-3xl font-bold">Overall Learning Progress</span>
+                      <p className="text-lg text-edu-gray-600 mt-1">Master Mathematics with Comprehensive Tracking</p>
+                    </div>
                   </div>
-                  <Badge className="bg-edu-purple text-white">
+                  <Badge className="bg-edu-purple text-white text-lg px-4 py-2">
                     All Courses
                   </Badge>
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="grid md:grid-cols-3 gap-4">
-                  <div className="bg-blue-100 rounded-lg p-4 text-center">
-                    <h4 className="font-semibold text-edu-blue mb-2">Algebra</h4>
-                    <div className="text-2xl font-bold text-edu-blue mb-1">72%</div>
-                    <Progress value={72} className="h-2 mb-2" />
-                    <p className="text-xs text-edu-gray-600">8/12 topics completed</p>
+              <CardContent className="space-y-8">
+                {/* Overall Progress Indicator */}
+                <div className="text-center bg-white rounded-xl p-6 shadow-md">
+                  <div className="text-5xl font-bold text-edu-purple mb-2">68%</div>
+                  <div className="text-xl text-edu-gray-700 mb-4">Overall Progress</div>
+                  <Progress value={68} className="h-4 mb-3" />
+                  <p className="text-edu-gray-600">You're doing great! Keep up the excellent work.</p>
+                </div>
+
+                {/* Course Progress Grid */}
+                <div className="grid md:grid-cols-3 gap-6">
+                  <div className="bg-blue-100 rounded-xl p-6 text-center shadow-md hover:shadow-lg transition-shadow">
+                    <h4 className="font-bold text-xl text-edu-blue mb-3">Algebra</h4>
+                    <div className="text-4xl font-bold text-edu-blue mb-3">72%</div>
+                    <Progress value={72} className="h-3 mb-3" />
+                    <p className="text-sm text-edu-gray-600 font-medium">8/12 topics completed</p>
+                    <p className="text-xs text-edu-gray-500 mt-1">Linear Functions in progress</p>
                   </div>
-                  <div className="bg-green-100 rounded-lg p-4 text-center">
-                    <h4 className="font-semibold text-edu-green mb-2">Geometry</h4>
-                    <div className="text-2xl font-bold text-edu-green mb-1">85%</div>
-                    <Progress value={85} className="h-2 mb-2" />
-                    <p className="text-xs text-edu-gray-600">10/12 topics completed</p>
+                  <div className="bg-green-100 rounded-xl p-6 text-center shadow-md hover:shadow-lg transition-shadow">
+                    <h4 className="font-bold text-xl text-edu-green mb-3">Geometry</h4>
+                    <div className="text-4xl font-bold text-edu-green mb-3">85%</div>
+                    <Progress value={85} className="h-3 mb-3" />
+                    <p className="text-sm text-edu-gray-600 font-medium">10/12 topics completed</p>
+                    <p className="text-xs text-edu-gray-500 mt-1">Triangle Theorems mastered</p>
                   </div>
-                  <div className="bg-purple-100 rounded-lg p-4 text-center">
-                    <h4 className="font-semibold text-purple-600 mb-2">SAT Prep</h4>
-                    <div className="text-2xl font-bold text-purple-600 mb-1">45%</div>
-                    <Progress value={45} className="h-2 mb-2" />
-                    <p className="text-xs text-edu-gray-600">6/14 topics completed</p>
+                  <div className="bg-purple-100 rounded-xl p-6 text-center shadow-md hover:shadow-lg transition-shadow">
+                    <h4 className="font-bold text-xl text-purple-600 mb-3">SAT Prep</h4>
+                    <div className="text-4xl font-bold text-purple-600 mb-3">45%</div>
+                    <Progress value={45} className="h-3 mb-3" />
+                    <p className="text-sm text-edu-gray-600 font-medium">6/14 topics completed</p>
+                    <p className="text-xs text-edu-gray-500 mt-1">Target Score: 1450</p>
                   </div>
                 </div>
-                
-                <div className="bg-white border border-edu-gray-200 rounded-lg p-4">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h4 className="font-semibold mb-1 text-edu-gray-800">Current Focus</h4>
-                      <p className="text-sm text-edu-gray-600">Continue with Quadratic Functions in Algebra</p>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-lg font-bold text-edu-purple">68%</div>
-                      <div className="text-xs text-edu-gray-500">overall progress</div>
-                    </div>
+              </CardContent>
+            </Card>
+
+            {/* Progress Summary Widget */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-3">
+                  <BarChart3 className="w-6 h-6 text-edu-blue" />
+                  <span>Progress Summary</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-edu-blue mb-1">{dashboardData.stats.overallAccuracy}%</div>
+                    <div className="text-sm text-edu-gray-600">Accuracy</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-edu-green mb-1">{dashboardData.stats.averageScore}</div>
+                    <div className="text-sm text-edu-gray-600">Avg Score</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-edu-purple mb-1">{dashboardData.stats.topicsMastered}</div>
+                    <div className="text-sm text-edu-gray-600">Topics Mastered</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-orange-500 mb-1">{dashboardData.stats.studyStreak}</div>
+                    <div className="text-sm text-edu-gray-600">Day Streak</div>
                   </div>
                 </div>
               </CardContent>

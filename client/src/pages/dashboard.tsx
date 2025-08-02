@@ -227,31 +227,27 @@ function GoalProgressCard() {
           </Card>
         )}
 
-        <div className="grid md:grid-cols-2 gap-6">
-          <div className="space-y-3">
-            <div>
-              <h3 className="text-2xl font-bold mb-1 text-edu-gray-800">{currentData.target}</h3>
-              <p className="text-edu-gray-600">Current Level: {currentData.level}</p>
-            </div>
-            <div className="space-y-2">
-              <div className="flex justify-between text-sm text-edu-gray-700">
-                <span>Progress</span>
-                <span className="font-semibold">{currentData.progress}% Complete</span>
-              </div>
-              <Progress value={currentData.progress} className="h-4" />
+        {/* Main Target Goal - Bigger and More Dominant */}
+        <div className="text-center mb-6">
+          <div className={`${currentData.progressColorClass} rounded-xl p-8 text-white shadow-lg`}>
+            <h2 className="text-4xl font-bold mb-2">{currentData.target}</h2>
+            <p className="text-xl opacity-90 mb-4">Current Level: {currentData.level}</p>
+            <div className="text-6xl font-bold mb-2">{currentData.progress}%</div>
+            <div className="text-lg">Goal Achievement</div>
+            <div className="mt-4 flex items-center justify-center space-x-2">
+              <CheckCircle className="w-5 h-5" />
+              <span className="font-medium text-lg">On track!</span>
             </div>
           </div>
-          
-          <div className="space-y-4">
-            <div className={`${currentData.progressColorClass} rounded-lg p-4 text-center text-white`}>
-              <div className="text-3xl font-bold mb-1">{currentData.progress}%</div>
-              <div className="text-sm">Goal Achievement</div>
-            </div>
-            <div className="flex items-center justify-center space-x-2 text-sm text-edu-gray-700">
-              <CheckCircle className="w-4 h-4 text-green-500" />
-              <span className="font-medium">On track!</span>
-            </div>
+        </div>
+
+        {/* Progress Bar Section */}
+        <div className="space-y-3 mb-6">
+          <div className="flex justify-between text-lg text-edu-gray-700">
+            <span className="font-medium">Overall Progress</span>
+            <span className="font-bold">{currentData.progress}% Complete</span>
           </div>
+          <Progress value={currentData.progress} className="h-6" />
         </div>
         
         {/* Timeline Section */}

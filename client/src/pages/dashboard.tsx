@@ -7,6 +7,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { 
   BookOpen, 
   Clock, 
@@ -16,7 +19,8 @@ import {
   Calendar,
   Target,
   CheckCircle,
-  BarChart3
+  BarChart3,
+  Settings
 } from "lucide-react";
 import { Link } from "wouter";
 import type { CourseWithSubject, Achievement, DashboardStats } from "@shared/schema";
@@ -32,6 +36,42 @@ const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 // Goal Progress Card Component with Course Filter
 function GoalProgressCard() {
   const [selectedCourse, setSelectedCourse] = useState<'algebra' | 'geometry' | 'sat'>('algebra');
+  const [goalType, setGoalType] = useState<'score' | 'time'>('score');
+  const [targetScore, setTargetScore] = useState(1450);
+  const [studyMonths, setStudyMonths] = useState(3);
+  const [showSettings, setShowSettings] = useState(false);
+
+  // Calculate target score based on study time
+  const calculateTargetScore = (months: number) => {
+    const baseScore = 1200;
+    const maxScore = 1600;
+    const scorePerMonth = (maxScore - baseScore) / 12; // Assuming 12 months for max improvement
+    return Math.min(baseScore + (months * scorePerMonth), maxScore);
+  };
+
+  // Calculate study time based on target score
+  const calculateStudyTime = (score: number) => {
+    const baseScore = 1200;
+    const maxScore = 1600;
+    const scorePerMonth = (maxScore - baseScore) / 12;
+    return Math.max(1, Math.ceil((score - baseScore) / scorePerMonth));
+  };
+
+  // Update target score when study time changes
+  const handleStudyTimeChange = (months: number) => {
+    setStudyMonths(months);
+    if (goalType === 'time') {
+      setTargetScore(Math.round(calculateTargetScore(months)));
+    }
+  };
+
+  // Update study time when target score changes
+  const handleTargetScoreChange = (score: number) => {
+    setTargetScore(score);
+    if (goalType === 'score') {
+      setStudyMonths(calculateStudyTime(score));
+    }
+  };
 
   const courseData = {
     algebra: {
@@ -45,7 +85,9 @@ function GoalProgressCard() {
       target: 'Master Linear Functions',
       level: 'Intermediate',
       milestone: 'Complete 3 more algebra topics',
-      milestoneProgress: 85
+      milestoneProgress: 85,
+      timeRemaining: '2 months',
+      coursesRemaining: 3
     },
     geometry: {
       name: 'Geometry',
@@ -58,7 +100,9 @@ function GoalProgressCard() {
       target: 'Master Triangle Theorems',
       level: 'Advanced',
       milestone: 'Complete 2 more geometry topics',
-      milestoneProgress: 90
+      milestoneProgress: 90,
+      timeRemaining: '1 month',
+      coursesRemaining: 2
     },
     sat: {
       name: 'SAT Prep',
@@ -68,10 +112,12 @@ function GoalProgressCard() {
       progressColorClass: 'bg-purple-600',
       textColorClass: 'text-purple-600',
       progress: 45,
-      target: 'Target SAT Score: 1450',
+      target: `Target SAT Score: ${targetScore}`,
       level: 'Beginner',
-      milestone: 'Complete 8 more SAT topics',
-      milestoneProgress: 45
+      milestone: `${studyMonths} months to reach target`,
+      milestoneProgress: 45,
+      timeRemaining: `${studyMonths} months`,
+      coursesRemaining: Math.ceil(studyMonths * 1.5) // Estimate 1.5 courses per month
     }
   };
 
@@ -85,35 +131,102 @@ function GoalProgressCard() {
             <Target className={`w-6 h-6 ${currentData.iconColorClass}`} />
             <span className="text-xl">Learning Progress</span>
           </div>
-          <div className="flex space-x-2">
-            <Button
-              variant={selectedCourse === 'algebra' ? 'default' : 'outline'}
-              size="sm"
-              onClick={() => setSelectedCourse('algebra')}
-              className="text-xs"
-            >
-              Algebra
-            </Button>
-            <Button
-              variant={selectedCourse === 'geometry' ? 'default' : 'outline'}
-              size="sm"
-              onClick={() => setSelectedCourse('geometry')}
-              className="text-xs"
-            >
-              Geometry
-            </Button>
-            <Button
-              variant={selectedCourse === 'sat' ? 'default' : 'outline'}
-              size="sm"
-              onClick={() => setSelectedCourse('sat')}
-              className="text-xs"
-            >
-              SAT Prep
-            </Button>
+          <div className="flex items-center space-x-2">
+            <div className="flex space-x-2">
+              <Button
+                variant={selectedCourse === 'algebra' ? 'default' : 'outline'}
+                size="sm"
+                onClick={() => setSelectedCourse('algebra')}
+                className="text-xs"
+              >
+                Algebra
+              </Button>
+              <Button
+                variant={selectedCourse === 'geometry' ? 'default' : 'outline'}
+                size="sm"
+                onClick={() => setSelectedCourse('geometry')}
+                className="text-xs"
+              >
+                Geometry
+              </Button>
+              <Button
+                variant={selectedCourse === 'sat' ? 'default' : 'outline'}
+                size="sm"
+                onClick={() => setSelectedCourse('sat')}
+                className="text-xs"
+              >
+                SAT Prep
+              </Button>
+            </div>
+            {selectedCourse === 'sat' && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowSettings(!showSettings)}
+                className="text-xs"
+              >
+                <Settings className="w-4 h-4" />
+              </Button>
+            )}
           </div>
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
+        {/* Goal Settings for SAT */}
+        {selectedCourse === 'sat' && showSettings && (
+          <Card className="border border-edu-gray-200 bg-white">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-lg">Goal Settings</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <RadioGroup value={goalType} onValueChange={(value: 'score' | 'time') => setGoalType(value)}>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="score" id="score" />
+                  <Label htmlFor="score">Set Target Score</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="time" id="time" />
+                  <Label htmlFor="time">Set Study Duration</Label>
+                </div>
+              </RadioGroup>
+              
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label htmlFor="target-score">Target SAT Score</Label>
+                  <Input
+                    id="target-score"
+                    type="number"
+                    min="400"
+                    max="1600"
+                    value={targetScore}
+                    onChange={(e) => handleTargetScoreChange(Number(e.target.value))}
+                    disabled={goalType === 'time'}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="study-months">Study Duration (months)</Label>
+                  <Input
+                    id="study-months"
+                    type="number"
+                    min="1"
+                    max="24"
+                    value={studyMonths}
+                    onChange={(e) => handleStudyTimeChange(Number(e.target.value))}
+                    disabled={goalType === 'score'}
+                  />
+                </div>
+              </div>
+              
+              <div className="text-sm text-edu-gray-600 bg-edu-light-blue p-3 rounded-lg">
+                {goalType === 'score' 
+                  ? `To reach ${targetScore}, you'll need approximately ${studyMonths} months of study.`
+                  : `With ${studyMonths} months of study, you can expect to reach approximately ${targetScore}.`
+                }
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
         <div className="grid md:grid-cols-2 gap-6">
           <div className="space-y-3">
             <div>
@@ -141,15 +254,29 @@ function GoalProgressCard() {
           </div>
         </div>
         
+        {/* Timeline Section */}
         <div className="bg-white border border-edu-gray-200 rounded-lg p-4">
+          <div className="flex items-center justify-between mb-3">
+            <h4 className="font-semibold text-edu-gray-800">Timeline to Target</h4>
+            <div className="flex items-center space-x-4">
+              <div className="flex items-center space-x-2">
+                <Clock className="w-4 h-4 text-edu-gray-500" />
+                <span className="text-sm font-medium text-edu-gray-700">{currentData.timeRemaining}</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <BookOpen className="w-4 h-4 text-edu-gray-500" />
+                <span className="text-sm font-medium text-edu-gray-700">{currentData.coursesRemaining} courses</span>
+              </div>
+            </div>
+          </div>
           <div className="flex items-center justify-between">
             <div>
-              <h4 className="font-semibold mb-1 text-edu-gray-800">Next Milestone</h4>
+              <h5 className="font-medium mb-1 text-edu-gray-800">Next Milestone</h5>
               <p className="text-sm text-edu-gray-600">{currentData.milestone}</p>
             </div>
             <div className="text-right">
               <div className={`text-lg font-bold ${currentData.textColorClass}`}>{currentData.milestoneProgress}%</div>
-              <div className="text-xs text-edu-gray-500">to next level</div>
+              <div className="text-xs text-edu-gray-500">progress</div>
             </div>
           </div>
         </div>

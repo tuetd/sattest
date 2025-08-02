@@ -95,10 +95,21 @@ Preferred communication style: Simple, everyday language.
 - **Content Library**: Pre-built assignment templates for Algebra, Geometry, and SAT Prep with customizable settings
 
 ### Course Structure
-- **Subject Focus**: Specialized in Algebra and Geometry mathematics
-- **Category Filtering**: Linear equations, polynomials, area/perimeter, angles, etc.
+- **Subject Focus**: Specialized in Algebra, Geometry, and SAT Prep mathematics
+- **Three Main Subjects**: Algebra (Linear Functions), Geometry (Triangle Theorems), SAT Prep (comprehensive test preparation)
+- **Category Filtering**: Linear equations, polynomials, area/perimeter, angles, SAT math sections, etc.
 - **Difficulty Levels**: Easy, medium, and hard question classification
 - **Progress Tracking**: Comprehensive learning analytics and achievement system
+
+### Enhanced Goal Progress System
+- **Home Page**: Summary view showing progress across all three courses (Algebra 72%, Geometry 85%, SAT Prep 45%)
+- **Dashboard Page**: Individual course tracking with filtering buttons for Algebra, Geometry, and SAT Prep
+- **SAT Goal Settings**: 
+  - Choose between target score (1450) or study duration (3 months)
+  - Automatic calculation: 1450 target = 3 months study time, or 5 months study = 1500 target score
+  - Real-time updates between score and time goals
+- **Timeline Features**: Shows time remaining and courses remaining to reach target (e.g., "4 months" and "6 courses")
+- **Dynamic Milestones**: Course-specific progress tracking with personalized next steps
 
 ## External Dependencies
 - **Database**: Neon PostgreSQL serverless database

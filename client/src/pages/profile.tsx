@@ -25,7 +25,11 @@ import {
   Calendar,
   Clock,
   CheckCircle,
-  TrendingUp
+  TrendingUp,
+  CreditCard,
+  Crown,
+  Gift,
+  Download
 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -218,10 +222,11 @@ export default function Profile() {
         </div>
 
         <Tabs defaultValue="profile" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4">
+          <TabsList className="grid w-full grid-cols-5">
             <TabsTrigger value="profile">Profile</TabsTrigger>
             <TabsTrigger value="progress">Progress History</TabsTrigger>
             <TabsTrigger value="achievements">Achievements</TabsTrigger>
+            <TabsTrigger value="billing">Billing</TabsTrigger>
             <TabsTrigger value="settings">Settings</TabsTrigger>
           </TabsList>
 
@@ -413,6 +418,145 @@ export default function Profile() {
                 </div>
               </CardContent>
             </Card>
+          </TabsContent>
+
+          <TabsContent value="billing" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2">
+                  <CreditCard className="w-5 h-5" />
+                  <span>Current Plan</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-center justify-between p-4 bg-edu-light-blue rounded-lg">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-12 bg-edu-blue rounded-full flex items-center justify-center">
+                      <BookOpen className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-edu-blue">Free Plan</h4>
+                      <p className="text-sm text-edu-gray-600">Basic features with limited access</p>
+                    </div>
+                  </div>
+                  <Button className="bg-edu-blue hover:bg-blue-700">
+                    Upgrade Plan
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            <div className="grid gap-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Available Plans</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="border-2 border-edu-blue bg-edu-light-blue rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center space-x-3">
+                        <Crown className="w-6 h-6 text-edu-blue" />
+                        <h3 className="text-xl font-bold">Premium Monthly</h3>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-2xl font-bold">$30</div>
+                        <div className="text-sm text-edu-gray-600">per month</div>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 text-sm">
+                      <div className="flex items-center space-x-2">
+                        <CheckCircle className="w-4 h-4 text-green-500" />
+                        <span>Unlimited mock tests</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <CheckCircle className="w-4 h-4 text-green-500" />
+                        <span>AI tutoring assistance</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <CheckCircle className="w-4 h-4 text-green-500" />
+                        <span>Advanced analytics</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <CheckCircle className="w-4 h-4 text-green-500" />
+                        <span>Priority support</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="border rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center space-x-3">
+                        <Crown className="w-6 h-6 text-yellow-500" />
+                        <h3 className="text-xl font-bold">Premium Yearly</h3>
+                        <Badge className="bg-green-500">Save $60</Badge>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-2xl font-bold">$300</div>
+                        <div className="text-sm text-edu-gray-600">per year</div>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 text-sm">
+                      <div className="flex items-center space-x-2">
+                        <CheckCircle className="w-4 h-4 text-green-500" />
+                        <span>All Premium features</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <CheckCircle className="w-4 h-4 text-green-500" />
+                        <span>Early access to features</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <CheckCircle className="w-4 h-4 text-green-500" />
+                        <span>Priority phone support</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <CheckCircle className="w-4 h-4 text-green-500" />
+                        <span>Yearly insights report</span>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center space-x-2">
+                      <Gift className="w-5 h-5" />
+                      <span>Apply Coupon</span>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <Input placeholder="Enter coupon code" />
+                    <Button className="w-full" variant="outline">
+                      Apply Coupon
+                    </Button>
+                    <div className="text-sm text-edu-gray-500">
+                      <p>Try these codes:</p>
+                      <ul className="mt-1 space-y-1">
+                        <li>• STUDENT20 (20% off)</li>
+                        <li>• WELCOME10 (10% off)</li>
+                      </ul>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center space-x-2">
+                      <History className="w-5 h-5" />
+                      <span>Payment History</span>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center py-6 text-edu-gray-500">
+                      <CreditCard className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                      <p>No payment history available</p>
+                      <p className="text-sm">Your payments will appear here</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
           </TabsContent>
 
           <TabsContent value="settings" className="space-y-6">

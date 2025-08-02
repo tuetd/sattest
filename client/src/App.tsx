@@ -14,7 +14,9 @@ import MockTests from "@/pages/mock-tests";
 import Practice from "@/pages/practice";
 import Lectures from "@/pages/lectures";
 import Profile from "@/pages/profile";
-import Billing from "@/pages/billing";
+import TeacherDashboard from "@/pages/teacher-dashboard";
+import TeacherClasses from "@/pages/teacher-classes";
+import TeacherAssignments from "@/pages/teacher-assignments";
 
 function Router() {
   return (
@@ -29,7 +31,9 @@ function Router() {
       <Route path="/lectures" component={Lectures} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/profile" component={Profile} />
-      <Route path="/billing" component={Billing} />
+      <Route path="/teacher" component={TeacherDashboard} />
+      <Route path="/teacher/classes" component={TeacherClasses} />
+      <Route path="/teacher/assignments" component={TeacherAssignments} />
       <Route component={NotFound} />
     </Switch>
   );

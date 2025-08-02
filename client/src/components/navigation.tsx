@@ -11,8 +11,7 @@ import {
   BarChart3, 
   Target,
   Zap,
-  User,
-  CreditCard
+  User
 } from "lucide-react";
 
 export default function Navigation() {
@@ -33,7 +32,7 @@ export default function Navigation() {
     { path: "/mock-tests", label: "Mock Tests", icon: Target },
     { path: "/practice", label: "Practice", icon: Zap },
     { path: "/profile", label: "Profile", icon: User },
-    { path: "/billing", label: "Billing", icon: CreditCard },
+    { path: "/teacher", label: "Teacher Portal", icon: GraduationCap },
   ];
 
   return (

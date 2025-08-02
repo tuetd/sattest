@@ -80,12 +80,19 @@ Preferred communication style: Simple, everyday language.
 - **Notification Settings**: Customizable alerts for study reminders, progress reports, and achievements
 - **Subscription Overview**: Current plan display with upgrade options
 
-### Billing and Subscription Management
+### Billing and Subscription Management (Integrated in Profile)
 - **Plan Comparison**: Free, Premium Monthly ($30), and Premium Yearly ($300) with feature comparisons
 - **Payment Management**: Secure payment method storage and invoice history
 - **Subscription Controls**: Upgrade, downgrade, cancel, and reactivate subscription options
 - **Coupon System**: Promotional code application with validation
 - **Usage Analytics**: Detailed billing history and renewal management
+
+### Teacher Portal Features
+- **Teacher Dashboard**: Overview of all classes, student activity summaries, performance analytics, and student alerts
+- **Classroom Management**: Create and manage classes with invite codes, student roster management, and class settings
+- **Assignment Creation**: Comprehensive assignment builder with templates, difficulty settings, time limits, and calculator controls
+- **Student Tracking**: Individual student progress monitoring, assignment completion tracking, and performance analytics
+- **Content Library**: Pre-built assignment templates for Algebra, Geometry, and SAT Prep with customizable settings
 
 ### Course Structure
 - **Subject Focus**: Specialized in Algebra and Geometry mathematics

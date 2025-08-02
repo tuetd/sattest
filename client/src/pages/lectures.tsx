@@ -20,7 +20,8 @@ import {
   Circle,
   TrendingUp,
   Award,
-  CheckCircle2
+  CheckCircle2,
+  Target
 } from "lucide-react";
 import type { CourseWithSubject } from "@shared/schema";
 
@@ -148,7 +149,63 @@ export default function Lectures() {
     }
   ];
 
-  const currentTopics = selectedSubject === "algebra" ? algebraTopics : geometryTopics;
+  const satTopics = [
+    {
+      id: "heart-of-algebra",
+      title: "Heart of Algebra",
+      description: "Linear equations, systems of equations, and inequalities",
+      lessons: 12,
+      duration: "6 hours",
+      difficulty: "Intermediate",
+      icon: Calculator,
+      color: "bg-purple-100 text-purple-600",
+      topics: ["Linear Equations", "Systems of Equations", "Linear Inequalities", "Functions"],
+      completed: 3,
+      rating: 4.8
+    },
+    {
+      id: "problem-solving",
+      title: "Problem Solving & Data Analysis",
+      description: "Ratios, percentages, proportional relationships, and data interpretation",
+      lessons: 14,
+      duration: "7 hours",
+      difficulty: "Intermediate",
+      icon: TrendingUp,
+      color: "bg-blue-100 text-blue-600",
+      topics: ["Ratios & Proportions", "Percentages", "Data Analysis", "Statistics"],
+      completed: 2,
+      rating: 4.7
+    },
+    {
+      id: "passport-advanced",
+      title: "Passport to Advanced Math",
+      description: "Complex equations, polynomials, and advanced algebraic concepts",
+      lessons: 16,
+      duration: "8 hours",
+      difficulty: "Advanced",
+      icon: Award,
+      color: "bg-orange-100 text-orange-600",
+      topics: ["Quadratics", "Exponentials", "Rational Functions", "Complex Numbers"],
+      completed: 1,
+      rating: 4.9
+    },
+    {
+      id: "additional-topics",
+      title: "Additional Topics in Math",
+      description: "Geometry, trigonometry, and complex numbers",
+      lessons: 10,
+      duration: "5 hours",
+      difficulty: "Advanced",
+      icon: Target,
+      color: "bg-green-100 text-green-600",
+      topics: ["Coordinate Geometry", "Trigonometry", "Complex Numbers", "Volume & Area"],
+      completed: 0,
+      rating: 4.6
+    }
+  ];
+
+  const currentTopics = selectedSubject === "algebra" ? algebraTopics : 
+                       selectedSubject === "geometry" ? geometryTopics : satTopics;
 
   if (isLoading) {
     return (
@@ -176,7 +233,7 @@ export default function Lectures() {
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-edu-gray-800 mb-4">Lectures</h1>
-          <p className="text-xl text-edu-gray-600">Comprehensive courses in Algebra and Geometry</p>
+          <p className="text-xl text-edu-gray-600">Comprehensive courses in Algebra, Geometry, and SAT Prep</p>
         </div>
 
         {/* Search Bar */}
@@ -195,7 +252,7 @@ export default function Lectures() {
 
         {/* Subject Tabs */}
         <Tabs value={selectedSubject} onValueChange={setSelectedSubject} className="mb-8">
-          <TabsList className="grid w-full max-w-md mx-auto grid-cols-2">
+          <TabsList className="grid w-full max-w-lg mx-auto grid-cols-3">
             <TabsTrigger value="algebra" className="flex items-center space-x-2">
               <Calculator className="w-4 h-4" />
               <span>Algebra</span>
@@ -203,6 +260,10 @@ export default function Lectures() {
             <TabsTrigger value="geometry" className="flex items-center space-x-2">
               <Triangle className="w-4 h-4" />
               <span>Geometry</span>
+            </TabsTrigger>
+            <TabsTrigger value="sat" className="flex items-center space-x-2">
+              <Target className="w-4 h-4" />
+              <span>SAT Prep</span>
             </TabsTrigger>
           </TabsList>
 

@@ -152,7 +152,8 @@ export default function Practice() {
 
   const subjects = [
     { id: "algebra", name: "Algebra" },
-    { id: "geometry", name: "Geometry" }
+    { id: "geometry", name: "Geometry" },
+    { id: "sat", name: "SAT Prep" }
   ];
 
   const categories = {
@@ -171,6 +172,15 @@ export default function Practice() {
       { id: "angles", name: "Angles" },
       { id: "triangles", name: "Triangles" },
       { id: "circles", name: "Circles" }
+    ],
+    sat: [
+      { id: "all", name: "All Categories" },
+      { id: "heart_of_algebra", name: "Heart of Algebra" },
+      { id: "problem_solving", name: "Problem Solving & Data Analysis" },
+      { id: "passport_to_advanced", name: "Passport to Advanced Math" },
+      { id: "additional_topics", name: "Additional Topics in Math" },
+      { id: "calculator", name: "Calculator Section" },
+      { id: "no_calculator", name: "No Calculator Section" }
     ]
   };
 

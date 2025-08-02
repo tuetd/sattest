@@ -86,7 +86,8 @@ export default function MockTests() {
 
   const subjects = [
     { id: "algebra", name: "Algebra", color: "blue" },
-    { id: "geometry", name: "Geometry", color: "green" }
+    { id: "geometry", name: "Geometry", color: "green" },
+    { id: "sat", name: "SAT Prep", color: "purple" }
   ];
 
   const categories = {
@@ -105,6 +106,14 @@ export default function MockTests() {
       { id: "angles", name: "Angles" },
       { id: "triangles", name: "Triangles" },
       { id: "circles", name: "Circles" }
+    ],
+    sat: [
+      { id: "all", name: "All Topics" },
+      { id: "heart_of_algebra", name: "Heart of Algebra" },
+      { id: "problem_solving", name: "Problem Solving & Data Analysis" },
+      { id: "passport_to_advanced", name: "Passport to Advanced Math" },
+      { id: "additional_topics", name: "Additional Topics in Math" },
+      { id: "full_practice", name: "Full Practice Test" }
     ]
   };
 

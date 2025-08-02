@@ -1,232 +1,420 @@
 import { useQuery } from "@tanstack/react-query";
 import Navigation from "@/components/navigation";
-import CourseCard from "@/components/course-card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
 import { 
   GraduationCap, 
   Calculator, 
-  FlaskConical, 
-  Code, 
-  Languages, 
+  Target,
   TrendingUp, 
-  Palette,
-  Search,
+  Zap,
   Play,
   Users,
   Award,
   BookOpen,
-  Clock
+  Clock,
+  Calendar,
+  Trophy,
+  Star,
+  Flame,
+  Brain,
+  CheckCircle,
+  AlertCircle,
+  BarChart3,
+  Timer,
+  BookMarked,
+  RefreshCw
 } from "lucide-react";
 import { Link } from "wouter";
-import type { Subject, CourseWithSubject } from "@shared/schema";
+import type { Subject } from "@shared/schema";
 
-const iconMap = {
-  calculator: Calculator,
-  flask: FlaskConical,
-  code: Code,
-  language: Languages,
-  "chart-line": TrendingUp,
-  "paint-brush": Palette,
-};
+interface DashboardStats {
+  overallAccuracy: number;
+  averageScore: number;
+  topicsMastered: number;
+  studyStreak: number;
+  hoursThisWeek: number;
+  weeklyProgress: number[];
+  goalProgress: number;
+  monthsToTarget: number;
+  currentLevel: string;
+  rank: number;
+}
 
-const colorMap = {
-  blue: "bg-edu-light-blue text-edu-blue",
-  green: "bg-edu-light-green text-edu-green",
-  purple: "bg-purple-100 text-purple-500",
-  orange: "bg-orange-100 text-orange-500",
-  red: "bg-red-100 text-red-500",
-  indigo: "bg-indigo-100 text-indigo-500",
-};
+interface QuickLink {
+  id: string;
+  title: string;
+  description: string;
+  icon: any;
+  color: string;
+  path: string;
+}
+
+interface UpcomingTest {
+  id: string;
+  name: string;
+  date: string;
+  daysLeft: number;
+  subject: string;
+}
+
+interface RecentMistake {
+  id: string;
+  question: string;
+  subject: string;
+  topic: string;
+  date: string;
+}
 
 export default function Home() {
+  // Mock data for personalized dashboard
+  const dashboardData: DashboardStats = {
+    overallAccuracy: 87,
+    averageScore: 82,
+    topicsMastered: 12,
+    studyStreak: 7,
+    hoursThisWeek: 4.5,
+    weeklyProgress: [2, 3, 1, 4, 2, 0, 1], // Last 7 days
+    goalProgress: 65,
+    monthsToTarget: 2,
+    currentLevel: "Intermediate",
+    rank: 245
+  };
+
+  const quickLinks: QuickLink[] = [
+    {
+      id: "mock-test",
+      title: "Take a Mock Test",
+      description: "Test your knowledge",
+      icon: Timer,
+      color: "bg-edu-blue text-white",
+      path: "/mock-tests"
+    },
+    {
+      id: "practice",
+      title: "Continue Practice",
+      description: "Keep improving",
+      icon: Brain,
+      color: "bg-edu-green text-white",
+      path: "/practice"
+    },
+    {
+      id: "mistakes",
+      title: "Review Mistakes",
+      description: "Learn from errors",
+      icon: RefreshCw,
+      color: "bg-orange-500 text-white",
+      path: "/practice?review=mistakes"
+    }
+  ];
+
+  const upcomingTests: UpcomingTest[] = [
+    {
+      id: "midterm",
+      name: "Algebra Midterm",
+      date: "2025-02-15",
+      daysLeft: 12,
+      subject: "Algebra"
+    },
+    {
+      id: "geometry-quiz",
+      name: "Geometry Quiz",
+      date: "2025-02-08",
+      daysLeft: 5,
+      subject: "Geometry"
+    }
+  ];
+
+  const recentMistakes: RecentMistake[] = [
+    {
+      id: "mistake1",
+      question: "Solve for x: x² - 5x + 6 = 0",
+      subject: "Algebra",
+      topic: "Quadratic Equations",
+      date: "2025-02-01"
+    },
+    {
+      id: "mistake2",
+      question: "Find the area of a triangle with sides 3, 4, 5",
+      subject: "Geometry",
+      topic: "Area Calculation",
+      date: "2025-01-30"
+    }
+  ];
+
   const { data: subjects } = useQuery<Subject[]>({
     queryKey: ["/api/subjects"],
   });
 
-  const { data: featuredCourses } = useQuery<CourseWithSubject[]>({
-    queryKey: ["/api/courses"],
-  });
+  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
   return (
     <div className="min-h-screen bg-edu-gray-50">
       <Navigation />
       
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-edu-blue to-edu-green text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Learn Anything,<br />Anytime
-            </h1>
-            <p className="text-xl md:text-2xl text-blue-100 mb-8 max-w-3xl mx-auto">
-              Master new skills with our comprehensive courses. Track your progress, earn achievements, and unlock your potential.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/courses">
-                <Button size="lg" className="bg-white text-edu-blue hover:bg-gray-50">
-                  Start Learning Today
-                </Button>
-              </Link>
-              <Link to="/courses">
-                <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-edu-blue">
-                  Browse Courses
-                </Button>
-              </Link>
-            </div>
-          </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Welcome Header */}
+        <div className="mb-8">
+          <h1 className="text-3xl md:text-4xl font-bold text-edu-gray-800 mb-2">
+            Hi Alex! 👋
+          </h1>
+          <p className="text-xl text-edu-gray-600">Ready to continue your math journey?</p>
         </div>
-      </section>
 
-      {/* Stats Section */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div className="space-y-2">
-              <div className="text-3xl font-bold text-edu-blue">150+</div>
-              <div className="text-edu-gray-600">Courses Available</div>
-            </div>
-            <div className="space-y-2">
-              <div className="text-3xl font-bold text-edu-green">50K+</div>
-              <div className="text-edu-gray-600">Active Learners</div>
-            </div>
-            <div className="space-y-2">
-              <div className="text-3xl font-bold text-edu-blue">95%</div>
-              <div className="text-edu-gray-600">Completion Rate</div>
-            </div>
-            <div className="space-y-2">
-              <div className="text-3xl font-bold text-edu-green">25K+</div>
-              <div className="text-edu-gray-600">Certificates Earned</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Subject Categories */}
-      <section className="py-16 bg-edu-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-edu-gray-800 mb-4">Explore Subjects</h2>
-            <p className="text-xl text-edu-gray-600">Choose from our comprehensive range of subjects</p>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-            {subjects?.map((subject) => {
-              const IconComponent = iconMap[subject.icon as keyof typeof iconMap] || BookOpen;
-              const colorClass = colorMap[subject.color as keyof typeof colorMap] || "bg-gray-100 text-gray-500";
-              
-              return (
-                <Link key={subject.id} to={`/courses?subject=${subject.id}`}>
-                  <Card className="hover:shadow-lg transition-shadow cursor-pointer group">
-                    <CardContent className="p-6 text-center">
-                      <div className={`w-16 h-16 ${colorClass} rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform`}>
-                        <IconComponent className="w-8 h-8" />
-                      </div>
-                      <h3 className="font-semibold text-edu-gray-800 mb-2">{subject.name}</h3>
-                      <p className="text-sm text-edu-gray-600">Available courses</p>
-                    </CardContent>
-                  </Card>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Courses */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center mb-12">
-            <div>
-              <h2 className="text-3xl font-bold text-edu-gray-800 mb-4">Featured Courses</h2>
-              <p className="text-xl text-edu-gray-600">Popular courses to accelerate your learning</p>
-            </div>
-            <Link to="/courses">
-              <Button variant="ghost" className="text-edu-blue hover:text-edu-green">
-                View All Courses →
-              </Button>
-            </Link>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredCourses?.slice(0, 3).map((course) => (
-              <CourseCard key={course.id} course={course} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-16 bg-edu-gray-800 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold mb-4">Ready to Start Learning?</h2>
-          <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-            Join thousands of learners who are already advancing their careers with EduTracker.
-          </p>
-          <Link to="/courses">
-            <Button size="lg" className="bg-edu-blue hover:bg-blue-700">
-              Get Started Now
-            </Button>
-          </Link>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-edu-gray-800 text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-8">
-            <div>
-              <div className="flex items-center space-x-2 mb-4">
-                <div className="w-8 h-8 bg-edu-blue rounded-lg flex items-center justify-center">
-                  <GraduationCap className="w-5 h-5 text-white" />
+        <div className="grid lg:grid-cols-4 gap-6">
+          {/* Main Content Area */}
+          <div className="lg:col-span-3 space-y-6">
+            {/* Progress Summary Widget */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2">
+                  <BarChart3 className="w-5 h-5" />
+                  <span>Progress Summary</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid md:grid-cols-4 gap-6">
+                  <div className="text-center p-4 bg-edu-light-blue rounded-lg">
+                    <div className="text-2xl font-bold text-edu-blue mb-1">{dashboardData.overallAccuracy}%</div>
+                    <div className="text-sm text-edu-gray-600">Overall Accuracy</div>
+                  </div>
+                  <div className="text-center p-4 bg-edu-light-green rounded-lg">
+                    <div className="text-2xl font-bold text-edu-green mb-1">{dashboardData.averageScore}%</div>
+                    <div className="text-sm text-edu-gray-600">Average Score</div>
+                  </div>
+                  <div className="text-center p-4 bg-purple-100 rounded-lg">
+                    <div className="text-2xl font-bold text-purple-600 mb-1">{dashboardData.topicsMastered}</div>
+                    <div className="text-sm text-edu-gray-600">Topics Mastered</div>
+                  </div>
+                  <div className="text-center p-4 bg-orange-100 rounded-lg">
+                    <div className="text-2xl font-bold text-orange-600 mb-1">{dashboardData.studyStreak}</div>
+                    <div className="text-sm text-edu-gray-600">Day Streak</div>
+                  </div>
                 </div>
-                <span className="text-xl font-bold">EduTracker</span>
-              </div>
-              <p className="text-gray-300 text-sm">
-                Empowering learners worldwide with quality education and personalized learning experiences.
-              </p>
-            </div>
-            
-            <div>
-              <h4 className="font-semibold mb-4">Courses</h4>
-              <ul className="space-y-2 text-sm text-gray-300">
-                <li><Link to="/courses?subject=math" className="hover:text-white transition-colors">Mathematics</Link></li>
-                <li><Link to="/courses?subject=science" className="hover:text-white transition-colors">Science</Link></li>
-                <li><Link to="/courses?subject=programming" className="hover:text-white transition-colors">Programming</Link></li>
-                <li><Link to="/courses?subject=languages" className="hover:text-white transition-colors">Languages</Link></li>
-              </ul>
-            </div>
-            
-            <div>
-              <h4 className="font-semibold mb-4">Support</h4>
-              <ul className="space-y-2 text-sm text-gray-300">
-                <li><a href="#" className="hover:text-white transition-colors">Help Center</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Contact Us</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Community</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Blog</a></li>
-              </ul>
-            </div>
-            
-            <div>
-              <h4 className="font-semibold mb-4">Connect</h4>
-              <div className="flex space-x-4">
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">
-                  <span className="sr-only">Twitter</span>
-                  <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
-                  </svg>
-                </a>
-              </div>
-            </div>
+              </CardContent>
+            </Card>
+
+            {/* Weekly Progress Chart */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center justify-between">
+                  <div className="flex items-center space-x-2">
+                    <TrendingUp className="w-5 h-5" />
+                    <span>Weekly Progress</span>
+                  </div>
+                  <Badge variant="secondary">{dashboardData.hoursThisWeek}h this week</Badge>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {/* Simple Bar Chart */}
+                  <div className="grid grid-cols-7 gap-2">
+                    {days.map((day, index) => (
+                      <div key={day} className="text-center">
+                        <div className="text-xs text-edu-gray-600 mb-2">{day}</div>
+                        <div className="relative h-20 bg-edu-gray-100 rounded-lg flex items-end">
+                          <div 
+                            className={`w-full rounded-lg transition-all ${
+                              dashboardData.weeklyProgress[index] > 0 
+                                ? dashboardData.weeklyProgress[index] >= 3 
+                                  ? 'bg-edu-green' 
+                                  : dashboardData.weeklyProgress[index] >= 2 
+                                  ? 'bg-edu-blue' 
+                                  : 'bg-edu-warning'
+                                : 'bg-edu-gray-200'
+                            }`}
+                            style={{ 
+                              height: `${Math.max(10, (dashboardData.weeklyProgress[index] / 4) * 100)}%` 
+                            }}
+                          />
+                        </div>
+                        <div className="text-xs font-semibold mt-1">
+                          {dashboardData.weeklyProgress[index]}h
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="text-sm text-edu-gray-600 text-center">
+                    Great consistency! You're on track to beat last week's record.
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Goal Progress Tracking */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2">
+                  <Target className="w-5 h-5" />
+                  <span>Goal Progress</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="font-semibold text-edu-gray-800">Target Score: 95%</h3>
+                      <p className="text-sm text-edu-gray-600">Current Level: {dashboardData.currentLevel}</p>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-2xl font-bold text-edu-blue">{dashboardData.goalProgress}%</div>
+                      <div className="text-sm text-edu-gray-600">Complete</div>
+                    </div>
+                  </div>
+                  <Progress value={dashboardData.goalProgress} className="h-3" />
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-edu-gray-600">
+                      <AlertCircle className="w-4 h-4 inline mr-1" />
+                      {dashboardData.monthsToTarget} more months to reach your target score
+                    </span>
+                    <span className="text-edu-green font-semibold">On track!</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Quick Links */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Quick Actions</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid md:grid-cols-3 gap-4">
+                  {quickLinks.map((link) => {
+                    const IconComponent = link.icon;
+                    return (
+                      <Link key={link.id} to={link.path}>
+                        <Card className="hover:shadow-lg transition-shadow cursor-pointer group">
+                          <CardContent className="p-6 text-center">
+                            <div className={`w-12 h-12 ${link.color} rounded-lg flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform`}>
+                              <IconComponent className="w-6 h-6" />
+                            </div>
+                            <h3 className="font-semibold text-edu-gray-800 mb-1">{link.title}</h3>
+                            <p className="text-sm text-edu-gray-600">{link.description}</p>
+                          </CardContent>
+                        </Card>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </CardContent>
+            </Card>
           </div>
-          
-          <div className="border-t border-gray-700 mt-8 pt-8 text-center">
-            <p className="text-gray-300 text-sm">&copy; 2024 EduTracker. All rights reserved.</p>
+
+          {/* Sidebar */}
+          <div className="space-y-6">
+            {/* Leaderboard/Rank */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2">
+                  <Trophy className="w-5 h-5" />
+                  <span>Your Ranking</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-center space-y-3">
+                  <div className="text-3xl font-bold text-edu-warning">#{dashboardData.rank}</div>
+                  <div className="text-sm text-edu-gray-600">out of 1,247 students</div>
+                  <Badge className="bg-edu-blue">
+                    <Star className="w-3 h-3 mr-1" />
+                    {dashboardData.currentLevel}
+                  </Badge>
+                  <div className="text-xs text-edu-gray-600">
+                    <Flame className="w-3 h-3 inline mr-1" />
+                    {dashboardData.studyStreak} day streak
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Upcoming Test Dates */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2">
+                  <Calendar className="w-5 h-5" />
+                  <span>Upcoming Tests</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {upcomingTests.map((test) => (
+                    <div key={test.id} className="p-3 bg-edu-gray-50 rounded-lg">
+                      <div className="flex items-center justify-between mb-2">
+                        <h4 className="font-medium text-edu-gray-800 text-sm">{test.name}</h4>
+                        <Badge 
+                          variant={test.daysLeft <= 7 ? "destructive" : "secondary"}
+                          className="text-xs"
+                        >
+                          {test.daysLeft} days
+                        </Badge>
+                      </div>
+                      <div className="text-xs text-edu-gray-600">
+                        <Calculator className="w-3 h-3 inline mr-1" />
+                        {test.subject} • {new Date(test.date).toLocaleDateString()}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Recent Mistakes to Review */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2">
+                  <BookMarked className="w-5 h-5" />
+                  <span>Review Mistakes</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {recentMistakes.map((mistake) => (
+                    <div key={mistake.id} className="p-3 border border-orange-200 bg-orange-50 rounded-lg">
+                      <div className="text-sm font-medium text-edu-gray-800 mb-1">
+                        {mistake.question}
+                      </div>
+                      <div className="flex items-center justify-between text-xs text-edu-gray-600">
+                        <span>{mistake.topic}</span>
+                        <span>{new Date(mistake.date).toLocaleDateString()}</span>
+                      </div>
+                    </div>
+                  ))}
+                  <Link to="/practice?review=mistakes">
+                    <Button variant="outline" size="sm" className="w-full">
+                      <RefreshCw className="w-3 h-3 mr-2" />
+                      Review All Mistakes
+                    </Button>
+                  </Link>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Achievement Badge */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2">
+                  <Award className="w-5 h-5" />
+                  <span>Latest Achievement</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-center">
+                  <div className="w-16 h-16 bg-gradient-to-br from-edu-warning to-orange-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <CheckCircle className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="font-semibold text-edu-gray-800 mb-1">Week Warrior</h3>
+                  <p className="text-xs text-edu-gray-600">Completed 7 days in a row!</p>
+                  <Badge variant="secondary" className="mt-2 text-xs">
+                    Just earned
+                  </Badge>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
-      </footer>
+      </div>
     </div>
   );
 }

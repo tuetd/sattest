@@ -53,6 +53,17 @@ Preferred communication style: Simple, everyday language.
 - **Comprehensive Analytics**: Detailed breakdown of strengths and improvement areas
 - **Adaptive Recommendations**: Targeted lesson and practice suggestions
 
+### Personalized Dashboard (Home Page)
+- **Welcome Header**: Personalized greeting with user's name and motivational message
+- **Progress Summary Widget**: Key metrics display (overall accuracy, average score, topics mastered, study streak)
+- **Weekly Progress Chart**: Visual bar chart showing daily study hours over the past week
+- **Goal Progress Tracking**: Target score progress with estimated time to completion
+- **Quick Links**: Action buttons for "Take a Mock Test", "Continue Practice", and "Review Mistakes"
+- **Leaderboard/Ranking**: User's current rank among peers with level badge and streak counter
+- **Upcoming Test Dates**: Calendar widget showing scheduled tests with countdown timers
+- **Recent Mistakes Review**: List of recent errors with subject/topic categorization for targeted review
+- **Achievement Badges**: Latest earned badges and accomplishments with gamification elements
+
 ### Course Structure
 - **Subject Focus**: Specialized in Algebra and Geometry mathematics
 - **Category Filtering**: Linear equations, polynomials, area/perimeter, angles, etc.

@@ -34,6 +34,15 @@ Preferred communication style: Simple, everyday language.
 - **Session Management**: Ready for session-based authentication with connect-pg-simple for PostgreSQL session storage
 - **Security**: Prepared infrastructure for user authentication and authorization mechanisms
 
+## Navigation Structure
+- **Dashboard** (moved to first position): Personalized home page with goal tracking and progress overview
+- **Courses**: Subject-based learning paths with progress tracking
+- **Lectures**: Comprehensive learning materials for Algebra and Geometry
+- **Mock Tests**: Personalized test generation with study plan recommendations  
+- **Practice**: AI-assisted question practice with progress tracking
+- **Profile**: User account management and progress history
+- **Billing**: Subscription and payment management
+
 ## Key Features
 
 ### Practice Questions with AI Assistance
@@ -56,13 +65,27 @@ Preferred communication style: Simple, everyday language.
 ### Personalized Dashboard (Home Page)
 - **Welcome Header**: Personalized greeting with user's name and motivational message
 - **Progress Summary Widget**: Key metrics display (overall accuracy, average score, topics mastered, study streak)
+- **Enhanced Goal Progress Tracking**: Prominent gradient card with target SAT score, milestone tracking, and visual progress indicators (moved above weekly progress)
 - **Weekly Progress Chart**: Visual bar chart showing daily study hours over the past week
-- **Goal Progress Tracking**: Target score progress with estimated time to completion
 - **Quick Links**: Action buttons for "Take a Mock Test", "Continue Practice", and "Review Mistakes"
-- **Leaderboard/Ranking**: User's current rank among peers with level badge and streak counter
+- **Leaderboard/Ranking**: User's current rank among peers with level badge and streak counter (star ratings removed)
 - **Upcoming Test Dates**: Calendar widget showing scheduled tests with countdown timers
 - **Recent Mistakes Review**: List of recent errors with subject/topic categorization for targeted review
 - **Achievement Badges**: Latest earned badges and accomplishments with gamification elements
+
+### User Profile Management
+- **Profile Information**: Editable name, grade, target SAT score with profile picture management
+- **Progress History**: Comprehensive test results tracking and AI chat history with detailed analytics
+- **Achievement System**: Gamified badges with rarity levels (common, rare, epic, legendary)
+- **Notification Settings**: Customizable alerts for study reminders, progress reports, and achievements
+- **Subscription Overview**: Current plan display with upgrade options
+
+### Billing and Subscription Management
+- **Plan Comparison**: Free, Premium Monthly ($30), and Premium Yearly ($300) with feature comparisons
+- **Payment Management**: Secure payment method storage and invoice history
+- **Subscription Controls**: Upgrade, downgrade, cancel, and reactivate subscription options
+- **Coupon System**: Promotional code application with validation
+- **Usage Analytics**: Detailed billing history and renewal management
 
 ### Course Structure
 - **Subject Focus**: Specialized in Algebra and Geometry mathematics

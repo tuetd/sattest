@@ -478,6 +478,43 @@ export default function Practice() {
           <div className="grid lg:grid-cols-4 gap-6">
             {/* Main Question Area */}
             <div className="lg:col-span-3 space-y-6">
+              {/* Progress Tracker */}
+              <Card className="bg-gradient-to-r from-edu-blue to-edu-green text-white">
+                <CardContent className="py-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <div className="text-2xl font-bold">
+                        {sessionStats.questionsAnswered}/{practiceQuestions?.length || 0}
+                      </div>
+                      <div>
+                        <div className="text-sm opacity-90">Questions Completed</div>
+                        <div className="text-xs opacity-75">
+                          {practiceQuestions && practiceQuestions.length - sessionStats.questionsAnswered > 0 
+                            ? `${practiceQuestions.length - sessionStats.questionsAnswered} more to complete this level`
+                            : 'Level completed! 🎉'
+                          }
+                        </div>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-lg font-semibold">
+                        {sessionStats.questionsAnswered > 0 
+                          ? Math.round((sessionStats.correctAnswers / sessionStats.questionsAnswered) * 100)
+                          : 0
+                        }% Accuracy
+                      </div>
+                      <div className="text-xs opacity-75">
+                        {sessionStats.correctAnswers} correct answers
+                      </div>
+                    </div>
+                  </div>
+                  <Progress 
+                    value={((sessionStats.questionsAnswered) / (practiceQuestions?.length || 1)) * 100} 
+                    className="mt-3 bg-white/20 [&>div]:bg-white"
+                  />
+                </CardContent>
+              </Card>
+
               {/* Question Header */}
               <Card>
                 <CardHeader>

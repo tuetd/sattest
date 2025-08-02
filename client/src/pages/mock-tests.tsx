@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
 import { 
   Clock, 
   Target, 
@@ -13,7 +15,12 @@ import {
   BookOpen,
   Play,
   BarChart3,
-  Calendar
+  Calendar,
+  Settings,
+  Zap,
+  Brain,
+  ListChecks,
+  Timer
 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { toast } from "@/hooks/use-toast";
@@ -22,6 +29,11 @@ import type { QuizWithResults, MockTestResult } from "@shared/schema";
 export default function MockTests() {
   const [, setLocation] = useLocation();
   const [selectedSubject, setSelectedSubject] = useState("algebra");
+  const [showTestPlanGenerator, setShowTestPlanGenerator] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [selectedDifficulty, setSelectedDifficulty] = useState("mixed");
+  const [testDuration, setTestDuration] = useState("30");
+  const [questionCount, setQuestionCount] = useState("20");
 
   const { data: mockTests, isLoading } = useQuery<QuizWithResults[]>({
     queryKey: ["/api/mock-tests", selectedSubject],
@@ -37,9 +49,70 @@ export default function MockTests() {
     setLocation(`/mock-tests/${testId}`);
   };
 
+  const generateCustomTest = () => {
+    const params = new URLSearchParams({
+      subject: selectedSubject,
+      category: selectedCategory,
+      difficulty: selectedDifficulty,
+      duration: testDuration,
+      questions: questionCount,
+      type: 'custom'
+    });
+    
+    toast({
+      title: "Generating Custom Test",
+      description: `Creating ${questionCount} questions for ${testDuration} minutes`
+    });
+    
+    // Navigate to generated test
+    setLocation(`/mock-tests/custom?${params}`);
+  };
+
+  const generateFullTest = () => {
+    const params = new URLSearchParams({
+      subject: selectedSubject,
+      type: 'comprehensive',
+      duration: '60',
+      questions: '40'
+    });
+    
+    toast({
+      title: "Generating Comprehensive Test",
+      description: "Based on all your past material and progress"
+    });
+    
+    setLocation(`/mock-tests/comprehensive?${params}`);
+  };
+
   const subjects = [
     { id: "algebra", name: "Algebra", color: "blue" },
     { id: "geometry", name: "Geometry", color: "green" }
+  ];
+
+  const categories = {
+    algebra: [
+      { id: "all", name: "All Topics" },
+      { id: "linear_equations", name: "Linear Equations" },
+      { id: "quadratic_equations", name: "Quadratic Equations" },
+      { id: "polynomials", name: "Polynomials" },
+      { id: "factoring", name: "Factoring" },
+      { id: "inequalities", name: "Inequalities" }
+    ],
+    geometry: [
+      { id: "all", name: "All Topics" },
+      { id: "basic_shapes", name: "Basic Shapes" },
+      { id: "area_perimeter", name: "Area & Perimeter" },
+      { id: "angles", name: "Angles" },
+      { id: "triangles", name: "Triangles" },
+      { id: "circles", name: "Circles" }
+    ]
+  };
+
+  const difficulties = [
+    { id: "mixed", name: "Mixed Levels" },
+    { id: "easy", name: "Easy" },
+    { id: "medium", name: "Medium" },
+    { id: "hard", name: "Hard" }
   ];
 
   if (isLoading) {
@@ -94,10 +167,136 @@ export default function MockTests() {
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-6">
-            {/* Available Mock Tests */}
+            {/* Test Plan Generation */}
             <Card>
               <CardHeader>
-                <CardTitle>Available Tests</CardTitle>
+                <CardTitle className="flex items-center space-x-2">
+                  <Brain className="w-5 h-5" />
+                  <span>Generate Test Plan</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                {/* Full Test Option */}
+                <div className="p-4 border border-edu-blue/20 bg-edu-light-blue rounded-lg">
+                  <div className="flex items-center justify-between mb-3">
+                    <div>
+                      <h3 className="font-semibold text-edu-gray-800 mb-1">Comprehensive Test</h3>
+                      <p className="text-sm text-edu-gray-600">Based on all your past material and progress</p>
+                    </div>
+                    <div className="text-right text-sm text-edu-gray-600">
+                      <div className="flex items-center space-x-2">
+                        <Timer className="w-4 h-4" />
+                        <span>60 minutes</span>
+                      </div>
+                      <div className="flex items-center space-x-2 mt-1">
+                        <ListChecks className="w-4 h-4" />
+                        <span>40 questions</span>
+                      </div>
+                    </div>
+                  </div>
+                  <Button onClick={generateFullTest} className="w-full bg-edu-blue hover:bg-blue-700">
+                    <Zap className="w-4 h-4 mr-2" />
+                    Generate Full Test
+                  </Button>
+                </div>
+
+                <Separator />
+
+                {/* Custom Test Generator */}
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="font-semibold text-edu-gray-800">Custom Test Generator</h3>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShowTestPlanGenerator(!showTestPlanGenerator)}
+                    >
+                      <Settings className="w-4 h-4 mr-2" />
+                      {showTestPlanGenerator ? 'Hide Options' : 'Show Options'}
+                    </Button>
+                  </div>
+
+                  {showTestPlanGenerator && (
+                    <div className="space-y-4 p-4 bg-edu-gray-50 rounded-lg">
+                      <div className="grid md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Category</label>
+                          <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+                            <SelectTrigger>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {categories[selectedSubject as keyof typeof categories]?.map((category) => (
+                                <SelectItem key={category.id} value={category.id}>
+                                  {category.name}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        <div>
+                          <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Difficulty</label>
+                          <Select value={selectedDifficulty} onValueChange={setSelectedDifficulty}>
+                            <SelectTrigger>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {difficulties.map((difficulty) => (
+                                <SelectItem key={difficulty.id} value={difficulty.id}>
+                                  {difficulty.name}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        <div>
+                          <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Duration (minutes)</label>
+                          <Select value={testDuration} onValueChange={setTestDuration}>
+                            <SelectTrigger>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="15">15 minutes</SelectItem>
+                              <SelectItem value="30">30 minutes</SelectItem>
+                              <SelectItem value="45">45 minutes</SelectItem>
+                              <SelectItem value="60">60 minutes</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        <div>
+                          <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Questions</label>
+                          <Select value={questionCount} onValueChange={setQuestionCount}>
+                            <SelectTrigger>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="10">10 questions</SelectItem>
+                              <SelectItem value="15">15 questions</SelectItem>
+                              <SelectItem value="20">20 questions</SelectItem>
+                              <SelectItem value="25">25 questions</SelectItem>
+                              <SelectItem value="30">30 questions</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+
+                      <Button onClick={generateCustomTest} className="w-full bg-edu-green hover:bg-green-700">
+                        <Target className="w-4 h-4 mr-2" />
+                        Generate Custom Test
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Available Preset Tests */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Quick Start Tests</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
@@ -134,7 +333,7 @@ export default function MockTests() {
                       </div>
                       <Button 
                         onClick={() => startTest(test.id)}
-                        className="bg-edu-blue hover:bg-blue-700"
+                        variant="outline"
                       >
                         <Play className="w-4 h-4 mr-2" />
                         Start Test

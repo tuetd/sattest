@@ -12,6 +12,7 @@ import Quiz from "@/pages/quiz";
 import Dashboard from "@/pages/dashboard";
 import MockTests from "@/pages/mock-tests";
 import Practice from "@/pages/practice";
+import Lectures from "@/pages/lectures";
 
 function Router() {
   return (
@@ -23,6 +24,7 @@ function Router() {
       <Route path="/lessons/:id/quiz" component={Quiz} />
       <Route path="/mock-tests" component={MockTests} />
       <Route path="/practice" component={Practice} />
+      <Route path="/lectures" component={Lectures} />
       <Route path="/dashboard" component={Dashboard} />
       <Route component={NotFound} />
     </Switch>

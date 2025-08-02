@@ -27,6 +27,7 @@ export default function Navigation() {
 
   const navItems = [
     { path: "/courses", label: "Courses", icon: BookOpen },
+    { path: "/lectures", label: "Lectures", icon: BookOpen },
     { path: "/mock-tests", label: "Mock Tests", icon: Target },
     { path: "/practice", label: "Practice", icon: Zap },
     { path: "/dashboard", label: "Dashboard", icon: BarChart3 },

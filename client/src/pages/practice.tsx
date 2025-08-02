@@ -1,11 +1,16 @@
-import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useState, useEffect } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import Navigation from "@/components/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Progress } from "@/components/ui/progress";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Separator } from "@/components/ui/separator";
 import { 
   Target, 
   Clock, 
@@ -13,32 +18,137 @@ import {
   Play,
   Settings,
   TrendingUp,
-  Zap
+  Zap,
+  ChevronLeft,
+  ChevronRight,
+  Timer,
+  Lightbulb,
+  HelpCircle,
+  BookOpenCheck,
+  MessageSquare,
+  Send,
+  Bookmark,
+  BookmarkCheck,
+  BarChart3,
+  Pause,
+  RotateCcw
 } from "lucide-react";
+import { toast } from "@/hooks/use-toast";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import type { Quiz, PracticeResult } from "@shared/schema";
+
+interface ChatMessage {
+  id: string;
+  type: 'user' | 'ai';
+  content: string;
+  timestamp: Date;
+}
+
+interface Question {
+  id: string;
+  question: string;
+  options: string[];
+  correctAnswer: number;
+  explanation: string;
+  subject: string;
+  category: string;
+  difficulty: 'easy' | 'medium' | 'hard';
+}
 
 export default function Practice() {
   const [, setLocation] = useLocation();
   const [selectedSubject, setSelectedSubject] = useState("algebra");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedDifficulty, setSelectedDifficulty] = useState("all");
+  
+  // Practice session state
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
+  const [showAnswer, setShowAnswer] = useState(false);
+  const [sessionStarted, setSessionStarted] = useState(false);
+  const [bookmarkedQuestions, setBookmarkedQuestions] = useState<Set<string>>(new Set());
+  
+  // Timer state
+  const [timeSpent, setTimeSpent] = useState(0);
+  const [isTimerRunning, setIsTimerRunning] = useState(false);
+  const [questionStartTime, setQuestionStartTime] = useState<Date | null>(null);
+  
+  // AI Chatbot state
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
+  const [chatInput, setChatInput] = useState("");
+  const [hintsRevealed, setHintsRevealed] = useState<string[]>([]);
+  
+  // Performance tracking
+  const [sessionStats, setSessionStats] = useState({
+    questionsAnswered: 0,
+    correctAnswers: 0,
+    totalTimeSpent: 0,
+    averageTimePerQuestion: 0
+  });
 
-  const { data: practiceQuizzes, isLoading } = useQuery<Quiz[]>({
-    queryKey: ["/api/practice-quizzes", selectedSubject, selectedCategory, selectedDifficulty],
-    queryFn: () => {
+  const { data: practiceQuestions, isLoading } = useQuery<Question[]>({
+    queryKey: ["/api/practice-questions", selectedSubject, selectedCategory, selectedDifficulty],
+    queryFn: async () => {
       const params = new URLSearchParams({
         subject: selectedSubject,
         ...(selectedCategory !== "all" && { category: selectedCategory }),
         ...(selectedDifficulty !== "all" && { difficulty: selectedDifficulty })
       });
-      return fetch(`/api/practice-quizzes?${params}`).then(res => res.json());
+      
+      // Mock data for practice questions
+      return [
+        {
+          id: "q1",
+          question: "Solve for x: 2x + 5 = 13",
+          options: ["x = 3", "x = 4", "x = 5", "x = 6"],
+          correctAnswer: 1,
+          explanation: "Subtract 5 from both sides: 2x = 8, then divide by 2: x = 4",
+          subject: "algebra",
+          category: "linear_equations",
+          difficulty: "easy"
+        },
+        {
+          id: "q2",
+          question: "What is the area of a triangle with base 6 and height 8?",
+          options: ["24", "28", "48", "14"],
+          correctAnswer: 0,
+          explanation: "Area = (1/2) × base × height = (1/2) × 6 × 8 = 24",
+          subject: "geometry",
+          category: "area_perimeter",
+          difficulty: "easy"
+        },
+        {
+          id: "q3",
+          question: "Simplify: (x + 3)(x - 2)",
+          options: ["x² + x - 6", "x² - x + 6", "x² + 5x - 6", "x² - 5x + 6"],
+          correctAnswer: 0,
+          explanation: "Use FOIL: x² - 2x + 3x - 6 = x² + x - 6",
+          subject: "algebra",
+          category: "polynomials",
+          difficulty: "medium"
+        }
+      ].filter(q => 
+        (selectedSubject === "all" || q.subject === selectedSubject) &&
+        (selectedCategory === "all" || q.category === selectedCategory) &&
+        (selectedDifficulty === "all" || q.difficulty === selectedDifficulty)
+      );
     },
   });
 
-  const { data: results } = useQuery<PracticeResult[]>({
-    queryKey: ["/api/practice-results"],
-    queryFn: () => fetch("/api/practice-results").then(res => res.json()),
-  });
+  // Timer effect
+  useEffect(() => {
+    let interval: NodeJS.Timeout | null = null;
+    if (isTimerRunning) {
+      interval = setInterval(() => {
+        setTimeSpent(time => time + 1);
+      }, 1000);
+    }
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [isTimerRunning]);
+
+  const currentQuestion = practiceQuestions?.[currentQuestionIndex];
 
   const subjects = [
     { id: "algebra", name: "Algebra" },
@@ -71,18 +181,169 @@ export default function Practice() {
     { id: "hard", name: "Hard" }
   ];
 
-  const generateCustomQuiz = () => {
-    const params = new URLSearchParams({
-      subject: selectedSubject,
-      category: selectedCategory,
-      difficulty: selectedDifficulty,
-      count: "10"
-    });
-    setLocation(`/practice/custom?${params}`);
+  // Helper functions
+  const startPracticeSession = () => {
+    if (!practiceQuestions || practiceQuestions.length === 0) {
+      toast({ title: "No questions available", description: "Please adjust your filters" });
+      return;
+    }
+    setSessionStarted(true);
+    setIsTimerRunning(true);
+    setQuestionStartTime(new Date());
+    setCurrentQuestionIndex(0);
+    setSelectedAnswer(null);
+    setShowAnswer(false);
+    setHintsRevealed([]);
   };
 
-  const startPractice = (quizId: string) => {
-    setLocation(`/practice/${quizId}`);
+  const selectAnswer = (answerIndex: number) => {
+    setSelectedAnswer(answerIndex);
+  };
+
+  const submitAnswer = () => {
+    if (selectedAnswer === null || !currentQuestion) return;
+    
+    const isCorrect = selectedAnswer === currentQuestion.correctAnswer;
+    const questionTime = questionStartTime ? (Date.now() - questionStartTime.getTime()) / 1000 : 0;
+    
+    setSessionStats(prev => ({
+      questionsAnswered: prev.questionsAnswered + 1,
+      correctAnswers: prev.correctAnswers + (isCorrect ? 1 : 0),
+      totalTimeSpent: prev.totalTimeSpent + questionTime,
+      averageTimePerQuestion: (prev.totalTimeSpent + questionTime) / (prev.questionsAnswered + 1)
+    }));
+    
+    setShowAnswer(true);
+    setIsTimerRunning(false);
+    
+    if (isCorrect) {
+      toast({ title: "Correct!", description: "Well done!" });
+    } else {
+      toast({ title: "Incorrect", description: "Check the explanation below" });
+    }
+  };
+
+  const nextQuestion = () => {
+    if (!practiceQuestions || currentQuestionIndex >= practiceQuestions.length - 1) return;
+    
+    setCurrentQuestionIndex(prev => prev + 1);
+    setSelectedAnswer(null);
+    setShowAnswer(false);
+    setHintsRevealed([]);
+    setQuestionStartTime(new Date());
+    setIsTimerRunning(true);
+  };
+
+  const previousQuestion = () => {
+    if (currentQuestionIndex <= 0) return;
+    
+    setCurrentQuestionIndex(prev => prev - 1);
+    setSelectedAnswer(null);
+    setShowAnswer(false);
+    setHintsRevealed([]);
+    setQuestionStartTime(new Date());
+    setIsTimerRunning(true);
+  };
+
+  const toggleTimer = () => {
+    setIsTimerRunning(!isTimerRunning);
+  };
+
+  const resetTimer = () => {
+    setTimeSpent(0);
+    setQuestionStartTime(new Date());
+    setIsTimerRunning(true);
+  };
+
+  const toggleBookmark = () => {
+    if (!currentQuestion) return;
+    
+    const newBookmarks = new Set(bookmarkedQuestions);
+    if (newBookmarks.has(currentQuestion.id)) {
+      newBookmarks.delete(currentQuestion.id);
+      toast({ title: "Bookmark removed" });
+    } else {
+      newBookmarks.add(currentQuestion.id);
+      toast({ title: "Question bookmarked" });
+    }
+    setBookmarkedQuestions(newBookmarks);
+  };
+
+  // AI Chatbot functions
+  const addChatMessage = (content: string, type: 'user' | 'ai') => {
+    const message: ChatMessage = {
+      id: Date.now().toString(),
+      type,
+      content,
+      timestamp: new Date()
+    };
+    setChatMessages(prev => [...prev, message]);
+  };
+
+  const askForHint = () => {
+    if (!currentQuestion) return;
+    
+    const hints = [
+      "Start by identifying what the question is asking for.",
+      "Look at the given information and think about which formula or method applies.",
+      "Break down the problem into smaller steps.",
+      "Consider the relationships between the numbers or variables."
+    ];
+    
+    const nextHintIndex = hintsRevealed.length;
+    if (nextHintIndex < hints.length) {
+      const hint = hints[nextHintIndex];
+      setHintsRevealed(prev => [...prev, hint]);
+      addChatMessage(hint, 'ai');
+    } else {
+      addChatMessage("You've revealed all available hints for this question.", 'ai');
+    }
+  };
+
+  const explainQuestion = () => {
+    if (!currentQuestion) return;
+    
+    const explanation = `This question is about ${currentQuestion.category.replace('_', ' ')} in ${currentQuestion.subject}. ${currentQuestion.explanation}`;
+    addChatMessage(explanation, 'ai');
+  };
+
+  const showSimilarExample = () => {
+    if (!currentQuestion) return;
+    
+    const examples = {
+      linear_equations: "Similar example: Solve 3x - 7 = 14. Add 7 to both sides: 3x = 21, then divide by 3: x = 7",
+      area_perimeter: "Similar example: Find the area of a rectangle with length 5 and width 3. Area = length × width = 5 × 3 = 15",
+      polynomials: "Similar example: Expand (x + 2)(x - 3) = x² - 3x + 2x - 6 = x² - x - 6"
+    };
+    
+    const example = examples[currentQuestion.category as keyof typeof examples] || "Here's a similar problem structure you can practice with.";
+    addChatMessage(example, 'ai');
+  };
+
+  const sendChatMessage = () => {
+    if (!chatInput.trim()) return;
+    
+    addChatMessage(chatInput, 'user');
+    
+    // Mock AI response
+    setTimeout(() => {
+      const responses = [
+        "I understand your question. Let me help you think through this step by step.",
+        "That's a great question! Have you tried breaking down the problem into smaller parts?",
+        "Let me provide some guidance on this topic. What specific part are you struggling with?",
+        "Good thinking! Here's another way to approach this problem."
+      ];
+      const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+      addChatMessage(randomResponse, 'ai');
+    }, 1000);
+    
+    setChatInput("");
+  };
+
+  const formatTime = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
   if (isLoading) {
@@ -92,13 +353,9 @@ export default function Practice() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="animate-pulse">
             <div className="h-8 bg-gray-200 rounded w-1/3 mb-8"></div>
-            <div className="grid lg:grid-cols-3 gap-8">
-              <div className="lg:col-span-2 space-y-6">
-                {[...Array(4)].map((_, i) => (
-                  <div key={i} className="h-24 bg-gray-200 rounded-lg"></div>
-                ))}
-              </div>
-              <div className="h-64 bg-gray-200 rounded-lg"></div>
+            <div className="grid lg:grid-cols-4 gap-6">
+              <div className="lg:col-span-3 h-96 bg-gray-200 rounded-lg"></div>
+              <div className="h-96 bg-gray-200 rounded-lg"></div>
             </div>
           </div>
         </div>
@@ -106,268 +363,419 @@ export default function Practice() {
     );
   }
 
-  const recentResults = results?.slice(0, 5) || [];
-  const totalPracticed = results?.length || 0;
-  const averageScore = results?.length ? 
-    Math.round(results.reduce((sum, r) => sum + r.score, 0) / results.length) : 0;
-
   return (
     <div className="min-h-screen bg-edu-gray-50">
       <Navigation />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-edu-gray-800 mb-4">Practice Questions</h1>
-          <p className="text-xl text-edu-gray-600">Strengthen your skills with targeted practice</p>
+        <div className="mb-6">
+          <h1 className="text-3xl font-bold text-edu-gray-800 mb-2">Practice Questions</h1>
+          <p className="text-xl text-edu-gray-600">Interactive practice with AI assistance</p>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-8">
-          {/* Main Content */}
-          <div className="lg:col-span-2 space-y-6">
-            {/* Filters */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center space-x-2">
-                  <Settings className="w-5 h-5" />
-                  <span>Customize Your Practice</span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="grid md:grid-cols-3 gap-4 mb-4">
-                  <div>
-                    <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Subject</label>
-                    <Select value={selectedSubject} onValueChange={setSelectedSubject}>
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {subjects.map((subject) => (
-                          <SelectItem key={subject.id} value={subject.id}>
-                            {subject.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  
-                  <div>
-                    <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Category</label>
-                    <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {categories[selectedSubject as keyof typeof categories]?.map((category) => (
-                          <SelectItem key={category.id} value={category.id}>
-                            {category.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  
-                  <div>
-                    <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Difficulty</label>
-                    <Select value={selectedDifficulty} onValueChange={setSelectedDifficulty}>
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {difficulties.map((difficulty) => (
-                          <SelectItem key={difficulty.id} value={difficulty.id}>
-                            {difficulty.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                </div>
-                
-                <Button 
-                  onClick={generateCustomQuiz}
-                  className="w-full bg-edu-green hover:bg-green-700"
-                >
-                  <Zap className="w-4 h-4 mr-2" />
-                  Generate Custom Quiz
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Available Practice Sets */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Quick Practice</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  {practiceQuizzes?.map((quiz) => (
-                    <div 
-                      key={quiz.id}
-                      className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg hover:shadow-sm transition-shadow"
-                    >
-                      <div className="flex items-center space-x-4">
-                        <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${
-                          quiz.difficulty === 'easy' ? 'bg-green-100' :
-                          quiz.difficulty === 'medium' ? 'bg-yellow-100' : 'bg-red-100'
-                        }`}>
-                          <Target className={`w-6 h-6 ${
-                            quiz.difficulty === 'easy' ? 'text-green-600' :
-                            quiz.difficulty === 'medium' ? 'text-yellow-600' : 'text-red-600'
-                          }`} />
-                        </div>
-                        <div>
-                          <h3 className="font-semibold text-edu-gray-800">{quiz.title}</h3>
-                          <div className="flex items-center space-x-4 text-sm text-edu-gray-600">
-                            <div className="flex items-center space-x-1">
-                              <Clock className="w-4 h-4" />
-                              <span>{quiz.timeLimit} min</span>
-                            </div>
-                            <div className="flex items-center space-x-1">
-                              <BookOpen className="w-4 h-4" />
-                              <span>{(quiz.questions as any[]).length} questions</span>
-                            </div>
-                            <Badge 
-                              variant="secondary" 
-                              className={`capitalize ${
-                                quiz.difficulty === 'easy' ? 'bg-green-100 text-green-800' :
-                                quiz.difficulty === 'medium' ? 'bg-yellow-100 text-yellow-800' :
-                                'bg-red-100 text-red-800'
-                              }`}
-                            >
-                              {quiz.difficulty}
-                            </Badge>
-                            {quiz.category && (
-                              <Badge variant="outline" className="capitalize">
-                                {quiz.category.replace('_', ' ')}
-                              </Badge>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                      <Button 
-                        onClick={() => startPractice(quiz.id)}
-                        className="bg-edu-blue hover:bg-blue-700"
-                      >
-                        <Play className="w-4 h-4 mr-2" />
-                        Practice
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Recent Practice Results */}
-            {recentResults.length > 0 && (
+        {!sessionStarted ? (
+          /* Setup Screen */
+          <div className="grid lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2">
               <Card>
                 <CardHeader>
-                  <CardTitle>Recent Practice</CardTitle>
+                  <CardTitle className="flex items-center space-x-2">
+                    <Settings className="w-5 h-5" />
+                    <span>Customize Your Practice</span>
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-3">
-                    {recentResults.map((result) => (
-                      <div 
-                        key={result.id}
-                        className="flex items-center justify-between p-3 bg-edu-gray-50 rounded-lg"
-                      >
-                        <div>
-                          <p className="font-medium text-edu-gray-800 capitalize">
-                            {result.category.replace('_', ' ')} • {result.difficulty}
-                          </p>
-                          <p className="text-sm text-edu-gray-600">
-                            {new Date(result.completedAt).toLocaleDateString()} • 
-                            {Math.floor(result.timeSpent / 60)}m {result.timeSpent % 60}s
-                          </p>
-                        </div>
-                        <div className="text-right">
-                          <div className={`text-lg font-bold ${
-                            result.score >= 80 ? 'text-edu-success' :
-                            result.score >= 60 ? 'text-edu-warning' : 'text-red-500'
-                          }`}>
-                            {result.score}%
-                          </div>
-                          <div className="text-sm text-edu-gray-600">
-                            {result.score}/{result.totalQuestions}
-                          </div>
-                        </div>
-                      </div>
-                    ))}
+                  <div className="grid md:grid-cols-3 gap-4 mb-6">
+                    <div>
+                      <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Subject</label>
+                      <Select value={selectedSubject} onValueChange={setSelectedSubject}>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {subjects.map((subject) => (
+                            <SelectItem key={subject.id} value={subject.id}>
+                              {subject.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    
+                    <div>
+                      <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Category</label>
+                      <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {categories[selectedSubject as keyof typeof categories]?.map((category) => (
+                            <SelectItem key={category.id} value={category.id}>
+                              {category.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    
+                    <div>
+                      <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Difficulty</label>
+                      <Select value={selectedDifficulty} onValueChange={setSelectedDifficulty}>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {difficulties.map((difficulty) => (
+                            <SelectItem key={difficulty.id} value={difficulty.id}>
+                              {difficulty.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                  
+                  <Button 
+                    onClick={startPracticeSession}
+                    className="w-full bg-edu-green hover:bg-green-700 text-lg py-3"
+                    disabled={!practiceQuestions || practiceQuestions.length === 0}
+                  >
+                    <Play className="w-5 h-5 mr-2" />
+                    Start Practice Session ({practiceQuestions?.length || 0} questions)
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+            
+            <div className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Session Features</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <div className="flex items-center space-x-3">
+                    <Timer className="w-5 h-5 text-edu-blue" />
+                    <span className="text-sm">Built-in timer with pause/resume</span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <Lightbulb className="w-5 h-5 text-edu-warning" />
+                    <span className="text-sm">AI hints and explanations</span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <Bookmark className="w-5 h-5 text-edu-green" />
+                    <span className="text-sm">Bookmark difficult questions</span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <BarChart3 className="w-5 h-5 text-edu-purple" />
+                    <span className="text-sm">Real-time performance tracking</span>
                   </div>
                 </CardContent>
               </Card>
-            )}
+            </div>
           </div>
-
-          {/* Sidebar */}
-          <div className="space-y-6">
-            {/* Practice Stats */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Practice Stats</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center">
-                    <span className="text-edu-gray-600">Questions Answered</span>
-                    <span className="font-bold text-edu-blue">{totalPracticed}</span>
+        ) : (
+          /* Practice Session Screen */
+          <div className="grid lg:grid-cols-4 gap-6">
+            {/* Main Question Area */}
+            <div className="lg:col-span-3 space-y-6">
+              {/* Question Header */}
+              <Card>
+                <CardHeader>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge variant="outline" className="capitalize">
+                        {currentQuestion?.subject}
+                      </Badge>
+                      <Badge variant="secondary" className="capitalize">
+                        {currentQuestion?.category?.replace('_', ' ')}
+                      </Badge>
+                      <Badge 
+                        className={`capitalize ${
+                          currentQuestion?.difficulty === 'easy' ? 'bg-green-500' :
+                          currentQuestion?.difficulty === 'medium' ? 'bg-yellow-500' : 'bg-red-500'
+                        }`}
+                      >
+                        {currentQuestion?.difficulty}
+                      </Badge>
+                    </div>
+                    
+                    <div className="flex items-center space-x-2">
+                      {/* Timer */}
+                      <div className="flex items-center space-x-2 bg-edu-gray-100 px-3 py-1 rounded-lg">
+                        <Timer className="w-4 h-4" />
+                        <span className="font-mono">{formatTime(timeSpent)}</span>
+                        <Button size="sm" variant="ghost" onClick={toggleTimer}>
+                          {isTimerRunning ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+                        </Button>
+                        <Button size="sm" variant="ghost" onClick={resetTimer}>
+                          <RotateCcw className="w-3 h-3" />
+                        </Button>
+                      </div>
+                      
+                      {/* Bookmark */}
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={toggleBookmark}
+                        className={bookmarkedQuestions.has(currentQuestion?.id || '') ? 'text-edu-warning' : ''}
+                      >
+                        {bookmarkedQuestions.has(currentQuestion?.id || '') ? 
+                          <BookmarkCheck className="w-4 h-4" /> : 
+                          <Bookmark className="w-4 h-4" />
+                        }
+                      </Button>
+                    </div>
                   </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-edu-gray-600">Average Score</span>
-                    <span className="font-bold text-edu-green">{averageScore}%</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-edu-gray-600">This Week</span>
-                    <span className="font-bold text-edu-gray-800">
-                      {results?.filter(r => {
-                        const weekAgo = new Date();
-                        weekAgo.setDate(weekAgo.getDate() - 7);
-                        return new Date(r.completedAt) > weekAgo;
-                      }).length || 0}
-                    </span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+                </CardHeader>
+              </Card>
 
-            {/* Study Streaks */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Study Streak</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-edu-warning mb-2">7</div>
-                  <p className="text-edu-gray-600 mb-4">Days in a row</p>
-                  <Button variant="outline" className="w-full">
-                    <TrendingUp className="w-4 h-4 mr-2" />
-                    View Progress
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
+              {/* Question */}
+              <Card>
+                <CardHeader>
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="text-lg">
+                      Question {currentQuestionIndex + 1} of {practiceQuestions?.length}
+                    </CardTitle>
+                    <Progress 
+                      value={((currentQuestionIndex + 1) / (practiceQuestions?.length || 1)) * 100} 
+                      className="w-32"
+                    />
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  {currentQuestion && (
+                    <div className="space-y-6">
+                      <div className="text-xl font-medium text-edu-gray-800">
+                        {currentQuestion.question}
+                      </div>
+                      
+                      {/* Answer Options */}
+                      <div className="space-y-3">
+                        {currentQuestion.options.map((option, index) => (
+                          <button
+                            key={index}
+                            onClick={() => selectAnswer(index)}
+                            disabled={showAnswer}
+                            className={`w-full p-4 text-left border-2 rounded-lg transition-all ${
+                              selectedAnswer === index
+                                ? showAnswer
+                                  ? index === currentQuestion.correctAnswer
+                                    ? 'border-green-500 bg-green-50'
+                                    : 'border-red-500 bg-red-50'
+                                  : 'border-edu-blue bg-edu-light-blue'
+                                : 'border-edu-gray-200 hover:border-edu-gray-300'
+                            } ${
+                              showAnswer && index === currentQuestion.correctAnswer
+                                ? 'border-green-500 bg-green-50'
+                                : ''
+                            }`}
+                          >
+                            <div className="flex items-center space-x-3">
+                              <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center text-sm font-medium ${
+                                selectedAnswer === index
+                                  ? showAnswer
+                                    ? index === currentQuestion.correctAnswer
+                                      ? 'border-green-500 bg-green-500 text-white'
+                                      : 'border-red-500 bg-red-500 text-white'
+                                    : 'border-edu-blue bg-edu-blue text-white'
+                                  : 'border-edu-gray-300'
+                              } ${
+                                showAnswer && index === currentQuestion.correctAnswer
+                                  ? 'border-green-500 bg-green-500 text-white'
+                                  : ''
+                              }`}>
+                                {String.fromCharCode(65 + index)}
+                              </div>
+                              <span>{option}</span>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
 
-            {/* Quick Actions */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Quick Practice</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <Button className="w-full bg-green-500 hover:bg-green-600">
-                  <Target className="w-4 h-4 mr-2" />
-                  Easy Questions
-                </Button>
-                <Button className="w-full bg-yellow-500 hover:bg-yellow-600">
-                  <Target className="w-4 h-4 mr-2" />
-                  Medium Questions
-                </Button>
-                <Button className="w-full bg-red-500 hover:bg-red-600">
-                  <Target className="w-4 h-4 mr-2" />
-                  Hard Questions
-                </Button>
-              </CardContent>
-            </Card>
+                      {/* Progressive Hints */}
+                      {hintsRevealed.length > 0 && (
+                        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                          <h4 className="font-medium text-blue-800 mb-2">💡 Hints:</h4>
+                          <div className="space-y-2">
+                            {hintsRevealed.map((hint, index) => (
+                              <div key={index} className="text-blue-700 text-sm">
+                                {index + 1}. {hint}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Answer Explanation */}
+                      {showAnswer && (
+                        <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                          <h4 className="font-medium text-green-800 mb-2">✓ Explanation:</h4>
+                          <p className="text-green-700">{currentQuestion.explanation}</p>
+                        </div>
+                      )}
+
+                      {/* Action Buttons */}
+                      <div className="flex justify-between">
+                        <Button
+                          variant="outline"
+                          onClick={previousQuestion}
+                          disabled={currentQuestionIndex === 0}
+                        >
+                          <ChevronLeft className="w-4 h-4 mr-2" />
+                          Previous
+                        </Button>
+
+                        <div className="space-x-2">
+                          {!showAnswer ? (
+                            <Button
+                              onClick={submitAnswer}
+                              disabled={selectedAnswer === null}
+                              className="bg-edu-blue hover:bg-blue-700"
+                            >
+                              Submit Answer
+                            </Button>
+                          ) : (
+                            <Button
+                              onClick={nextQuestion}
+                              disabled={currentQuestionIndex >= (practiceQuestions?.length || 0) - 1}
+                              className="bg-edu-green hover:bg-green-700"
+                            >
+                              Next
+                              <ChevronRight className="w-4 h-4 ml-2" />
+                            </Button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* AI Chatbot Panel */}
+            <div className="space-y-6">
+              {/* Performance Widget */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-sm">Performance</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    <div className="flex justify-between text-sm">
+                      <span>Accuracy</span>
+                      <span className="font-bold">
+                        {sessionStats.questionsAnswered > 0 
+                          ? Math.round((sessionStats.correctAnswers / sessionStats.questionsAnswered) * 100)
+                          : 0}%
+                      </span>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <span>Answered</span>
+                      <span className="font-bold">{sessionStats.questionsAnswered}</span>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <span>Avg Time</span>
+                      <span className="font-bold">
+                        {sessionStats.questionsAnswered > 0 
+                          ? `${Math.round(sessionStats.averageTimePerQuestion)}s`
+                          : '0s'}
+                      </span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* AI Assistant */}
+              <Card className="h-96 flex flex-col">
+                <CardHeader>
+                  <CardTitle className="text-sm flex items-center space-x-2">
+                    <MessageSquare className="w-4 h-4" />
+                    <span>AI Assistant</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="flex-1 flex flex-col p-0">
+                  {/* AI Action Buttons */}
+                  <div className="px-4 pb-3 space-y-2">
+                    <Button 
+                      size="sm" 
+                      variant="outline" 
+                      className="w-full text-left justify-start"
+                      onClick={askForHint}
+                      disabled={!currentQuestion || showAnswer}
+                    >
+                      <Lightbulb className="w-4 h-4 mr-2" />
+                      Ask for Hint
+                    </Button>
+                    <Button 
+                      size="sm" 
+                      variant="outline" 
+                      className="w-full text-left justify-start"
+                      onClick={explainQuestion}
+                      disabled={!currentQuestion}
+                    >
+                      <HelpCircle className="w-4 h-4 mr-2" />
+                      Explain This Question
+                    </Button>
+                    <Button 
+                      size="sm" 
+                      variant="outline" 
+                      className="w-full text-left justify-start"
+                      onClick={showSimilarExample}
+                      disabled={!currentQuestion}
+                    >
+                      <BookOpenCheck className="w-4 h-4 mr-2" />
+                      Show Similar Example
+                    </Button>
+                  </div>
+
+                  <Separator />
+
+                  {/* Chat Messages */}
+                  <ScrollArea className="flex-1 px-4 py-3">
+                    <div className="space-y-3">
+                      {chatMessages.length === 0 ? (
+                        <div className="text-center text-sm text-edu-gray-500 py-8">
+                          Ask me for help with this question!
+                        </div>
+                      ) : (
+                        chatMessages.map((message) => (
+                          <div
+                            key={message.id}
+                            className={`p-3 rounded-lg text-sm ${
+                              message.type === 'user'
+                                ? 'bg-edu-blue text-white ml-4'
+                                : 'bg-edu-gray-100 text-edu-gray-800 mr-4'
+                            }`}
+                          >
+                            {message.content}
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </ScrollArea>
+
+                  <Separator />
+
+                  {/* Chat Input */}
+                  <div className="p-4">
+                    <div className="flex space-x-2">
+                      <Input
+                        placeholder="Ask a question..."
+                        value={chatInput}
+                        onChange={(e) => setChatInput(e.target.value)}
+                        onKeyPress={(e) => e.key === 'Enter' && sendChatMessage()}
+                        className="text-sm"
+                      />
+                      <Button size="sm" onClick={sendChatMessage} disabled={!chatInput.trim()}>
+                        <Send className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

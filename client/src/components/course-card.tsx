@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import ProgressBar from "./progress-bar";
-import { Clock, Users, Award, Play } from "lucide-react";
+import { Clock, Users, Award, Play, Target } from "lucide-react";
 import type { CourseWithSubject } from "@shared/schema";
 
 interface CourseCardProps {
@@ -56,6 +56,15 @@ export default function CourseCard({ course }: CourseCardProps) {
               <span className="text-sm text-edu-blue font-semibold">{course.progress}%</span>
             </div>
             <ProgressBar progress={course.progress} />
+            <Button 
+              variant="outline" 
+              size="sm" 
+              className="mt-2 text-xs w-full bg-gray-50 hover:bg-gray-100 border-gray-200 text-gray-700"
+              onClick={() => window.location.href = `/mock-tests?course=${course.subject.id}`}
+            >
+              <Target className="w-3 h-3 mr-1" />
+              Retest My Level
+            </Button>
           </div>
         )}
 

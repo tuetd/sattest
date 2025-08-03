@@ -289,6 +289,14 @@ export default function Home() {
                             <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
                             Linear Functions in progress
                           </div>
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="mt-3 text-xs bg-white/80 hover:bg-white border-blue-200 hover:border-blue-300 text-blue-700"
+                            onClick={() => window.location.href = '/mock-tests?course=algebra'}
+                          >
+                            Retest My Level
+                          </Button>
                         </CardContent>
                       </Card>
 
@@ -313,6 +321,14 @@ export default function Home() {
                             <div className="w-2 h-2 bg-yellow-500 rounded-full mr-2"></div>
                             Triangle Theorems mastered
                           </div>
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="mt-3 text-xs bg-white/80 hover:bg-white border-green-200 hover:border-green-300 text-green-700"
+                            onClick={() => window.location.href = '/mock-tests?course=geometry'}
+                          >
+                            Retest My Level
+                          </Button>
                         </CardContent>
                       </Card>
 
@@ -337,6 +353,14 @@ export default function Home() {
                             <div className="w-2 h-2 bg-blue-500 rounded-full mr-2"></div>
                             Target Score: 1450
                           </div>
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="mt-3 text-xs bg-white/80 hover:bg-white border-purple-200 hover:border-purple-300 text-purple-700"
+                            onClick={() => window.location.href = '/mock-tests?course=sat-prep'}
+                          >
+                            Retest My Level
+                          </Button>
                         </CardContent>
                       </Card>
                     </div>
@@ -409,6 +433,50 @@ export default function Home() {
                   <div className="text-sm text-edu-gray-600 text-center">
                     Great consistency! You're on track to beat last week's record.
                   </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Quick Test Section */}
+            <Card className="border-2 border-edu-green/20 bg-gradient-to-r from-edu-light-green to-green-50">
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2 text-edu-green">
+                  <Target className="w-5 h-5" />
+                  <span>Quick Skill Assessment</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-edu-gray-700 mb-4">
+                  Test your current skill level and get personalized recommendations for each subject.
+                </p>
+                <div className="grid md:grid-cols-3 gap-3">
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    className="bg-white hover:bg-blue-50 border-blue-200 text-blue-700"
+                    onClick={() => window.location.href = '/mock-tests?course=algebra&quick=true'}
+                  >
+                    <Calculator className="w-4 h-4 mr-2" />
+                    Quick Algebra Test
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    className="bg-white hover:bg-green-50 border-green-200 text-green-700"
+                    onClick={() => window.location.href = '/mock-tests?course=geometry&quick=true'}
+                  >
+                    <Triangle className="w-4 h-4 mr-2" />
+                    Quick Geometry Test
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    className="bg-white hover:bg-purple-50 border-purple-200 text-purple-700"
+                    onClick={() => window.location.href = '/mock-tests?course=sat-prep&quick=true'}
+                  >
+                    <Target className="w-4 h-4 mr-2" />
+                    Quick SAT Test
+                  </Button>
                 </div>
               </CardContent>
             </Card>

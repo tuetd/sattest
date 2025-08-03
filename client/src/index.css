@@ -38,25 +38,37 @@
 }
 
 .dark {
-  --background: hsl(222.2, 84%, 4.9%);
+  --background: hsl(220, 13%, 9%);
   --foreground: hsl(210, 40%, 98%);
-  --muted: hsl(217.2, 32.6%, 17.5%);
+  --muted: hsl(220, 13%, 14%);
   --muted-foreground: hsl(215, 20.2%, 65.1%);
-  --popover: hsl(222.2, 84%, 4.9%);
+  --popover: hsl(220, 13%, 11%);
   --popover-foreground: hsl(210, 40%, 98%);
-  --card: hsl(222.2, 84%, 4.9%);
+  --card: hsl(220, 13%, 11%);
   --card-foreground: hsl(210, 40%, 98%);
-  --border: hsl(217.2, 32.6%, 17.5%);
-  --input: hsl(217.2, 32.6%, 17.5%);
+  --border: hsl(215, 27.9%, 16.9%);
+  --input: hsl(215, 27.9%, 16.9%);
   --primary: hsl(207, 90%, 54%);
-  --primary-foreground: hsl(222.2, 84%, 4.9%);
-  --secondary: hsl(217.2, 32.6%, 17.5%);
+  --primary-foreground: hsl(220, 13%, 9%);
+  --secondary: hsl(215, 27.9%, 16.9%);
   --secondary-foreground: hsl(210, 40%, 98%);
-  --accent: hsl(217.2, 32.6%, 17.5%);
+  --accent: hsl(215, 27.9%, 16.9%);
   --accent-foreground: hsl(210, 40%, 98%);
   --destructive: hsl(0, 62.8%, 30.6%);
   --destructive-foreground: hsl(210, 40%, 98%);
   --ring: hsl(212.7, 26.8%, 83.9%);
+  
+  /* EduTracker custom colors for dark mode */
+  --edu-blue: hsl(207, 90%, 54%);
+  --edu-green: hsl(158, 64%, 52%);
+  --edu-light-blue: hsla(207, 90%, 54%, 0.1);
+  --edu-light-green: hsla(158, 64%, 52%, 0.1);
+  --edu-success: hsl(158, 100%, 39%);
+  --edu-warning: hsl(38, 100%, 50%);
+  --edu-gray-50: hsl(215, 27.9%, 16.9%);
+  --edu-gray-100: hsl(215, 27.9%, 20%);
+  --edu-gray-600: hsl(215, 20.2%, 65.1%);
+  --edu-gray-800: hsl(210, 40%, 98%);
 }
 
 @layer base {

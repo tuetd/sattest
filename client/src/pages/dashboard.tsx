@@ -382,7 +382,7 @@ export default function Dashboard() {
   const { stats, currentCourses, recentAchievements } = dashboardData;
 
   return (
-    <div className="min-h-screen bg-edu-gray-50 dark:bg-background">
+    <div className="min-h-screen bg-edu-gray-50">
       <Navigation />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

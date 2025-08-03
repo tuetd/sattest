@@ -151,46 +151,46 @@ export default function Home() {
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
   return (
-    <div className="min-h-screen bg-edu-gray-50 dark:bg-background">
+    <div className="min-h-screen bg-edu-gray-50">
       <Navigation />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Welcome Header */}
         <div className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold text-edu-gray-800 dark:text-foreground mb-2">
+          <h1 className="text-3xl md:text-4xl font-bold text-edu-gray-800 mb-2">
             Hi Alex! 👋
           </h1>
-          <p className="text-xl text-edu-gray-600 dark:text-muted-foreground">Ready to continue your math journey?</p>
+          <p className="text-xl text-edu-gray-600">Ready to continue your math journey?</p>
         </div>
 
         <div className="grid lg:grid-cols-4 gap-6">
           {/* Main Content Area */}
           <div className="lg:col-span-3 space-y-6">
             {/* Progress Summary Widget */}
-            <Card className="dark:bg-card dark:border-border">
+            <Card>
               <CardHeader>
-                <CardTitle className="flex items-center space-x-2 dark:text-card-foreground">
+                <CardTitle className="flex items-center space-x-2">
                   <BarChart3 className="w-5 h-5" />
                   <span>Progress Summary</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid md:grid-cols-4 gap-6">
-                  <div className="text-center p-4 bg-edu-light-blue dark:bg-edu-light-blue rounded-lg">
+                  <div className="text-center p-4 bg-edu-light-blue rounded-lg">
                     <div className="text-2xl font-bold text-edu-blue mb-1">{dashboardData.overallAccuracy}%</div>
-                    <div className="text-sm text-edu-gray-600 dark:text-muted-foreground">Overall Accuracy</div>
+                    <div className="text-sm text-edu-gray-600">Overall Accuracy</div>
                   </div>
-                  <div className="text-center p-4 bg-edu-light-green dark:bg-edu-light-green rounded-lg">
+                  <div className="text-center p-4 bg-edu-light-green rounded-lg">
                     <div className="text-2xl font-bold text-edu-green mb-1">{dashboardData.averageScore}%</div>
-                    <div className="text-sm text-edu-gray-600 dark:text-muted-foreground">Average Score</div>
+                    <div className="text-sm text-edu-gray-600">Average Score</div>
                   </div>
-                  <div className="text-center p-4 bg-purple-100 dark:bg-purple-900/20 rounded-lg">
-                    <div className="text-2xl font-bold text-purple-600 dark:text-purple-400 mb-1">{dashboardData.topicsMastered}</div>
-                    <div className="text-sm text-edu-gray-600 dark:text-muted-foreground">Topics Mastered</div>
+                  <div className="text-center p-4 bg-purple-100 rounded-lg">
+                    <div className="text-2xl font-bold text-purple-600 mb-1">{dashboardData.topicsMastered}</div>
+                    <div className="text-sm text-edu-gray-600">Topics Mastered</div>
                   </div>
-                  <div className="text-center p-4 bg-orange-100 dark:bg-orange-900/20 rounded-lg">
-                    <div className="text-2xl font-bold text-orange-600 dark:text-orange-400 mb-1">{dashboardData.studyStreak}</div>
-                    <div className="text-sm text-edu-gray-600 dark:text-muted-foreground">Day Streak</div>
+                  <div className="text-center p-4 bg-orange-100 rounded-lg">
+                    <div className="text-2xl font-bold text-orange-600 mb-1">{dashboardData.studyStreak}</div>
+                    <div className="text-sm text-edu-gray-600">Day Streak</div>
                   </div>
                 </div>
               </CardContent>
@@ -198,16 +198,16 @@ export default function Home() {
 
             {/* Enhanced Learning Progress Dashboard */}
             <div className="relative">
-              <Card className="border-0 bg-gradient-to-br from-indigo-50 via-white to-cyan-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 shadow-2xl overflow-hidden dark:border-border">
+              <Card className="border-0 bg-gradient-to-br from-indigo-50 via-white to-cyan-50 shadow-2xl overflow-hidden">
                 {/* Decorative Background Elements */}
-                <div className="absolute inset-0 bg-gradient-to-br from-purple-600/5 to-blue-600/5 dark:from-purple-600/10 dark:to-blue-600/10"></div>
-                <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-purple-200/20 to-blue-200/20 dark:from-purple-600/10 dark:to-blue-600/10 rounded-full -translate-y-32 translate-x-32"></div>
-                <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-green-200/20 to-purple-200/20 dark:from-green-600/10 dark:to-purple-600/10 rounded-full translate-y-24 -translate-x-24"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-purple-600/5 to-blue-600/5"></div>
+                <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-purple-200/20 to-blue-200/20 rounded-full -translate-y-32 translate-x-32"></div>
+                <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-green-200/20 to-purple-200/20 rounded-full translate-y-24 -translate-x-24"></div>
                 
                 <div className="relative z-10">
                   <CardHeader className="pb-8 pt-8">
                     <div className="text-center">
-                      <div className="inline-flex items-center space-x-3 bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm px-6 py-3 rounded-full shadow-lg mb-4">
+                      <div className="inline-flex items-center space-x-3 bg-white/70 backdrop-blur-sm px-6 py-3 rounded-full shadow-lg mb-4">
                         <div className="bg-gradient-to-r from-purple-600 to-blue-600 rounded-full p-2">
                           <Target className="w-6 h-6 text-white" />
                         </div>
@@ -215,7 +215,7 @@ export default function Home() {
                           Learning Progress Dashboard
                         </span>
                       </div>
-                      <p className="text-lg text-gray-600 dark:text-gray-300">Master Mathematics with AI-Powered Insights</p>
+                      <p className="text-lg text-gray-600">Master Mathematics with AI-Powered Insights</p>
                     </div>
                   </CardHeader>
 
@@ -232,7 +232,7 @@ export default function Home() {
                             stroke="currentColor"
                             strokeWidth="20"
                             fill="transparent"
-                            className="text-gray-200 dark:text-gray-700"
+                            className="text-gray-200"
                           />
                           {/* Progress circle */}
                           <circle
@@ -259,8 +259,8 @@ export default function Home() {
                             <div className="text-5xl font-bold bg-gradient-to-r from-purple-600 to-cyan-600 bg-clip-text text-transparent mb-2">
                               68%
                             </div>
-                            <div className="text-sm font-medium text-gray-600 dark:text-gray-300">Overall Progress</div>
-                            <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">24/38 topics mastered</div>
+                            <div className="text-sm font-medium text-gray-600">Overall Progress</div>
+                            <div className="text-xs text-gray-500 mt-1">24/38 topics mastered</div>
                           </div>
                         </div>
                       </div>

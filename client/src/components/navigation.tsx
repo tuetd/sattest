@@ -52,7 +52,7 @@ export default function Navigation() {
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex space-x-6">
+            <nav className="hidden md:flex items-center space-x-6">
               {navItems.map((item) => {
                 const isActive = location.startsWith(item.path);
                 return (
@@ -71,6 +71,11 @@ export default function Navigation() {
                   </Link>
                 );
               })}
+              
+              {/* Theme Toggle in Navigation */}
+              <div className="ml-4 pl-4 border-l border-edu-gray-200 dark:border-gray-600">
+                <ThemeToggle />
+              </div>
             </nav>
           </div>
 
@@ -86,9 +91,6 @@ export default function Navigation() {
                 className="w-64 pl-10 focus:ring-2 focus:ring-edu-blue focus:border-transparent"
               />
             </form>
-
-            {/* Theme Toggle */}
-            <ThemeToggle />
 
             {/* User Avatar */}
             <div className="flex items-center space-x-2">
@@ -137,6 +139,13 @@ export default function Navigation() {
                       </Link>
                     );
                   })}
+                  
+                  {/* Mobile Theme Toggle */}
+                  <div className="pt-4 border-t border-edu-gray-200 dark:border-gray-600">
+                    <div className="w-full">
+                      <ThemeToggle />
+                    </div>
+                  </div>
                 </div>
               </SheetContent>
             </Sheet>

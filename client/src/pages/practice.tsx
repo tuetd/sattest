@@ -78,6 +78,10 @@ export default function Practice() {
   const [chatInput, setChatInput] = useState("");
   const [hintsRevealed, setHintsRevealed] = useState<string[]>([]);
   
+  // Additional questions state
+  const [similarQuestions, setSimilarQuestions] = useState<Question[]>([]);
+  const [showingSimilarQuestions, setShowingSimilarQuestions] = useState(false);
+  
   // Performance tracking
   const [sessionStats, setSessionStats] = useState({
     questionsAnswered: 0,
@@ -135,6 +139,9 @@ export default function Practice() {
     },
   });
 
+  // Combine original questions with similar questions for navigation
+  const allQuestions = practiceQuestions ? [...practiceQuestions, ...similarQuestions] : [];
+
   // Timer effect
   useEffect(() => {
     let interval: NodeJS.Timeout | null = null;
@@ -148,7 +155,7 @@ export default function Practice() {
     };
   }, [isTimerRunning]);
 
-  const currentQuestion = practiceQuestions?.[currentQuestionIndex];
+  const currentQuestion = allQuestions?.[currentQuestionIndex];
 
   const subjects = [
     { id: "algebra", name: "Algebra" },
@@ -234,7 +241,7 @@ export default function Practice() {
   };
 
   const nextQuestion = () => {
-    if (!practiceQuestions || currentQuestionIndex >= practiceQuestions.length - 1) return;
+    if (!allQuestions || currentQuestionIndex >= allQuestions.length - 1) return;
     
     setCurrentQuestionIndex(prev => prev + 1);
     setSelectedAnswer(null);
@@ -328,6 +335,119 @@ export default function Practice() {
     
     const example = examples[currentQuestion.category as keyof typeof examples] || "Here's a similar problem structure you can practice with.";
     addChatMessage(example, 'ai');
+  };
+
+  const generateMoreExamples = () => {
+    if (!currentQuestion) return;
+    
+    // Generate 3-5 similar questions based on the current question's category and difficulty
+    const newQuestions = generateSimilarQuestions(currentQuestion);
+    setSimilarQuestions(newQuestions);
+    setShowingSimilarQuestions(true);
+    
+    toast({ 
+      title: "Similar Questions Generated", 
+      description: `Generated ${newQuestions.length} similar questions for you to practice` 
+    });
+    
+    addChatMessage(`I've generated ${newQuestions.length} similar questions for you to practice. You can find them in the question navigation area.`, 'ai');
+  };
+
+  const generateSimilarQuestions = (baseQuestion: Question): Question[] => {
+    const questionTemplates = {
+      linear_equations: [
+        {
+          question: "Solve for x: 3x + 7 = 19",
+          options: ["x = 3", "x = 4", "x = 5", "x = 6"],
+          correctAnswer: 1,
+          explanation: "Subtract 7 from both sides: 3x = 12, then divide by 3: x = 4"
+        },
+        {
+          question: "Solve for y: 2y - 9 = 15",
+          options: ["y = 10", "y = 11", "y = 12", "y = 13"],
+          correctAnswer: 2,
+          explanation: "Add 9 to both sides: 2y = 24, then divide by 2: y = 12"
+        },
+        {
+          question: "Solve for z: 4z + 3 = 27",
+          options: ["z = 5", "z = 6", "z = 7", "z = 8"],
+          correctAnswer: 1,
+          explanation: "Subtract 3 from both sides: 4z = 24, then divide by 4: z = 6"
+        },
+        {
+          question: "Solve for a: 5a - 8 = 22",
+          options: ["a = 5", "a = 6", "a = 7", "a = 8"],
+          correctAnswer: 1,
+          explanation: "Add 8 to both sides: 5a = 30, then divide by 5: a = 6"
+        }
+      ],
+      area_perimeter: [
+        {
+          question: "What is the area of a triangle with base 10 and height 6?",
+          options: ["25", "30", "35", "40"],
+          correctAnswer: 1,
+          explanation: "Area = (1/2) × base × height = (1/2) × 10 × 6 = 30"
+        },
+        {
+          question: "Find the area of a rectangle with length 9 and width 4.",
+          options: ["32", "34", "36", "38"],
+          correctAnswer: 2,
+          explanation: "Area = length × width = 9 × 4 = 36"
+        },
+        {
+          question: "What is the area of a triangle with base 12 and height 5?",
+          options: ["28", "30", "32", "34"],
+          correctAnswer: 1,
+          explanation: "Area = (1/2) × base × height = (1/2) × 12 × 5 = 30"
+        },
+        {
+          question: "Find the area of a square with side length 7.",
+          options: ["42", "45", "49", "52"],
+          correctAnswer: 2,
+          explanation: "Area = side × side = 7 × 7 = 49"
+        }
+      ],
+      polynomials: [
+        {
+          question: "Simplify: (x + 4)(x - 3)",
+          options: ["x² + x - 12", "x² - x + 12", "x² + 7x - 12", "x² - 7x + 12"],
+          correctAnswer: 0,
+          explanation: "Use FOIL: x² - 3x + 4x - 12 = x² + x - 12"
+        },
+        {
+          question: "Expand: (x - 1)(x + 5)",
+          options: ["x² + 4x - 5", "x² - 4x + 5", "x² + 6x - 5", "x² - 6x + 5"],
+          correctAnswer: 0,
+          explanation: "Use FOIL: x² + 5x - x - 5 = x² + 4x - 5"
+        },
+        {
+          question: "Simplify: (x + 2)(x + 1)",
+          options: ["x² + 3x + 2", "x² - 3x - 2", "x² + x + 2", "x² - x - 2"],
+          correctAnswer: 0,
+          explanation: "Use FOIL: x² + x + 2x + 2 = x² + 3x + 2"
+        },
+        {
+          question: "Expand: (x - 4)(x - 2)",
+          options: ["x² - 6x + 8", "x² + 6x - 8", "x² - 2x + 8", "x² + 2x - 8"],
+          correctAnswer: 0,
+          explanation: "Use FOIL: x² - 2x - 4x + 8 = x² - 6x + 8"
+        }
+      ]
+    };
+
+    const templates = questionTemplates[baseQuestion.category as keyof typeof questionTemplates] || [];
+    const selectedTemplates = templates.slice(0, Math.min(4, templates.length));
+    
+    return selectedTemplates.map((template, index) => ({
+      id: `similar_${baseQuestion.id}_${index}`,
+      question: template.question,
+      options: template.options,
+      correctAnswer: template.correctAnswer,
+      explanation: template.explanation,
+      subject: baseQuestion.subject,
+      category: baseQuestion.category,
+      difficulty: baseQuestion.difficulty
+    }));
   };
 
   const sendChatMessage = () => {
@@ -494,14 +614,19 @@ export default function Practice() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-4">
                       <div className="text-2xl font-bold">
-                        {sessionStats.questionsAnswered}/{practiceQuestions?.length || 0}
+                        {currentQuestionIndex + 1}/{allQuestions?.length || 0}
                       </div>
                       <div>
-                        <div className="text-sm opacity-90">Questions Completed</div>
+                        <div className="text-sm opacity-90">Current Question</div>
                         <div className="text-xs opacity-75">
-                          {practiceQuestions && practiceQuestions.length - sessionStats.questionsAnswered > 0 
-                            ? `${practiceQuestions.length - sessionStats.questionsAnswered} more to complete this level`
-                            : 'Level completed! 🎉'
+                          {similarQuestions.length > 0 && 
+                            `Including ${similarQuestions.length} similar questions`
+                          }
+                          {similarQuestions.length === 0 && allQuestions && allQuestions.length - (currentQuestionIndex + 1) > 0 
+                            ? `${allQuestions.length - (currentQuestionIndex + 1)} more questions`
+                            : similarQuestions.length === 0 && allQuestions && allQuestions.length - (currentQuestionIndex + 1) === 0 
+                            ? 'Last question! 🎉'
+                            : ''
                           }
                         </div>
                       </div>
@@ -519,7 +644,7 @@ export default function Practice() {
                     </div>
                   </div>
                   <Progress 
-                    value={((sessionStats.questionsAnswered) / (practiceQuestions?.length || 1)) * 100} 
+                    value={((currentQuestionIndex + 1) / (allQuestions?.length || 1)) * 100} 
                     className="mt-3 bg-white/20 [&>div]:bg-white"
                   />
                 </CardContent>
@@ -581,10 +706,13 @@ export default function Practice() {
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-lg">
-                      Question {currentQuestionIndex + 1} of {practiceQuestions?.length}
+                      Question {currentQuestionIndex + 1} of {allQuestions?.length}
+                      {currentQuestionIndex >= (practiceQuestions?.length || 0) && (
+                        <Badge variant="secondary" className="ml-2 text-xs">Similar Question</Badge>
+                      )}
                     </CardTitle>
                     <Progress 
-                      value={((currentQuestionIndex + 1) / (practiceQuestions?.length || 1)) * 100} 
+                      value={((currentQuestionIndex + 1) / (allQuestions?.length || 1)) * 100} 
                       className="w-32"
                     />
                   </div>
@@ -684,7 +812,7 @@ export default function Practice() {
                           ) : (
                             <Button
                               onClick={nextQuestion}
-                              disabled={currentQuestionIndex >= (practiceQuestions?.length || 0) - 1}
+                              disabled={currentQuestionIndex >= (allQuestions?.length || 0) - 1}
                               className="bg-edu-green hover:bg-green-700"
                             >
                               Next
@@ -772,6 +900,16 @@ export default function Practice() {
                     >
                       <BookOpenCheck className="w-4 h-4 mr-2" />
                       Show Similar Example
+                    </Button>
+                    <Button 
+                      size="sm" 
+                      variant="outline" 
+                      className="w-full text-left justify-start bg-edu-light-blue hover:bg-blue-100 border-edu-blue text-edu-blue"
+                      onClick={generateMoreExamples}
+                      disabled={!currentQuestion}
+                    >
+                      <Target className="w-4 h-4 mr-2" />
+                      Give Me More Examples
                     </Button>
                   </div>
 

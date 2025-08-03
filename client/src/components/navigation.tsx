@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { 
   GraduationCap, 
   Search, 
@@ -36,7 +37,7 @@ export default function Navigation() {
   ];
 
   return (
-    <header className="bg-white shadow-sm border-b border-edu-gray-100 sticky top-0 z-50">
+    <header className="bg-white dark:bg-gray-900 shadow-sm border-b border-edu-gray-100 dark:border-gray-700 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center space-x-8">
@@ -85,6 +86,9 @@ export default function Navigation() {
                 className="w-64 pl-10 focus:ring-2 focus:ring-edu-blue focus:border-transparent"
               />
             </form>
+
+            {/* Theme Toggle */}
+            <ThemeToggle />
 
             {/* User Avatar */}
             <div className="flex items-center space-x-2">

@@ -384,7 +384,7 @@ export default function Home() {
                     {days.map((day, index) => (
                       <div key={day} className="text-center">
                         <div className="text-xs text-edu-gray-600 mb-2">{day}</div>
-                        <div className="relative h-20 bg-edu-gray-100 rounded-lg flex items-end">
+                        <div className="relative h-20 bg-gray-50 rounded-lg flex items-end">
                           <div 
                             className={`w-full rounded-lg transition-all ${
                               (dashboardData?.weeklyProgress?.[index] || 0) > 0 

@@ -175,7 +175,7 @@ export default function CourseDetail() {
                     Retest My Level
                   </Button>
                 </div>
-                <div className="mt-6">
+                <div className="mt-3">
                   {nextLesson ? (
                   <Link to={`/lessons/${nextLesson.id}`}>
                     <Button className="w-full bg-edu-blue hover:bg-blue-700">

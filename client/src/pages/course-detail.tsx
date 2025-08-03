@@ -159,42 +159,46 @@ export default function CourseDetail() {
                   <span className="text-sm font-normal text-edu-blue">{progress}%</span>
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <ProgressBar progress={progress} />
-                <p className="text-sm text-edu-gray-600">
-                  {completedLessons} of {totalLessons} lessons completed
-                </p>
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  className="w-full text-xs bg-gray-50 hover:bg-gray-100 border-gray-200 text-gray-700 mb-3"
-                  onClick={() => window.location.href = `/mock-tests?course=${course.subject.id}`}
-                >
-                  <Target className="w-3 h-3 mr-1" />
-                  Retest My Level
-                </Button>
-                {nextLesson ? (
+              <CardContent>
+                <div className="space-y-4">
+                  <ProgressBar progress={progress} />
+                  <p className="text-sm text-edu-gray-600">
+                    {completedLessons} of {totalLessons} lessons completed
+                  </p>
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="w-full text-xs bg-gray-50 hover:bg-gray-100 border-gray-200 text-gray-700"
+                    onClick={() => window.location.href = `/mock-tests?course=${course.subject.id}`}
+                  >
+                    <Target className="w-3 h-3 mr-1" />
+                    Retest My Level
+                  </Button>
+                </div>
+                <div className="mt-6">
+                  {nextLesson ? (
                   <Link to={`/lessons/${nextLesson.id}`}>
                     <Button className="w-full bg-edu-blue hover:bg-blue-700">
                       <Play className="w-4 h-4 mr-2" />
                       Continue Learning
                     </Button>
                   </Link>
-                ) : progress === 100 ? (
-                  <div className="text-center space-y-2">
-                    <div className="text-edu-success font-semibold">Course Completed!</div>
-                    <Button className="w-full bg-edu-green hover:bg-green-700">
-                      <Award className="w-4 h-4 mr-2" />
-                      Get Certificate
-                    </Button>
-                  </div>
-                ) : (
-                  <Link to={`/lessons/${lessons?.[0]?.id}`}>
-                    <Button className="w-full bg-edu-blue hover:bg-blue-700">
-                      Start Course
-                    </Button>
-                  </Link>
-                )}
+                  ) : progress === 100 ? (
+                    <div className="text-center space-y-2">
+                      <div className="text-edu-success font-semibold">Course Completed!</div>
+                      <Button className="w-full bg-edu-green hover:bg-green-700">
+                        <Award className="w-4 h-4 mr-2" />
+                        Get Certificate
+                      </Button>
+                    </div>
+                  ) : (
+                    <Link to={`/lessons/${lessons?.[0]?.id}`}>
+                      <Button className="w-full bg-edu-blue hover:bg-blue-700">
+                        Start Course
+                      </Button>
+                    </Link>
+                  )}
+                </div>
               </CardContent>
             </Card>
 

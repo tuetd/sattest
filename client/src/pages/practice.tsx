@@ -63,10 +63,10 @@ interface GeneratedQuestionCardProps {
   onGenerateMore: () => void;
   exampleGenerationsUsed: number;
   freeLimit: number;
-  isFirst: boolean;
+  isLatest: boolean;
 }
 
-function GeneratedQuestionCard({ question, questionNumber, onGenerateMore, exampleGenerationsUsed, freeLimit, isFirst }: GeneratedQuestionCardProps) {
+function GeneratedQuestionCard({ question, questionNumber, onGenerateMore, exampleGenerationsUsed, freeLimit, isLatest }: GeneratedQuestionCardProps) {
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [showAnswer, setShowAnswer] = useState(false);
 
@@ -163,8 +163,8 @@ function GeneratedQuestionCard({ question, questionNumber, onGenerateMore, examp
             </div>
           )}
 
-          {/* Action Buttons - Only show for the first generated question */}
-          {isFirst && (
+          {/* Action Buttons - Only show for the most recent generated question */}
+          {isLatest && (
             <div className="flex justify-end space-x-2">
               <Button 
                 variant="outline"
@@ -1018,15 +1018,15 @@ export default function Practice() {
                       onGenerateMore={generateMoreExamples}
                       exampleGenerationsUsed={exampleGenerationsUsed}
                       freeLimit={FREE_TIER_LIMIT}
-                      isFirst={index === 0}
+                      isLatest={index === generatedQuestions.length - 1}
                     />
                   ))}
                 </div>
               )}
             </div>
 
-            {/* AI Chatbot Panel */}
-            <div className="space-y-6">
+            {/* AI Chatbot Panel - Sticky positioning */}
+            <div className="space-y-6 sticky top-4 self-start">
               {/* Performance Widget */}
               <Card>
                 <CardHeader>

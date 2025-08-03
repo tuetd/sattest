@@ -59,7 +59,7 @@ export default function CourseCard({ course }: CourseCardProps) {
             <Button 
               variant="outline" 
               size="sm" 
-              className="mt-2 text-xs w-full bg-gray-50 hover:bg-gray-100 border-gray-200 text-gray-700"
+              className="mt-2 mb-3 text-xs w-full bg-gray-50 hover:bg-gray-100 border-gray-200 text-gray-700"
               onClick={() => window.location.href = `/mock-tests?course=${course.subject.id}`}
             >
               <Target className="w-3 h-3 mr-1" />

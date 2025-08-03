@@ -63,9 +63,10 @@ interface GeneratedQuestionCardProps {
   onGenerateMore: () => void;
   exampleGenerationsUsed: number;
   freeLimit: number;
+  isFirst: boolean;
 }
 
-function GeneratedQuestionCard({ question, questionNumber, onGenerateMore, exampleGenerationsUsed, freeLimit }: GeneratedQuestionCardProps) {
+function GeneratedQuestionCard({ question, questionNumber, onGenerateMore, exampleGenerationsUsed, freeLimit, isFirst }: GeneratedQuestionCardProps) {
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [showAnswer, setShowAnswer] = useState(false);
 
@@ -162,34 +163,36 @@ function GeneratedQuestionCard({ question, questionNumber, onGenerateMore, examp
             </div>
           )}
 
-          {/* Action Buttons */}
-          <div className="flex space-x-2">
-            <Button 
-              variant="outline"
-              onClick={onGenerateMore}
-              size="sm"
-              className={exampleGenerationsUsed >= freeLimit 
-                ? "bg-amber-50 hover:bg-amber-100 border-amber-500 text-amber-700"
-                : "bg-edu-light-blue hover:bg-blue-100 border-edu-blue text-edu-blue"
-              }
-            >
-              <Target className="w-4 h-4 mr-2" />
-              {exampleGenerationsUsed >= freeLimit 
-                ? "Upgrade for More" 
-                : `More Examples (${freeLimit - exampleGenerationsUsed} left)`
-              }
-            </Button>
-            {!showAnswer && (
-              <Button
-                onClick={submitAnswer}
-                disabled={selectedAnswer === null}
-                className="bg-edu-blue hover:bg-blue-700"
+          {/* Action Buttons - Only show for the first generated question */}
+          {isFirst && (
+            <div className="flex justify-end space-x-2">
+              <Button 
+                variant="outline"
+                onClick={onGenerateMore}
                 size="sm"
+                className={exampleGenerationsUsed >= freeLimit 
+                  ? "bg-amber-50 hover:bg-amber-100 border-amber-500 text-amber-700"
+                  : "bg-edu-light-blue hover:bg-blue-100 border-edu-blue text-edu-blue"
+                }
               >
-                Submit Answer
+                <Target className="w-4 h-4 mr-2" />
+                {exampleGenerationsUsed >= freeLimit 
+                  ? "Upgrade for More" 
+                  : `More Examples (${freeLimit - exampleGenerationsUsed} left)`
+                }
               </Button>
-            )}
-          </div>
+              {!showAnswer && (
+                <Button
+                  onClick={submitAnswer}
+                  disabled={selectedAnswer === null}
+                  className="bg-edu-blue hover:bg-blue-700"
+                  size="sm"
+                >
+                  Submit Answer
+                </Button>
+              )}
+            </div>
+          )}
         </div>
       </CardContent>
     </Card>
@@ -1015,6 +1018,7 @@ export default function Practice() {
                       onGenerateMore={generateMoreExamples}
                       exampleGenerationsUsed={exampleGenerationsUsed}
                       freeLimit={FREE_TIER_LIMIT}
+                      isFirst={index === 0}
                     />
                   ))}
                 </div>

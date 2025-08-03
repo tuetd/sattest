@@ -55,6 +55,126 @@ interface Question {
   difficulty: 'easy' | 'medium' | 'hard';
 }
 
+// Component for generated similar questions
+interface GeneratedQuestionCardProps {
+  question: Question;
+  questionNumber: number;
+}
+
+function GeneratedQuestionCard({ question, questionNumber }: GeneratedQuestionCardProps) {
+  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
+  const [showAnswer, setShowAnswer] = useState(false);
+
+  const selectAnswer = (answerIndex: number) => {
+    setSelectedAnswer(answerIndex);
+  };
+
+  const submitAnswer = () => {
+    if (selectedAnswer === null) return;
+    setShowAnswer(true);
+    
+    const isCorrect = selectedAnswer === question.correctAnswer;
+    toast({ 
+      title: isCorrect ? "Correct!" : "Incorrect", 
+      description: isCorrect ? "Well done!" : "Check the explanation below" 
+    });
+  };
+
+  return (
+    <Card className="border-l-4 border-l-edu-blue">
+      <CardHeader>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2">
+            <Badge variant="outline" className="capitalize">
+              {question.subject}
+            </Badge>
+            <Badge variant="secondary" className="capitalize">
+              {question.category?.replace('_', ' ')}
+            </Badge>
+            <Badge className={`capitalize ${
+              question.difficulty === 'easy' ? 'bg-green-500' :
+              question.difficulty === 'medium' ? 'bg-yellow-500' : 'bg-red-500'
+            }`}>
+              {question.difficulty}
+            </Badge>
+          </div>
+          <Badge variant="outline">Similar Question {questionNumber}</Badge>
+        </div>
+      </CardHeader>
+      <CardContent>
+        <div className="space-y-4">
+          <div className="text-lg font-medium text-edu-gray-800">
+            {question.question}
+          </div>
+          
+          {/* Answer Options */}
+          <div className="space-y-2">
+            {question.options.map((option, index) => (
+              <button
+                key={index}
+                onClick={() => selectAnswer(index)}
+                disabled={showAnswer}
+                className={`w-full p-3 text-left border-2 rounded-lg transition-all text-sm ${
+                  selectedAnswer === index
+                    ? showAnswer
+                      ? index === question.correctAnswer
+                        ? 'border-green-500 bg-green-50'
+                        : 'border-red-500 bg-red-50'
+                      : 'border-edu-blue bg-edu-light-blue'
+                    : 'border-edu-gray-200 hover:border-edu-gray-300'
+                } ${
+                  showAnswer && index === question.correctAnswer
+                    ? 'border-green-500 bg-green-50'
+                    : ''
+                }`}
+              >
+                <div className="flex items-center space-x-2">
+                  <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center text-xs font-medium ${
+                    selectedAnswer === index
+                      ? showAnswer
+                        ? index === question.correctAnswer
+                          ? 'border-green-500 bg-green-500 text-white'
+                          : 'border-red-500 bg-red-500 text-white'
+                        : 'border-edu-blue bg-edu-blue text-white'
+                      : 'border-edu-gray-300'
+                  } ${
+                    showAnswer && index === question.correctAnswer
+                      ? 'border-green-500 bg-green-500 text-white'
+                      : ''
+                  }`}>
+                    {String.fromCharCode(65 + index)}
+                  </div>
+                  <span>{option}</span>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* Answer Explanation */}
+          {showAnswer && (
+            <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+              <h4 className="font-medium text-green-800 mb-1 text-sm">✓ Explanation:</h4>
+              <p className="text-green-700 text-sm">{question.explanation}</p>
+            </div>
+          )}
+
+          {/* Submit Button */}
+          {!showAnswer && (
+            <Button
+              onClick={submitAnswer}
+              disabled={selectedAnswer === null}
+              className="bg-edu-blue hover:bg-blue-700"
+              size="sm"
+            >
+              Submit Answer
+            </Button>
+          )}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
 export default function Practice() {
   const [, setLocation] = useLocation();
   const [selectedSubject, setSelectedSubject] = useState("algebra");
@@ -79,8 +199,7 @@ export default function Practice() {
   const [hintsRevealed, setHintsRevealed] = useState<string[]>([]);
   
   // Additional questions state
-  const [similarQuestions, setSimilarQuestions] = useState<Question[]>([]);
-  const [showingSimilarQuestions, setShowingSimilarQuestions] = useState(false);
+  const [generatedQuestions, setGeneratedQuestions] = useState<Question[]>([]);
   
   // Performance tracking
   const [sessionStats, setSessionStats] = useState({
@@ -109,7 +228,7 @@ export default function Practice() {
           explanation: "Subtract 5 from both sides: 2x = 8, then divide by 2: x = 4",
           subject: "algebra",
           category: "linear_equations",
-          difficulty: "easy"
+          difficulty: "easy" as const
         },
         {
           id: "q2",
@@ -119,7 +238,7 @@ export default function Practice() {
           explanation: "Area = (1/2) × base × height = (1/2) × 6 × 8 = 24",
           subject: "geometry",
           category: "area_perimeter",
-          difficulty: "easy"
+          difficulty: "easy" as const
         },
         {
           id: "q3",
@@ -129,7 +248,7 @@ export default function Practice() {
           explanation: "Use FOIL: x² - 2x + 3x - 6 = x² + x - 6",
           subject: "algebra",
           category: "polynomials",
-          difficulty: "medium"
+          difficulty: "medium" as const
         }
       ].filter(q => 
         (selectedSubject === "all" || q.subject === selectedSubject) &&
@@ -139,8 +258,8 @@ export default function Practice() {
     },
   });
 
-  // Combine original questions with similar questions for navigation
-  const allQuestions = practiceQuestions ? [...practiceQuestions, ...similarQuestions] : [];
+  // Use original questions for navigation (generated questions are displayed separately)
+  const allQuestions = practiceQuestions || [];
 
   // Timer effect
   useEffect(() => {
@@ -155,7 +274,7 @@ export default function Practice() {
     };
   }, [isTimerRunning]);
 
-  const currentQuestion = allQuestions?.[currentQuestionIndex];
+  const currentQuestion = allQuestions[currentQuestionIndex];
 
   const subjects = [
     { id: "algebra", name: "Algebra" },
@@ -340,20 +459,19 @@ export default function Practice() {
   const generateMoreExamples = () => {
     if (!currentQuestion) return;
     
-    // Generate 3-5 similar questions based on the current question's category and difficulty
-    const newQuestions = generateSimilarQuestions(currentQuestion);
-    setSimilarQuestions(newQuestions);
-    setShowingSimilarQuestions(true);
+    // Generate 1 similar question based on the current question's category and difficulty
+    const newQuestions = generateSimilarQuestions(currentQuestion, 1);
+    setGeneratedQuestions(prev => [...prev, ...newQuestions]);
     
     toast({ 
-      title: "Similar Questions Generated", 
-      description: `Generated ${newQuestions.length} similar questions for you to practice` 
+      title: "Similar Question Generated", 
+      description: "A new similar question has been added below" 
     });
     
-    addChatMessage(`I've generated ${newQuestions.length} similar questions for you to practice. You can find them in the question navigation area.`, 'ai');
+    addChatMessage("I've generated a similar question for you to practice below the current question.", 'ai');
   };
 
-  const generateSimilarQuestions = (baseQuestion: Question): Question[] => {
+  const generateSimilarQuestions = (baseQuestion: Question, count: number = 1): Question[] => {
     const questionTemplates = {
       linear_equations: [
         {
@@ -436,10 +554,10 @@ export default function Practice() {
     };
 
     const templates = questionTemplates[baseQuestion.category as keyof typeof questionTemplates] || [];
-    const selectedTemplates = templates.slice(0, Math.min(4, templates.length));
+    const selectedTemplates = templates.slice(0, Math.min(count, templates.length));
     
     return selectedTemplates.map((template, index) => ({
-      id: `similar_${baseQuestion.id}_${index}`,
+      id: `similar_${baseQuestion.id}_${Date.now()}_${index}`,
       question: template.question,
       options: template.options,
       correctAnswer: template.correctAnswer,
@@ -617,16 +735,11 @@ export default function Practice() {
                         {currentQuestionIndex + 1}/{allQuestions?.length || 0}
                       </div>
                       <div>
-                        <div className="text-sm opacity-90">Current Question</div>
+                        <div className="text-sm opacity-90">Questions Completed</div>
                         <div className="text-xs opacity-75">
-                          {similarQuestions.length > 0 && 
-                            `Including ${similarQuestions.length} similar questions`
-                          }
-                          {similarQuestions.length === 0 && allQuestions && allQuestions.length - (currentQuestionIndex + 1) > 0 
-                            ? `${allQuestions.length - (currentQuestionIndex + 1)} more questions`
-                            : similarQuestions.length === 0 && allQuestions && allQuestions.length - (currentQuestionIndex + 1) === 0 
-                            ? 'Last question! 🎉'
-                            : ''
+                          {allQuestions && allQuestions.length - sessionStats.questionsAnswered > 0 
+                            ? `${allQuestions.length - sessionStats.questionsAnswered} more to complete this level`
+                            : 'Level completed! 🎉'
                           }
                         </div>
                       </div>
@@ -644,7 +757,7 @@ export default function Practice() {
                     </div>
                   </div>
                   <Progress 
-                    value={((currentQuestionIndex + 1) / (allQuestions?.length || 1)) * 100} 
+                    value={((sessionStats.questionsAnswered) / (allQuestions?.length || 1)) * 100} 
                     className="mt-3 bg-white/20 [&>div]:bg-white"
                   />
                 </CardContent>
@@ -707,9 +820,6 @@ export default function Practice() {
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-lg">
                       Question {currentQuestionIndex + 1} of {allQuestions?.length}
-                      {currentQuestionIndex >= (practiceQuestions?.length || 0) && (
-                        <Badge variant="secondary" className="ml-2 text-xs">Similar Question</Badge>
-                      )}
                     </CardTitle>
                     <Progress 
                       value={((currentQuestionIndex + 1) / (allQuestions?.length || 1)) * 100} 
@@ -726,7 +836,7 @@ export default function Practice() {
                       
                       {/* Answer Options */}
                       <div className="space-y-3">
-                        {currentQuestion.options.map((option, index) => (
+                        {currentQuestion.options.map((option: string, index: number) => (
                           <button
                             key={index}
                             onClick={() => selectAnswer(index)}
@@ -800,7 +910,16 @@ export default function Practice() {
                           Previous
                         </Button>
 
-                        <div className="space-x-2">
+                        <div className="flex space-x-2">
+                          <Button 
+                            variant="outline"
+                            onClick={generateMoreExamples}
+                            disabled={!currentQuestion}
+                            className="bg-edu-light-blue hover:bg-blue-100 border-edu-blue text-edu-blue"
+                          >
+                            <Target className="w-4 h-4 mr-2" />
+                            Give Me More Examples
+                          </Button>
                           {!showAnswer ? (
                             <Button
                               onClick={submitAnswer}
@@ -825,6 +944,23 @@ export default function Practice() {
                   )}
                 </CardContent>
               </Card>
+
+              {/* Generated Similar Questions */}
+              {generatedQuestions.length > 0 && (
+                <div className="space-y-4">
+                  <div className="flex items-center space-x-2">
+                    <h3 className="text-lg font-semibold text-edu-gray-800">Similar Questions for Practice</h3>
+                    <Badge variant="secondary">{generatedQuestions.length} generated</Badge>
+                  </div>
+                  {generatedQuestions.map((question, index) => (
+                    <GeneratedQuestionCard 
+                      key={question.id} 
+                      question={question} 
+                      questionNumber={index + 1}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* AI Chatbot Panel */}
@@ -891,26 +1027,7 @@ export default function Practice() {
                       <HelpCircle className="w-4 h-4 mr-2" />
                       Explain This Question
                     </Button>
-                    <Button 
-                      size="sm" 
-                      variant="outline" 
-                      className="w-full text-left justify-start"
-                      onClick={showSimilarExample}
-                      disabled={!currentQuestion}
-                    >
-                      <BookOpenCheck className="w-4 h-4 mr-2" />
-                      Show Similar Example
-                    </Button>
-                    <Button 
-                      size="sm" 
-                      variant="outline" 
-                      className="w-full text-left justify-start bg-edu-light-blue hover:bg-blue-100 border-edu-blue text-edu-blue"
-                      onClick={generateMoreExamples}
-                      disabled={!currentQuestion}
-                    >
-                      <Target className="w-4 h-4 mr-2" />
-                      Give Me More Examples
-                    </Button>
+
                   </div>
 
                   <Separator />

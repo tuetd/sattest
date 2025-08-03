@@ -50,8 +50,7 @@ export default function Lectures() {
       icon: TrendingUp,
       color: "bg-blue-100 text-blue-600",
       topics: ["Basic Linear Equations", "Graphing Lines", "Slope-Intercept Form", "Systems of Equations"],
-      completed: 6,
-      rating: 4.8
+      completed: 6
     },
     {
       id: "quadratic-equations",
@@ -63,8 +62,7 @@ export default function Lectures() {
       icon: Calculator,
       color: "bg-green-100 text-green-600",
       topics: ["Factoring", "Quadratic Formula", "Completing the Square", "Graphing Parabolas"],
-      completed: 3,
-      rating: 4.9
+      completed: 3
     },
     {
       id: "polynomials",
@@ -76,8 +74,7 @@ export default function Lectures() {
       icon: BookOpen,
       color: "bg-purple-100 text-purple-600",
       topics: ["Polynomial Operations", "Long Division", "Factor Theorem", "Remainder Theorem"],
-      completed: 0,
-      rating: 4.7
+      completed: 0
     },
     {
       id: "rational-expressions",
@@ -89,8 +86,7 @@ export default function Lectures() {
       icon: Calculator,
       color: "bg-orange-100 text-orange-600",
       topics: ["Simplifying Rationals", "Operations", "Complex Fractions", "Rational Equations"],
-      completed: 0,
-      rating: 4.6
+      completed: 0
     }
   ];
 
@@ -105,8 +101,7 @@ export default function Lectures() {
       icon: Square,
       color: "bg-blue-100 text-blue-600",
       topics: ["Points, Lines, Planes", "Angles", "Polygons", "Properties of Shapes"],
-      completed: 4,
-      rating: 4.7
+      completed: 4
     },
     {
       id: "triangles",
@@ -118,8 +113,7 @@ export default function Lectures() {
       icon: Triangle,
       color: "bg-green-100 text-green-600",
       topics: ["Triangle Types", "Congruence", "Similarity", "Pythagorean Theorem"],
-      completed: 8,
-      rating: 4.9
+      completed: 8
     },
     {
       id: "circles",
@@ -131,8 +125,7 @@ export default function Lectures() {
       icon: Circle,
       color: "bg-purple-100 text-purple-600",
       topics: ["Circle Basics", "Circumference & Area", "Arcs & Sectors", "Circle Theorems"],
-      completed: 2,
-      rating: 4.8
+      completed: 2
     },
     {
       id: "area-perimeter",
@@ -144,8 +137,7 @@ export default function Lectures() {
       icon: Square,
       color: "bg-orange-100 text-orange-600",
       topics: ["Rectangle & Square", "Triangle Area", "Circle Area", "Composite Shapes"],
-      completed: 5,
-      rating: 4.6
+      completed: 5
     }
   ];
 
@@ -160,8 +152,7 @@ export default function Lectures() {
       icon: Calculator,
       color: "bg-purple-100 text-purple-600",
       topics: ["Linear Equations", "Systems of Equations", "Linear Inequalities", "Functions"],
-      completed: 3,
-      rating: 4.8
+      completed: 3
     },
     {
       id: "problem-solving",
@@ -173,8 +164,7 @@ export default function Lectures() {
       icon: TrendingUp,
       color: "bg-blue-100 text-blue-600",
       topics: ["Ratios & Proportions", "Percentages", "Data Analysis", "Statistics"],
-      completed: 2,
-      rating: 4.7
+      completed: 2
     },
     {
       id: "passport-advanced",
@@ -186,8 +176,7 @@ export default function Lectures() {
       icon: Award,
       color: "bg-orange-100 text-orange-600",
       topics: ["Quadratics", "Exponentials", "Rational Functions", "Complex Numbers"],
-      completed: 1,
-      rating: 4.9
+      completed: 1
     },
     {
       id: "additional-topics",
@@ -199,8 +188,7 @@ export default function Lectures() {
       icon: Target,
       color: "bg-green-100 text-green-600",
       topics: ["Coordinate Geometry", "Trigonometry", "Complex Numbers", "Volume & Area"],
-      completed: 0,
-      rating: 4.6
+      completed: 0
     }
   ];
 
@@ -280,10 +268,7 @@ export default function Lectures() {
                         <div className={`w-12 h-12 ${topic.color} rounded-lg flex items-center justify-center`}>
                           <IconComponent className="w-6 h-6" />
                         </div>
-                        <div className="flex items-center space-x-1">
-                          <Star className="w-4 h-4 text-yellow-500 fill-current" />
-                          <span className="text-sm font-medium">{topic.rating}</span>
-                        </div>
+
                       </div>
                       <CardTitle className="text-lg">{topic.title}</CardTitle>
                       <p className="text-sm text-edu-gray-600">{topic.description}</p>
@@ -395,8 +380,8 @@ export default function Lectures() {
           </Card>
           <Card>
             <CardContent className="p-6 text-center">
-              <div className="text-2xl font-bold text-orange-600 mb-2">4.8</div>
-              <div className="text-sm text-edu-gray-600">Average Rating</div>
+              <div className="text-2xl font-bold text-orange-600 mb-2">87%</div>
+              <div className="text-sm text-edu-gray-600">Completion Rate</div>
             </CardContent>
           </Card>
         </div>

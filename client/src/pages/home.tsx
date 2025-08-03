@@ -25,9 +25,7 @@ import {
   BarChart3,
   Timer,
   BookMarked,
-  RefreshCw,
-  ArrowRight,
-  Sparkles
+  RefreshCw
 } from "lucide-react";
 import { Link } from "wouter";
 import type { Subject } from "@shared/schema";
@@ -153,272 +151,291 @@ export default function Home() {
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
+    <div className="min-h-screen bg-edu-gray-50">
       <Navigation />
       
-      {/* Hero Section */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-blue-50/50 to-indigo-50/50">
-        <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-blue-200/30 to-purple-200/30 rounded-full blur-3xl -translate-y-48 translate-x-48"></div>
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-tr from-green-200/30 to-blue-200/30 rounded-full blur-3xl translate-y-40 -translate-x-40"></div>
-        
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <div className="text-center">
-            <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm rounded-full px-6 py-3 mb-8 shadow-lg border border-white/50">
-              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-              <span className="text-sm font-semibold text-gray-700">Currently learning</span>
-              <Sparkles className="w-4 h-4 text-yellow-500" />
-            </div>
-            
-            <h1 className="text-6xl md:text-7xl font-black bg-gradient-to-r from-gray-900 via-blue-800 to-indigo-900 bg-clip-text text-transparent mb-6 leading-tight">
-              Welcome back, Alex
-            </h1>
-            
-            <p className="text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed mb-12">
-              Continue your mathematics mastery journey with personalized AI assistance and adaptive learning
-            </p>
-
-            {/* Modern Stats Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
-              <div className="group relative bg-white/70 backdrop-blur-md rounded-3xl p-8 border border-white/30 shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-105 hover:-translate-y-2">
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-indigo-500/10 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                <div className="relative">
-                  <div className="flex flex-col items-center text-center">
-                    <div className="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl p-4 mb-4 shadow-lg group-hover:shadow-xl transition-shadow duration-300">
-                      <BarChart3 className="w-8 h-8 text-white" />
-                    </div>
-                    <div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-2">
-                      {dashboardData.overallAccuracy}%
-                    </div>
-                    <div className="text-sm font-semibold text-gray-700">Overall Accuracy</div>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="group relative bg-white/70 backdrop-blur-md rounded-3xl p-8 border border-white/30 shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-105 hover:-translate-y-2">
-                <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 to-emerald-500/10 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                <div className="relative">
-                  <div className="flex flex-col items-center text-center">
-                    <div className="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-4 mb-4 shadow-lg group-hover:shadow-xl transition-shadow duration-300">
-                      <TrendingUp className="w-8 h-8 text-white" />
-                    </div>
-                    <div className="text-3xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent mb-2">
-                      {dashboardData.averageScore}%
-                    </div>
-                    <div className="text-sm font-semibold text-gray-700">Average Score</div>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="group relative bg-white/70 backdrop-blur-md rounded-3xl p-8 border border-white/30 shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-105 hover:-translate-y-2">
-                <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-pink-500/10 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                <div className="relative">
-                  <div className="flex flex-col items-center text-center">
-                    <div className="bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl p-4 mb-4 shadow-lg group-hover:shadow-xl transition-shadow duration-300">
-                      <Trophy className="w-8 h-8 text-white" />
-                    </div>
-                    <div className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-2">
-                      {dashboardData.topicsMastered}
-                    </div>
-                    <div className="text-sm font-semibold text-gray-700">Topics Mastered</div>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="group relative bg-white/70 backdrop-blur-md rounded-3xl p-8 border border-white/30 shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-105 hover:-translate-y-2">
-                <div className="absolute inset-0 bg-gradient-to-br from-orange-500/10 to-red-500/10 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                <div className="relative">
-                  <div className="flex flex-col items-center text-center">
-                    <div className="bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl p-4 mb-4 shadow-lg group-hover:shadow-xl transition-shadow duration-300">
-                      <Flame className="w-8 h-8 text-white" />
-                    </div>
-                    <div className="text-3xl font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent mb-2">
-                      {dashboardData.studyStreak}
-                    </div>
-                    <div className="text-sm font-semibold text-gray-700">Day Streak</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Quick Action Buttons */}
-            <div className="flex flex-wrap justify-center gap-4 mt-16">
-              {quickLinks.map((link) => {
-                const Icon = link.icon;
-                return (
-                  <Link key={link.id} href={link.path}>
-                    <Button size="lg" className="group relative overflow-hidden bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-                      <div className="flex items-center gap-3">
-                        <Icon className="w-6 h-6" />
-                        <span className="font-semibold">{link.title}</span>
-                        <ArrowRight className="w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-300" />
-                      </div>
-                    </Button>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Welcome Header */}
+        <div className="mb-8">
+          <h1 className="text-3xl md:text-4xl font-bold text-edu-gray-800 mb-2">
+            Hi Alex! 👋
+          </h1>
+          <p className="text-xl text-edu-gray-600">Ready to continue your math journey?</p>
         </div>
-      </div>
 
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid lg:grid-cols-4 gap-8">
-          {/* Main Dashboard Content */} 
-          <div className="lg:col-span-3 space-y-8">
-            {/* Learning Progress Dashboard */}
-            <Card className="relative overflow-hidden border-0 bg-gradient-to-br from-white via-blue-50/50 to-indigo-50/50 shadow-2xl">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-purple-200/20 to-blue-200/20 rounded-full -translate-y-32 translate-x-32"></div>
-              <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-green-200/20 to-purple-200/20 rounded-full translate-y-24 -translate-x-24"></div>
-              
-              <div className="relative z-10">
-                <CardHeader className="text-center pb-8 pt-8">
-                  <div className="inline-flex items-center space-x-3 bg-white/70 backdrop-blur-sm px-6 py-3 rounded-full shadow-lg mb-4">
-                    <div className="bg-gradient-to-r from-purple-600 to-blue-600 rounded-full p-2">
-                      <Target className="w-6 h-6 text-white" />
-                    </div>
-                    <span className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
-                      Learning Progress Dashboard
-                    </span>
-                  </div>
-                  <p className="text-lg text-gray-600">Master Mathematics with AI-Powered Insights</p>
-                </CardHeader>
-
-                <CardContent className="space-y-10 pb-10">
-                  {/* Overall Progress Ring */}
-                  <div className="flex justify-center">
-                    <div className="relative">
-                      <svg className="w-48 h-48 transform -rotate-90" viewBox="0 0 200 200">
-                        <circle
-                          cx="100"
-                          cy="100"
-                          r="80"
-                          stroke="currentColor"
-                          strokeWidth="20"
-                          fill="transparent"
-                          className="text-gray-200"
-                        />
-                        <circle
-                          cx="100"
-                          cy="100"
-                          r="80"
-                          stroke="url(#gradient)"
-                          strokeWidth="20"
-                          fill="transparent"
-                          strokeDasharray={`${2 * Math.PI * 80}`}
-                          strokeDashoffset={`${2 * Math.PI * 80 * (1 - 0.68)}`}
-                          className="transition-all duration-1000 ease-out"
-                          strokeLinecap="round"
-                        />
-                        <defs>
-                          <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="#8B5CF6" />
-                            <stop offset="100%" stopColor="#06B6D4" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="text-center">
-                          <div className="text-5xl font-bold bg-gradient-to-r from-purple-600 to-cyan-600 bg-clip-text text-transparent mb-2">
-                            68%
-                          </div>
-                          <div className="text-sm font-medium text-gray-600">Overall Progress</div>
-                          <div className="text-xs text-gray-500 mt-1">24/38 topics mastered</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Course Progress Cards */}
-                  <div className="grid md:grid-cols-3 gap-6">
-                    <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-blue-50 to-indigo-100 hover:from-blue-100 hover:to-indigo-200 transition-all duration-300 hover:scale-105 hover:shadow-xl">
-                      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-indigo-600/10"></div>
-                      <CardContent className="relative p-6 text-center">
-                        <div className="flex justify-center mb-4">
-                          <div className="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl p-4 shadow-lg">
-                            <Calculator className="w-10 h-10 text-white" />
-                          </div>
-                        </div>
-                        <h3 className="text-xl font-bold text-blue-800 mb-2">Algebra</h3>
-                        <div className="space-y-3">
-                          <Progress value={72} className="h-3 bg-blue-100" />
-                          <div className="flex justify-between text-sm">
-                            <span className="text-blue-700 font-medium">72% Complete</span>
-                            <span className="text-blue-600">9/12 topics</span>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-
-                    <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-green-50 to-emerald-100 hover:from-green-100 hover:to-emerald-200 transition-all duration-300 hover:scale-105 hover:shadow-xl">
-                      <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 to-emerald-600/10"></div>
-                      <CardContent className="relative p-6 text-center">
-                        <div className="flex justify-center mb-4">
-                          <div className="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-4 shadow-lg">
-                            <Triangle className="w-10 h-10 text-white" />
-                          </div>
-                        </div>
-                        <h3 className="text-xl font-bold text-green-800 mb-2">Geometry</h3>
-                        <div className="space-y-3">
-                          <Progress value={85} className="h-3 bg-green-100" />
-                          <div className="flex justify-between text-sm">
-                            <span className="text-green-700 font-medium">85% Complete</span>
-                            <span className="text-green-600">11/13 topics</span>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-
-                    <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-purple-50 to-pink-100 hover:from-purple-100 hover:to-pink-200 transition-all duration-300 hover:scale-105 hover:shadow-xl">
-                      <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-pink-600/10"></div>
-                      <CardContent className="relative p-6 text-center">
-                        <div className="flex justify-center mb-4">
-                          <div className="bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl p-4 shadow-lg">
-                            <GraduationCap className="w-10 h-10 text-white" />
-                          </div>
-                        </div>
-                        <h3 className="text-xl font-bold text-purple-800 mb-2">SAT Prep</h3>
-                        <div className="space-y-3">
-                          <Progress value={45} className="h-3 bg-purple-100" />
-                          <div className="flex justify-between text-sm">
-                            <span className="text-purple-700 font-medium">45% Complete</span>
-                            <span className="text-purple-600">6/13 topics</span>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </div>
-                </CardContent>
-              </div>
-            </Card>
-
-            {/* Weekly Progress Chart */}
-            <Card className="shadow-lg">
+        <div className="grid lg:grid-cols-4 gap-6">
+          {/* Main Content Area */}
+          <div className="lg:col-span-3 space-y-6">
+            {/* Progress Summary Widget */}
+            <Card>
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
-                  <Clock className="w-5 h-5" />
-                  <span>Weekly Study Progress</span>
+                  <BarChart3 className="w-5 h-5" />
+                  <span>Progress Summary</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid md:grid-cols-4 gap-6">
+                  <div className="text-center p-4 bg-edu-light-blue rounded-lg">
+                    <div className="text-2xl font-bold text-edu-blue mb-1">{dashboardData.overallAccuracy}%</div>
+                    <div className="text-sm text-edu-gray-600">Overall Accuracy</div>
+                  </div>
+                  <div className="text-center p-4 bg-edu-light-green rounded-lg">
+                    <div className="text-2xl font-bold text-edu-green mb-1">{dashboardData.averageScore}%</div>
+                    <div className="text-sm text-edu-gray-600">Average Score</div>
+                  </div>
+                  <div className="text-center p-4 bg-purple-100 rounded-lg">
+                    <div className="text-2xl font-bold text-purple-600 mb-1">{dashboardData.topicsMastered}</div>
+                    <div className="text-sm text-edu-gray-600">Topics Mastered</div>
+                  </div>
+                  <div className="text-center p-4 bg-orange-100 rounded-lg">
+                    <div className="text-2xl font-bold text-orange-600 mb-1">{dashboardData.studyStreak}</div>
+                    <div className="text-sm text-edu-gray-600">Day Streak</div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Enhanced Learning Progress Dashboard */}
+            <div className="relative">
+              <Card className="border-0 bg-gradient-to-br from-indigo-50 via-white to-cyan-50 shadow-2xl overflow-hidden">
+                {/* Decorative Background Elements */}
+                <div className="absolute inset-0 bg-gradient-to-br from-purple-600/5 to-blue-600/5"></div>
+                <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-purple-200/20 to-blue-200/20 rounded-full -translate-y-32 translate-x-32"></div>
+                <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-green-200/20 to-purple-200/20 rounded-full translate-y-24 -translate-x-24"></div>
+                
+                <div className="relative z-10">
+                  <CardHeader className="pb-8 pt-8">
+                    <div className="text-center">
+                      <div className="inline-flex items-center space-x-3 bg-white/70 backdrop-blur-sm px-6 py-3 rounded-full shadow-lg mb-4">
+                        <div className="bg-gradient-to-r from-purple-600 to-blue-600 rounded-full p-2">
+                          <Target className="w-6 h-6 text-white" />
+                        </div>
+                        <span className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+                          Learning Progress Dashboard
+                        </span>
+                      </div>
+                      <p className="text-lg text-gray-600">Master Mathematics with AI-Powered Insights</p>
+                    </div>
+                  </CardHeader>
+
+                  <CardContent className="space-y-10 pb-10">
+                    {/* Overall Progress Ring */}
+                    <div className="flex justify-center">
+                      <div className="relative">
+                        <svg className="w-48 h-48 transform -rotate-90" viewBox="0 0 200 200">
+                          {/* Background circle */}
+                          <circle
+                            cx="100"
+                            cy="100"
+                            r="80"
+                            stroke="currentColor"
+                            strokeWidth="20"
+                            fill="transparent"
+                            className="text-gray-200"
+                          />
+                          {/* Progress circle */}
+                          <circle
+                            cx="100"
+                            cy="100"
+                            r="80"
+                            stroke="url(#gradient)"
+                            strokeWidth="20"
+                            fill="transparent"
+                            strokeDasharray={`${2 * Math.PI * 80}`}
+                            strokeDashoffset={`${2 * Math.PI * 80 * (1 - 0.68)}`}
+                            className="transition-all duration-1000 ease-out"
+                            strokeLinecap="round"
+                          />
+                          <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                              <stop offset="0%" stopColor="#8B5CF6" />
+                              <stop offset="100%" stopColor="#06B6D4" />
+                            </linearGradient>
+                          </defs>
+                        </svg>
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <div className="text-center">
+                            <div className="text-5xl font-bold bg-gradient-to-r from-purple-600 to-cyan-600 bg-clip-text text-transparent mb-2">
+                              68%
+                            </div>
+                            <div className="text-sm font-medium text-gray-600">Overall Progress</div>
+                            <div className="text-xs text-gray-500 mt-1">24/38 topics mastered</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Course Progress Cards */}
+                    <div className="grid md:grid-cols-3 gap-6">
+                      {/* Algebra Card */}
+                      <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-blue-50 to-indigo-100 hover:from-blue-100 hover:to-indigo-200 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-indigo-600/10"></div>
+                        <CardContent className="relative p-6 text-center">
+                          <div className="flex justify-center mb-4">
+                            <div className="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full p-3 shadow-lg">
+                              <Calculator className="w-6 h-6 text-white" />
+                            </div>
+                          </div>
+                          <h4 className="font-bold text-xl text-gray-800 mb-3">Algebra</h4>
+                          <div className="relative mb-4">
+                            <div className="text-4xl font-bold text-blue-600 mb-2">72%</div>
+                            <div className="w-full bg-white/80 rounded-full h-3 shadow-inner">
+                              <div className="bg-gradient-to-r from-blue-500 to-indigo-600 h-3 rounded-full transition-all duration-1000" style={{width: '72%'}}></div>
+                            </div>
+                          </div>
+                          <p className="text-sm text-gray-700 font-medium">8/12 topics completed</p>
+                          <div className="flex items-center justify-center mt-2 text-xs text-gray-600">
+                            <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                            Linear Functions in progress
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Geometry Card */}
+                      <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-green-50 to-emerald-100 hover:from-green-100 hover:to-emerald-200 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                        <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 to-emerald-600/10"></div>
+                        <CardContent className="relative p-6 text-center">
+                          <div className="flex justify-center mb-4">
+                            <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-full p-3 shadow-lg">
+                              <Triangle className="w-6 h-6 text-white" />
+                            </div>
+                          </div>
+                          <h4 className="font-bold text-xl text-gray-800 mb-3">Geometry</h4>
+                          <div className="relative mb-4">
+                            <div className="text-4xl font-bold text-green-600 mb-2">85%</div>
+                            <div className="w-full bg-white/80 rounded-full h-3 shadow-inner">
+                              <div className="bg-gradient-to-r from-green-500 to-emerald-600 h-3 rounded-full transition-all duration-1000" style={{width: '85%'}}></div>
+                            </div>
+                          </div>
+                          <p className="text-sm text-gray-700 font-medium">10/12 topics completed</p>
+                          <div className="flex items-center justify-center mt-2 text-xs text-gray-600">
+                            <div className="w-2 h-2 bg-yellow-500 rounded-full mr-2"></div>
+                            Triangle Theorems mastered
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* SAT Prep Card */}
+                      <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-purple-50 to-violet-100 hover:from-purple-100 hover:to-violet-200 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                        <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-violet-600/10"></div>
+                        <CardContent className="relative p-6 text-center">
+                          <div className="flex justify-center mb-4">
+                            <div className="bg-gradient-to-r from-purple-500 to-violet-600 rounded-full p-3 shadow-lg">
+                              <Target className="w-6 h-6 text-white" />
+                            </div>
+                          </div>
+                          <h4 className="font-bold text-xl text-gray-800 mb-3">SAT Prep</h4>
+                          <div className="relative mb-4">
+                            <div className="text-4xl font-bold text-purple-600 mb-2">45%</div>
+                            <div className="w-full bg-white/80 rounded-full h-3 shadow-inner">
+                              <div className="bg-gradient-to-r from-purple-500 to-violet-600 h-3 rounded-full transition-all duration-1000" style={{width: '45%'}}></div>
+                            </div>
+                          </div>
+                          <p className="text-sm text-gray-700 font-medium">6/14 topics completed</p>
+                          <div className="flex items-center justify-center mt-2 text-xs text-gray-600">
+                            <div className="w-2 h-2 bg-blue-500 rounded-full mr-2"></div>
+                            Target Score: 1450
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    {/* Achievement Banner */}
+                    <div className="bg-gradient-to-r from-amber-100 to-orange-100 rounded-2xl p-6 border border-amber-200">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-4">
+                          <div className="bg-gradient-to-r from-amber-500 to-orange-500 rounded-full p-3">
+                            <Award className="w-6 h-6 text-white" />
+                          </div>
+                          <div>
+                            <h4 className="font-bold text-lg text-gray-800">Great Progress!</h4>
+                            <p className="text-gray-600">You're ahead of 78% of students at your level</p>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-2xl font-bold text-amber-600">Level 7</div>
+                          <div className="text-sm text-gray-600">Math Explorer</div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </div>
+              </Card>
+            </div>
+
+
+
+            {/* Weekly Progress Chart */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center justify-between">
+                  <div className="flex items-center space-x-2">
+                    <TrendingUp className="w-5 h-5" />
+                    <span>Weekly Study Hours</span>
+                  </div>
+                  <Badge variant="secondary">{dashboardData?.hoursThisWeek || 12}h this week</Badge>
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  <div className="flex justify-between items-center">
-                    <span className="text-2xl font-bold text-gray-800">{dashboardData.hoursThisWeek} hours</span>
-                    <Badge variant="secondary">This week</Badge>
-                  </div>
-                  <div className="flex items-end space-x-2 h-32">
-                    {dashboardData.weeklyProgress.map((hours, index) => (
-                      <div key={index} className="flex flex-col items-center flex-1">
-                        <div 
-                          className="w-full bg-gradient-to-t from-blue-500 to-blue-400 rounded-t-md transition-all duration-300 hover:from-blue-600 hover:to-blue-500"
-                          style={{ height: `${(hours / Math.max(...dashboardData.weeklyProgress)) * 100}%` }}
-                        ></div>
-                        <span className="text-xs text-gray-600 mt-2">{days[index]}</span>
-                        <span className="text-xs font-medium text-gray-800">{hours}h</span>
+                  {/* Simple Bar Chart */}
+                  <div className="grid grid-cols-7 gap-2">
+                    {days.map((day, index) => (
+                      <div key={day} className="text-center">
+                        <div className="text-xs text-edu-gray-600 mb-2">{day}</div>
+                        <div className="relative h-20 bg-gray-50 rounded-lg flex items-end">
+                          <div 
+                            className={`w-full rounded-lg transition-all ${
+                              (dashboardData?.weeklyProgress?.[index] || 0) > 0 
+                                ? (dashboardData?.weeklyProgress?.[index] || 0) >= 3 
+                                  ? 'bg-edu-green' 
+                                  : (dashboardData?.weeklyProgress?.[index] || 0) >= 2 
+                                  ? 'bg-edu-blue' 
+                                  : 'bg-edu-warning'
+                                : 'bg-edu-gray-200'
+                            }`}
+                            style={{ 
+                              height: `${Math.max(10, ((dashboardData?.weeklyProgress?.[index] || 0) / 4) * 100)}%` 
+                            }}
+                          />
+                        </div>
+                        <div className="text-xs font-semibold mt-1">
+                          {dashboardData?.weeklyProgress?.[index] || 0}h
+                        </div>
                       </div>
                     ))}
                   </div>
+                  <div className="text-sm text-edu-gray-600 text-center">
+                    Great consistency! You're on track to beat last week's record.
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Quick Links */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Quick Actions</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid md:grid-cols-3 gap-4">
+                  {quickLinks.map((link) => {
+                    const IconComponent = link.icon;
+                    return (
+                      <Link key={link.id} to={link.path}>
+                        <Card className="hover:shadow-lg transition-shadow cursor-pointer group">
+                          <CardContent className="p-6 text-center">
+                            <div className={`w-12 h-12 ${link.color} rounded-lg flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform`}>
+                              <IconComponent className="w-6 h-6" />
+                            </div>
+                            <h3 className="font-semibold text-edu-gray-800 mb-1">{link.title}</h3>
+                            <p className="text-sm text-edu-gray-600">{link.description}</p>
+                          </CardContent>
+                        </Card>
+                      </Link>
+                    );
+                  })}
                 </div>
               </CardContent>
             </Card>
@@ -426,40 +443,31 @@ export default function Home() {
 
           {/* Sidebar */}
           <div className="space-y-6">
-            {/* Quick Links */}
-            <Card className="shadow-lg">
+            {/* Leaderboard/Rank */}
+            <Card>
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
-                  <Zap className="w-5 h-5" />
-                  <span>Quick Actions</span>
+                  <Trophy className="w-5 h-5" />
+                  <span>Your Ranking</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="space-y-3">
-                  {quickLinks.map((link) => {
-                    const Icon = link.icon;
-                    return (
-                      <Link key={link.id} href={link.path}>
-                        <div className="p-3 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-all duration-200 cursor-pointer group">
-                          <div className="flex items-center space-x-3">
-                            <div className={`p-2 rounded-md ${link.color} group-hover:scale-110 transition-transform duration-200`}>
-                              <Icon className="w-4 h-4" />
-                            </div>
-                            <div>
-                              <div className="font-medium text-gray-800">{link.title}</div>
-                              <div className="text-sm text-gray-600">{link.description}</div>
-                            </div>
-                          </div>
-                        </div>
-                      </Link>
-                    );
-                  })}
+                <div className="text-center space-y-3">
+                  <div className="text-3xl font-bold text-edu-warning">#{dashboardData.rank}</div>
+                  <div className="text-sm text-edu-gray-600">out of 1,247 students</div>
+                  <Badge className="bg-edu-blue">
+                    {dashboardData.currentLevel}
+                  </Badge>
+                  <div className="text-xs text-edu-gray-600">
+                    <Flame className="w-3 h-3 inline mr-1" />
+                    {dashboardData.studyStreak} day streak
+                  </div>
                 </div>
               </CardContent>
             </Card>
 
-            {/* Upcoming Tests */}
-            <Card className="shadow-lg">
+            {/* Upcoming Test Dates */}
+            <Card>
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
                   <Calendar className="w-5 h-5" />
@@ -469,14 +477,19 @@ export default function Home() {
               <CardContent>
                 <div className="space-y-3">
                   {upcomingTests.map((test) => (
-                    <div key={test.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                      <div>
-                        <div className="font-medium text-gray-800">{test.name}</div>
-                        <div className="text-sm text-gray-600">{test.subject}</div>
+                    <div key={test.id} className="p-3 bg-edu-gray-50 rounded-lg">
+                      <div className="flex items-center justify-between mb-2">
+                        <h4 className="font-medium text-edu-gray-800 text-sm">{test.name}</h4>
+                        <Badge 
+                          variant={test.daysLeft <= 7 ? "destructive" : "secondary"}
+                          className="text-xs"
+                        >
+                          {test.daysLeft} days
+                        </Badge>
                       </div>
-                      <div className="text-right">
-                        <div className="text-sm font-medium text-orange-600">{test.daysLeft} days</div>
-                        <div className="text-xs text-gray-500">{test.date}</div>
+                      <div className="text-xs text-edu-gray-600">
+                        <Calculator className="w-3 h-3 inline mr-1" />
+                        {test.subject} • {new Date(test.date).toLocaleDateString()}
                       </div>
                     </div>
                   ))}
@@ -484,36 +497,39 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            {/* Recent Mistakes */}
-            <Card className="shadow-lg">
+            {/* Recent Mistakes to Review */}
+            <Card>
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
-                  <AlertCircle className="w-5 h-5" />
-                  <span>Recent Mistakes</span>
+                  <BookMarked className="w-5 h-5" />
+                  <span>Review Mistakes</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
                   {recentMistakes.map((mistake) => (
-                    <div key={mistake.id} className="p-3 bg-red-50 border border-red-100 rounded-lg">
-                      <div className="text-sm font-medium text-gray-800 mb-1">{mistake.question}</div>
-                      <div className="flex items-center justify-between">
-                        <Badge variant="outline" className="text-xs">{mistake.subject} - {mistake.topic}</Badge>
-                        <span className="text-xs text-gray-500">{mistake.date}</span>
+                    <div key={mistake.id} className="p-3 border border-orange-200 bg-orange-50 rounded-lg">
+                      <div className="text-sm font-medium text-edu-gray-800 mb-1">
+                        {mistake.question}
+                      </div>
+                      <div className="flex items-center justify-between text-xs text-edu-gray-600">
+                        <span>{mistake.topic}</span>
+                        <span>{new Date(mistake.date).toLocaleDateString()}</span>
                       </div>
                     </div>
                   ))}
+                  <Link to="/practice?review=mistakes">
+                    <Button variant="outline" size="sm" className="w-full">
+                      <RefreshCw className="w-3 h-3 mr-2" />
+                      Review All Mistakes
+                    </Button>
+                  </Link>
                 </div>
-                <Link href="/practice?review=mistakes">
-                  <Button variant="outline" className="w-full mt-4">
-                    Review All Mistakes
-                  </Button>
-                </Link>
               </CardContent>
             </Card>
 
             {/* Achievement Badge */}
-            <Card className="shadow-lg">
+            <Card>
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
                   <Award className="w-5 h-5" />
@@ -522,12 +538,12 @@ export default function Home() {
               </CardHeader>
               <CardContent>
                 <div className="text-center">
-                  <div className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
+                  <div className="w-16 h-16 bg-gradient-to-br from-edu-warning to-orange-500 rounded-full flex items-center justify-center mx-auto mb-3">
                     <CheckCircle className="w-8 h-8 text-white" />
                   </div>
-                  <h3 className="font-semibold text-gray-800 mb-1">Week Warrior</h3>
-                  <p className="text-sm text-gray-600 mb-3">Completed 7 days in a row!</p>
-                  <Badge className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white">
+                  <h3 className="font-semibold text-edu-gray-800 mb-1">Week Warrior</h3>
+                  <p className="text-xs text-edu-gray-600">Completed 7 days in a row!</p>
+                  <Badge variant="secondary" className="mt-2 text-xs">
                     Just earned
                   </Badge>
                 </div>

@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { ThemeToggle } from "@/components/theme-toggle";
+
 import { 
   GraduationCap, 
   Search, 
@@ -37,7 +37,7 @@ export default function Navigation() {
   ];
 
   return (
-    <header className="bg-white dark:bg-card shadow-sm border-b border-edu-gray-100 dark:border-border sticky top-0 z-50">
+    <header className="bg-white shadow-sm border-b border-edu-gray-100 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center space-x-8">
@@ -47,7 +47,7 @@ export default function Navigation() {
                 <div className="w-8 h-8 bg-edu-blue rounded-lg flex items-center justify-center">
                   <GraduationCap className="w-5 h-5 text-white" />
                 </div>
-                <span className="text-xl font-bold text-edu-gray-800 dark:text-foreground">EduTracker</span>
+                <span className="text-xl font-bold text-edu-gray-800">EduTracker</span>
               </div>
             </Link>
 
@@ -61,8 +61,8 @@ export default function Navigation() {
                       variant="ghost"
                       className={`font-medium transition-colors ${
                         isActive 
-                          ? 'text-edu-blue bg-edu-light-blue dark:bg-edu-light-blue dark:text-edu-blue' 
-                          : 'text-edu-gray-600 dark:text-muted-foreground hover:text-edu-blue dark:hover:text-edu-blue'
+                          ? 'text-edu-blue bg-edu-light-blue' 
+                          : 'text-edu-gray-600 hover:text-edu-blue'
                       }`}
                     >
                       <item.icon className="w-4 h-4 mr-2" />
@@ -71,11 +71,7 @@ export default function Navigation() {
                   </Link>
                 );
               })}
-              
-              {/* Theme Toggle in Navigation */}
-              <div className="ml-4 pl-4 border-l border-edu-gray-100 dark:border-border">
-                <ThemeToggle />
-              </div>
+
             </nav>
           </div>
 
@@ -88,7 +84,7 @@ export default function Navigation() {
                 placeholder="Search courses..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-64 pl-10 focus:ring-2 focus:ring-edu-blue focus:border-transparent dark:bg-input dark:border-border"
+                className="w-64 pl-10 focus:ring-2 focus:ring-edu-blue focus:border-transparent"
               />
             </form>
 
@@ -110,7 +106,7 @@ export default function Navigation() {
                 <div className="flex flex-col space-y-4 mt-8">
                   {/* Mobile Search */}
                   <form onSubmit={handleSearch} className="relative">
-                    <Search className="absolute left-3 top-3 h-4 w-4 text-edu-gray-600 dark:text-muted-foreground" />
+                    <Search className="absolute left-3 top-3 h-4 w-4 text-edu-gray-600" />
                     <Input
                       type="text"
                       placeholder="Search courses..."
@@ -139,13 +135,7 @@ export default function Navigation() {
                       </Link>
                     );
                   })}
-                  
-                  {/* Mobile Theme Toggle */}
-                  <div className="pt-4 border-t border-edu-gray-100 dark:border-border">
-                    <div className="w-full">
-                      <ThemeToggle />
-                    </div>
-                  </div>
+
                 </div>
               </SheetContent>
             </Sheet>

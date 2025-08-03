@@ -947,7 +947,44 @@ export default function Practice() {
                         </div>
                       )}
 
-                      {/* Action Buttons */}
+                      {/* Submit/Generate Buttons */}
+                      <div className="flex space-x-2">
+                        <Button 
+                          variant="outline"
+                          onClick={generateMoreExamples}
+                          disabled={!currentQuestion}
+                          className={exampleGenerationsUsed >= FREE_TIER_LIMIT 
+                            ? "bg-amber-50 hover:bg-amber-100 border-amber-500 text-amber-700"
+                            : "bg-edu-light-blue hover:bg-blue-100 border-edu-blue text-edu-blue"
+                          }
+                        >
+                          <Target className="w-4 h-4 mr-2" />
+                          {exampleGenerationsUsed >= FREE_TIER_LIMIT 
+                            ? "Upgrade for More" 
+                            : `Give Me More Examples (${FREE_TIER_LIMIT - exampleGenerationsUsed} left)`
+                          }
+                        </Button>
+                        {!showAnswer ? (
+                          <Button
+                            onClick={submitAnswer}
+                            disabled={selectedAnswer === null}
+                            className="bg-edu-blue hover:bg-blue-700"
+                          >
+                            Submit Answer
+                          </Button>
+                        ) : (
+                          <Button
+                            onClick={nextQuestion}
+                            disabled={currentQuestionIndex >= (allQuestions?.length || 0) - 1}
+                            className="bg-edu-green hover:bg-green-700"
+                          >
+                            Next
+                            <ChevronRight className="w-4 h-4 ml-2" />
+                          </Button>
+                        )}
+                      </div>
+
+                      {/* Navigation Buttons */}
                       <div className="flex justify-between">
                         <Button
                           variant="outline"
@@ -957,42 +994,6 @@ export default function Practice() {
                           <ChevronLeft className="w-4 h-4 mr-2" />
                           Previous
                         </Button>
-
-                        <div className="flex space-x-2">
-                          <Button 
-                            variant="outline"
-                            onClick={generateMoreExamples}
-                            disabled={!currentQuestion}
-                            className={exampleGenerationsUsed >= FREE_TIER_LIMIT 
-                              ? "bg-amber-50 hover:bg-amber-100 border-amber-500 text-amber-700"
-                              : "bg-edu-light-blue hover:bg-blue-100 border-edu-blue text-edu-blue"
-                            }
-                          >
-                            <Target className="w-4 h-4 mr-2" />
-                            {exampleGenerationsUsed >= FREE_TIER_LIMIT 
-                              ? "Upgrade for More" 
-                              : `Give Me More Examples (${FREE_TIER_LIMIT - exampleGenerationsUsed} left)`
-                            }
-                          </Button>
-                          {!showAnswer ? (
-                            <Button
-                              onClick={submitAnswer}
-                              disabled={selectedAnswer === null}
-                              className="bg-edu-blue hover:bg-blue-700"
-                            >
-                              Submit Answer
-                            </Button>
-                          ) : (
-                            <Button
-                              onClick={nextQuestion}
-                              disabled={currentQuestionIndex >= (allQuestions?.length || 0) - 1}
-                              className="bg-edu-green hover:bg-green-700"
-                            >
-                              Next
-                              <ChevronRight className="w-4 h-4 ml-2" />
-                            </Button>
-                          )}
-                        </div>
                       </div>
                     </div>
                   )}

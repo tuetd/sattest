@@ -50,7 +50,7 @@ export default function CourseCard({ course }: CourseCardProps) {
         </p>
 
         {hasProgress && (
-          <div className="mb-4">
+          <div className="mb-6">
             <div className="flex justify-between items-center mb-2">
               <span className="text-sm font-medium text-edu-gray-600">Progress</span>
               <span className="text-sm text-edu-blue font-semibold">{course.progress}%</span>
@@ -59,7 +59,7 @@ export default function CourseCard({ course }: CourseCardProps) {
             <Button 
               variant="outline" 
               size="sm" 
-              className="mt-2 mb-3 text-xs w-full bg-gray-50 hover:bg-gray-100 border-gray-200 text-gray-700"
+              className="mt-3 text-xs w-full bg-gray-50 hover:bg-gray-100 border-gray-200 text-gray-700"
               onClick={() => window.location.href = `/mock-tests?course=${course.subject.id}`}
             >
               <Target className="w-3 h-3 mr-1" />

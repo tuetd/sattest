@@ -269,23 +269,23 @@ export default function Home() {
                     {/* Course Progress Cards */}
                     <div className="grid md:grid-cols-3 gap-6">
                       {/* Algebra Card */}
-                      <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-blue-900/20 dark:to-indigo-900/20 hover:from-blue-100 hover:to-indigo-200 dark:hover:from-blue-900/30 dark:hover:to-indigo-900/30 transition-all duration-300 hover:scale-105 hover:shadow-xl dark:border dark:border-gray-700">
-                        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-indigo-600/10 dark:from-blue-500/5 dark:to-indigo-600/5"></div>
+                      <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-blue-50 to-indigo-100 hover:from-blue-100 hover:to-indigo-200 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-indigo-600/10"></div>
                         <CardContent className="relative p-6 text-center">
                           <div className="flex justify-center mb-4">
                             <div className="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full p-3 shadow-lg">
                               <Calculator className="w-6 h-6 text-white" />
                             </div>
                           </div>
-                          <h4 className="font-bold text-xl text-gray-800 dark:text-gray-200 mb-3">Algebra</h4>
+                          <h4 className="font-bold text-xl text-gray-800 mb-3">Algebra</h4>
                           <div className="relative mb-4">
                             <div className="text-4xl font-bold text-blue-600 mb-2">72%</div>
-                            <div className="w-full bg-white/50 dark:bg-gray-700/50 rounded-full h-3 shadow-inner">
+                            <div className="w-full bg-white/80 rounded-full h-3 shadow-inner">
                               <div className="bg-gradient-to-r from-blue-500 to-indigo-600 h-3 rounded-full transition-all duration-1000" style={{width: '72%'}}></div>
                             </div>
                           </div>
-                          <p className="text-sm text-gray-700 dark:text-gray-300 font-medium">8/12 topics completed</p>
-                          <div className="flex items-center justify-center mt-2 text-xs text-gray-600 dark:text-gray-400">
+                          <p className="text-sm text-gray-700 font-medium">8/12 topics completed</p>
+                          <div className="flex items-center justify-center mt-2 text-xs text-gray-600">
                             <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
                             Linear Functions in progress
                           </div>
@@ -293,23 +293,23 @@ export default function Home() {
                       </Card>
 
                       {/* Geometry Card */}
-                      <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-green-50 to-emerald-100 dark:from-green-900/20 dark:to-emerald-900/20 hover:from-green-100 hover:to-emerald-200 dark:hover:from-green-900/30 dark:hover:to-emerald-900/30 transition-all duration-300 hover:scale-105 hover:shadow-xl dark:border dark:border-gray-700">
-                        <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 to-emerald-600/10 dark:from-green-500/5 dark:to-emerald-600/5"></div>
+                      <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-green-50 to-emerald-100 hover:from-green-100 hover:to-emerald-200 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                        <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 to-emerald-600/10"></div>
                         <CardContent className="relative p-6 text-center">
                           <div className="flex justify-center mb-4">
                             <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-full p-3 shadow-lg">
                               <Triangle className="w-6 h-6 text-white" />
                             </div>
                           </div>
-                          <h4 className="font-bold text-xl text-gray-800 dark:text-gray-200 mb-3">Geometry</h4>
+                          <h4 className="font-bold text-xl text-gray-800 mb-3">Geometry</h4>
                           <div className="relative mb-4">
                             <div className="text-4xl font-bold text-green-600 mb-2">85%</div>
-                            <div className="w-full bg-white/50 dark:bg-gray-700/50 rounded-full h-3 shadow-inner">
+                            <div className="w-full bg-white/80 rounded-full h-3 shadow-inner">
                               <div className="bg-gradient-to-r from-green-500 to-emerald-600 h-3 rounded-full transition-all duration-1000" style={{width: '85%'}}></div>
                             </div>
                           </div>
-                          <p className="text-sm text-gray-700 dark:text-gray-300 font-medium">10/12 topics completed</p>
-                          <div className="flex items-center justify-center mt-2 text-xs text-gray-600 dark:text-gray-400">
+                          <p className="text-sm text-gray-700 font-medium">10/12 topics completed</p>
+                          <div className="flex items-center justify-center mt-2 text-xs text-gray-600">
                             <div className="w-2 h-2 bg-yellow-500 rounded-full mr-2"></div>
                             Triangle Theorems mastered
                           </div>
@@ -317,23 +317,23 @@ export default function Home() {
                       </Card>
 
                       {/* SAT Prep Card */}
-                      <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-purple-50 to-violet-100 dark:from-purple-900/20 dark:to-violet-900/20 hover:from-purple-100 hover:to-violet-200 dark:hover:from-purple-900/30 dark:hover:to-violet-900/30 transition-all duration-300 hover:scale-105 hover:shadow-xl dark:border dark:border-gray-700">
-                        <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-violet-600/10 dark:from-purple-500/5 dark:to-violet-600/5"></div>
+                      <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-purple-50 to-violet-100 hover:from-purple-100 hover:to-violet-200 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                        <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-violet-600/10"></div>
                         <CardContent className="relative p-6 text-center">
                           <div className="flex justify-center mb-4">
                             <div className="bg-gradient-to-r from-purple-500 to-violet-600 rounded-full p-3 shadow-lg">
                               <Target className="w-6 h-6 text-white" />
                             </div>
                           </div>
-                          <h4 className="font-bold text-xl text-gray-800 dark:text-gray-200 mb-3">SAT Prep</h4>
+                          <h4 className="font-bold text-xl text-gray-800 mb-3">SAT Prep</h4>
                           <div className="relative mb-4">
                             <div className="text-4xl font-bold text-purple-600 mb-2">45%</div>
-                            <div className="w-full bg-white/50 dark:bg-gray-700/50 rounded-full h-3 shadow-inner">
+                            <div className="w-full bg-white/80 rounded-full h-3 shadow-inner">
                               <div className="bg-gradient-to-r from-purple-500 to-violet-600 h-3 rounded-full transition-all duration-1000" style={{width: '45%'}}></div>
                             </div>
                           </div>
-                          <p className="text-sm text-gray-700 dark:text-gray-300 font-medium">6/14 topics completed</p>
-                          <div className="flex items-center justify-center mt-2 text-xs text-gray-600 dark:text-gray-400">
+                          <p className="text-sm text-gray-700 font-medium">6/14 topics completed</p>
+                          <div className="flex items-center justify-center mt-2 text-xs text-gray-600">
                             <div className="w-2 h-2 bg-blue-500 rounded-full mr-2"></div>
                             Target Score: 1450
                           </div>
@@ -342,20 +342,20 @@ export default function Home() {
                     </div>
 
                     {/* Achievement Banner */}
-                    <div className="bg-gradient-to-r from-amber-100 to-orange-100 dark:from-amber-900/30 dark:to-orange-900/30 rounded-2xl p-6 border border-amber-200 dark:border-amber-700">
+                    <div className="bg-gradient-to-r from-amber-100 to-orange-100 rounded-2xl p-6 border border-amber-200">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center space-x-4">
                           <div className="bg-gradient-to-r from-amber-500 to-orange-500 rounded-full p-3">
                             <Award className="w-6 h-6 text-white" />
                           </div>
                           <div>
-                            <h4 className="font-bold text-lg text-gray-800 dark:text-gray-200">Great Progress!</h4>
-                            <p className="text-gray-600 dark:text-gray-300">You're ahead of 78% of students at your level</p>
+                            <h4 className="font-bold text-lg text-gray-800">Great Progress!</h4>
+                            <p className="text-gray-600">You're ahead of 78% of students at your level</p>
                           </div>
                         </div>
                         <div className="text-right">
-                          <div className="text-2xl font-bold text-amber-600 dark:text-amber-400">Level 7</div>
-                          <div className="text-sm text-gray-600 dark:text-gray-400">Math Explorer</div>
+                          <div className="text-2xl font-bold text-amber-600">Level 7</div>
+                          <div className="text-sm text-gray-600">Math Explorer</div>
                         </div>
                       </div>
                     </div>

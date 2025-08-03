@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { 
   Target, 
   Clock, 
@@ -59,9 +60,12 @@ interface Question {
 interface GeneratedQuestionCardProps {
   question: Question;
   questionNumber: number;
+  onGenerateMore: () => void;
+  exampleGenerationsUsed: number;
+  freeLimit: number;
 }
 
-function GeneratedQuestionCard({ question, questionNumber }: GeneratedQuestionCardProps) {
+function GeneratedQuestionCard({ question, questionNumber, onGenerateMore, exampleGenerationsUsed, freeLimit }: GeneratedQuestionCardProps) {
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [showAnswer, setShowAnswer] = useState(false);
 
@@ -158,17 +162,34 @@ function GeneratedQuestionCard({ question, questionNumber }: GeneratedQuestionCa
             </div>
           )}
 
-          {/* Submit Button */}
-          {!showAnswer && (
-            <Button
-              onClick={submitAnswer}
-              disabled={selectedAnswer === null}
-              className="bg-edu-blue hover:bg-blue-700"
+          {/* Action Buttons */}
+          <div className="flex space-x-2">
+            <Button 
+              variant="outline"
+              onClick={onGenerateMore}
               size="sm"
+              className={exampleGenerationsUsed >= freeLimit 
+                ? "bg-amber-50 hover:bg-amber-100 border-amber-500 text-amber-700"
+                : "bg-edu-light-blue hover:bg-blue-100 border-edu-blue text-edu-blue"
+              }
             >
-              Submit Answer
+              <Target className="w-4 h-4 mr-2" />
+              {exampleGenerationsUsed >= freeLimit 
+                ? "Upgrade for More" 
+                : `More Examples (${freeLimit - exampleGenerationsUsed} left)`
+              }
             </Button>
-          )}
+            {!showAnswer && (
+              <Button
+                onClick={submitAnswer}
+                disabled={selectedAnswer === null}
+                className="bg-edu-blue hover:bg-blue-700"
+                size="sm"
+              >
+                Submit Answer
+              </Button>
+            )}
+          </div>
         </div>
       </CardContent>
     </Card>
@@ -200,6 +221,11 @@ export default function Practice() {
   
   // Additional questions state
   const [generatedQuestions, setGeneratedQuestions] = useState<Question[]>([]);
+  
+  // Usage tracking for free tier limits
+  const [exampleGenerationsUsed, setExampleGenerationsUsed] = useState(0);
+  const [showUpgradePrompt, setShowUpgradePrompt] = useState(false);
+  const FREE_TIER_LIMIT = 3; // Allow 3 free generations per session
   
   // Performance tracking
   const [sessionStats, setSessionStats] = useState({
@@ -459,16 +485,38 @@ export default function Practice() {
   const generateMoreExamples = () => {
     if (!currentQuestion) return;
     
+    // Check if user has exceeded free tier limit
+    if (exampleGenerationsUsed >= FREE_TIER_LIMIT) {
+      setShowUpgradePrompt(true);
+      toast({ 
+        title: "Free Trial Limit Reached", 
+        description: "You've used all your free example generations. Upgrade for unlimited access!",
+        variant: "destructive"
+      });
+      addChatMessage("You've reached your free trial limit for generating similar questions. Please upgrade to continue with unlimited examples!", 'ai');
+      return;
+    }
+    
     // Generate 1 similar question based on the current question's category and difficulty
     const newQuestions = generateSimilarQuestions(currentQuestion, 1);
     setGeneratedQuestions(prev => [...prev, ...newQuestions]);
+    setExampleGenerationsUsed(prev => prev + 1);
+    
+    const remainingGenerations = FREE_TIER_LIMIT - exampleGenerationsUsed - 1;
     
     toast({ 
       title: "Similar Question Generated", 
-      description: "A new similar question has been added below" 
+      description: remainingGenerations > 0 
+        ? `Added below! ${remainingGenerations} more free generations remaining.`
+        : "Added below! This was your last free generation."
     });
     
-    addChatMessage("I've generated a similar question for you to practice below the current question.", 'ai');
+    addChatMessage(
+      remainingGenerations > 0 
+        ? `I've generated a similar question for you to practice below. You have ${remainingGenerations} more free generations remaining.`
+        : "I've generated a similar question for you. This was your last free generation - upgrade for unlimited access!", 
+      'ai'
+    );
   };
 
   const generateSimilarQuestions = (baseQuestion: Question, count: number = 1): Question[] => {
@@ -915,10 +963,16 @@ export default function Practice() {
                             variant="outline"
                             onClick={generateMoreExamples}
                             disabled={!currentQuestion}
-                            className="bg-edu-light-blue hover:bg-blue-100 border-edu-blue text-edu-blue"
+                            className={exampleGenerationsUsed >= FREE_TIER_LIMIT 
+                              ? "bg-amber-50 hover:bg-amber-100 border-amber-500 text-amber-700"
+                              : "bg-edu-light-blue hover:bg-blue-100 border-edu-blue text-edu-blue"
+                            }
                           >
                             <Target className="w-4 h-4 mr-2" />
-                            Give Me More Examples
+                            {exampleGenerationsUsed >= FREE_TIER_LIMIT 
+                              ? "Upgrade for More" 
+                              : `Give Me More Examples (${FREE_TIER_LIMIT - exampleGenerationsUsed} left)`
+                            }
                           </Button>
                           {!showAnswer ? (
                             <Button
@@ -957,6 +1011,9 @@ export default function Practice() {
                       key={question.id} 
                       question={question} 
                       questionNumber={index + 1}
+                      onGenerateMore={generateMoreExamples}
+                      exampleGenerationsUsed={exampleGenerationsUsed}
+                      freeLimit={FREE_TIER_LIMIT}
                     />
                   ))}
                 </div>
@@ -1078,6 +1135,49 @@ export default function Practice() {
             </div>
           </div>
         )}
+
+        {/* Upgrade Prompt Dialog */}
+        <Dialog open={showUpgradePrompt} onOpenChange={setShowUpgradePrompt}>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle className="flex items-center space-x-2">
+                <Target className="w-5 h-5 text-amber-500" />
+                <span>Upgrade for Unlimited Examples</span>
+              </DialogTitle>
+              <DialogDescription className="space-y-3">
+                <p>You've used all {FREE_TIER_LIMIT} free example generations in this session.</p>
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                  <h4 className="font-medium text-blue-800 mb-2">Premium Benefits:</h4>
+                  <ul className="text-blue-700 text-sm space-y-1">
+                    <li>• Unlimited question generation</li>
+                    <li>• Advanced AI explanations</li>
+                    <li>• Personalized study plans</li>
+                    <li>• Progress tracking & analytics</li>
+                  </ul>
+                </div>
+                <div className="flex space-x-2">
+                  <Button 
+                    className="flex-1 bg-edu-green hover:bg-green-700"
+                    onClick={() => {
+                      setShowUpgradePrompt(false);
+                      // Navigate to billing/upgrade page
+                      window.location.href = '/profile?tab=billing';
+                    }}
+                  >
+                    Upgrade Now
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setShowUpgradePrompt(false)}
+                    className="flex-1"
+                  >
+                    Maybe Later
+                  </Button>
+                </div>
+              </DialogDescription>
+            </DialogHeader>
+          </DialogContent>
+        </Dialog>
       </div>
     </div>
   );

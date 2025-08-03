@@ -13,7 +13,8 @@ import {
   Play, 
   CheckCircle, 
   Lock,
-  Award
+  Award,
+  Target
 } from "lucide-react";
 import type { CourseWithSubject, LessonWithProgress } from "@shared/schema";
 
@@ -163,6 +164,15 @@ export default function CourseDetail() {
                 <p className="text-sm text-edu-gray-600">
                   {completedLessons} of {totalLessons} lessons completed
                 </p>
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="w-full text-xs bg-gray-50 hover:bg-gray-100 border-gray-200 text-gray-700"
+                  onClick={() => window.location.href = `/mock-tests?course=${course.subject.id}`}
+                >
+                  <Target className="w-3 h-3 mr-1" />
+                  Retest My Level
+                </Button>
                 {nextLesson ? (
                   <Link to={`/lessons/${nextLesson.id}`}>
                     <Button className="w-full bg-edu-blue hover:bg-blue-700">

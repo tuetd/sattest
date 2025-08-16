@@ -277,25 +277,14 @@ export default function Home() {
                               <Calculator className="w-6 h-6 text-white" />
                             </div>
                           </div>
-                          <h4 className="font-bold text-xl text-gray-800 mb-3">Algebra</h4>
-                          <div className="relative mb-4">
-                            <div className="text-4xl font-bold text-blue-600 mb-2">72%</div>
-                            <div className="w-full bg-white/80 rounded-full h-3 shadow-inner">
-                              <div className="bg-gradient-to-r from-blue-500 to-indigo-600 h-3 rounded-full transition-all duration-1000" style={{width: '72%'}}></div>
-                            </div>
-                          </div>
-                          <p className="text-sm text-gray-700 font-medium">8/12 topics completed</p>
-                          <div className="flex items-center justify-center mt-2 text-xs text-gray-600">
-                            <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                            Linear Functions in progress
-                          </div>
+                          <h4 className="font-bold text-xl text-gray-800 mb-4">Algebra</h4>
+                          <p className="text-sm text-gray-600 mb-6">Test your current understanding of algebra concepts and get personalized recommendations</p>
                           <Button 
-                            size="sm" 
-                            variant="outline" 
-                            className="mt-3 text-xs bg-white/80 hover:bg-white border-blue-200 hover:border-blue-300 text-blue-700"
-                            onClick={() => window.location.href = '/mock-tests?course=algebra'}
+                            className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-semibold py-3"
+                            onClick={() => window.location.href = '/mock-tests?course=algebra&quick=true'}
                           >
-                            Retest My Level
+                            <Target className="w-4 h-4 mr-2" />
+                            Evaluate My Level
                           </Button>
                         </CardContent>
                       </Card>
@@ -309,25 +298,14 @@ export default function Home() {
                               <Triangle className="w-6 h-6 text-white" />
                             </div>
                           </div>
-                          <h4 className="font-bold text-xl text-gray-800 mb-3">Geometry</h4>
-                          <div className="relative mb-4">
-                            <div className="text-4xl font-bold text-green-600 mb-2">85%</div>
-                            <div className="w-full bg-white/80 rounded-full h-3 shadow-inner">
-                              <div className="bg-gradient-to-r from-green-500 to-emerald-600 h-3 rounded-full transition-all duration-1000" style={{width: '85%'}}></div>
-                            </div>
-                          </div>
-                          <p className="text-sm text-gray-700 font-medium">10/12 topics completed</p>
-                          <div className="flex items-center justify-center mt-2 text-xs text-gray-600">
-                            <div className="w-2 h-2 bg-yellow-500 rounded-full mr-2"></div>
-                            Triangle Theorems mastered
-                          </div>
+                          <h4 className="font-bold text-xl text-gray-800 mb-4">Geometry</h4>
+                          <p className="text-sm text-gray-600 mb-6">Assess your geometry skills and discover areas for improvement</p>
                           <Button 
-                            size="sm" 
-                            variant="outline" 
-                            className="mt-3 text-xs bg-white/80 hover:bg-white border-green-200 hover:border-green-300 text-green-700"
-                            onClick={() => window.location.href = '/mock-tests?course=geometry'}
+                            className="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-semibold py-3"
+                            onClick={() => window.location.href = '/mock-tests?course=geometry&quick=true'}
                           >
-                            Retest My Level
+                            <Target className="w-4 h-4 mr-2" />
+                            Evaluate My Level
                           </Button>
                         </CardContent>
                       </Card>
@@ -341,25 +319,14 @@ export default function Home() {
                               <Target className="w-6 h-6 text-white" />
                             </div>
                           </div>
-                          <h4 className="font-bold text-xl text-gray-800 mb-3">SAT Prep</h4>
-                          <div className="relative mb-4">
-                            <div className="text-4xl font-bold text-purple-600 mb-2">45%</div>
-                            <div className="w-full bg-white/80 rounded-full h-3 shadow-inner">
-                              <div className="bg-gradient-to-r from-purple-500 to-violet-600 h-3 rounded-full transition-all duration-1000" style={{width: '45%'}}></div>
-                            </div>
-                          </div>
-                          <p className="text-sm text-gray-700 font-medium">6/14 topics completed</p>
-                          <div className="flex items-center justify-center mt-2 text-xs text-gray-600">
-                            <div className="w-2 h-2 bg-blue-500 rounded-full mr-2"></div>
-                            Target Score: 1450
-                          </div>
+                          <h4 className="font-bold text-xl text-gray-800 mb-4">SAT Prep</h4>
+                          <p className="text-sm text-gray-600 mb-6">Take a quick SAT assessment to gauge your readiness and get study recommendations</p>
                           <Button 
-                            size="sm" 
-                            variant="outline" 
-                            className="mt-3 text-xs bg-white/80 hover:bg-white border-purple-200 hover:border-purple-300 text-purple-700"
-                            onClick={() => window.location.href = '/mock-tests?course=sat-prep'}
+                            className="w-full bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700 text-white font-semibold py-3"
+                            onClick={() => window.location.href = '/mock-tests?course=sat-prep&quick=true'}
                           >
-                            Retest My Level
+                            <Target className="w-4 h-4 mr-2" />
+                            Evaluate My Level
                           </Button>
                         </CardContent>
                       </Card>

@@ -88,11 +88,18 @@ export default function Navigation() {
               />
             </form>
 
-            {/* User Avatar */}
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-edu-green rounded-full flex items-center justify-center">
-                <User className="w-4 h-4 text-white" />
-              </div>
+            {/* Auth Buttons */}
+            <div className="hidden md:flex items-center space-x-3">
+              <Link to="/login">
+                <Button variant="ghost" className="text-edu-gray-600 hover:text-edu-blue">
+                  Log In
+                </Button>
+              </Link>
+              <Link to="/signup">
+                <Button className="bg-edu-blue hover:bg-edu-blue-dark text-white">
+                  Sign Up
+                </Button>
+              </Link>
             </div>
 
             {/* Mobile Menu */}
@@ -135,6 +142,20 @@ export default function Navigation() {
                       </Link>
                     );
                   })}
+
+                  {/* Mobile Auth Buttons */}
+                  <div className="pt-4 space-y-3 border-t border-gray-200">
+                    <Link to="/login">
+                      <Button variant="outline" className="w-full">
+                        Log In
+                      </Button>
+                    </Link>
+                    <Link to="/signup">
+                      <Button className="w-full bg-edu-blue hover:bg-edu-blue-dark text-white">
+                        Sign Up
+                      </Button>
+                    </Link>
+                  </div>
 
                 </div>
               </SheetContent>

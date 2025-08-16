@@ -24,7 +24,9 @@ import {
 } from "lucide-react";
 
 const signupSchema = z.object({
-  fullName: z.string().min(2, "Full name must be at least 2 characters"),
+  firstName: z.string().min(2, "First name must be at least 2 characters"),
+  lastName: z.string().min(2, "Last name must be at least 2 characters"),
+  middleInitial: z.string().optional(),
   email: z.string().email("Please enter a valid email address"),
   password: z.string().min(8, "Password must be at least 8 characters"),
   confirmPassword: z.string(),
@@ -168,24 +170,62 @@ export default function Signup() {
 
               <CardContent>
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-                  {/* Full Name */}
-                  <div className="space-y-2">
-                    <Label htmlFor="fullName" className="text-sm font-medium text-edu-gray-700">
-                      Full Name *
-                    </Label>
-                    <div className="relative">
-                      <User className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-edu-gray-400" />
+                  {/* Name Fields */}
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="firstName" className="text-sm font-medium text-edu-gray-700">
+                        First Name *
+                      </Label>
+                      <div className="relative">
+                        <User className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-edu-gray-400" />
+                        <Input
+                          id="firstName"
+                          type="text"
+                          placeholder="First name"
+                          {...register("firstName")}
+                          className="pl-10 h-12 border-gray-200 focus:border-edu-blue focus:ring-edu-blue"
+                        />
+                      </div>
+                      {errors.firstName && (
+                        <p className="text-sm text-red-600">{errors.firstName.message}</p>
+                      )}
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="lastName" className="text-sm font-medium text-edu-gray-700">
+                        Last Name *
+                      </Label>
+                      <div className="relative">
+                        <User className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-edu-gray-400" />
+                        <Input
+                          id="lastName"
+                          type="text"
+                          placeholder="Last name"
+                          {...register("lastName")}
+                          className="pl-10 h-12 border-gray-200 focus:border-edu-blue focus:ring-edu-blue"
+                        />
+                      </div>
+                      {errors.lastName && (
+                        <p className="text-sm text-red-600">{errors.lastName.message}</p>
+                      )}
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="middleInitial" className="text-sm font-medium text-edu-gray-700">
+                        M.I. (Optional)
+                      </Label>
                       <Input
-                        id="fullName"
+                        id="middleInitial"
                         type="text"
-                        placeholder="Enter your full name"
-                        {...register("fullName")}
-                        className="pl-10 h-12 border-gray-200 focus:border-edu-blue focus:ring-edu-blue"
+                        placeholder="M"
+                        maxLength={1}
+                        {...register("middleInitial")}
+                        className="h-12 border-gray-200 focus:border-edu-blue focus:ring-edu-blue text-center uppercase"
+                        onChange={(e) => {
+                          e.target.value = e.target.value.toUpperCase();
+                        }}
                       />
                     </div>
-                    {errors.fullName && (
-                      <p className="text-sm text-red-600">{errors.fullName.message}</p>
-                    )}
                   </div>
 
                   {/* Email */}

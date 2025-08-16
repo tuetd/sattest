@@ -629,7 +629,7 @@ export default function Home() {
                 <div className="flex items-center justify-between w-full">
                   <div className="text-left">
                     <div className="font-semibold text-lg">Quick Test</div>
-                    <div className="text-sm opacity-90">10 minutes • 5-10 questions</div>
+                    <div className="text-sm opacity-90">10 minutes</div>
                   </div>
                   <Clock className="w-6 h-6" />
                 </div>

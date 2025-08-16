@@ -1,9 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import Navigation from "@/components/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { 
   GraduationCap, 
   Calculator, 
@@ -69,6 +71,24 @@ interface RecentMistake {
 }
 
 export default function Home() {
+  const [isTestModalOpen, setIsTestModalOpen] = useState(false);
+  const [selectedSubject, setSelectedSubject] = useState<{id: string, name: string} | null>(null);
+
+  const handleEvaluateLevel = (subjectId: string, subjectName: string) => {
+    setSelectedSubject({ id: subjectId, name: subjectName });
+    setIsTestModalOpen(true);
+  };
+
+  const handleTestChoice = (testType: 'quick' | 'full') => {
+    if (selectedSubject) {
+      const url = testType === 'quick' 
+        ? `/mock-tests?course=${selectedSubject.id}&quick=true`
+        : `/mock-tests?course=${selectedSubject.id}`;
+      window.location.href = url;
+    }
+    setIsTestModalOpen(false);
+  };
+
   // Mock data for personalized dashboard
   const dashboardData: DashboardStats = {
     overallAccuracy: 87,
@@ -281,7 +301,7 @@ export default function Home() {
                           <p className="text-sm text-gray-600 mb-6">Test your current understanding of algebra concepts and get personalized recommendations</p>
                           <Button 
                             className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-semibold py-3"
-                            onClick={() => window.location.href = '/mock-tests?course=algebra&quick=true'}
+                            onClick={() => handleEvaluateLevel('algebra', 'Algebra')}
                           >
                             <Target className="w-4 h-4 mr-2" />
                             Evaluate My Level
@@ -302,7 +322,7 @@ export default function Home() {
                           <p className="text-sm text-gray-600 mb-6">Assess your geometry skills and discover areas for improvement</p>
                           <Button 
                             className="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-semibold py-3"
-                            onClick={() => window.location.href = '/mock-tests?course=geometry&quick=true'}
+                            onClick={() => handleEvaluateLevel('geometry', 'Geometry')}
                           >
                             <Target className="w-4 h-4 mr-2" />
                             Evaluate My Level
@@ -323,7 +343,7 @@ export default function Home() {
                           <p className="text-sm text-gray-600 mb-6">Take a quick SAT assessment to gauge your readiness and get study recommendations</p>
                           <Button 
                             className="w-full bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700 text-white font-semibold py-3"
-                            onClick={() => window.location.href = '/mock-tests?course=sat-prep&quick=true'}
+                            onClick={() => handleEvaluateLevel('sat-prep', 'SAT Prep')}
                           >
                             <Target className="w-4 h-4 mr-2" />
                             Evaluate My Level
@@ -587,6 +607,51 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      {/* Test Selection Modal */}
+      <Dialog open={isTestModalOpen} onOpenChange={setIsTestModalOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-center text-xl font-bold">
+              Choose Your {selectedSubject?.name} Test
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 pt-4">
+            <p className="text-center text-gray-600 mb-6">
+              How would you like to evaluate your {selectedSubject?.name} skills?
+            </p>
+            
+            <div className="space-y-3">
+              <Button 
+                className="w-full p-6 h-auto bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white"
+                onClick={() => handleTestChoice('quick')}
+              >
+                <div className="flex items-center justify-between w-full">
+                  <div className="text-left">
+                    <div className="font-semibold text-lg">Quick Test</div>
+                    <div className="text-sm opacity-90">10 minutes • 5-10 questions</div>
+                  </div>
+                  <Clock className="w-6 h-6" />
+                </div>
+              </Button>
+              
+              <Button 
+                variant="outline"
+                className="w-full p-6 h-auto border-2 border-gray-200 hover:border-gray-300 hover:bg-gray-50"
+                onClick={() => handleTestChoice('full')}
+              >
+                <div className="flex items-center justify-between w-full">
+                  <div className="text-left">
+                    <div className="font-semibold text-lg text-gray-800">Full Test</div>
+                    <div className="text-sm text-gray-600">30-45 minutes • Complete assessment</div>
+                  </div>
+                  <Target className="w-6 h-6 text-gray-600" />
+                </div>
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

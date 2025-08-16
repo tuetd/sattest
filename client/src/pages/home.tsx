@@ -291,16 +291,16 @@ export default function Home() {
                       {/* Algebra Card */}
                       <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-blue-50 to-indigo-100 hover:from-blue-100 hover:to-indigo-200 transition-all duration-300 hover:scale-105 hover:shadow-xl">
                         <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-indigo-600/10"></div>
-                        <CardContent className="relative p-6 text-center h-64 flex flex-col">
+                        <CardContent className="relative p-6 text-center">
                           <div className="flex justify-center mb-4">
                             <div className="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full p-3 shadow-lg">
                               <Calculator className="w-6 h-6 text-white" />
                             </div>
                           </div>
                           <h4 className="font-bold text-xl text-gray-800 mb-4">Algebra</h4>
-                          <p className="text-sm text-gray-600 mb-6 flex-1">Test your current understanding of algebra concepts and get personalized recommendations</p>
+                          <p className="text-sm text-gray-600 mb-6">Test your current understanding of algebra concepts and get personalized recommendations</p>
                           <Button 
-                            className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-semibold py-3 mt-auto"
+                            className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-semibold py-3"
                             onClick={() => handleEvaluateLevel('algebra', 'Algebra')}
                           >
                             <Target className="w-4 h-4 mr-2" />
@@ -312,16 +312,16 @@ export default function Home() {
                       {/* Geometry Card */}
                       <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-green-50 to-emerald-100 hover:from-green-100 hover:to-emerald-200 transition-all duration-300 hover:scale-105 hover:shadow-xl">
                         <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 to-emerald-600/10"></div>
-                        <CardContent className="relative p-6 text-center h-64 flex flex-col">
+                        <CardContent className="relative p-6 text-center">
                           <div className="flex justify-center mb-4">
                             <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-full p-3 shadow-lg">
                               <Triangle className="w-6 h-6 text-white" />
                             </div>
                           </div>
                           <h4 className="font-bold text-xl text-gray-800 mb-4">Geometry</h4>
-                          <p className="text-sm text-gray-600 mb-6 flex-1">Assess your geometry skills and discover areas for improvement</p>
+                          <p className="text-sm text-gray-600 mb-6">Assess your geometry skills and discover areas for improvement</p>
                           <Button 
-                            className="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-semibold py-3 mt-auto"
+                            className="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-semibold py-3"
                             onClick={() => handleEvaluateLevel('geometry', 'Geometry')}
                           >
                             <Target className="w-4 h-4 mr-2" />
@@ -333,16 +333,16 @@ export default function Home() {
                       {/* SAT Prep Card */}
                       <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-purple-50 to-violet-100 hover:from-purple-100 hover:to-violet-200 transition-all duration-300 hover:scale-105 hover:shadow-xl">
                         <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-violet-600/10"></div>
-                        <CardContent className="relative p-6 text-center h-64 flex flex-col">
+                        <CardContent className="relative p-6 text-center">
                           <div className="flex justify-center mb-4">
                             <div className="bg-gradient-to-r from-purple-500 to-violet-600 rounded-full p-3 shadow-lg">
                               <Target className="w-6 h-6 text-white" />
                             </div>
                           </div>
                           <h4 className="font-bold text-xl text-gray-800 mb-4">SAT Prep</h4>
-                          <p className="text-sm text-gray-600 mb-6 flex-1">Take a quick SAT assessment to gauge your readiness and get study recommendations</p>
+                          <p className="text-sm text-gray-600 mb-6">Take a quick SAT assessment to gauge your readiness and get study recommendations</p>
                           <Button 
-                            className="w-full bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700 text-white font-semibold py-3 mt-auto"
+                            className="w-full bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700 text-white font-semibold py-3"
                             onClick={() => handleEvaluateLevel('sat-prep', 'SAT Prep')}
                           >
                             <Target className="w-4 h-4 mr-2" />

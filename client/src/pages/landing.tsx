@@ -289,28 +289,28 @@ export default function Landing() {
             </div>
 
             <div className="grid md:grid-cols-3 gap-6 mt-10">
-              <div className="text-center p-8 hover:scale-105 transition-all duration-300 hover:bg-white/20 rounded-xl">
+              <div className="text-center p-8">
                 <div className="text-gray-800 font-bold text-lg leading-tight">Unlimited Practice Questions</div>
               </div>
-              <div className="text-center p-8 hover:scale-105 transition-all duration-300 hover:bg-white/20 rounded-xl">
+              <div className="text-center p-8">
                 <div className="text-gray-800 font-bold text-lg leading-tight">Significant Score Boost in Under 3 Weeks</div>
               </div>
-              <div className="text-center p-8 hover:scale-105 transition-all duration-300 hover:bg-white/20 rounded-xl">
+              <div className="text-center p-8">
                 <div className="text-gray-800 font-bold text-lg leading-tight">On-Demand Tutor Support</div>
               </div>
             </div>
 
             {/* Statistics */}
             <div className="grid md:grid-cols-3 gap-8 mt-3">
-              <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30">
+              <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
                 <div className="text-4xl font-bold text-black mb-2">87%</div>
                 <div className="text-lg font-semibold text-gray-700">Students improved within 4 weeks</div>
               </div>
-              <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30">
+              <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
                 <div className="text-4xl font-bold text-black mb-2">+320</div>
                 <div className="text-lg font-semibold text-gray-700">Average point increase</div>
               </div>
-              <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30">
+              <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
                 <div className="text-4xl font-bold text-black mb-2">15,000+</div>
                 <div className="text-lg font-semibold text-gray-700">Students helped</div>
               </div>

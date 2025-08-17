@@ -25,98 +25,98 @@ import {
 export default function Landing() {
   const testimonials = [
     {
-      name: "Sarah Chen",
+      name: "Sarah C.",
       grade: "11th Grade",
       quote: "I went from a 1200 to a 1480 in just 8 weeks. The AI tutor helped me understand exactly where I was making mistakes.",
       rating: 5,
       improvement: "+280 points"
     },
     {
-      name: "Marcus Johnson",
+      name: "Marcus J.",
       grade: "12th Grade", 
       quote: "The personalized practice questions were exactly what I needed. No more wasting time on stuff I already knew.",
       rating: 5,
       improvement: "+320 points"
     },
     {
-      name: "Emma Rodriguez",
+      name: "Emma R.",
       grade: "9th Grade",
       quote: "My parents were amazed at how quickly my math scores improved. The explanations are so clear!",
       rating: 5,
       improvement: "+240 points"
     },
     {
-      name: "Alex Thompson",
+      name: "Alex T.",
       grade: "12th Grade",
       quote: "The questions felt harder than the real SAT, but that's what made me feel ready.",
       rating: 5,
       improvement: "+190 points"
     },
     {
-      name: "Jessica Park",
+      name: "Jessica P.",
       grade: "10th Grade",
       quote: "Helped me improve in just a few days.",
       rating: 4,
       improvement: "+150 points"
     },
     {
-      name: "David Kim",
+      name: "David K.",
       grade: "12th Grade",
       quote: "It saved me from cramming. I followed the plan and saw my score go up.",
       rating: 5,
       improvement: "+260 points"
     },
     {
-      name: "Maya Patel",
+      name: "Maya P.",
       grade: "9th Grade",
       quote: "AcePrep helped me figure out exactly what I was doing wrong and I actually started improving fast.",
       rating: 5,
       improvement: "+220 points"
     },
     {
-      name: "Ryan Martinez",
+      name: "Ryan M.",
       grade: "10th Grade",
       quote: "Would definitely use again.",
       rating: 4,
       improvement: "+180 points"
     },
     {
-      name: "Sophie Williams",
+      name: "Sophie W.",
       grade: "12th Grade",
       quote: "Best study tool I've used.",
       rating: 5,
       improvement: "+300 points"
     },
     {
-      name: "Jordan Lee",
+      name: "Jordan L.",
       grade: "11th Grade",
       quote: "Making my own practice tests helped me fix the topics I always struggled with.",
       rating: 5,
       improvement: "+210 points"
     },
     {
-      name: "Taylor Brown",
+      name: "Taylor B.",
       grade: "9th Grade",
       quote: "Way better than my old tutor.",
       rating: 5,
       improvement: "+270 points"
     },
     {
-      name: "Casey Johnson",
+      name: "Casey J.",
       grade: "11th Grade",
       quote: "I boosted my score by over 100 points in just a few weeks. Way better than anything else I tried.",
       rating: 5,
       improvement: "+140 points"
     },
     {
-      name: "Morgan Davis",
+      name: "Morgan D.",
       grade: "10th Grade",
       quote: "I love how I can study whenever I want and still get detailed explanations like a real tutor.",
       rating: 5,
       improvement: "+160 points"
     },
     {
-      name: "Riley Chen",
+      name: "Riley C.",
       grade: "9th Grade",
       quote: "What I like most is I don't have to wait for anyone. I just ask and get help instantly.",
       rating: 5,

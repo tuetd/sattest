@@ -54,7 +54,7 @@ export default function Login() {
 
       <div className="flex min-h-screen">
         {/* Left Side - Welcome Section */}
-        <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-blue-500 to-green-500 p-12 text-white">
+        <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-blue-400 to-green-400 p-12 text-white">
           <div className="flex flex-col justify-center max-w-md mx-auto">
             <div className="mb-8">
               <h1 className="text-4xl font-bold mb-4">Welcome Back!</h1>

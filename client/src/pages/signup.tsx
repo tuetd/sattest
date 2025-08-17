@@ -113,44 +113,23 @@ export default function Signup() {
             </div>
 
             <div className="space-y-6">
-              <div className="flex items-start space-x-4">
-                <div className="bg-white/20 rounded-lg p-3 mt-1">
-                  <CheckCircle className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg">Free to Start</h3>
-                  <p className="text-green-100">Begin with our free tier and upgrade as you progress</p>
-                </div>
+              <div>
+                <h3 className="font-semibold text-lg">Free to Start</h3>
+                <p className="text-green-100">Begin with our free tier and upgrade as you progress</p>
               </div>
 
-              <div className="flex items-start space-x-4">
-                <div className="bg-white/20 rounded-lg p-3 mt-1">
-                  <GraduationCap className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg">Personalized Learning Path</h3>
-                  <p className="text-green-100">AI creates a custom study plan based on your grade level and goals</p>
-                </div>
+              <div>
+                <h3 className="font-semibold text-lg">Personalized Learning Path</h3>
+                <p className="text-green-100">AI creates a custom study plan based on your grade level and goals</p>
               </div>
 
-              <div className="flex items-start space-x-4">
-                <div className="bg-white/20 rounded-lg p-3 mt-1">
-                  <School className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg">School Integration</h3>
-                  <p className="text-green-100">Connect with your school and teachers for seamless learning</p>
-                </div>
+              <div>
+                <h3 className="font-semibold text-lg">School Integration</h3>
+                <p className="text-green-100">Connect with your school and teachers for seamless learning</p>
               </div>
             </div>
 
-            <div className="mt-12 p-6 bg-white/10 rounded-lg backdrop-blur-sm">
-              <p className="text-sm text-green-100 mb-2">🎯 Join 10,000+ Students</p>
-              <blockquote className="text-white italic">
-                "EduTracker made math fun and helped me understand concepts I struggled with for years!"
-              </blockquote>
-              <p className="text-sm text-green-200 mt-2">- Alex, 11th Grade</p>
-            </div>
+
           </div>
         </div>
 

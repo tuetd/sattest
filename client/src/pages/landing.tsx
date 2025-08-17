@@ -484,25 +484,21 @@ export default function Landing() {
 
 
       {/* Footer */}
-      <footer className="bg-edu-gray-800 text-white py-12">
+      <footer className="bg-edu-gray-800 text-white py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <div className="flex items-center justify-center space-x-2 mb-4">
               <div className="bg-edu-blue rounded-lg p-2">
-                <GraduationCap className="w-6 h-6 text-white" />
+                <GraduationCap className="w-5 h-5 text-white" />
               </div>
-              <span className="text-xl font-bold">EduTracker</span>
+              <span className="text-lg font-bold">EduTracker</span>
             </div>
-            <p className="text-gray-400 mb-8">
-              Transforming mathematics education through intelligent, personalized learning
-            </p>
-            <div className="flex flex-wrap justify-center gap-8 text-sm">
-              <Link to="/terms" className="text-gray-400 hover:text-white">Terms of Service</Link>
-              <Link to="/privacy" className="text-gray-400 hover:text-white">Privacy Policy</Link>
-              <Link to="/contact" className="text-gray-400 hover:text-white">Contact Us</Link>
-              <Link to="/support" className="text-gray-400 hover:text-white">Support</Link>
+            <div className="flex flex-wrap justify-center gap-6 text-sm mb-4">
+              <Link to="/terms" className="text-gray-400 hover:text-white">Terms</Link>
+              <Link to="/privacy" className="text-gray-400 hover:text-white">Privacy</Link>
+              <Link to="/contact" className="text-gray-400 hover:text-white">Contact</Link>
             </div>
-            <div className="mt-8 pt-8 border-t border-gray-700 text-sm text-gray-400">
+            <div className="text-xs text-gray-400">
               © 2024 EduTracker. All rights reserved.
             </div>
           </div>

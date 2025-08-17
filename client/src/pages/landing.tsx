@@ -123,35 +123,35 @@ export default function Landing() {
       improvement: "+230 points"
     },
     {
-      name: "Sam Wilson",
+      name: "Sam W.",
       grade: "11th Grade",
       quote: "Highly recommended.",
       rating: 5,
       improvement: "+200 points"
     },
     {
-      name: "Avery Garcia",
+      name: "Avery G.",
       grade: "12th Grade",
       quote: "The plans actually make sense. Not just 'do 5 tests' but daily steps that build up.",
       rating: 5,
       improvement: "+250 points"
     },
     {
-      name: "Quinn Rodriguez",
+      name: "Quinn R.",
       grade: "11th Grade",
       quote: "I used to feel stuck after every wrong answer. Now I understand why I got it wrong.",
       rating: 5,
       improvement: "+170 points"
     },
     {
-      name: "Blake Anderson",
+      name: "Blake A.",
       grade: "10th Grade",
       quote: "Real progress in less time.",
       rating: 5,
       improvement: "+190 points"
     },
     {
-      name: "Cameron Miller",
+      name: "Cameron M.",
       grade: "12th Grade",
       quote: "I didn't expect much, but this works way better than YouTube or any app I tried.",
       rating: 5,
@@ -161,11 +161,11 @@ export default function Landing() {
 
   const parentQuotes = [
     {
-      name: "Jennifer Wu, Parent",
+      name: "Jennifer W., Parent",
       quote: "Finally, a program that doesn't waste our time. My daughter's confidence in math has completely transformed."
     },
     {
-      name: "David Martinez, Math Teacher",
+      name: "David M., Math Teacher",
       quote: "I recommend EduTracker to all my students. The diagnostic accuracy is impressive and the results speak for themselves."
     }
   ];

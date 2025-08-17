@@ -108,7 +108,7 @@ export default function Signup() {
             <div className="mb-8">
               <h1 className="text-4xl font-bold mb-4">Join EduTracker!</h1>
               <p className="text-xl text-blue-100">
-                Start your personalized mathematics learning journey today
+                Start your learning journey today
               </p>
             </div>
 

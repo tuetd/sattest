@@ -44,6 +44,118 @@ export default function Landing() {
       quote: "My parents were amazed at how quickly my math scores improved. The explanations are so clear!",
       rating: 5,
       improvement: "+240 points"
+    },
+    {
+      name: "Alex Thompson",
+      grade: "12th Grade",
+      quote: "The questions felt harder than the real SAT, but that's what made me feel ready.",
+      rating: 5,
+      improvement: "+190 points"
+    },
+    {
+      name: "Jessica Park",
+      grade: "11th Grade",
+      quote: "Helped me improve in just a few days.",
+      rating: 5,
+      improvement: "+150 points"
+    },
+    {
+      name: "David Kim",
+      grade: "12th Grade",
+      quote: "It saved me from cramming. I followed the plan and saw my score go up.",
+      rating: 5,
+      improvement: "+260 points"
+    },
+    {
+      name: "Maya Patel",
+      grade: "11th Grade",
+      quote: "AcePrep helped me figure out exactly what I was doing wrong and I actually started improving fast.",
+      rating: 5,
+      improvement: "+220 points"
+    },
+    {
+      name: "Ryan Martinez",
+      grade: "10th Grade",
+      quote: "Would definitely use again.",
+      rating: 5,
+      improvement: "+180 points"
+    },
+    {
+      name: "Sophie Williams",
+      grade: "12th Grade",
+      quote: "Best study tool I've used.",
+      rating: 5,
+      improvement: "+300 points"
+    },
+    {
+      name: "Jordan Lee",
+      grade: "11th Grade",
+      quote: "Making my own practice tests helped me fix the topics I always struggled with.",
+      rating: 5,
+      improvement: "+210 points"
+    },
+    {
+      name: "Taylor Brown",
+      grade: "12th Grade",
+      quote: "Way better than my old tutor.",
+      rating: 5,
+      improvement: "+270 points"
+    },
+    {
+      name: "Casey Johnson",
+      grade: "11th Grade",
+      quote: "I boosted my score by over 100 points in just a few weeks. Way better than anything else I tried.",
+      rating: 5,
+      improvement: "+140 points"
+    },
+    {
+      name: "Morgan Davis",
+      grade: "10th Grade",
+      quote: "I love how I can study whenever I want and still get detailed explanations like a real tutor.",
+      rating: 5,
+      improvement: "+160 points"
+    },
+    {
+      name: "Riley Chen",
+      grade: "12th Grade",
+      quote: "What I like most is I don't have to wait for anyone. I just ask and get help instantly.",
+      rating: 5,
+      improvement: "+230 points"
+    },
+    {
+      name: "Sam Wilson",
+      grade: "11th Grade",
+      quote: "Highly recommended.",
+      rating: 5,
+      improvement: "+200 points"
+    },
+    {
+      name: "Avery Garcia",
+      grade: "12th Grade",
+      quote: "The plans actually make sense. Not just 'do 5 tests' but daily steps that build up.",
+      rating: 5,
+      improvement: "+250 points"
+    },
+    {
+      name: "Quinn Rodriguez",
+      grade: "11th Grade",
+      quote: "I used to feel stuck after every wrong answer. Now I understand why I got it wrong.",
+      rating: 5,
+      improvement: "+170 points"
+    },
+    {
+      name: "Blake Anderson",
+      grade: "10th Grade",
+      quote: "Real progress in less time.",
+      rating: 5,
+      improvement: "+190 points"
+    },
+    {
+      name: "Cameron Miller",
+      grade: "12th Grade",
+      quote: "I didn't expect much, but this works way better than YouTube or any app I tried.",
+      rating: 5,
+      improvement: "+280 points"
     }
   ];
 
@@ -248,30 +360,35 @@ export default function Landing() {
               Used by students across top-performing districts and competitive schools
             </Badge>
           </div>
-          <div className="grid md:grid-cols-3 gap-8 mb-16">
-            {testimonials.map((testimonial, index) => (
-              <Card key={index} className="bg-white shadow-lg hover:shadow-xl transition-shadow duration-300">
-                <CardContent className="p-6">
-                  <div className="flex items-center mb-4">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
-                    ))}
-                  </div>
-                  <blockquote className="text-edu-gray-700 mb-4 italic">
-                    "{testimonial.quote}"
-                  </blockquote>
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <div className="font-semibold text-edu-gray-800">{testimonial.name}</div>
-                      <div className="text-sm text-edu-gray-600">{testimonial.grade}</div>
+          <div className="relative overflow-hidden mb-16">
+            <div className="flex animate-scroll gap-8" style={{
+              width: `${testimonials.length * 320}px`,
+              animationDuration: `${testimonials.length * 8}s`
+            }}>
+              {testimonials.concat(testimonials).map((testimonial, index) => (
+                <Card key={index} className="bg-white shadow-lg hover:shadow-xl transition-shadow duration-300 flex-shrink-0 w-80">
+                  <CardContent className="p-6">
+                    <div className="flex items-center mb-4">
+                      {[...Array(testimonial.rating)].map((_, i) => (
+                        <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
+                      ))}
                     </div>
-                    <Badge variant="secondary" className="bg-edu-green/10 text-edu-green border-edu-green/20">
-                      {testimonial.improvement}
-                    </Badge>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+                    <blockquote className="text-edu-gray-700 mb-4 italic">
+                      "{testimonial.quote}"
+                    </blockquote>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="font-semibold text-edu-gray-800">{testimonial.name}</div>
+                        <div className="text-sm text-edu-gray-600">{testimonial.grade}</div>
+                      </div>
+                      <Badge variant="secondary" className="bg-edu-green/10 text-edu-green border-edu-green/20">
+                        {testimonial.improvement}
+                      </Badge>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
 
           {/* Parent & Teacher Quotes */}

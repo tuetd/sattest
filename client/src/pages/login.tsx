@@ -156,7 +156,7 @@ export default function Login() {
 
                   <Button 
                     type="submit" 
-                    className="w-full h-12 bg-gradient-to-r from-edu-blue to-edu-green hover:from-edu-blue-dark hover:to-edu-green-dark text-white font-semibold"
+                    className="w-full bg-blue-600 text-white hover:bg-blue-700 py-4 text-xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300"
                   >
                     Log In
                     <ArrowRight className="w-4 h-4 ml-2" />

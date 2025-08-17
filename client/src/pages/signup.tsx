@@ -397,7 +397,7 @@ export default function Signup() {
                   <Button 
                     type="submit" 
                     disabled={isSubmitting}
-                    className="w-full h-12 bg-gradient-to-r from-edu-green to-edu-blue hover:from-edu-green-dark hover:to-edu-blue-dark text-white font-semibold"
+                    className="w-full bg-blue-600 text-white hover:bg-blue-700 py-4 text-xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300"
                   >
                     {isSubmitting ? (
                       <div className="flex items-center space-x-2">

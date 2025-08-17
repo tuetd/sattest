@@ -162,12 +162,12 @@ export default function Landing() {
               Used by students across top-performing districts and competitive schools
             </Badge>
             
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-              <div className="text-edu-gray-800 mb-3">Study Less.</div>
-              <div className="text-edu-blue" style={{ background: 'linear-gradient(to right, #10b981, #3b82f6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+            <div className="mb-6 leading-tight">
+              <div className="text-5xl md:text-6xl font-bold text-edu-gray-800 mb-3">Study Less.</div>
+              <div className="text-6xl md:text-7xl font-black text-edu-blue" style={{ background: 'linear-gradient(to right, #10b981, #3b82f6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
                 Score More
               </div>
-            </h1>
+            </div>
             
             <p className="text-xl text-edu-gray-600 mb-8 leading-relaxed max-w-3xl mx-auto">
               No random drills. No generic reviews. Every session is designed to improve your score. 

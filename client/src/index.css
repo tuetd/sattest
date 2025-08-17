@@ -50,10 +50,6 @@
   animation: scroll linear infinite;
 }
 
-.animate-scroll:hover {
-  animation-play-state: paused;
-}
-
 @layer base {
   * {
     @apply border-border;

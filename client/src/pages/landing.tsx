@@ -151,7 +151,7 @@ export default function Landing() {
       </div>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-500 py-24 relative overflow-hidden">
+      <section className="bg-gradient-to-br from-blue-400 via-indigo-400 to-purple-400 py-24 relative overflow-hidden">
         {/* Background decoration */}
         <div className="absolute inset-0 bg-grid-white/[0.1] [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))]" />
         <div className="absolute top-10 right-10 w-72 h-72 bg-gradient-to-l from-blue-300/20 to-indigo-300/20 rounded-full blur-3xl animate-pulse" />

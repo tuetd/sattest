@@ -216,18 +216,10 @@ export default function Landing() {
             {benefits.map((benefit, index) => (
               <Card key={index} className="p-8 border-0 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 bg-gradient-to-br from-white to-gray-50">
                 <CardContent className="p-0">
-                  <div className="flex items-start space-x-4">
-                    <div className="bg-gradient-to-r from-edu-blue to-edu-green p-4 rounded-xl shadow-lg">
-                      {benefit.icon}
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="font-bold text-edu-gray-800 mb-3 text-xl">
-                        {benefit.title}
-                      </h3>
-                      <p className="text-edu-gray-600 leading-relaxed text-lg">
-                        {benefit.description}
-                      </p>
-                    </div>
+                  <div className="text-center">
+                    <h3 className="font-bold text-edu-gray-800 text-xl leading-tight">
+                      {benefit.title}
+                    </h3>
                   </div>
                 </CardContent>
               </Card>

@@ -307,7 +307,7 @@ export default function Landing() {
                 <div className="text-lg font-semibold text-gray-700">Students improved within 4 weeks</div>
               </div>
               <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30">
-                <div className="text-4xl font-bold text-black mb-2">+280</div>
+                <div className="text-4xl font-bold text-black mb-2">+320</div>
                 <div className="text-lg font-semibold text-gray-700">Average point increase</div>
               </div>
               <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30">

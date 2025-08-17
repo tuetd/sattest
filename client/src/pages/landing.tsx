@@ -277,7 +277,7 @@ export default function Landing() {
             
             <p className="text-xl text-gray-700 mb-8 leading-relaxed max-w-3xl mx-auto">
               No random drills. No generic reviews. Every session is designed to improve your score. 
-              Our system learns what you need — and gives you only the most effective questions and lessons.
+              Our system learns what you need and gives you only the most effective questions and lessons.
             </p>
             
             <div className="flex justify-center mb-12">
@@ -399,7 +399,7 @@ export default function Landing() {
                   <blockquote className="text-lg text-edu-gray-700 mb-4 italic">
                     "{quote.quote}"
                   </blockquote>
-                  <div className="font-semibold text-edu-gray-800">— {quote.name}</div>
+                  <div className="font-semibold text-edu-gray-800">{quote.name}</div>
                 </CardContent>
               </Card>
             ))}

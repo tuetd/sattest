@@ -301,7 +301,7 @@ export default function Landing() {
             </div>
 
             {/* Statistics */}
-            <div className="grid md:grid-cols-3 gap-8 mt-10">
+            <div className="grid md:grid-cols-3 gap-8 mt-6">
               <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30">
                 <div className="text-6xl font-bold text-black mb-2">87%</div>
                 <div className="text-lg font-semibold text-gray-700">Students improved within 4 weeks</div>

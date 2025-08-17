@@ -251,7 +251,7 @@ export default function Landing() {
               </Link>
               <Link to="/signup">
                 <Button className="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2">
-                  Sign Up Free
+                  Sign Up
                 </Button>
               </Link>
             </div>

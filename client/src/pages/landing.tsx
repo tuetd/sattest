@@ -56,7 +56,7 @@ export default function Landing() {
       name: "Jessica Park",
       grade: "11th Grade",
       quote: "Helped me improve in just a few days.",
-      rating: 5,
+      rating: 4,
       improvement: "+150 points"
     },
     {
@@ -77,7 +77,7 @@ export default function Landing() {
       name: "Ryan Martinez",
       grade: "10th Grade",
       quote: "Would definitely use again.",
-      rating: 5,
+      rating: 4,
       improvement: "+180 points"
     },
     {

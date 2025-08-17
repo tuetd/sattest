@@ -260,7 +260,7 @@ export default function Landing() {
       </div>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-100 via-indigo-50 to-white py-24 relative overflow-hidden">
+      <section className="bg-gradient-to-b from-blue-100 via-indigo-50 to-slate-50 py-24 relative overflow-hidden">
         {/* Background decoration */}
         <div className="absolute inset-0 bg-grid-white/[0.1] [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))]" />
         <div className="absolute top-10 right-10 w-72 h-72 bg-gradient-to-l from-blue-300/20 to-indigo-300/20 rounded-full blur-3xl animate-pulse" />
@@ -304,7 +304,7 @@ export default function Landing() {
       </section>
 
       {/* Key Benefits */}
-      <section className="py-20 bg-gradient-to-br from-slate-50 to-indigo-50">
+      <section className="py-20 bg-gradient-to-b from-slate-50 via-indigo-50 to-purple-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
@@ -332,7 +332,7 @@ export default function Landing() {
       </section>
 
       {/* Social Proof & Reviews */}
-      <section className="py-20 bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50">
+      <section className="py-20 bg-gradient-to-b from-purple-50 via-blue-50 to-indigo-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
@@ -415,7 +415,7 @@ export default function Landing() {
       </section>
 
       {/* How It Works */}
-      <section className="py-20 bg-gradient-to-b from-blue-100 via-indigo-50 to-white">
+      <section className="py-20 bg-gradient-to-b from-indigo-50 via-blue-50 to-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold text-gray-900 mb-4">
@@ -450,7 +450,7 @@ export default function Landing() {
       </section>
 
       {/* Validation & Trust Markers */}
-      <section className="py-20 bg-gradient-to-b from-blue-100 via-indigo-50 to-white">
+      <section className="py-20 bg-gradient-to-b from-slate-50 via-gray-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold text-gray-900 mb-4">

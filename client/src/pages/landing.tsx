@@ -319,36 +319,8 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Key Benefits */}
-      <section className="py-14 bg-gradient-to-b from-slate-100 via-purple-100 to-blue-100 -mt-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
-              Everything You Need to <span className="text-edu-blue">Excel</span>
-            </h2>
-            <p className="text-xl text-edu-gray-600 max-w-2xl mx-auto">
-              Comprehensive tools and features designed to maximize your learning efficiency and test performance
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {benefits.map((benefit, index) => (
-              <Card key={index} className="p-8 border-0 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 bg-gradient-to-br from-white to-gray-50">
-                <CardContent className="p-0">
-                  <div className="text-center">
-                    <h3 className="font-bold text-edu-gray-800 text-xl leading-tight">
-                      {benefit.title}
-                    </h3>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Social Proof & Reviews */}
-      <section className="py-14 bg-gradient-to-b from-blue-100 via-indigo-100 to-slate-100">
+      <section className="py-14 bg-gradient-to-b from-slate-100 via-purple-100 to-blue-100 -mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
@@ -409,6 +381,34 @@ export default function Landing() {
                     "{quote.quote}"
                   </blockquote>
                   <div className="font-semibold text-edu-gray-800">{quote.name}</div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Key Benefits */}
+      <section className="py-14 bg-gradient-to-b from-blue-100 via-indigo-100 to-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
+              Everything You Need to <span className="text-edu-blue">Excel</span>
+            </h2>
+            <p className="text-xl text-edu-gray-600 max-w-2xl mx-auto">
+              Comprehensive tools and features designed to maximize your learning efficiency and test performance
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {benefits.map((benefit, index) => (
+              <Card key={index} className="p-8 border-0 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 bg-gradient-to-br from-white to-gray-50">
+                <CardContent className="p-0">
+                  <div className="text-center">
+                    <h3 className="font-bold text-edu-gray-800 text-xl leading-tight">
+                      {benefit.title}
+                    </h3>
+                  </div>
                 </CardContent>
               </Card>
             ))}

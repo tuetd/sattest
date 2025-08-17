@@ -114,6 +114,11 @@ export default function Signup() {
 
             <div className="space-y-6">
               <div>
+                <h3 className="font-semibold text-lg">24/7 On-Demand Tutor</h3>
+                <p className="text-blue-100">Get instant help and explanations whenever you need them</p>
+              </div>
+
+              <div>
                 <h3 className="font-semibold text-lg">Expert-Verified Learning Resources</h3>
                 <p className="text-blue-100">Content reviewed and approved by certified educators and SAT instructors</p>
               </div>
@@ -121,11 +126,6 @@ export default function Signup() {
               <div>
                 <h3 className="font-semibold text-lg">Personalized Learning Path</h3>
                 <p className="text-blue-100">AI creates a custom study plan based on your grade level and goals</p>
-              </div>
-
-              <div>
-                <h3 className="font-semibold text-lg">School Integration</h3>
-                <p className="text-blue-100">Connect with your school and teachers for seamless learning</p>
               </div>
             </div>
 

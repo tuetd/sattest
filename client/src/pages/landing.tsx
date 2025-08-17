@@ -206,27 +206,27 @@ export default function Landing() {
   const howItWorks = [
     {
       step: 1,
-      icon: <BarChart3 className="w-8 h-8 text-white" />,
-      title: "Take Diagnostic Test",
-      description: "Quick assessment to identify your current skill level and knowledge gaps"
+      icon: <BarChart3 className="w-8 h-8 text-edu-blue" />,
+      title: "1. Take Quick Assessment",
+      description: "Complete our 5-minute diagnostic to identify your strengths and areas for improvement"
     },
     {
       step: 2,
-      icon: <Brain className="w-8 h-8 text-white" />,
-      title: "AI Builds Your Study Plan", 
-      description: "Our AI creates a personalized roadmap based on your goals and available time"
+      icon: <Brain className="w-8 h-8 text-edu-green" />,
+      title: "2. Get Your Custom Plan", 
+      description: "Receive a personalized study roadmap tailored to your specific goals and timeline"
     },
     {
       step: 3,
-      icon: <Target className="w-8 h-8 text-white" />,
-      title: "Practice with Smart Feedback",
-      description: "Focus on the most effective questions with instant, detailed explanations"
+      icon: <Target className="w-8 h-8 text-edu-blue" />,
+      title: "3. Practice with AI Support",
+      description: "Work through targeted questions with instant feedback and step-by-step explanations"
     },
     {
       step: 4,
-      icon: <TrendingUp className="w-8 h-8 text-white" />,
-      title: "Track Progress and Improve",
-      description: "Monitor your improvement with detailed analytics and achievement tracking"
+      icon: <TrendingUp className="w-8 h-8 text-edu-green" />,
+      title: "4. See Results Fast",
+      description: "Track your improvement and watch your scores increase week by week"
     }
   ];
 
@@ -419,13 +419,13 @@ export default function Landing() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
             {howItWorks.map((step, index) => (
               <div key={index} className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
                 <div className="w-16 h-16 flex items-center justify-center mx-auto mb-6">
                   {step.icon}
                 </div>
-                <h3 className="text-xl font-semibold text-gray-700 mb-3">
+                <h3 className="text-xl font-bold text-gray-900 mb-3">
                   {step.title}
                 </h3>
                 <p className="text-gray-700 leading-relaxed">
@@ -433,6 +433,14 @@ export default function Landing() {
                 </p>
               </div>
             ))}
+          </div>
+          
+          <div className="flex justify-center">
+            <Link to="/signup">
+              <Button size="lg" className="bg-edu-blue hover:bg-edu-blue/90 text-white px-12 py-6 text-xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
+                Start Now
+              </Button>
+            </Link>
           </div>
         </div>
       </section>

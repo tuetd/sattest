@@ -245,13 +245,13 @@ export default function Landing() {
             
             <div className="flex items-center space-x-4">
               <Link to="/login">
-                <Button className="bg-blue-600 text-white hover:bg-blue-700 px-6 py-2 font-bold shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
+                <Button variant="ghost" className="text-gray-700 hover:text-blue-600 font-medium">
                   Log In
                 </Button>
               </Link>
               <Link to="/signup">
-                <Button className="bg-blue-600 text-white hover:bg-blue-700 px-6 py-2 font-bold shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
-                  Sign Up
+                <Button className="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2">
+                  Sign Up Free
                 </Button>
               </Link>
             </div>

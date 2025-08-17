@@ -101,9 +101,9 @@ export default function Signup() {
         </div>
       </div>
 
-      <div className="flex min-h-screen bg-gradient-to-r from-green-600 via-blue-600 to-green-50">
+      <div className="flex min-h-screen">
         {/* Left Side - Welcome Section */}
-        <div className="hidden lg:flex lg:w-2/5 p-12 text-white">
+        <div className="hidden lg:flex lg:w-2/5 bg-gradient-to-br from-green-600 to-blue-600 p-12 text-white">
           <div className="flex flex-col justify-center max-w-md mx-auto">
             <div className="mb-8">
               <h1 className="text-4xl font-bold mb-4">Join EduTracker!</h1>
@@ -134,7 +134,7 @@ export default function Signup() {
         </div>
 
         {/* Right Side - Signup Form */}
-        <div className="w-full lg:w-3/5 flex items-center justify-center p-8">
+        <div className="w-full lg:w-3/5 flex items-center justify-center p-8 bg-gradient-to-bl from-slate-50 to-green-50">
           <div className="w-full max-w-2xl">
             <Card className="shadow-xl border-0">
               <CardHeader className="text-center pb-6">

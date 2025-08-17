@@ -134,7 +134,7 @@ export default function Signup() {
         </div>
 
         {/* Right Side - Signup Form */}
-        <div className="w-full lg:w-3/5 flex items-center justify-center p-8">
+        <div className="w-full lg:w-3/5 flex items-center justify-center p-8 bg-gradient-to-bl from-slate-50 to-green-50">
           <div className="w-full max-w-2xl">
             <Card className="shadow-xl border-0">
               <CardHeader className="text-center pb-6">

@@ -95,13 +95,7 @@ export default function Login() {
               </div>
             </div>
 
-            <div className="mt-12 p-6 bg-white/10 rounded-lg backdrop-blur-sm">
-              <p className="text-sm text-blue-100 mb-2">✨ Success Story</p>
-              <blockquote className="text-white italic">
-                "EduTracker helped me improve my SAT math score by 150 points in just 3 months!"
-              </blockquote>
-              <p className="text-sm text-blue-200 mt-2">- Sarah, Class of 2024</p>
-            </div>
+
           </div>
         </div>
 

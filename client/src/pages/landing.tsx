@@ -453,9 +453,6 @@ export default function Landing() {
 
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
-              <div className="w-16 h-16 flex items-center justify-center mx-auto mb-6">
-                <Award className="w-8 h-8 text-edu-blue" />
-              </div>
               <h3 className="text-xl font-semibold text-gray-700 mb-3">
                 Backed by former SAT instructors
               </h3>
@@ -465,9 +462,6 @@ export default function Landing() {
             </div>
 
             <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
-              <div className="w-16 h-16 flex items-center justify-center mx-auto mb-6">
-                <Zap className="w-8 h-8 text-edu-green" />
-              </div>
               <h3 className="text-xl font-semibold text-gray-700 mb-3">
                 Built by certified engineers and educators
               </h3>
@@ -477,9 +471,6 @@ export default function Landing() {
             </div>
 
             <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
-              <div className="w-16 h-16 flex items-center justify-center mx-auto mb-6">
-                <Shield className="w-8 h-8 text-edu-blue" />
-              </div>
               <h3 className="text-xl font-semibold text-gray-700 mb-3">
                 Trusted by top teachers and academic coaches
               </h3>

@@ -114,8 +114,8 @@ export default function Signup() {
 
             <div className="space-y-6">
               <div>
-                <h3 className="font-semibold text-lg">Free to Start</h3>
-                <p className="text-blue-100">Begin with our free tier and upgrade as you progress</p>
+                <h3 className="font-semibold text-lg">Expert-Verified Learning Resources</h3>
+                <p className="text-blue-100">Content reviewed and approved by certified educators and SAT instructors</p>
               </div>
 
               <div>

@@ -64,34 +64,19 @@ export default function Login() {
             </div>
 
             <div className="space-y-6">
-              <div className="flex items-start space-x-4">
-                <div className="bg-white/20 rounded-lg p-3">
-                  <BookOpen className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg">Personalized Learning</h3>
-                  <p className="text-blue-100">AI-driven practice questions tailored to your skill level</p>
-                </div>
+              <div>
+                <h3 className="font-semibold text-lg">Personalized Learning</h3>
+                <p className="text-blue-100">AI-driven practice questions tailored to your skill level</p>
               </div>
 
-              <div className="flex items-start space-x-4">
-                <div className="bg-white/20 rounded-lg p-3">
-                  <Target className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg">Track Your Progress</h3>
-                  <p className="text-blue-100">Comprehensive analytics and goal tracking</p>
-                </div>
+              <div>
+                <h3 className="font-semibold text-lg">Track Your Progress</h3>
+                <p className="text-blue-100">Comprehensive analytics and goal tracking</p>
               </div>
 
-              <div className="flex items-start space-x-4">
-                <div className="bg-white/20 rounded-lg p-3">
-                  <Users className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg">Expert Support</h3>
-                  <p className="text-blue-100">AI tutoring and teacher portal integration</p>
-                </div>
+              <div>
+                <h3 className="font-semibold text-lg">Expert Support</h3>
+                <p className="text-blue-100">AI tutoring and teacher portal integration</p>
               </div>
             </div>
 

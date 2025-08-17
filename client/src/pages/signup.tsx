@@ -103,11 +103,11 @@ export default function Signup() {
 
       <div className="flex min-h-screen">
         {/* Left Side - Welcome Section */}
-        <div className="hidden lg:flex lg:w-2/5 bg-gradient-to-br from-green-600 to-blue-600 p-12 text-white">
+        <div className="hidden lg:flex lg:w-2/5 bg-gradient-to-br from-blue-500 to-green-500 p-12 text-white">
           <div className="flex flex-col justify-center max-w-md mx-auto">
             <div className="mb-8">
               <h1 className="text-4xl font-bold mb-4">Join EduTracker!</h1>
-              <p className="text-xl text-green-100">
+              <p className="text-xl text-blue-100">
                 Start your personalized mathematics learning journey today
               </p>
             </div>
@@ -115,17 +115,17 @@ export default function Signup() {
             <div className="space-y-6">
               <div>
                 <h3 className="font-semibold text-lg">Free to Start</h3>
-                <p className="text-green-100">Begin with our free tier and upgrade as you progress</p>
+                <p className="text-blue-100">Begin with our free tier and upgrade as you progress</p>
               </div>
 
               <div>
                 <h3 className="font-semibold text-lg">Personalized Learning Path</h3>
-                <p className="text-green-100">AI creates a custom study plan based on your grade level and goals</p>
+                <p className="text-blue-100">AI creates a custom study plan based on your grade level and goals</p>
               </div>
 
               <div>
                 <h3 className="font-semibold text-lg">School Integration</h3>
-                <p className="text-green-100">Connect with your school and teachers for seamless learning</p>
+                <p className="text-blue-100">Connect with your school and teachers for seamless learning</p>
               </div>
             </div>
 
@@ -134,7 +134,7 @@ export default function Signup() {
         </div>
 
         {/* Right Side - Signup Form */}
-        <div className="w-full lg:w-3/5 flex items-center justify-center p-8 bg-gradient-to-bl from-slate-50 to-green-50">
+        <div className="w-full lg:w-3/5 flex items-center justify-center p-8 bg-gradient-to-bl from-slate-50 to-blue-50">
           <div className="w-full max-w-2xl">
             <Card className="shadow-xl border-0">
               <CardHeader className="text-center pb-6">

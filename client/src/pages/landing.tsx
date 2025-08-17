@@ -229,9 +229,6 @@ export default function Landing() {
       <section className="py-20 bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <Badge variant="secondary" className="mb-8 px-6 py-3 text-base font-medium">
-              Used by students across top-performing districts and competitive schools
-            </Badge>
             <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
               Proven Results from <span className="text-edu-green">Real Students</span>
             </h2>
@@ -252,6 +249,11 @@ export default function Landing() {
           </div>
 
           {/* Student Testimonials */}
+          <div className="text-center mb-8">
+            <Badge variant="secondary" className="px-6 py-3 text-base font-medium">
+              Used by students across top-performing districts and competitive schools
+            </Badge>
+          </div>
           <div className="grid md:grid-cols-3 gap-8 mb-16">
             {testimonials.map((testimonial, index) => (
               <Card key={index} className="bg-white shadow-lg hover:shadow-xl transition-shadow duration-300">

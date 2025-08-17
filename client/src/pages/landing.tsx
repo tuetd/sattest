@@ -162,9 +162,9 @@ export default function Landing() {
               Used by students across top-performing districts and competitive schools
             </Badge>
             
-            <h1 className="text-5xl md:text-6xl font-bold text-edu-gray-800 mb-6">
-              <span className="block">Study Less.</span>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-edu-green to-edu-blue">Score More</span>
+            <h1 className="text-5xl md:text-6xl font-bold text-edu-gray-800 mb-6 leading-tight">
+              <span className="block mb-2">Study Less.</span>
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-edu-green to-edu-blue">Score More</span>
             </h1>
             
             <p className="text-xl text-edu-gray-600 mb-8 leading-relaxed max-w-3xl mx-auto">

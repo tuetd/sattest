@@ -151,21 +151,22 @@ export default function Landing() {
       </div>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-edu-light-blue via-white to-edu-light-green py-24 relative overflow-hidden">
+      <section className="bg-gradient-to-br from-purple-600 via-blue-600 to-teal-500 py-24 relative overflow-hidden">
         {/* Background decoration */}
-        <div className="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))]" />
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-l from-edu-blue/10 to-transparent rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-r from-edu-green/10 to-transparent rounded-full blur-3xl" />
+        <div className="absolute inset-0 bg-grid-white/[0.1] [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))]" />
+        <div className="absolute top-10 right-10 w-72 h-72 bg-gradient-to-l from-yellow-400/30 to-orange-500/30 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-10 left-10 w-96 h-96 bg-gradient-to-r from-green-400/40 to-blue-500/40 rounded-full blur-3xl animate-bounce" />
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-pink-400/20 to-purple-600/20 rounded-full blur-2xl animate-spin" style={{ animationDuration: '20s' }} />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-4xl mx-auto">
             <div className="mb-6 leading-tight">
-              <div className="text-5xl md:text-6xl font-bold text-edu-gray-800 mb-3">Study Less.</div>
-              <div className="text-6xl md:text-7xl font-black text-edu-blue" style={{ background: 'linear-gradient(to right, #10b981, #3b82f6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+              <div className="text-5xl md:text-6xl font-bold text-white mb-3 drop-shadow-lg">Study Less.</div>
+              <div className="text-6xl md:text-7xl font-black" style={{ background: 'linear-gradient(to right, #fbbf24, #f59e0b, #10b981)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', filter: 'drop-shadow(2px 2px 4px rgba(0,0,0,0.3))' }}>
                 Score More
               </div>
             </div>
             
-            <p className="text-xl text-edu-gray-600 mb-8 leading-relaxed max-w-3xl mx-auto">
+            <p className="text-xl text-white/90 mb-8 leading-relaxed max-w-3xl mx-auto drop-shadow-md">
               No random drills. No generic reviews. Every session is designed to improve your score. 
               Our system learns what you need — and gives you only the most effective questions and lessons.
             </p>
@@ -179,17 +180,17 @@ export default function Landing() {
             </div>
 
             <div className="grid md:grid-cols-3 gap-6 mt-16">
-              <div className="text-center p-8 bg-white/80 rounded-xl backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 border border-white/20">
-                <div className="text-4xl font-bold text-edu-blue mb-3">20,000+</div>
-                <div className="text-edu-gray-600 font-medium">Expert Questions</div>
+              <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:bg-gradient-to-br hover:from-white hover:to-blue-50">
+                <div className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 mb-3">20,000+</div>
+                <div className="text-gray-700 font-semibold">Expert Questions</div>
               </div>
-              <div className="text-center p-8 bg-white/80 rounded-xl backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 border border-white/20">
-                <div className="text-4xl font-bold text-edu-green mb-3">87%</div>
-                <div className="text-edu-gray-600 font-medium">Student Improvement</div>
+              <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:bg-gradient-to-br hover:from-white hover:to-green-50">
+                <div className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-teal-600 mb-3">87%</div>
+                <div className="text-gray-700 font-semibold">Student Improvement</div>
               </div>
-              <div className="text-center p-8 bg-white/80 rounded-xl backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 border border-white/20">
-                <div className="text-4xl font-bold text-edu-blue mb-3">24/7</div>
-                <div className="text-edu-gray-600 font-medium">AI Tutor Support</div>
+              <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:bg-gradient-to-br hover:from-white hover:to-orange-50">
+                <div className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-red-600 mb-3">24/7</div>
+                <div className="text-gray-700 font-semibold">AI Tutor Support</div>
               </div>
             </div>
           </div>
@@ -197,7 +198,7 @@ export default function Landing() {
       </section>
 
       {/* Key Benefits */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-gradient-to-br from-slate-50 to-blue-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <Badge variant="secondary" className="mb-12 px-6 py-3 text-base font-medium">
@@ -236,7 +237,7 @@ export default function Landing() {
       </section>
 
       {/* Social Proof & Reviews */}
-      <section className="py-20 bg-edu-light-blue/30">
+      <section className="py-20 bg-gradient-to-br from-indigo-100 via-purple-50 to-pink-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
@@ -302,7 +303,7 @@ export default function Landing() {
       </section>
 
       {/* How It Works */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-gradient-to-br from-emerald-50 to-teal-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
@@ -334,7 +335,7 @@ export default function Landing() {
       </section>
 
       {/* Validation & Trust Markers */}
-      <section className="py-20 bg-edu-light-green/20">
+      <section className="py-20 bg-gradient-to-br from-orange-50 to-yellow-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
@@ -389,7 +390,9 @@ export default function Landing() {
       </section>
 
       {/* Call to Action */}
-      <section className="py-20 bg-gradient-to-r from-edu-green to-edu-blue text-white">
+      <section className="py-20 bg-gradient-to-r from-purple-600 via-blue-600 to-teal-500 text-white relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-full bg-black/10" />
+        <div className="absolute top-10 right-10 w-64 h-64 bg-white/10 rounded-full blur-3xl animate-pulse" />
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
           <h2 className="text-4xl font-bold mb-6">
             Ready to Transform Your SAT Prep?

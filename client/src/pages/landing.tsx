@@ -27,7 +27,6 @@ export default function Landing() {
     {
       name: "Sarah Chen",
       grade: "11th Grade",
-      school: "Lincoln High School",
       quote: "I went from a 1200 to a 1480 in just 8 weeks. The AI tutor helped me understand exactly where I was making mistakes.",
       rating: 5,
       improvement: "+280 points"
@@ -35,7 +34,6 @@ export default function Landing() {
     {
       name: "Marcus Johnson",
       grade: "12th Grade", 
-      school: "Westfield Academy",
       quote: "The personalized practice questions were exactly what I needed. No more wasting time on stuff I already knew.",
       rating: 5,
       improvement: "+320 points"
@@ -43,7 +41,6 @@ export default function Landing() {
     {
       name: "Emma Rodriguez",
       grade: "10th Grade",
-      school: "Roosevelt Prep",
       quote: "My parents were amazed at how quickly my math scores improved. The explanations are so clear!",
       rating: 5,
       improvement: "+240 points"
@@ -266,7 +263,7 @@ export default function Landing() {
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="font-semibold text-edu-gray-800">{testimonial.name}</div>
-                      <div className="text-sm text-edu-gray-600">{testimonial.grade} • {testimonial.school}</div>
+                      <div className="text-sm text-edu-gray-600">{testimonial.grade}</div>
                     </div>
                     <Badge variant="secondary" className="bg-edu-green/10 text-edu-green border-edu-green/20">
                       {testimonial.improvement}

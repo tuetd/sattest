@@ -260,7 +260,7 @@ export default function Landing() {
       </div>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-b from-blue-200 via-indigo-100 to-slate-100 py-24 relative overflow-hidden">
+      <section className="bg-gradient-to-b from-blue-200 via-indigo-100 to-purple-100 py-24 relative overflow-hidden">
         {/* Background decoration */}
         <div className="absolute inset-0 bg-grid-white/[0.1] [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))]" />
         <div className="absolute top-10 right-10 w-72 h-72 bg-gradient-to-l from-blue-400/30 to-indigo-400/30 rounded-full blur-3xl" />
@@ -320,7 +320,7 @@ export default function Landing() {
       </section>
 
       {/* Social Proof & Reviews */}
-      <section className="py-14 bg-gradient-to-b from-slate-100 via-purple-100 to-blue-100 -mt-16">
+      <section className="py-14 bg-gradient-to-b from-purple-100 via-blue-100 to-indigo-100 -mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">

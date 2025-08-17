@@ -408,29 +408,27 @@ export default function Landing() {
       </section>
 
       {/* How It Works */}
-      <section className="py-20 bg-gradient-to-br from-green-50 to-emerald-50">
+      <section className="py-20 bg-gradient-to-b from-blue-100 via-indigo-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
+            <h2 className="text-5xl font-bold text-gray-900 mb-4">
               How It <span className="text-edu-blue">Works</span>
             </h2>
-            <p className="text-xl text-edu-gray-600 max-w-2xl mx-auto">
+            <p className="text-xl text-gray-700 max-w-2xl mx-auto">
               Get started in minutes with our proven 4-step process
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {howItWorks.map((step, index) => (
-              <div key={index} className="text-center relative">
-                <div className="bg-gradient-to-r from-edu-green to-edu-blue rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+              <div key={index} className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
+                <div className="w-16 h-16 flex items-center justify-center mx-auto mb-6">
                   {step.icon}
                 </div>
-                <div className="absolute top-8 left-16 w-full h-0.5 bg-gradient-to-r from-edu-green to-edu-blue hidden lg:block" 
-                     style={{ display: index === howItWorks.length - 1 ? 'none' : 'block' }} />
-                <h3 className="text-xl font-semibold text-edu-gray-800 mb-3">
+                <h3 className="text-xl font-semibold text-gray-700 mb-3">
                   {step.title}
                 </h3>
-                <p className="text-edu-gray-600 leading-relaxed">
+                <p className="text-gray-700 leading-relaxed">
                   {step.description}
                 </p>
               </div>
@@ -440,56 +438,50 @@ export default function Landing() {
       </section>
 
       {/* Validation & Trust Markers */}
-      <section className="py-20 bg-gradient-to-br from-amber-50 to-orange-50">
+      <section className="py-20 bg-gradient-to-b from-blue-100 via-indigo-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
-              Trusted by <span className="text-edu-green">Education Professionals</span>
+            <h2 className="text-5xl font-bold text-gray-900 mb-4">
+              Trusted by <span className="text-edu-blue">Education Professionals</span>
             </h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <Card className="bg-white shadow-lg">
-              <CardContent className="p-8 text-center">
-                <div className="bg-edu-blue/10 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
-                  <Award className="w-8 h-8 text-edu-blue" />
-                </div>
-                <h3 className="text-xl font-semibold text-edu-gray-800 mb-3">
-                  Backed by former SAT instructors
-                </h3>
-                <p className="text-edu-gray-600">
-                  Our content is created and reviewed by experienced SAT prep instructors with proven track records
-                </p>
-              </CardContent>
-            </Card>
+            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
+              <div className="w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                <Award className="w-8 h-8 text-edu-blue" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-700 mb-3">
+                Backed by former SAT instructors
+              </h3>
+              <p className="text-gray-700">
+                Our content is created and reviewed by experienced SAT prep instructors with proven track records
+              </p>
+            </div>
 
-            <Card className="bg-white shadow-lg">
-              <CardContent className="p-8 text-center">
-                <div className="bg-edu-green/10 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
-                  <Zap className="w-8 h-8 text-edu-green" />
-                </div>
-                <h3 className="text-xl font-semibold text-edu-gray-800 mb-3">
-                  Built by certified engineers and educators
-                </h3>
-                <p className="text-edu-gray-600">
-                  Our platform combines cutting-edge AI technology with proven educational methodologies
-                </p>
-              </CardContent>
-            </Card>
+            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
+              <div className="w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                <Zap className="w-8 h-8 text-edu-green" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-700 mb-3">
+                Built by certified engineers and educators
+              </h3>
+              <p className="text-gray-700">
+                Our platform combines cutting-edge AI technology with proven educational methodologies
+              </p>
+            </div>
 
-            <Card className="bg-white shadow-lg">
-              <CardContent className="p-8 text-center">
-                <div className="bg-edu-blue/10 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
-                  <Shield className="w-8 h-8 text-edu-blue" />
-                </div>
-                <h3 className="text-xl font-semibold text-edu-gray-800 mb-3">
-                  Trusted by top teachers and academic coaches
-                </h3>
-                <p className="text-edu-gray-600">
-                  Recommended by leading educators at competitive schools and top-performing districts
-                </p>
-              </CardContent>
-            </Card>
+            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
+              <div className="w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                <Shield className="w-8 h-8 text-edu-blue" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-700 mb-3">
+                Trusted by top teachers and academic coaches
+              </h3>
+              <p className="text-gray-700">
+                Recommended by leading educators at competitive schools and top-performing districts
+              </p>
+            </div>
           </div>
         </div>
       </section>

@@ -453,30 +453,21 @@ export default function Landing() {
 
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
-              <h3 className="text-xl font-semibold text-gray-700 mb-3">
+              <h3 className="text-xl font-semibold text-gray-700">
                 Backed by former SAT instructors
               </h3>
-              <p className="text-gray-700">
-                Our content is created and reviewed by experienced SAT prep instructors with proven track records
-              </p>
             </div>
 
             <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
-              <h3 className="text-xl font-semibold text-gray-700 mb-3">
+              <h3 className="text-xl font-semibold text-gray-700">
                 Built by certified engineers and educators
               </h3>
-              <p className="text-gray-700">
-                Our platform combines cutting-edge AI technology with proven educational methodologies
-              </p>
             </div>
 
             <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
-              <h3 className="text-xl font-semibold text-gray-700 mb-3">
+              <h3 className="text-xl font-semibold text-gray-700">
                 Trusted by top teachers and academic coaches
               </h3>
-              <p className="text-gray-700">
-                Recommended by leading educators at competitive schools and top-performing districts
-              </p>
             </div>
           </div>
         </div>

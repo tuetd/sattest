@@ -320,7 +320,7 @@ export default function Landing() {
       </section>
 
       {/* Key Benefits */}
-      <section className="py-14 bg-gradient-to-b from-slate-100 via-indigo-100 to-purple-100">
+      <section className="py-14 bg-gradient-to-b from-slate-100 via-purple-100 to-blue-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
@@ -348,7 +348,7 @@ export default function Landing() {
       </section>
 
       {/* Social Proof & Reviews */}
-      <section className="py-14 bg-gradient-to-b from-purple-50 via-blue-50 to-indigo-50">
+      <section className="py-14 bg-gradient-to-b from-blue-100 via-indigo-100 to-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
@@ -417,7 +417,7 @@ export default function Landing() {
       </section>
 
       {/* How It Works */}
-      <section className="py-14 bg-gradient-to-b from-indigo-100 via-blue-100 to-slate-100">
+      <section className="py-14 bg-gradient-to-b from-slate-100 via-indigo-100 to-purple-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold text-gray-900 mb-4">
@@ -452,7 +452,7 @@ export default function Landing() {
       </section>
 
       {/* Validation & Trust Markers */}
-      <section className="py-14 bg-gradient-to-b from-slate-100 via-gray-100 to-gray-50">
+      <section className="py-14 bg-gradient-to-b from-purple-100 via-slate-100 to-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold text-gray-900 mb-4">

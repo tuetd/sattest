@@ -181,16 +181,16 @@ export default function Landing() {
 
             <div className="grid md:grid-cols-3 gap-6 mt-16">
               <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:bg-gradient-to-br hover:from-white hover:to-blue-50">
-                <div className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 mb-3">20,000+</div>
-                <div className="text-gray-700 font-semibold">Expert Questions</div>
+                <div className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 mb-3">∞</div>
+                <div className="text-gray-700 font-semibold">Unlimited Practice Questions</div>
               </div>
               <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:bg-gradient-to-br hover:from-white hover:to-green-50">
-                <div className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-teal-600 mb-3">87%</div>
-                <div className="text-gray-700 font-semibold">Student Improvement</div>
+                <div className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-teal-600 mb-3">3 Weeks</div>
+                <div className="text-gray-700 font-semibold">Significant Score Boost in Under 3 Weeks</div>
               </div>
               <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:bg-gradient-to-br hover:from-white hover:to-orange-50">
                 <div className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-red-600 mb-3">24/7</div>
-                <div className="text-gray-700 font-semibold">AI Tutor Support</div>
+                <div className="text-gray-700 font-semibold">On-Demand Tutor Support</div>
               </div>
             </div>
           </div>

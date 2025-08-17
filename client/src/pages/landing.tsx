@@ -338,18 +338,18 @@ export default function Landing() {
             <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
               Proven Results from <span className="text-edu-green">Real Students</span>
             </h2>
-            <div className="flex items-center justify-center space-x-8 mb-8">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-edu-blue">87%</div>
-                <div className="text-edu-gray-600">Students improved within 4 weeks</div>
+            <div className="grid md:grid-cols-3 gap-8 mb-12">
+              <div className="text-center p-6 bg-white/80 rounded-xl backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+                <div className="text-6xl font-bold text-edu-blue mb-2">87%</div>
+                <div className="text-lg font-semibold text-gray-700">Students improved within 4 weeks</div>
               </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-edu-green">+280</div>
-                <div className="text-edu-gray-600">Average point increase</div>
+              <div className="text-center p-6 bg-white/80 rounded-xl backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+                <div className="text-6xl font-bold text-edu-green mb-2">+280</div>
+                <div className="text-lg font-semibold text-gray-700">Average point increase</div>
               </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-edu-blue">15,000+</div>
-                <div className="text-edu-gray-600">Students helped</div>
+              <div className="text-center p-6 bg-white/80 rounded-xl backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300">
+                <div className="text-6xl font-bold text-edu-blue mb-2">15,000+</div>
+                <div className="text-lg font-semibold text-gray-700">Students helped</div>
               </div>
             </div>
           </div>

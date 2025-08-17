@@ -151,7 +151,7 @@ export default function Landing() {
       </div>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-400 via-indigo-400 to-purple-400 py-24 relative overflow-hidden">
+      <section className="bg-gradient-to-br from-blue-100 via-indigo-50 to-white py-24 relative overflow-hidden">
         {/* Background decoration */}
         <div className="absolute inset-0 bg-grid-white/[0.1] [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))]" />
         <div className="absolute top-10 right-10 w-72 h-72 bg-gradient-to-l from-blue-300/20 to-indigo-300/20 rounded-full blur-3xl animate-pulse" />
@@ -160,20 +160,20 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-4xl mx-auto">
             <div className="mb-6 leading-tight">
-              <div className="text-5xl md:text-6xl font-bold text-white mb-3 drop-shadow-lg">Study Less.</div>
-              <div className="text-6xl md:text-7xl font-black" style={{ background: 'linear-gradient(to right, #10b981, #3b82f6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', filter: 'drop-shadow(2px 2px 4px rgba(0,0,0,0.3))' }}>
+              <div className="text-5xl md:text-6xl font-bold text-gray-800 mb-3">Study Less.</div>
+              <div className="text-6xl md:text-7xl font-black" style={{ background: 'linear-gradient(to right, #10b981, #3b82f6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
                 Score More
               </div>
             </div>
             
-            <p className="text-xl text-white/90 mb-8 leading-relaxed max-w-3xl mx-auto drop-shadow-md">
+            <p className="text-xl text-gray-700 mb-8 leading-relaxed max-w-3xl mx-auto">
               No random drills. No generic reviews. Every session is designed to improve your score. 
               Our system learns what you need — and gives you only the most effective questions and lessons.
             </p>
             
             <div className="flex justify-center mb-12">
               <Link to="/signup">
-                <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-50 px-12 py-6 text-xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300 border-2 border-white">
+                <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-12 py-6 text-xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
                   Increase Your Score Now <ChevronRight className="w-6 h-6 ml-3" />
                 </Button>
               </Link>

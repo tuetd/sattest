@@ -158,10 +158,6 @@ export default function Landing() {
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-r from-edu-green/10 to-transparent rounded-full blur-3xl" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-4xl mx-auto">
-            <Badge variant="secondary" className="mb-6 px-4 py-2 text-sm font-medium">
-              Used by students across top-performing districts and competitive schools
-            </Badge>
-            
             <div className="mb-6 leading-tight">
               <div className="text-5xl md:text-6xl font-bold text-edu-gray-800 mb-3">Study Less.</div>
               <div className="text-6xl md:text-7xl font-black text-edu-blue" style={{ background: 'linear-gradient(to right, #10b981, #3b82f6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
@@ -204,6 +200,9 @@ export default function Landing() {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
+            <Badge variant="secondary" className="mb-8 px-6 py-3 text-base font-medium">
+              Used by students across top-performing districts and competitive schools
+            </Badge>
             <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
               Everything You Need to <span className="text-edu-blue">Excel</span>
             </h2>

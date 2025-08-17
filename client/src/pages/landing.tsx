@@ -323,7 +323,7 @@ export default function Landing() {
       <section className="py-14 bg-gradient-to-b from-purple-100 via-blue-100 to-indigo-100 -mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 pt-16">
-            <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
+            <h2 className="text-5xl font-bold text-gray-900 mb-4">
               Proven Results from <span className="text-edu-green">Real Students</span>
             </h2>
           </div>
@@ -392,7 +392,7 @@ export default function Landing() {
       <section className="py-14 bg-gradient-to-b from-blue-100 via-indigo-100 to-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
+            <h2 className="text-5xl font-bold text-gray-900 mb-4">
               Everything You Need to <span className="text-edu-blue">Excel</span>
             </h2>
             <p className="text-xl text-edu-gray-600 max-w-2xl mx-auto">

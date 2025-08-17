@@ -422,9 +422,6 @@ export default function Landing() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
             {howItWorks.map((step, index) => (
               <div key={index} className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
-                <div className="w-16 h-16 flex items-center justify-center mx-auto mb-6">
-                  {step.icon}
-                </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-3">
                   {step.title}
                 </h3>

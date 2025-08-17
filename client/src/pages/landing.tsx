@@ -280,7 +280,7 @@ export default function Landing() {
               Our system learns what you need and gives you only the most effective questions and lessons.
             </p>
             
-            <div className="flex justify-center mb-12">
+            <div className="flex justify-center mb-8">
               <Link to="/signup">
                 <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-12 py-6 text-xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
                   Increase Your Score Now <ChevronRight className="w-6 h-6 ml-3" />
@@ -288,7 +288,7 @@ export default function Landing() {
               </Link>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-6 mt-16">
+            <div className="grid md:grid-cols-3 gap-6 mt-10">
               <div className="text-center p-8">
                 <div className="text-gray-800 font-bold text-lg leading-tight">Unlimited Practice Questions</div>
               </div>
@@ -301,7 +301,7 @@ export default function Landing() {
             </div>
 
             {/* Statistics */}
-            <div className="grid md:grid-cols-3 gap-8 mt-16">
+            <div className="grid md:grid-cols-3 gap-8 mt-10">
               <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30">
                 <div className="text-6xl font-bold text-black mb-2">87%</div>
                 <div className="text-lg font-semibold text-gray-700">Students improved within 4 weeks</div>

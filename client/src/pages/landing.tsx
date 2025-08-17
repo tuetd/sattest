@@ -270,7 +270,7 @@ export default function Landing() {
           <div className="text-center max-w-4xl mx-auto">
             <div className="mb-6 leading-tight">
               <div className="text-5xl md:text-6xl font-bold text-gray-800 mb-3">Study Less.</div>
-              <div className="text-6xl md:text-7xl font-black" style={{ background: 'linear-gradient(to right, #10b981, #3b82f6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+              <div className="text-7xl md:text-8xl font-black" style={{ background: 'linear-gradient(to right, #10b981, #3b82f6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
                 Score More
               </div>
             </div>

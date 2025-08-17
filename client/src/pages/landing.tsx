@@ -494,29 +494,6 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Call to Action */}
-      <section className="py-20 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-full bg-black/5" />
-        <div className="absolute top-10 right-10 w-64 h-64 bg-white/10 rounded-full blur-3xl animate-pulse" />
-        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl font-bold mb-6">
-            Ready to Transform Your SAT Prep?
-          </h2>
-          <p className="text-xl mb-8 text-green-100">
-            Join thousands of students who have already improved their scores with our proven system
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link to="/signup">
-              <Button size="lg" className="bg-white text-edu-blue hover:bg-gray-100 px-12 py-6 text-xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
-                Increase Your Score Now
-              </Button>
-            </Link>
-            <div className="text-green-100 text-lg font-medium">
-              No credit card required • Cancel anytime
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Footer */}
       <footer className="bg-edu-gray-800 text-white py-12">

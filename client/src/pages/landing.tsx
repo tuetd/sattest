@@ -151,15 +151,20 @@ export default function Landing() {
       </div>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-edu-light-blue via-white to-edu-light-green py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-gradient-to-br from-edu-light-blue via-white to-edu-light-green py-24 relative overflow-hidden">
+        {/* Background decoration */}
+        <div className="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))]" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-l from-edu-blue/10 to-transparent rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-r from-edu-green/10 to-transparent rounded-full blur-3xl" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-4xl mx-auto">
             <Badge variant="secondary" className="mb-6 px-4 py-2 text-sm font-medium">
               Used by students across top-performing districts and competitive schools
             </Badge>
             
             <h1 className="text-5xl md:text-6xl font-bold text-edu-gray-800 mb-6">
-              Study Less. <span className="text-transparent bg-clip-text bg-gradient-to-r from-edu-green to-edu-blue">Score More</span>
+              <span className="block">Study Less.</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-edu-green to-edu-blue">Score More</span>
             </h1>
             
             <p className="text-xl text-edu-gray-600 mb-8 leading-relaxed max-w-3xl mx-auto">
@@ -167,31 +172,26 @@ export default function Landing() {
               Our system learns what you need — and gives you only the most effective questions and lessons.
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+            <div className="flex justify-center mb-12">
               <Link to="/signup">
-                <Button size="lg" className="bg-gradient-to-r from-edu-green to-edu-blue hover:from-edu-green-dark hover:to-edu-blue-dark text-white px-8 py-4 text-lg font-semibold">
-                  Start Free Trial <ChevronRight className="w-5 h-5 ml-2" />
-                </Button>
-              </Link>
-              <Link to="/dashboard">
-                <Button size="lg" variant="outline" className="px-8 py-4 text-lg font-semibold border-edu-gray-300 hover:bg-edu-gray-50">
-                  View Demo
+                <Button size="lg" className="bg-gradient-to-r from-edu-green to-edu-blue hover:from-edu-green-dark hover:to-edu-blue-dark text-white px-12 py-6 text-xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
+                  Increase Your Score Now <ChevronRight className="w-6 h-6 ml-3" />
                 </Button>
               </Link>
             </div>
 
             <div className="grid md:grid-cols-3 gap-6 mt-16">
-              <div className="text-center p-6 bg-white/50 rounded-lg backdrop-blur-sm">
-                <div className="text-3xl font-bold text-edu-blue mb-2">20,000+</div>
-                <div className="text-edu-gray-600">Expert Questions</div>
+              <div className="text-center p-8 bg-white/80 rounded-xl backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 border border-white/20">
+                <div className="text-4xl font-bold text-edu-blue mb-3">20,000+</div>
+                <div className="text-edu-gray-600 font-medium">Expert Questions</div>
               </div>
-              <div className="text-center p-6 bg-white/50 rounded-lg backdrop-blur-sm">
-                <div className="text-3xl font-bold text-edu-green mb-2">87%</div>
-                <div className="text-edu-gray-600">Student Improvement</div>
+              <div className="text-center p-8 bg-white/80 rounded-xl backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 border border-white/20">
+                <div className="text-4xl font-bold text-edu-green mb-3">87%</div>
+                <div className="text-edu-gray-600 font-medium">Student Improvement</div>
               </div>
-              <div className="text-center p-6 bg-white/50 rounded-lg backdrop-blur-sm">
-                <div className="text-3xl font-bold text-edu-blue mb-2">24/7</div>
-                <div className="text-edu-gray-600">AI Tutor Support</div>
+              <div className="text-center p-8 bg-white/80 rounded-xl backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300 border border-white/20">
+                <div className="text-4xl font-bold text-edu-blue mb-3">24/7</div>
+                <div className="text-edu-gray-600 font-medium">AI Tutor Support</div>
               </div>
             </div>
           </div>
@@ -212,17 +212,17 @@ export default function Landing() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {benefits.map((benefit, index) => (
-              <Card key={index} className="p-6 border-0 shadow-lg hover:shadow-xl transition-shadow duration-300">
+              <Card key={index} className="p-8 border-0 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 bg-gradient-to-br from-white to-gray-50">
                 <CardContent className="p-0">
                   <div className="flex items-start space-x-4">
-                    <div className="bg-gradient-to-r from-edu-light-blue to-edu-light-green p-3 rounded-lg">
+                    <div className="bg-gradient-to-r from-edu-blue to-edu-green p-4 rounded-xl shadow-lg">
                       {benefit.icon}
                     </div>
                     <div className="flex-1">
-                      <h3 className="font-semibold text-edu-gray-800 mb-2 text-lg">
+                      <h3 className="font-bold text-edu-gray-800 mb-3 text-xl">
                         {benefit.title}
                       </h3>
-                      <p className="text-edu-gray-600 leading-relaxed">
+                      <p className="text-edu-gray-600 leading-relaxed text-lg">
                         {benefit.description}
                       </p>
                     </div>
@@ -398,11 +398,11 @@ export default function Landing() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link to="/signup">
-              <Button size="lg" className="bg-white text-edu-blue hover:bg-gray-100 px-8 py-4 text-lg font-semibold">
-                Start Your Free Trial Today
+              <Button size="lg" className="bg-white text-edu-blue hover:bg-gray-100 px-12 py-6 text-xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
+                Increase Your Score Now
               </Button>
             </Link>
-            <div className="text-green-100 text-sm">
+            <div className="text-green-100 text-lg font-medium">
               No credit card required • Cancel anytime
             </div>
           </div>

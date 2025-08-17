@@ -443,7 +443,7 @@ export default function Landing() {
           
           <div className="flex justify-center">
             <Link to="/signup">
-              <Button size="lg" className="bg-edu-blue hover:bg-edu-blue/90 text-white px-12 py-6 text-xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
+              <Button size="lg" className="bg-edu-blue hover:bg-edu-blue/90 text-white px-16 py-8 text-2xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
                 Start Now
               </Button>
             </Link>

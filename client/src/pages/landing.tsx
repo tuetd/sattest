@@ -484,16 +484,11 @@ export default function Landing() {
 
 
       {/* Footer */}
-      <footer className="bg-edu-gray-800 text-white py-8">
+      <footer className="bg-edu-gray-800 text-white py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <div className="flex items-center justify-center space-x-2 mb-4">
-              <div className="bg-edu-blue rounded-lg p-2">
-                <GraduationCap className="w-5 h-5 text-white" />
-              </div>
-              <span className="text-lg font-bold">EduTracker</span>
-            </div>
-            <div className="flex flex-wrap justify-center gap-6 text-sm mb-4">
+            <div className="text-lg font-bold mb-3">EduTracker</div>
+            <div className="flex flex-wrap justify-center gap-4 text-sm mb-3">
               <Link to="/terms" className="text-gray-400 hover:text-white">Terms</Link>
               <Link to="/privacy" className="text-gray-400 hover:text-white">Privacy</Link>
               <Link to="/contact" className="text-gray-400 hover:text-white">Contact</Link>

@@ -290,13 +290,13 @@ export default function Landing() {
 
             <div className="grid md:grid-cols-3 gap-6 mt-16">
               <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
-                <div className="text-gray-700 font-semibold">Unlimited Practice Questions</div>
+                <div className="text-gray-800 font-bold text-lg leading-tight">Unlimited Practice Questions</div>
               </div>
               <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
-                <div className="text-gray-700 font-semibold">Significant Score Boost in Under 3 Weeks</div>
+                <div className="text-gray-800 font-bold text-lg leading-tight">Significant Score Boost in Under 3 Weeks</div>
               </div>
               <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
-                <div className="text-gray-700 font-semibold">On-Demand Tutor Support</div>
+                <div className="text-gray-800 font-bold text-lg leading-tight">On-Demand Tutor Support</div>
               </div>
             </div>
           </div>

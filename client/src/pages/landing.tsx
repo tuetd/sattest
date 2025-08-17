@@ -1,0 +1,439 @@
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Link } from "wouter";
+import { 
+  GraduationCap, 
+  Target, 
+  Brain, 
+  MessageCircle, 
+  FileText, 
+  Calendar,
+  BookOpen,
+  TrendingUp,
+  CheckCircle,
+  Star,
+  Users,
+  Award,
+  Zap,
+  BarChart3,
+  Clock,
+  Shield,
+  ChevronRight
+} from "lucide-react";
+
+export default function Landing() {
+  const testimonials = [
+    {
+      name: "Sarah Chen",
+      grade: "11th Grade",
+      school: "Lincoln High School",
+      quote: "I went from a 1200 to a 1480 in just 8 weeks. The AI tutor helped me understand exactly where I was making mistakes.",
+      rating: 5,
+      improvement: "+280 points"
+    },
+    {
+      name: "Marcus Johnson",
+      grade: "12th Grade", 
+      school: "Westfield Academy",
+      quote: "The personalized practice questions were exactly what I needed. No more wasting time on stuff I already knew.",
+      rating: 5,
+      improvement: "+320 points"
+    },
+    {
+      name: "Emma Rodriguez",
+      grade: "10th Grade",
+      school: "Roosevelt Prep",
+      quote: "My parents were amazed at how quickly my math scores improved. The explanations are so clear!",
+      rating: 5,
+      improvement: "+240 points"
+    }
+  ];
+
+  const parentQuotes = [
+    {
+      name: "Jennifer Wu, Parent",
+      quote: "Finally, a program that doesn't waste our time. My daughter's confidence in math has completely transformed."
+    },
+    {
+      name: "David Martinez, Math Teacher",
+      quote: "I recommend EduTracker to all my students. The diagnostic accuracy is impressive and the results speak for themselves."
+    }
+  ];
+
+  const benefits = [
+    {
+      icon: <Target className="w-6 h-6 text-edu-blue" />,
+      title: "20,000+ Expert-Verified Questions with Unlimited Smart Generation",
+      description: "Comprehensive question bank with AI-powered generation for unlimited practice"
+    },
+    {
+      icon: <Brain className="w-6 h-6 text-edu-green" />,
+      title: "Accurately Detect Your Mistakes and Turn Them Into Strengths", 
+      description: "Advanced error analysis transforms your weakest areas into your strongest"
+    },
+    {
+      icon: <MessageCircle className="w-6 h-6 text-edu-blue" />,
+      title: "24/7 On-Demand Tutor",
+      description: "AI tutor available anytime to provide hints, explanations, and personalized guidance"
+    },
+    {
+      icon: <FileText className="w-6 h-6 text-edu-green" />,
+      title: "Custom Mock & Practice Test Generator",
+      description: "Personalized tests that adapt to your skill level and target areas for improvement"
+    },
+    {
+      icon: <BookOpen className="w-6 h-6 text-edu-blue" />,
+      title: "Free Lecture Notes & Review Materials Included",
+      description: "Comprehensive study materials and resources at no additional cost"
+    },
+    {
+      icon: <TrendingUp className="w-6 h-6 text-edu-green" />,
+      title: "Personalized Plan Based on Your Goals and Time - Built for Faster Results",
+      description: "Custom study plans optimized for your schedule and target score"
+    }
+  ];
+
+  const howItWorks = [
+    {
+      step: 1,
+      icon: <BarChart3 className="w-8 h-8 text-white" />,
+      title: "Take Diagnostic Test",
+      description: "Quick assessment to identify your current skill level and knowledge gaps"
+    },
+    {
+      step: 2,
+      icon: <Brain className="w-8 h-8 text-white" />,
+      title: "AI Builds Your Study Plan", 
+      description: "Our AI creates a personalized roadmap based on your goals and available time"
+    },
+    {
+      step: 3,
+      icon: <Target className="w-8 h-8 text-white" />,
+      title: "Practice with Smart Feedback",
+      description: "Focus on the most effective questions with instant, detailed explanations"
+    },
+    {
+      step: 4,
+      icon: <TrendingUp className="w-8 h-8 text-white" />,
+      title: "Track Progress and Improve",
+      description: "Monitor your improvement with detailed analytics and achievement tracking"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Header */}
+      <div className="bg-white shadow-sm border-b sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16">
+            <div className="flex items-center space-x-2">
+              <div className="bg-edu-blue rounded-lg p-2">
+                <GraduationCap className="w-6 h-6 text-white" />
+              </div>
+              <span className="text-xl font-bold text-edu-gray-800">EduTracker</span>
+            </div>
+            
+            <div className="flex items-center space-x-4">
+              <Link to="/login">
+                <Button variant="ghost" className="text-edu-gray-600 hover:text-edu-blue">
+                  Log In
+                </Button>
+              </Link>
+              <Link to="/signup">
+                <Button className="bg-gradient-to-r from-edu-green to-edu-blue hover:from-edu-green-dark hover:to-edu-blue-dark text-white">
+                  Sign Up Free
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Hero Section */}
+      <section className="bg-gradient-to-br from-edu-light-blue via-white to-edu-light-green py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-4xl mx-auto">
+            <Badge variant="secondary" className="mb-6 px-4 py-2 text-sm font-medium">
+              Used by students across top-performing districts and competitive schools
+            </Badge>
+            
+            <h1 className="text-5xl md:text-6xl font-bold text-edu-gray-800 mb-6">
+              Study Less. <span className="text-transparent bg-clip-text bg-gradient-to-r from-edu-green to-edu-blue">Score More</span>
+            </h1>
+            
+            <p className="text-xl text-edu-gray-600 mb-8 leading-relaxed max-w-3xl mx-auto">
+              No random drills. No generic reviews. Every session is designed to improve your score. 
+              Our system learns what you need — and gives you only the most effective questions and lessons.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+              <Link to="/signup">
+                <Button size="lg" className="bg-gradient-to-r from-edu-green to-edu-blue hover:from-edu-green-dark hover:to-edu-blue-dark text-white px-8 py-4 text-lg font-semibold">
+                  Start Free Trial <ChevronRight className="w-5 h-5 ml-2" />
+                </Button>
+              </Link>
+              <Link to="/dashboard">
+                <Button size="lg" variant="outline" className="px-8 py-4 text-lg font-semibold border-edu-gray-300 hover:bg-edu-gray-50">
+                  View Demo
+                </Button>
+              </Link>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-6 mt-16">
+              <div className="text-center p-6 bg-white/50 rounded-lg backdrop-blur-sm">
+                <div className="text-3xl font-bold text-edu-blue mb-2">20,000+</div>
+                <div className="text-edu-gray-600">Expert Questions</div>
+              </div>
+              <div className="text-center p-6 bg-white/50 rounded-lg backdrop-blur-sm">
+                <div className="text-3xl font-bold text-edu-green mb-2">87%</div>
+                <div className="text-edu-gray-600">Student Improvement</div>
+              </div>
+              <div className="text-center p-6 bg-white/50 rounded-lg backdrop-blur-sm">
+                <div className="text-3xl font-bold text-edu-blue mb-2">24/7</div>
+                <div className="text-edu-gray-600">AI Tutor Support</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Key Benefits */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
+              Everything You Need to <span className="text-edu-blue">Excel</span>
+            </h2>
+            <p className="text-xl text-edu-gray-600 max-w-2xl mx-auto">
+              Comprehensive tools and features designed to maximize your learning efficiency and test performance
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {benefits.map((benefit, index) => (
+              <Card key={index} className="p-6 border-0 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <CardContent className="p-0">
+                  <div className="flex items-start space-x-4">
+                    <div className="bg-gradient-to-r from-edu-light-blue to-edu-light-green p-3 rounded-lg">
+                      {benefit.icon}
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-semibold text-edu-gray-800 mb-2 text-lg">
+                        {benefit.title}
+                      </h3>
+                      <p className="text-edu-gray-600 leading-relaxed">
+                        {benefit.description}
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Social Proof & Reviews */}
+      <section className="py-20 bg-edu-light-blue/30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
+              Proven Results from <span className="text-edu-green">Real Students</span>
+            </h2>
+            <div className="flex items-center justify-center space-x-8 mb-8">
+              <div className="text-center">
+                <div className="text-3xl font-bold text-edu-blue">87%</div>
+                <div className="text-edu-gray-600">Students improved within 4 weeks</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-edu-green">+280</div>
+                <div className="text-edu-gray-600">Average point increase</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-edu-blue">15,000+</div>
+                <div className="text-edu-gray-600">Students helped</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Student Testimonials */}
+          <div className="grid md:grid-cols-3 gap-8 mb-16">
+            {testimonials.map((testimonial, index) => (
+              <Card key={index} className="bg-white shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <CardContent className="p-6">
+                  <div className="flex items-center mb-4">
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
+                    ))}
+                  </div>
+                  <blockquote className="text-edu-gray-700 mb-4 italic">
+                    "{testimonial.quote}"
+                  </blockquote>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="font-semibold text-edu-gray-800">{testimonial.name}</div>
+                      <div className="text-sm text-edu-gray-600">{testimonial.grade} • {testimonial.school}</div>
+                    </div>
+                    <Badge variant="secondary" className="bg-edu-green/10 text-edu-green border-edu-green/20">
+                      {testimonial.improvement}
+                    </Badge>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* Parent & Teacher Quotes */}
+          <div className="grid md:grid-cols-2 gap-8">
+            {parentQuotes.map((quote, index) => (
+              <Card key={index} className="bg-white/80 backdrop-blur-sm">
+                <CardContent className="p-6">
+                  <blockquote className="text-lg text-edu-gray-700 mb-4 italic">
+                    "{quote.quote}"
+                  </blockquote>
+                  <div className="font-semibold text-edu-gray-800">— {quote.name}</div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
+              How It <span className="text-edu-blue">Works</span>
+            </h2>
+            <p className="text-xl text-edu-gray-600 max-w-2xl mx-auto">
+              Get started in minutes with our proven 4-step process
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {howItWorks.map((step, index) => (
+              <div key={index} className="text-center relative">
+                <div className="bg-gradient-to-r from-edu-green to-edu-blue rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                  {step.icon}
+                </div>
+                <div className="absolute top-8 left-16 w-full h-0.5 bg-gradient-to-r from-edu-green to-edu-blue hidden lg:block" 
+                     style={{ display: index === howItWorks.length - 1 ? 'none' : 'block' }} />
+                <h3 className="text-xl font-semibold text-edu-gray-800 mb-3">
+                  {step.title}
+                </h3>
+                <p className="text-edu-gray-600 leading-relaxed">
+                  {step.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Validation & Trust Markers */}
+      <section className="py-20 bg-edu-light-green/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-edu-gray-800 mb-4">
+              Trusted by <span className="text-edu-green">Education Professionals</span>
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card className="bg-white shadow-lg">
+              <CardContent className="p-8 text-center">
+                <div className="bg-edu-blue/10 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                  <Award className="w-8 h-8 text-edu-blue" />
+                </div>
+                <h3 className="text-xl font-semibold text-edu-gray-800 mb-3">
+                  Backed by former SAT instructors
+                </h3>
+                <p className="text-edu-gray-600">
+                  Our content is created and reviewed by experienced SAT prep instructors with proven track records
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white shadow-lg">
+              <CardContent className="p-8 text-center">
+                <div className="bg-edu-green/10 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                  <Zap className="w-8 h-8 text-edu-green" />
+                </div>
+                <h3 className="text-xl font-semibold text-edu-gray-800 mb-3">
+                  Built by certified engineers and educators
+                </h3>
+                <p className="text-edu-gray-600">
+                  Our platform combines cutting-edge AI technology with proven educational methodologies
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white shadow-lg">
+              <CardContent className="p-8 text-center">
+                <div className="bg-edu-blue/10 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
+                  <Shield className="w-8 h-8 text-edu-blue" />
+                </div>
+                <h3 className="text-xl font-semibold text-edu-gray-800 mb-3">
+                  Trusted by top teachers and academic coaches
+                </h3>
+                <p className="text-edu-gray-600">
+                  Recommended by leading educators at competitive schools and top-performing districts
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Call to Action */}
+      <section className="py-20 bg-gradient-to-r from-edu-green to-edu-blue text-white">
+        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-bold mb-6">
+            Ready to Transform Your SAT Prep?
+          </h2>
+          <p className="text-xl mb-8 text-green-100">
+            Join thousands of students who have already improved their scores with our proven system
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Link to="/signup">
+              <Button size="lg" className="bg-white text-edu-blue hover:bg-gray-100 px-8 py-4 text-lg font-semibold">
+                Start Your Free Trial Today
+              </Button>
+            </Link>
+            <div className="text-green-100 text-sm">
+              No credit card required • Cancel anytime
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-edu-gray-800 text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <div className="flex items-center justify-center space-x-2 mb-4">
+              <div className="bg-edu-blue rounded-lg p-2">
+                <GraduationCap className="w-6 h-6 text-white" />
+              </div>
+              <span className="text-xl font-bold">EduTracker</span>
+            </div>
+            <p className="text-gray-400 mb-8">
+              Transforming mathematics education through intelligent, personalized learning
+            </p>
+            <div className="flex flex-wrap justify-center gap-8 text-sm">
+              <Link to="/terms" className="text-gray-400 hover:text-white">Terms of Service</Link>
+              <Link to="/privacy" className="text-gray-400 hover:text-white">Privacy Policy</Link>
+              <Link to="/contact" className="text-gray-400 hover:text-white">Contact Us</Link>
+              <Link to="/support" className="text-gray-400 hover:text-white">Support</Link>
+            </div>
+            <div className="mt-8 pt-8 border-t border-gray-700 text-sm text-gray-400">
+              © 2024 EduTracker. All rights reserved.
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

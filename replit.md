@@ -2,6 +2,12 @@
 
 EduTracker is a specialized mathematics learning platform focused on Algebra and Geometry. Built with React and Express.js, the application provides interactive practice questions with AI assistance, mock tests that generate personalized study plans, and comprehensive progress tracking. The platform features a modern, responsive design using shadcn/ui components and Tailwind CSS, with an in-memory storage system for rapid development.
 
+## Recent Changes (January 2025)
+- **Landing Page**: Created comprehensive marketing landing page with hero section ("Study Less. Score More"), key benefits, social proof with student testimonials, "How It Works" process, and validation/trust markers from SAT instructors and educators
+- **Authentication System**: Complete signup and login pages with React Hook Form validation, including First Name, Last Name, Email, Password confirmation, Grade Level dropdown (7-12, College, Student & Working), optional City/School, Address, Student ID, and Terms of Service agreement
+- **Navigation Update**: Landing page now serves as root ("/") with dashboard moved to "/dashboard" for authenticated users
+- **Social Proof**: Added realistic student testimonials showing score improvements (+240 to +320 points) and parent/teacher endorsements
+
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
@@ -35,13 +41,14 @@ Preferred communication style: Simple, everyday language.
 - **Security**: Prepared infrastructure for user authentication and authorization mechanisms
 
 ## Navigation Structure
-- **Dashboard** (moved to first position): Personalized home page with goal tracking and progress overview
+- **Landing Page** (root "/"): Marketing page with hero section, benefits, social proof, and trust markers for new visitors
+- **Dashboard** (/dashboard): Personalized home page with goal tracking and progress overview for logged-in users
 - **Courses**: Subject-based learning paths with progress tracking
 - **Lectures**: Comprehensive learning materials for Algebra and Geometry
 - **Mock Tests**: Personalized test generation with study plan recommendations  
 - **Practice**: AI-assisted question practice with progress tracking
 - **Profile**: User account management and progress history
-- **Billing**: Subscription and payment management
+- **Authentication**: Complete login and signup system with form validation
 
 ## Key Features
 

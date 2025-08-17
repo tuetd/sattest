@@ -365,7 +365,7 @@ export default function Landing() {
           <div className="relative overflow-hidden mb-16">
             <div className="flex animate-scroll gap-8" style={{
               width: `${testimonials.length * 320}px`,
-              animationDuration: `${testimonials.length * 8}s`
+              animationDuration: `${testimonials.length * 6.8}s`
             }}>
               {testimonials.concat(testimonials).map((testimonial, index) => (
                 <Card key={index} className="bg-white shadow-lg hover:shadow-xl transition-shadow duration-300 flex-shrink-0 w-80">

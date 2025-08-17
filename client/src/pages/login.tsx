@@ -59,7 +59,7 @@ export default function Login() {
             <div className="mb-8">
               <h1 className="text-4xl font-bold mb-4">Welcome Back!</h1>
               <p className="text-xl text-blue-100">
-                Continue your journey to master mathematics with AI-powered learning
+                Continue your journey with AI-powered learning
               </p>
             </div>
 

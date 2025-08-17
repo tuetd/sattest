@@ -40,7 +40,7 @@ export default function Landing() {
     },
     {
       name: "Emma Rodriguez",
-      grade: "10th Grade",
+      grade: "9th Grade",
       quote: "My parents were amazed at how quickly my math scores improved. The explanations are so clear!",
       rating: 5,
       improvement: "+240 points"
@@ -54,7 +54,7 @@ export default function Landing() {
     },
     {
       name: "Jessica Park",
-      grade: "11th Grade",
+      grade: "10th Grade",
       quote: "Helped me improve in just a few days.",
       rating: 4,
       improvement: "+150 points"
@@ -68,7 +68,7 @@ export default function Landing() {
     },
     {
       name: "Maya Patel",
-      grade: "11th Grade",
+      grade: "9th Grade",
       quote: "AcePrep helped me figure out exactly what I was doing wrong and I actually started improving fast.",
       rating: 5,
       improvement: "+220 points"
@@ -96,7 +96,7 @@ export default function Landing() {
     },
     {
       name: "Taylor Brown",
-      grade: "12th Grade",
+      grade: "9th Grade",
       quote: "Way better than my old tutor.",
       rating: 5,
       improvement: "+270 points"
@@ -117,7 +117,7 @@ export default function Landing() {
     },
     {
       name: "Riley Chen",
-      grade: "12th Grade",
+      grade: "9th Grade",
       quote: "What I like most is I don't have to wait for anyone. I just ask and get help instantly.",
       rating: 5,
       improvement: "+230 points"

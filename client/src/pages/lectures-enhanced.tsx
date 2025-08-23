@@ -540,46 +540,7 @@ export default function Lectures() {
           </Card>
         </div>
 
-        {/* Smart Results Summary */}
-        <div className="mb-6">
-          <Card className="border-l-4 border-l-blue-500">
-            <CardContent className="py-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="font-semibold text-gray-900">
-                    {sortedLectures.length === 0 ? 'No lectures found' : 
-                     sortedLectures.length === 1 ? '1 lecture found' : 
-                     `${sortedLectures.length} lectures found`}
-                  </h3>
-                  <p className="text-sm text-gray-600 mt-1">
-                    {selectedSubject !== "all" || selectedDifficulty !== "all" || selectedStatus !== "all" || searchTerm ? (
-                      <span>
-                        Filtered by: {[
-                          selectedSubject !== "all" && `${selectedSubject}`,
-                          selectedDifficulty !== "all" && `${selectedDifficulty} difficulty`,
-                          selectedStatus !== "all" && selectedStatus,
-                          searchTerm && `"${searchTerm}"`
-                        ].filter(Boolean).join(", ")}
-                      </span>
-                    ) : (
-                      `Total: ${mockLectures.length} lectures across ${units.length} units`
-                    )}
-                  </p>
-                </div>
-                {sortedLectures.length > 0 && (
-                  <div className="text-right">
-                    <div className="text-sm text-gray-500">
-                      Total duration: {Math.round(sortedLectures.reduce((sum, l) => sum + l.duration, 0) / 60 * 10) / 10} hours
-                    </div>
-                    <div className="text-sm text-gray-500">
-                      Progress: {Math.round(sortedLectures.reduce((sum, l) => sum + l.progress, 0) / sortedLectures.length)}% average
-                    </div>
-                  </div>
-                )}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+
 
         {/* Lecture Groups */}
         <div className="space-y-8">

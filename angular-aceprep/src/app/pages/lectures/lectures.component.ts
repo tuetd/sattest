@@ -182,15 +182,7 @@ interface Lecture {
           </app-card>
         </div>
 
-        <!-- Results Summary -->
-        <div class="mb-6">
-          <p class="text-gray-600">
-            Showing {{ getSortedLectures().length }} lectures
-            <span *ngIf="selectedSubject !== 'all'"> in {{ selectedSubject }}</span>
-            <span *ngIf="selectedDifficulty !== 'all'"> • {{ selectedDifficulty }} difficulty</span>
-            <span *ngIf="selectedStatus !== 'all'"> • {{ selectedStatus }}</span>
-          </p>
-        </div>
+
 
         <!-- Lecture Groups -->
         <div class="space-y-8">

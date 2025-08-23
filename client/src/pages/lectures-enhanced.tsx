@@ -518,7 +518,7 @@ export default function Lectures() {
                           {/* Action Button */}
                           <Link href={`/lessons/${lecture.id}`}>
                             <Button 
-                              className="w-full mt-6" 
+                              className="w-full mt-5" 
                               disabled={lecture.locked}
                               variant={lecture.completed ? "outline" : "default"}
                             >

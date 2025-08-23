@@ -178,7 +178,7 @@ interface Lecture {
                     <!-- Action Button -->
                     <a [routerLink]="'/lesson/' + lecture.id">
                       <app-button 
-                        class="w-full mt-6" 
+                        class="w-full mt-5" 
                         [disabled]="lecture.locked"
                         [variant]="lecture.completed ? 'outline' : 'default'">
                         <span *ngIf="lecture.locked">🔒 Locked</span>

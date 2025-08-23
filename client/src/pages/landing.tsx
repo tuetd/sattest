@@ -502,23 +502,82 @@ export default function Landing() {
                   </div>
                 )}
                 
-                <div className="text-center p-8 bg-white/95 rounded-2xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-500 border border-white/30 hover:scale-110 hover:-translate-y-2 group-hover:bg-gradient-to-br group-hover:from-white group-hover:to-blue-50/50 relative">
-                  {/* Step number badge */}
-                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-edu-blue to-edu-green rounded-full flex items-center justify-center text-white font-bold text-sm shadow-lg">
-                    {step.step}
+                <div className="text-center p-6 bg-white/95 rounded-2xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-500 border border-white/30 hover:scale-105 hover:-translate-y-2 group-hover:bg-gradient-to-br group-hover:from-white group-hover:to-blue-50/50">
+                  {/* Screenshot graphic */}
+                  <div className="mb-6 mx-auto w-full h-40 bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg overflow-hidden shadow-inner border border-gray-300">
+                    {index === 0 && (
+                      <svg className="w-full h-full" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="200" height="160" fill="#f8fafc"/>
+                        <rect x="20" y="20" width="160" height="120" rx="8" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1"/>
+                        <text x="100" y="40" textAnchor="middle" className="text-xs" fill="#475569" fontFamily="Arial">Assessment Dashboard</text>
+                        <rect x="30" y="50" width="140" height="8" rx="4" fill="#e2e8f0"/>
+                        <rect x="30" y="50" width="84" rx="4" fill="#3b82f6"/>
+                        <circle cx="50" cy="80" r="15" fill="#10b981"/>
+                        <text x="50" y="85" textAnchor="middle" className="text-xs" fill="white" fontFamily="Arial">87%</text>
+                        <rect x="80" y="70" width="90" height="4" rx="2" fill="#e2e8f0"/>
+                        <rect x="80" y="80" width="70" height="4" rx="2" fill="#e2e8f0"/>
+                        <rect x="80" y="90" width="100" height="4" rx="2" fill="#e2e8f0"/>
+                        <rect x="30" y="110" width="60" height="20" rx="4" fill="#3b82f6"/>
+                        <text x="60" y="123" textAnchor="middle" className="text-xs" fill="white" fontFamily="Arial">Start Test</text>
+                      </svg>
+                    )}
+                    {index === 1 && (
+                      <svg className="w-full h-full" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="200" height="160" fill="#f8fafc"/>
+                        <rect x="20" y="20" width="160" height="120" rx="8" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1"/>
+                        <text x="100" y="40" textAnchor="middle" className="text-xs" fill="#475569" fontFamily="Arial">Personalized Study Plan</text>
+                        <rect x="30" y="50" width="140" height="15" rx="4" fill="#10b981" opacity="0.2"/>
+                        <text x="35" y="60" className="text-xs" fill="#059669" fontFamily="Arial">Algebra: 3 weeks</text>
+                        <rect x="30" y="70" width="140" height="15" rx="4" fill="#3b82f6" opacity="0.2"/>
+                        <text x="35" y="80" className="text-xs" fill="#2563eb" fontFamily="Arial">Geometry: 2 weeks</text>
+                        <rect x="30" y="90" width="140" height="15" rx="4" fill="#f59e0b" opacity="0.2"/>
+                        <text x="35" y="100" className="text-xs" fill="#d97706" fontFamily="Arial">Practice Tests: 1 week</text>
+                        <circle cx="160" cy="120" r="8" fill="#10b981"/>
+                        <path d="M156 120 L159 123 L164 118" stroke="white" strokeWidth="2" fill="none"/>
+                      </svg>
+                    )}
+                    {index === 2 && (
+                      <svg className="w-full h-full" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="200" height="160" fill="#f8fafc"/>
+                        <rect x="20" y="20" width="160" height="120" rx="8" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1"/>
+                        <text x="100" y="35" textAnchor="middle" className="text-xs" fill="#475569" fontFamily="Arial">AI Practice Session</text>
+                        <rect x="30" y="45" width="140" height="25" rx="4" fill="#f1f5f9" stroke="#e2e8f0"/>
+                        <text x="35" y="55" className="text-xs" fill="#475569" fontFamily="Arial">Solve: 2x + 5 = 13</text>
+                        <text x="35" y="65" className="text-xs" fill="#475569" fontFamily="Arial">What is x?</text>
+                        <rect x="30" y="80" width="60" height="20" rx="10" fill="#3b82f6"/>
+                        <text x="60" y="93" textAnchor="middle" className="text-xs" fill="white" fontFamily="Arial">Get Hint</text>
+                        <rect x="100" y="80" width="70" height="20" rx="10" fill="#10b981"/>
+                        <text x="135" y="93" textAnchor="middle" className="text-xs" fill="white" fontFamily="Arial">Explain</text>
+                        <circle cx="160" cy="115" r="12" fill="#10b981"/>
+                        <text x="160" y="120" textAnchor="middle" className="text-xs" fill="white" fontFamily="Arial">AI</text>
+                      </svg>
+                    )}
+                    {index === 3 && (
+                      <svg className="w-full h-full" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="200" height="160" fill="#f8fafc"/>
+                        <rect x="20" y="20" width="160" height="120" rx="8" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1"/>
+                        <text x="100" y="35" textAnchor="middle" className="text-xs" fill="#475569" fontFamily="Arial">Progress Analytics</text>
+                        <path d="M30 120 L50 100 L70 80 L90 70 L110 50 L130 40 L150 30 L170 25" stroke="#10b981" strokeWidth="3" fill="none"/>
+                        <circle cx="30" cy="120" r="3" fill="#10b981"/>
+                        <circle cx="50" cy="100" r="3" fill="#10b981"/>
+                        <circle cx="70" cy="80" r="3" fill="#10b981"/>
+                        <circle cx="90" cy="70" r="3" fill="#10b981"/>
+                        <circle cx="110" cy="50" r="3" fill="#10b981"/>
+                        <circle cx="130" cy="40" r="3" fill="#10b981"/>
+                        <circle cx="150" cy="30" r="3" fill="#10b981"/>
+                        <circle cx="170" cy="25" r="3" fill="#10b981"/>
+                        <text x="35" y="135" className="text-xs" fill="#475569" fontFamily="Arial">Week 1</text>
+                        <text x="85" y="135" className="text-xs" fill="#475569" fontFamily="Arial">Week 4</text>
+                        <text x="145" y="135" className="text-xs" fill="#475569" fontFamily="Arial">Week 8</text>
+                        <text x="180" y="55" className="text-xs" fill="#10b981" fontFamily="Arial">+320pts</text>
+                      </svg>
+                    )}
                   </div>
                   
-                  {/* Large icon with background circle */}
-                  <div className="mb-6 mx-auto w-20 h-20 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg">
-                    <div className="transform scale-150">
-                      {step.icon}
-                    </div>
-                  </div>
-                  
-                  <h3 className="text-xl font-bold text-gray-900 mb-4 group-hover:text-edu-blue transition-colors duration-300">
-                    {step.title}
+                  <h3 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-edu-blue transition-colors duration-300">
+                    {step.title.replace(/^\d+\.\s*/, '')}
                   </h3>
-                  <p className="text-gray-700 leading-relaxed">
+                  <p className="text-gray-700 leading-relaxed text-sm">
                     {step.description}
                   </p>
                 </div>

@@ -391,15 +391,14 @@ export default function MockTests() {
               </CardContent>
             </Card>
 
-            {/* Available Preset Tests */}
+            {/* Completed Tests Section */}
             <Card>
               <CardHeader>
-                <CardTitle>Quick Start Tests</CardTitle>
+                <CardTitle>Completed Tests</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  {/* Completed Test Entry */}
-                  <div className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg bg-green-50 hover:shadow-sm transition-shadow">
+                  <div className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg bg-green-25 hover:shadow-sm transition-shadow">
                     <div className="flex items-center space-x-4">
                       <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
                         <CheckCircle className="w-6 h-6 text-green-600" />
@@ -427,8 +426,7 @@ export default function MockTests() {
                     <Dialog>
                       <DialogTrigger asChild>
                         <Button 
-                          variant="outline"
-                          className="bg-green-50 hover:bg-green-100 text-green-700 border-green-200"
+                          className="bg-green-700 hover:bg-green-800 text-white"
                           data-testid="report-summary-button"
                         >
                           <BarChart3 className="w-4 h-4 mr-2" />
@@ -577,7 +575,17 @@ export default function MockTests() {
                       </DialogContent>
                     </Dialog>
                   </div>
+                </div>
+              </CardContent>
+            </Card>
 
+            {/* Available Preset Tests */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Quick Start Tests</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
                   {mockTests?.map((test) => (
                     <div 
                       key={test.id}

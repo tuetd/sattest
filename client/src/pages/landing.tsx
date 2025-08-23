@@ -1193,19 +1193,7 @@ export default function Landing() {
             ))}
           </div>
 
-          <div className="text-center mt-12">
-            <p className="text-gray-600 mb-6">Still have questions?</p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button variant="outline" size="lg" className="border-edu-blue text-edu-blue hover:bg-edu-blue hover:text-white">
-                Contact Support
-              </Button>
-              <Link to="/signup">
-                <Button size="lg" className="bg-edu-blue hover:bg-edu-blue/90 text-white">
-                  Start Free Trial
-                </Button>
-              </Link>
-            </div>
-          </div>
+
         </div>
       </section>
 

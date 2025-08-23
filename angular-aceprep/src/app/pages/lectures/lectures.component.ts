@@ -116,25 +116,26 @@ interface Lecture {
           <!-- Advanced Filters -->
           <app-card>
             <app-card-header>
-              <app-card-title class="text-lg">
+              <app-card-title class="text-xl font-bold">
                 Advanced Filters & Search
               </app-card-title>
             </app-card-header>
             <app-card-content>
               <div class="space-y-6">
                 <!-- Search and Sort Row -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div class="relative">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div class="flex flex-col">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Search</label>
                     <input
                       type="text"
                       placeholder="Search by title, description, or keywords..."
                       [(ngModel)]="searchTerm"
-                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      class="w-full h-10 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
-
                   </div>
-                  <div>
-                    <select [(ngModel)]="sortBy" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <div class="flex flex-col">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Sort Order</label>
+                    <select [(ngModel)]="sortBy" class="w-full h-10 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
                       <option value="unit">By Unit Order</option>
                       <option value="category">By Category</option>
                       <option value="difficulty">By Difficulty</option>
@@ -145,10 +146,10 @@ interface Lecture {
                 </div>
 
                 <!-- Subject and Learning Path -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div class="flex flex-col">
                     <label class="block text-sm font-medium text-gray-700 mb-2">Subject Area</label>
-                    <select [(ngModel)]="selectedSubject" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <select [(ngModel)]="selectedSubject" class="w-full h-10 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
                       <option value="all">All Subjects</option>
                       <option *ngFor="let subject of subjects" [value]="subject">
                         {{ subject }} ({{ getSubjectCount(subject) }} lectures)
@@ -156,9 +157,9 @@ interface Lecture {
                     </select>
                   </div>
 
-                  <div>
+                  <div class="flex flex-col">
                     <label class="block text-sm font-medium text-gray-700 mb-2">Learning Unit</label>
-                    <select [(ngModel)]="selectedUnit" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <select [(ngModel)]="selectedUnit" class="w-full h-10 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
                       <option value="all">All Units</option>
                       <option *ngFor="let unit of units" [value]="unit">
                         {{ unit }} ({{ getUnitCount(unit) }} lectures)
@@ -166,9 +167,9 @@ interface Lecture {
                     </select>
                   </div>
 
-                  <div>
+                  <div class="flex flex-col">
                     <label class="block text-sm font-medium text-gray-700 mb-2">Topic Category</label>
-                    <select [(ngModel)]="selectedCategory" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <select [(ngModel)]="selectedCategory" class="w-full h-10 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
                       <option value="all">All Categories</option>
                       <option *ngFor="let category of categories" [value]="category">
                         {{ category }} ({{ getCategoryCount(category) }} lectures)

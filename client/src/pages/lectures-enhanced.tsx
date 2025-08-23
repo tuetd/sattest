@@ -411,24 +411,27 @@ export default function Lectures() {
           {/* Advanced Filters */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">
+              <CardTitle className="text-xl font-bold">
                 Advanced Filters & Search
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-6">
                 {/* Search Row */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="flex flex-col">
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Search</label>
                     <Input
                       placeholder="Search by title, description, or keywords..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
+                      className="h-10"
                     />
                   </div>
-                  <div>
+                  <div className="flex flex-col">
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Sort Order</label>
                     <Select value={sortBy} onValueChange={setSortBy}>
-                      <SelectTrigger>
+                      <SelectTrigger className="h-10">
                         <SelectValue placeholder="Sort By" />
                       </SelectTrigger>
                       <SelectContent>
@@ -443,11 +446,11 @@ export default function Lectures() {
                 </div>
 
                 {/* Subject and Learning Path */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="flex flex-col">
                     <label className="block text-sm font-medium text-gray-700 mb-2">Subject Area</label>
                     <Select value={selectedSubject} onValueChange={setSelectedSubject}>
-                      <SelectTrigger>
+                      <SelectTrigger className="h-10">
                         <SelectValue placeholder="All Subjects" />
                       </SelectTrigger>
                       <SelectContent>
@@ -459,10 +462,10 @@ export default function Lectures() {
                     </Select>
                   </div>
 
-                  <div>
+                  <div className="flex flex-col">
                     <label className="block text-sm font-medium text-gray-700 mb-2">Learning Unit</label>
                     <Select value={selectedUnit} onValueChange={setSelectedUnit}>
-                      <SelectTrigger>
+                      <SelectTrigger className="h-10">
                         <SelectValue placeholder="All Units" />
                       </SelectTrigger>
                       <SelectContent>
@@ -479,10 +482,10 @@ export default function Lectures() {
                     </Select>
                   </div>
 
-                  <div>
+                  <div className="flex flex-col">
                     <label className="block text-sm font-medium text-gray-700 mb-2">Topic Category</label>
                     <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                      <SelectTrigger>
+                      <SelectTrigger className="h-10">
                         <SelectValue placeholder="All Categories" />
                       </SelectTrigger>
                       <SelectContent>
@@ -501,11 +504,11 @@ export default function Lectures() {
                 </div>
 
                 {/* Duration and Progress Filters */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="flex flex-col">
                     <label className="block text-sm font-medium text-gray-700 mb-2">Duration Range</label>
                     <Select value={`${Math.min(...mockLectures.map(l => l.duration))}-${Math.max(...mockLectures.map(l => l.duration))}`} onValueChange={() => {}}>
-                      <SelectTrigger>
+                      <SelectTrigger className="h-10">
                         <SelectValue placeholder="All Durations" />
                       </SelectTrigger>
                       <SelectContent>
@@ -517,10 +520,10 @@ export default function Lectures() {
                     </Select>
                   </div>
 
-                  <div>
+                  <div className="flex flex-col">
                     <label className="block text-sm font-medium text-gray-700 mb-2">Progress Status</label>
                     <Select value={selectedStatus} onValueChange={setSelectedStatus}>
-                      <SelectTrigger>
+                      <SelectTrigger className="h-10">
                         <SelectValue placeholder="All Status" />
                       </SelectTrigger>
                       <SelectContent>

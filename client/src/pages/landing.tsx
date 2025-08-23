@@ -476,9 +476,14 @@ export default function Landing() {
       </section>
 
       {/* How It Works */}
-      <section className="py-14 bg-gradient-to-b from-slate-100 via-indigo-100 to-purple-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+      <section className="py-20 bg-gradient-to-b from-slate-100 via-indigo-100 to-purple-100 -mt-24 relative overflow-hidden">
+        {/* Background decorations */}
+        <div className="absolute top-20 left-10 w-32 h-32 bg-blue-300/20 rounded-full blur-2xl"></div>
+        <div className="absolute bottom-20 right-10 w-40 h-40 bg-purple-300/20 rounded-full blur-2xl"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-indigo-300/20 rounded-full blur-xl"></div>
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-16">
+          <div className="text-center mb-20">
             <h2 className="text-5xl font-bold text-gray-900 mb-4">
               How It <span className="text-edu-blue">Works</span>
             </h2>
@@ -487,15 +492,36 @@ export default function Landing() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
             {howItWorks.map((step, index) => (
-              <div key={index} className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
-                <h3 className="text-xl font-bold text-gray-900 mb-3">
-                  {step.title}
-                </h3>
-                <p className="text-gray-700 leading-relaxed">
-                  {step.description}
-                </p>
+              <div key={index} className="relative group">
+                {/* Connecting arrows for desktop */}
+                {index < howItWorks.length - 1 && (
+                  <div className="hidden lg:block absolute top-1/2 -right-4 transform -translate-y-1/2 z-20">
+                    <ChevronRight className="w-8 h-8 text-edu-blue/60" />
+                  </div>
+                )}
+                
+                <div className="text-center p-8 bg-white/95 rounded-2xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-500 border border-white/30 hover:scale-110 hover:-translate-y-2 group-hover:bg-gradient-to-br group-hover:from-white group-hover:to-blue-50/50 relative">
+                  {/* Step number badge */}
+                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-gradient-to-r from-edu-blue to-edu-green rounded-full flex items-center justify-center text-white font-bold text-sm shadow-lg">
+                    {step.step}
+                  </div>
+                  
+                  {/* Large icon with background circle */}
+                  <div className="mb-6 mx-auto w-20 h-20 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                    <div className="transform scale-150">
+                      {step.icon}
+                    </div>
+                  </div>
+                  
+                  <h3 className="text-xl font-bold text-gray-900 mb-4 group-hover:text-edu-blue transition-colors duration-300">
+                    {step.title}
+                  </h3>
+                  <p className="text-gray-700 leading-relaxed">
+                    {step.description}
+                  </p>
+                </div>
               </div>
             ))}
           </div>

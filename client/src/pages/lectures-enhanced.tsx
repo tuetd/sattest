@@ -315,9 +315,9 @@ export default function Lectures() {
   };
 
   const getProgressStatus = (lecture: Lecture) => {
-    if (lecture.completed) return { text: "Completed", color: "text-green-600 font-bold text-base" };
-    if (lecture.progress > 0) return { text: "In Progress", color: "text-blue-600 font-bold text-base" };
-    return { text: "Not Started", color: "text-gray-500" };
+    if (lecture.completed) return { text: "Completed", color: "text-green-600 font-bold text-lg" };
+    if (lecture.progress > 0) return { text: "In Progress", color: "text-blue-600 font-bold text-lg" };
+    return { text: "Not Started", color: "text-gray-500 text-lg" };
   };
 
   return (

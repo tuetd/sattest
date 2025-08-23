@@ -512,7 +512,7 @@ export default function Landing() {
 
                 {/* Screenshot Side */}
                 <div className={`lg:w-2/3 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
-                  <div className="w-full max-w-4xl mx-auto h-96 bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl overflow-hidden shadow-2xl border border-gray-300 hover:shadow-3xl transition-all duration-500 hover:scale-105">
+                  <div className="w-full max-w-4xl mx-auto h-96 rounded-2xl overflow-hidden shadow-2xl hover:shadow-3xl transition-all duration-500 hover:scale-105">
                     {index === 0 && (
                       <svg className="w-full h-full" viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg">
                         <defs>
@@ -521,7 +521,7 @@ export default function Landing() {
                             <stop offset="100%" stopColor="#f0f9ff"/>
                           </linearGradient>
                         </defs>
-                        <rect width="600" height="480" fill="url(#bgGrad)"/>
+                        <rect width="600" height="480" fill="url(#bgGrad)" rx="16"/>
                         
                         {/* Header */}
                         <rect x="30" y="30" width="540" height="60" rx="16" fill="#3b82f6"/>
@@ -560,7 +560,7 @@ export default function Landing() {
                             <stop offset="100%" stopColor="#ecfdf5"/>
                           </linearGradient>
                         </defs>
-                        <rect width="600" height="480" fill="url(#bgGrad2)"/>
+                        <rect width="600" height="480" fill="url(#bgGrad2)" rx="16"/>
                         
                         {/* Header */}
                         <rect x="30" y="30" width="540" height="50" rx="12" fill="#10b981"/>
@@ -607,7 +607,7 @@ export default function Landing() {
                             <stop offset="100%" stopColor="#faf5ff"/>
                           </linearGradient>
                         </defs>
-                        <rect width="600" height="480" fill="url(#bgGrad3)"/>
+                        <rect width="600" height="480" fill="url(#bgGrad3)" rx="16"/>
                         
                         {/* Question Panel */}
                         <rect x="30" y="30" width="540" height="80" rx="16" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>
@@ -652,7 +652,7 @@ export default function Landing() {
                             <stop offset="100%" stopColor="#f0fdf4"/>
                           </linearGradient>
                         </defs>
-                        <rect width="600" height="480" fill="url(#bgGrad4)"/>
+                        <rect width="600" height="480" fill="url(#bgGrad4)" rx="16"/>
                         
                         {/* Header Stats */}
                         <rect x="30" y="30" width="165" height="80" rx="12" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>

@@ -19,9 +19,7 @@ export default function Navigation() {
   const [location, setLocation] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
   
-  // Check if lectures nav should be hidden (when coming from courses)
-  const urlParams = new URLSearchParams(location.split('?')[1] || '');
-  const hideLectures = urlParams.get('hideNavLectures') === 'true';
+
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,7 +31,6 @@ export default function Navigation() {
   const navItems = [
     { path: "/dashboard", label: "Dashboard", icon: BarChart3 },
     { path: "/courses", label: "Courses", icon: BookOpen },
-    { path: "/lectures", label: "Lectures", icon: BookOpen },
     { path: "/mock-tests", label: "Mock Tests", icon: Target },
     { path: "/practice", label: "Practice", icon: Zap },
     { path: "/profile", label: "Profile", icon: User },
@@ -58,11 +55,6 @@ export default function Navigation() {
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center space-x-6">
               {navItems.map((item) => {
-                // Hide lectures nav item if hideNavLectures is true
-                if (item.path === '/lectures' && hideLectures) {
-                  return null;
-                }
-                
                 const isActive = location.startsWith(item.path);
                 return (
                   <Link key={item.path} to={item.path}>
@@ -134,11 +126,6 @@ export default function Navigation() {
 
                   {/* Mobile Navigation */}
                   {navItems.map((item) => {
-                    // Hide lectures nav item if hideNavLectures is true
-                    if (item.path === '/lectures' && hideLectures) {
-                      return null;
-                    }
-                    
                     const isActive = location.startsWith(item.path);
                     return (
                       <Link key={item.path} to={item.path}>

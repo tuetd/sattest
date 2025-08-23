@@ -78,7 +78,7 @@ export default function CourseCard({ course }: CourseCardProps) {
             <span className="text-sm text-edu-gray-600">2.3k students</span>
           </div>
           
-          <Link to={`/lectures?course=${course.id}&hideNavLectures=true`}>
+          <Link to={`/lectures?course=${course.id}`}>
             {isCompleted ? (
               <Button className="bg-edu-green hover:bg-green-700">
                 <Award className="w-4 h-4 mr-2" />

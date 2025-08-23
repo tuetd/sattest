@@ -224,7 +224,7 @@ interface Lecture {
                     </div>
                     
                     <!-- Progress -->
-                    <div class="space-y-2 mb-4">
+                    <div class="space-y-2 mb-6">
                       <div class="flex items-center justify-between text-sm">
                         <span [class]="getProgressStatus(lecture).color">{{ getProgressStatus(lecture).text }}</span>
                         <span class="text-gray-500">{{ lecture.progress }}%</span>

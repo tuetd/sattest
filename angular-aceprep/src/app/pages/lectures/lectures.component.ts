@@ -222,7 +222,7 @@ interface Lecture {
                       <span [class]="getProgressStatus(lecture).color">{{ getProgressStatus(lecture).text }}</span>
                       <span class="text-gray-500">{{ lecture.progress }}%</span>
                     </div>
-                    <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                    <div class="w-full bg-gray-200 rounded-full h-2 mb-6">
                       <div class="bg-blue-600 h-2 rounded-full transition-all duration-300" 
                            [style.width.%]="lecture.progress"></div>
                     </div>

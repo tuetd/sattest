@@ -536,7 +536,6 @@ export default function Landing() {
                                 strokeDasharray="360" strokeDashoffset="47" transform="rotate(-90 180 220)"/>
                         <circle cx="180" cy="220" r="45" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="2"/>
                         <text x="180" y="235" textAnchor="middle" className="text-4xl font-bold" fill="#10b981" fontFamily="Arial">87%</text>
-                        <text x="180" y="255" textAnchor="middle" className="text-sm" fill="#64748b" fontFamily="Arial">Complete</text>
                         
                         {/* Stats Blocks with Icons */}
                         <rect x="350" y="160" width="220" height="60" rx="15" fill="#3b82f6" stroke="#2563eb" strokeWidth="1"/>

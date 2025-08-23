@@ -784,25 +784,9 @@ export default function Landing() {
             <h2 className="text-5xl font-bold text-gray-900 mb-6">
               Trusted by <span className="text-edu-blue">Education Professionals</span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               Our platform is designed and validated by experienced educators who understand what students need to succeed
             </p>
-            <div className="flex justify-center items-center space-x-8 text-gray-500">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-edu-blue">500+</div>
-                <div className="text-sm">Educators</div>
-              </div>
-              <div className="w-px h-12 bg-gray-300"></div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-edu-blue">50+</div>
-                <div className="text-sm">Schools</div>
-              </div>
-              <div className="w-px h-12 bg-gray-300"></div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-edu-blue">15+</div>
-                <div className="text-sm">Years Experience</div>
-              </div>
-            </div>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
@@ -891,28 +875,7 @@ export default function Landing() {
             </div>
           </div>
 
-          {/* Educational Institution Logos/Names */}
-          <div className="text-center">
-            <p className="text-gray-500 mb-8 text-lg">Used by educators at leading institutions</p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-center">
-              <div className="text-center p-4 bg-white/50 rounded-lg">
-                <div className="text-lg font-semibold text-gray-700">Public Schools</div>
-                <div className="text-sm text-gray-500">250+ Districts</div>
-              </div>
-              <div className="text-center p-4 bg-white/50 rounded-lg">
-                <div className="text-lg font-semibold text-gray-700">Private Schools</div>
-                <div className="text-sm text-gray-500">180+ Institutions</div>
-              </div>
-              <div className="text-center p-4 bg-white/50 rounded-lg">
-                <div className="text-lg font-semibold text-gray-700">Tutoring Centers</div>
-                <div className="text-sm text-gray-500">320+ Centers</div>
-              </div>
-              <div className="text-center p-4 bg-white/50 rounded-lg">
-                <div className="text-lg font-semibold text-gray-700">Homeschool Groups</div>
-                <div className="text-sm text-gray-500">150+ Communities</div>
-              </div>
-            </div>
-          </div>
+
         </div>
       </section>
 

@@ -453,7 +453,7 @@ export default function Landing() {
       <section className="py-14 bg-gradient-to-b from-blue-50 to-slate-50 -mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 pt-16">
-            <h2 className="text-5xl font-bold text-gray-900 mb-4">
+            <h2 className="text-5xl font-bold text-gray-900 mb-6">
               Proven Results from <span className="text-edu-green">Real Students</span>
             </h2>
           </div>
@@ -521,8 +521,8 @@ export default function Landing() {
       {/* Key Benefits */}
       <section className="py-16 bg-gradient-to-b from-slate-50 to-indigo-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-5xl font-bold text-gray-900 mb-4">
+          <div className="text-center mb-16">
+            <h2 className="text-5xl font-bold text-gray-900 mb-6">
               Everything You Need to <span className="text-edu-blue">Excel</span>
             </h2>
             <p className="text-xl text-edu-gray-600 max-w-2xl mx-auto">
@@ -554,8 +554,8 @@ export default function Landing() {
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-indigo-300/20 rounded-full blur-xl"></div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-12">
-            <h2 className="text-5xl font-bold text-gray-900 mb-4">
+          <div className="text-center mb-16">
+            <h2 className="text-5xl font-bold text-gray-900 mb-6">
               How It <span className="text-edu-blue">Works</span>
             </h2>
             <p className="text-xl text-gray-700 max-w-2xl mx-auto">

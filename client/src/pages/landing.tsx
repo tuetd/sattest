@@ -515,69 +515,202 @@ export default function Landing() {
                   <div className="w-full max-w-lg mx-auto h-80 bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl overflow-hidden shadow-2xl border border-gray-300 hover:shadow-3xl transition-all duration-500 hover:scale-105">
                     {index === 0 && (
                       <svg className="w-full h-full" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="400" height="320" fill="#f8fafc"/>
-                        <rect x="40" y="40" width="320" height="240" rx="16" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>
-                        <text x="200" y="80" textAnchor="middle" className="text-lg font-semibold" fill="#475569" fontFamily="Arial">Assessment Dashboard</text>
-                        <rect x="60" y="100" width="280" height="16" rx="8" fill="#e2e8f0"/>
-                        <rect x="60" y="100" width="168" height="16" rx="8" fill="#3b82f6"/>
-                        <circle cx="100" cy="160" r="30" fill="#10b981"/>
-                        <text x="100" y="170" textAnchor="middle" className="text-lg font-bold" fill="white" fontFamily="Arial">87%</text>
-                        <rect x="160" y="140" width="180" height="8" rx="4" fill="#e2e8f0"/>
-                        <rect x="160" y="160" width="140" height="8" rx="4" fill="#e2e8f0"/>
-                        <rect x="160" y="180" width="200" height="8" rx="4" fill="#e2e8f0"/>
-                        <rect x="60" y="220" width="120" height="40" rx="8" fill="#3b82f6"/>
-                        <text x="120" y="245" textAnchor="middle" className="text-base font-semibold" fill="white" fontFamily="Arial">Start Test</text>
+                        <defs>
+                          <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#e0f2fe"/>
+                            <stop offset="100%" stopColor="#f0f9ff"/>
+                          </linearGradient>
+                        </defs>
+                        <rect width="400" height="320" fill="url(#bgGrad)"/>
+                        
+                        {/* Header */}
+                        <rect x="20" y="20" width="360" height="50" rx="12" fill="#3b82f6"/>
+                        <text x="200" y="50" textAnchor="middle" className="text-xl font-bold" fill="white" fontFamily="Arial">Take Quick Assessment</text>
+                        
+                        {/* Progress Circle */}
+                        <circle cx="120" cy="140" r="45" fill="#ffffff" stroke="#e2e8f0" strokeWidth="3"/>
+                        <circle cx="120" cy="140" r="35" fill="none" stroke="#e2e8f0" strokeWidth="8"/>
+                        <circle cx="120" cy="140" r="35" fill="none" stroke="#10b981" strokeWidth="8" 
+                                strokeDasharray="192" strokeDashoffset="25" transform="rotate(-90 120 140)"/>
+                        <text x="120" y="135" textAnchor="middle" className="text-2xl font-bold" fill="#10b981" fontFamily="Arial">87%</text>
+                        <text x="120" y="155" textAnchor="middle" className="text-sm" fill="#6b7280" fontFamily="Arial">Complete</text>
+                        
+                        {/* Stats Cards */}
+                        <rect x="220" y="100" width="140" height="30" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+                        <circle cx="235" cy="115" r="8" fill="#3b82f6"/>
+                        <text x="250" y="120" className="text-sm font-medium" fill="#374151" fontFamily="Arial">Math Skills: Advanced</text>
+                        
+                        <rect x="220" y="140" width="140" height="30" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+                        <circle cx="235" cy="155" r="8" fill="#f59e0b"/>
+                        <text x="250" y="160" className="text-sm font-medium" fill="#374151" fontFamily="Arial">Weak Areas: 3</text>
+                        
+                        <rect x="220" y="180" width="140" height="30" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+                        <circle cx="235" cy="195" r="8" fill="#10b981"/>
+                        <text x="250" y="200" className="text-sm font-medium" fill="#374151" fontFamily="Arial">Ready for SAT</text>
+                        
+                        {/* CTA Button */}
+                        <rect x="80" y="240" width="240" height="50" rx="12" fill="#3b82f6"/>
+                        <text x="200" y="270" textAnchor="middle" className="text-lg font-bold" fill="white" fontFamily="Arial">Generate Study Plan</text>
                       </svg>
                     )}
                     {index === 1 && (
                       <svg className="w-full h-full" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="400" height="320" fill="#f8fafc"/>
-                        <rect x="40" y="40" width="320" height="240" rx="16" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>
-                        <text x="200" y="80" textAnchor="middle" className="text-lg font-semibold" fill="#475569" fontFamily="Arial">Personalized Study Plan</text>
-                        <rect x="60" y="100" width="280" height="30" rx="8" fill="#10b981" opacity="0.2"/>
-                        <text x="70" y="120" className="text-base font-medium" fill="#059669" fontFamily="Arial">Algebra: 3 weeks</text>
-                        <rect x="60" y="140" width="280" height="30" rx="8" fill="#3b82f6" opacity="0.2"/>
-                        <text x="70" y="160" className="text-base font-medium" fill="#2563eb" fontFamily="Arial">Geometry: 2 weeks</text>
-                        <rect x="60" y="180" width="280" height="30" rx="8" fill="#f59e0b" opacity="0.2"/>
-                        <text x="70" y="200" className="text-base font-medium" fill="#d97706" fontFamily="Arial">Practice Tests: 1 week</text>
-                        <circle cx="320" cy="240" r="16" fill="#10b981"/>
-                        <path d="M312 240 L318 246 L328 236" stroke="white" strokeWidth="3" fill="none"/>
+                        <defs>
+                          <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#f0fdf4"/>
+                            <stop offset="100%" stopColor="#ecfdf5"/>
+                          </linearGradient>
+                        </defs>
+                        <rect width="400" height="320" fill="url(#bgGrad2)"/>
+                        
+                        {/* Header */}
+                        <rect x="20" y="20" width="360" height="40" rx="8" fill="#10b981"/>
+                        <text x="200" y="45" textAnchor="middle" className="text-lg font-bold" fill="white" fontFamily="Arial">Your Personal Study Plan</text>
+                        
+                        {/* Timeline */}
+                        <line x1="60" y1="100" x2="60" y2="260" stroke="#d1d5db" strokeWidth="3"/>
+                        
+                        {/* Week 1-3: Algebra */}
+                        <circle cx="60" cy="120" r="12" fill="#10b981"/>
+                        <text x="65" y="125" className="text-xs font-bold" fill="white" fontFamily="Arial">1</text>
+                        <rect x="90" y="100" width="280" height="40" rx="8" fill="#10b981" opacity="0.15"/>
+                        <rect x="100" y="108" width="60" height="24" rx="4" fill="#10b981"/>
+                        <text x="130" y="123" textAnchor="middle" className="text-sm font-bold" fill="white" fontFamily="Arial">Algebra</text>
+                        <text x="180" y="118" className="text-base font-semibold" fill="#065f46" fontFamily="Arial">Linear Equations & Inequalities</text>
+                        <text x="180" y="132" className="text-sm" fill="#059669" fontFamily="Arial">3 weeks • 15 lessons • 45 practice sets</text>
+                        
+                        {/* Week 4-5: Geometry */}
+                        <circle cx="60" cy="180" r="12" fill="#3b82f6"/>
+                        <text x="65" y="185" className="text-xs font-bold" fill="white" fontFamily="Arial">2</text>
+                        <rect x="90" y="160" width="280" height="40" rx="8" fill="#3b82f6" opacity="0.15"/>
+                        <rect x="100" y="168" width="70" height="24" rx="4" fill="#3b82f6"/>
+                        <text x="135" y="183" textAnchor="middle" className="text-sm font-bold" fill="white" fontFamily="Arial">Geometry</text>
+                        <text x="185" y="178" className="text-base font-semibold" fill="#1e40af" fontFamily="Arial">Triangles & Circle Theorems</text>
+                        <text x="185" y="192" className="text-sm" fill="#2563eb" fontFamily="Arial">2 weeks • 10 lessons • 30 practice sets</text>
+                        
+                        {/* Week 6: Practice Tests */}
+                        <circle cx="60" cy="240" r="12" fill="#f59e0b"/>
+                        <text x="65" y="245" className="text-xs font-bold" fill="white" fontFamily="Arial">3</text>
+                        <rect x="90" y="220" width="280" height="40" rx="8" fill="#f59e0b" opacity="0.15"/>
+                        <rect x="100" y="228" width="80" height="24" rx="4" fill="#f59e0b"/>
+                        <text x="140" y="243" textAnchor="middle" className="text-sm font-bold" fill="white" fontFamily="Arial">Mock Tests</text>
+                        <text x="195" y="238" className="text-base font-semibold" fill="#92400e" fontFamily="Arial">Full-Length SAT Practice</text>
+                        <text x="195" y="252" className="text-sm" fill="#d97706" fontFamily="Arial">1 week • 3 tests • Performance analysis</text>
                       </svg>
                     )}
                     {index === 2 && (
                       <svg className="w-full h-full" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="400" height="320" fill="#f8fafc"/>
-                        <rect x="40" y="40" width="320" height="240" rx="16" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>
-                        <text x="200" y="70" textAnchor="middle" className="text-lg font-semibold" fill="#475569" fontFamily="Arial">AI Practice Session</text>
-                        <rect x="60" y="90" width="280" height="50" rx="8" fill="#f1f5f9" stroke="#e2e8f0" strokeWidth="2"/>
-                        <text x="70" y="110" className="text-base" fill="#475569" fontFamily="Arial">Solve: 2x + 5 = 13</text>
-                        <text x="70" y="130" className="text-base" fill="#475569" fontFamily="Arial">What is x?</text>
-                        <rect x="60" y="160" width="120" height="40" rx="20" fill="#3b82f6"/>
-                        <text x="120" y="185" textAnchor="middle" className="text-base font-semibold" fill="white" fontFamily="Arial">Get Hint</text>
-                        <rect x="200" y="160" width="140" height="40" rx="20" fill="#10b981"/>
-                        <text x="270" y="185" textAnchor="middle" className="text-base font-semibold" fill="white" fontFamily="Arial">Explain</text>
-                        <circle cx="320" cy="230" r="24" fill="#10b981"/>
-                        <text x="320" y="240" textAnchor="middle" className="text-base font-bold" fill="white" fontFamily="Arial">AI</text>
+                        <defs>
+                          <linearGradient id="bgGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#fdf4ff"/>
+                            <stop offset="100%" stopColor="#faf5ff"/>
+                          </linearGradient>
+                        </defs>
+                        <rect width="400" height="320" fill="url(#bgGrad3)"/>
+                        
+                        {/* Question Panel */}
+                        <rect x="20" y="20" width="360" height="80" rx="12" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>
+                        <circle cx="50" cy="40" r="12" fill="#8b5cf6"/>
+                        <text x="50" y="45" textAnchor="middle" className="text-sm font-bold" fill="white" fontFamily="Arial">Q</text>
+                        <text x="75" y="40" className="text-sm font-medium" fill="#6b7280" fontFamily="Arial">Question 5 of 20</text>
+                        <text x="40" y="65" className="text-lg font-semibold" fill="#374151" fontFamily="Arial">Solve: 2x + 5 = 13</text>
+                        <text x="40" y="85" className="text-base" fill="#6b7280" fontFamily="Arial">What is the value of x?</text>
+                        
+                        {/* AI Assistant Panel */}
+                        <rect x="20" y="120" width="170" height="180" rx="12" fill="#8b5cf6" opacity="0.1" stroke="#8b5cf6" strokeWidth="2"/>
+                        <circle cx="105" cy="145" r="20" fill="#8b5cf6"/>
+                        <text x="105" y="152" textAnchor="middle" className="text-lg font-bold" fill="white" fontFamily="Arial">AI</text>
+                        <text x="105" y="175" textAnchor="middle" className="text-base font-bold" fill="#7c3aed" fontFamily="Arial">Smart Assistant</text>
+                        
+                        {/* AI Features */}
+                        <rect x="35" y="190" width="140" height="25" rx="12" fill="#3b82f6"/>
+                        <circle cx="48" cy="202" r="6" fill="white"/>
+                        <text x="48" y="206" textAnchor="middle" className="text-xs font-bold" fill="#3b82f6" fontFamily="Arial">?</text>
+                        <text x="60" y="208" className="text-sm font-medium" fill="white" fontFamily="Arial">Get Step Hint</text>
+                        
+                        <rect x="35" y="225" width="140" height="25" rx="12" fill="#10b981"/>
+                        <circle cx="48" cy="237" r="6" fill="white"/>
+                        <text x="48" y="241" textAnchor="middle" className="text-xs font-bold" fill="#10b981" fontFamily="Arial">!</text>
+                        <text x="60" y="243" className="text-sm font-medium" fill="white" fontFamily="Arial">Explain Solution</text>
+                        
+                        <rect x="35" y="260" width="140" height="25" rx="12" fill="#f59e0b"/>
+                        <circle cx="48" cy="272" r="6" fill="white"/>
+                        <text x="48" y="276" textAnchor="middle" className="text-xs font-bold" fill="#f59e0b" fontFamily="Arial">≈</text>
+                        <text x="60" y="278" className="text-sm font-medium" fill="white" fontFamily="Arial">Similar Example</text>
+                        
+                        {/* Answer Options */}
+                        <rect x="210" y="120" width="170" height="180" rx="12" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>
+                        <text x="295" y="145" textAnchor="middle" className="text-base font-bold" fill="#374151" fontFamily="Arial">Select Answer:</text>
+                        
+                        <rect x="230" y="165" width="130" height="30" rx="8" fill="#f3f4f6" stroke="#d1d5db"/>
+                        <text x="235" y="183" className="text-base font-medium" fill="#374151" fontFamily="Arial">A) x = 3</text>
+                        
+                        <rect x="230" y="205" width="130" height="30" rx="8" fill="#dcfce7" stroke="#10b981" strokeWidth="2"/>
+                        <text x="235" y="223" className="text-base font-medium" fill="#166534" fontFamily="Arial">B) x = 4</text>
+                        <circle cx="345" cy="220" r="8" fill="#10b981"/>
+                        <path d="M341 220 L344 223 L349 218" stroke="white" strokeWidth="2" fill="none"/>
+                        
+                        <rect x="230" y="245" width="130" height="30" rx="8" fill="#f3f4f6" stroke="#d1d5db"/>
+                        <text x="235" y="263" className="text-base font-medium" fill="#374151" fontFamily="Arial">C) x = 5</text>
                       </svg>
                     )}
                     {index === 3 && (
                       <svg className="w-full h-full" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="400" height="320" fill="#f8fafc"/>
-                        <rect x="40" y="40" width="320" height="240" rx="16" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>
-                        <text x="200" y="70" textAnchor="middle" className="text-lg font-semibold" fill="#475569" fontFamily="Arial">Progress Analytics</text>
-                        <path d="M60 240 L100 200 L140 160 L180 140 L220 100 L260 80 L300 60 L340 50" stroke="#10b981" strokeWidth="6" fill="none"/>
-                        <circle cx="60" cy="240" r="6" fill="#10b981"/>
-                        <circle cx="100" cy="200" r="6" fill="#10b981"/>
-                        <circle cx="140" cy="160" r="6" fill="#10b981"/>
-                        <circle cx="180" cy="140" r="6" fill="#10b981"/>
-                        <circle cx="220" cy="100" r="6" fill="#10b981"/>
-                        <circle cx="260" cy="80" r="6" fill="#10b981"/>
-                        <circle cx="300" cy="60" r="6" fill="#10b981"/>
-                        <circle cx="340" cy="50" r="6" fill="#10b981"/>
-                        <text x="70" y="270" className="text-base" fill="#475569" fontFamily="Arial">Week 1</text>
-                        <text x="170" y="270" className="text-base" fill="#475569" fontFamily="Arial">Week 4</text>
-                        <text x="290" y="270" className="text-base" fill="#475569" fontFamily="Arial">Week 8</text>
-                        <text x="360" y="110" className="text-lg font-bold" fill="#10b981" fontFamily="Arial">+320pts</text>
+                        <defs>
+                          <linearGradient id="bgGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#f0fdfa"/>
+                            <stop offset="100%" stopColor="#f0fdf4"/>
+                          </linearGradient>
+                        </defs>
+                        <rect width="400" height="320" fill="url(#bgGrad4)"/>
+                        
+                        {/* Header Stats */}
+                        <rect x="20" y="20" width="110" height="60" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+                        <text x="75" y="40" textAnchor="middle" className="text-sm font-medium" fill="#6b7280" fontFamily="Arial">Current Score</text>
+                        <text x="75" y="60" textAnchor="middle" className="text-xl font-bold" fill="#10b981" fontFamily="Arial">1450</text>
+                        
+                        <rect x="145" y="20" width="110" height="60" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+                        <text x="200" y="40" textAnchor="middle" className="text-sm font-medium" fill="#6b7280" fontFamily="Arial">Improvement</text>
+                        <text x="200" y="60" textAnchor="middle" className="text-xl font-bold" fill="#3b82f6" fontFamily="Arial">+320</text>
+                        
+                        <rect x="270" y="20" width="110" height="60" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+                        <text x="325" y="40" textAnchor="middle" className="text-sm font-medium" fill="#6b7280" fontFamily="Arial">Target</text>
+                        <text x="325" y="60" textAnchor="middle" className="text-xl font-bold" fill="#f59e0b" fontFamily="Arial">1600</text>
+                        
+                        {/* Progress Chart */}
+                        <rect x="30" y="100" width="340" height="150" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+                        <text x="200" y="125" textAnchor="middle" className="text-base font-bold" fill="#374151" fontFamily="Arial">8-Week Progress Journey</text>
+                        
+                        {/* Chart Grid */}
+                        <line x1="50" y1="140" x2="350" y2="140" stroke="#f3f4f6" strokeWidth="1"/>
+                        <line x1="50" y1="170" x2="350" y2="170" stroke="#f3f4f6" strokeWidth="1"/>
+                        <line x1="50" y1="200" x2="350" y2="200" stroke="#f3f4f6" strokeWidth="1"/>
+                        <line x1="50" y1="230" x2="350" y2="230" stroke="#f3f4f6" strokeWidth="1"/>
+                        
+                        {/* Progress Line */}
+                        <path d="M60 220 L100 200 L140 180 L180 165 L220 150 L260 145 L300 142 L340 140" stroke="#10b981" strokeWidth="4" fill="none"/>
+                        
+                        {/* Data Points */}
+                        <circle cx="60" cy="220" r="5" fill="#10b981"/>
+                        <circle cx="100" cy="200" r="5" fill="#10b981"/>
+                        <circle cx="140" cy="180" r="5" fill="#10b981"/>
+                        <circle cx="180" cy="165" r="5" fill="#10b981"/>
+                        <circle cx="220" cy="150" r="5" fill="#10b981"/>
+                        <circle cx="260" cy="145" r="5" fill="#10b981"/>
+                        <circle cx="300" cy="142" r="5" fill="#10b981"/>
+                        <circle cx="340" cy="140" r="5" fill="#f59e0b"/>
+                        
+                        {/* Week Labels */}
+                        <text x="60" y="245" textAnchor="middle" className="text-xs" fill="#6b7280" fontFamily="Arial">Week 1</text>
+                        <text x="140" y="245" textAnchor="middle" className="text-xs" fill="#6b7280" fontFamily="Arial">Week 3</text>
+                        <text x="220" y="245" textAnchor="middle" className="text-xs" fill="#6b7280" fontFamily="Arial">Week 5</text>
+                        <text x="300" y="245" textAnchor="middle" className="text-xs" fill="#6b7280" fontFamily="Arial">Week 7</text>
+                        
+                        {/* Achievement Badges */}
+                        <rect x="30" y="270" width="340" height="30" rx="6" fill="#10b981" opacity="0.1"/>
+                        <circle cx="60" cy="285" r="8" fill="#10b981"/>
+                        <text x="60" y="289" textAnchor="middle" className="text-xs font-bold" fill="white" fontFamily="Arial">✓</text>
+                        <text x="80" y="289" className="text-sm font-medium" fill="#065f46" fontFamily="Arial">Algebra Mastered • Geometry Expert • Mock Test Champion</text>
                       </svg>
                     )}
                   </div>

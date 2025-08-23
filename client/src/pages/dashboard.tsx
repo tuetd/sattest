@@ -427,6 +427,132 @@ export default function Dashboard() {
               </CardContent>
             </Card>
 
+            {/* Study Plan & Progress Visualization */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2">
+                  <Target className="w-5 h-5" />
+                  <span>Study Plan & Progress</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                {/* Dynamic Progress Bar */}
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="text-lg font-semibold text-edu-gray-800">SAT Math Target: 1450</h3>
+                      <p className="text-sm text-edu-gray-600">Current Score: 1200 • Need: +250 points</p>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-2xl font-bold text-edu-blue">68%</div>
+                      <div className="text-xs text-edu-gray-500">Complete</div>
+                    </div>
+                  </div>
+                  
+                  {/* Progress Bar with Segments */}
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-xs text-edu-gray-600">
+                      <span>Progress toward target</span>
+                      <span>68% Complete</span>
+                    </div>
+                    <div className="relative">
+                      <Progress value={68} className="h-3 bg-edu-gray-100" />
+                      <div className="absolute inset-0 h-3 rounded-full overflow-hidden">
+                        <div className="h-full w-[68%] bg-gradient-to-r from-edu-blue to-blue-600 rounded-full relative">
+                          <div className="absolute inset-0 bg-white/20 animate-pulse rounded-full"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex justify-between text-xs">
+                      <span className="text-edu-gray-500">1200</span>
+                      <span className="text-edu-blue font-medium">Current: 1370</span>
+                      <span className="text-edu-gray-500">1450</span>
+                    </div>
+                  </div>
+
+                  {/* Countdown Timer */}
+                  <div className="bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-lg p-4">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-3">
+                        <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
+                          <Clock className="w-5 h-5 text-white" />
+                        </div>
+                        <div>
+                          <h4 className="font-semibold text-edu-gray-800">Time to Target</h4>
+                          <p className="text-sm text-edu-gray-600">Based on current progress</p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-2xl font-bold text-blue-600">3 months</div>
+                        <div className="text-xs text-edu-gray-500">remaining</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Study Plan Breakdown */}
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div className="bg-edu-light-blue border border-edu-blue rounded-lg p-4">
+                      <div className="flex items-center space-x-2 mb-2">
+                        <BookOpen className="w-4 h-4 text-edu-blue" />
+                        <h4 className="font-medium text-edu-gray-800">Lessons</h4>
+                      </div>
+                      <div className="text-xl font-bold text-edu-blue mb-1">18 / 24</div>
+                      <div className="text-xs text-edu-gray-600">6 lessons remaining</div>
+                      <Progress value={75} className="h-2 mt-2" />
+                    </div>
+                    
+                    <div className="bg-green-50 border border-green-300 rounded-lg p-4">
+                      <div className="flex items-center space-x-2 mb-2">
+                        <Target className="w-4 h-4 text-green-600" />
+                        <h4 className="font-medium text-edu-gray-800">Practice</h4>
+                      </div>
+                      <div className="text-xl font-bold text-green-600 mb-1">450 / 600</div>
+                      <div className="text-xs text-edu-gray-600">150 questions left</div>
+                      <Progress value={75} className="h-2 mt-2 [&>div]:bg-green-600" />
+                    </div>
+                    
+                    <div className="bg-purple-50 border border-purple-300 rounded-lg p-4">
+                      <div className="flex items-center space-x-2 mb-2">
+                        <Award className="w-4 h-4 text-purple-600" />
+                        <h4 className="font-medium text-edu-gray-800">Mock Tests</h4>
+                      </div>
+                      <div className="text-xl font-bold text-purple-600 mb-1">4 / 6</div>
+                      <div className="text-xs text-edu-gray-600">2 tests remaining</div>
+                      <Progress value={67} className="h-2 mt-2 [&>div]:bg-purple-600" />
+                    </div>
+                  </div>
+
+                  {/* Weekly Schedule */}
+                  <div className="bg-white border border-edu-gray-200 rounded-lg p-4">
+                    <h4 className="font-semibold text-edu-gray-800 mb-3">This Week's Plan</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between p-2 bg-edu-light-blue rounded">
+                        <div className="flex items-center space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500" />
+                          <span className="text-sm">Algebra: Quadratic Functions</span>
+                        </div>
+                        <Badge variant="secondary" className="text-xs">Completed</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-2 bg-yellow-50 border border-yellow-200 rounded">
+                        <div className="flex items-center space-x-2">
+                          <Clock className="w-4 h-4 text-orange-500" />
+                          <span className="text-sm">Geometry: Triangle Properties</span>
+                        </div>
+                        <Badge variant="outline" className="text-xs">In Progress</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-2 bg-edu-gray-50 rounded">
+                        <div className="flex items-center space-x-2">
+                          <div className="w-4 h-4 rounded-full border-2 border-edu-gray-300"></div>
+                          <span className="text-sm">SAT Practice Test #5</span>
+                        </div>
+                        <Badge variant="outline" className="text-xs text-edu-gray-500">Upcoming</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
             {/* Weekly Progress */}
             <Card>
               <CardHeader>

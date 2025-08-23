@@ -1,0 +1,466 @@
+<!-- Navigation -->
+<div class="relative z-50">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between py-6">
+      <div class="flex items-center">
+        <div class="flex-shrink-0">
+          <h1 class="text-2xl font-bold text-gray-900">AcePrep</h1>
+        </div>
+      </div>
+      
+      <div class="flex items-center space-x-4">
+        <a routerLink="/login">
+          <app-button variant="ghost" class="text-gray-700 hover:text-blue-600 font-medium">
+            Log In
+          </app-button>
+        </a>
+        <a routerLink="/signup">
+          <app-button class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2">
+            Sign Up
+          </app-button>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Hero Section -->
+<section class="bg-gradient-to-b from-blue-200 to-blue-50 py-24 relative overflow-hidden">
+  <!-- Background decoration -->
+  <div class="absolute inset-0 bg-grid-white/[0.1] [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))]"></div>
+  <div class="absolute top-10 right-10 w-72 h-72 bg-gradient-to-l from-blue-400/30 to-indigo-400/30 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-10 left-10 w-96 h-96 bg-gradient-to-r from-purple-400/35 to-blue-400/35 rounded-full blur-3xl"></div>
+  <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-indigo-400/25 to-purple-400/25 rounded-full blur-2xl"></div>
+  
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-4xl mx-auto">
+      <div class="mb-6 leading-tight">
+        <div class="text-5xl md:text-6xl font-bold text-gray-800 mb-3">Study Less.</div>
+        <div class="text-7xl md:text-8xl font-black bg-gradient-to-r from-green-500 to-blue-600 bg-clip-text text-transparent">
+          Score More
+        </div>
+      </div>
+      
+      <p class="text-xl text-gray-700 mb-8 leading-relaxed max-w-3xl mx-auto">
+        No random drills. No generic reviews. Every session is designed to improve your score. 
+        Our system learns what you need and gives you only the most effective questions and lessons.
+      </p>
+      
+      <div class="flex justify-center mb-8">
+        <a routerLink="/signup">
+          <app-button size="lg" class="bg-blue-600 text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
+            Increase Your Score Now 
+            <svg class="w-8 h-8 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </app-button>
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mt-10">
+        <div class="text-center p-8">
+          <div class="text-gray-800 font-bold text-lg leading-tight">Unlimited Practice Questions</div>
+        </div>
+        <div class="text-center p-8">
+          <div class="text-gray-800 font-bold text-lg leading-tight">Significant Score Boost in Under 3 Weeks</div>
+        </div>
+        <div class="text-center p-8">
+          <div class="text-gray-800 font-bold text-lg leading-tight">On-Demand Tutor Support</div>
+        </div>
+      </div>
+
+      <!-- Statistics -->
+      <div class="grid md:grid-cols-3 gap-8 mt-3">
+        <div class="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
+          <app-animated-counter [end]="87" suffix="%" [duration]="1200"></app-animated-counter>
+          <div class="text-lg font-semibold text-gray-700">Students improved within 4 weeks</div>
+        </div>
+        <div class="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
+          <app-animated-counter [end]="320" prefix="+" [duration]="1000"></app-animated-counter>
+          <div class="text-lg font-semibold text-gray-700">Average point increase</div>
+        </div>
+        <div class="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
+          <app-animated-counter [end]="15000" suffix="+" [duration]="1500"></app-animated-counter>
+          <div class="text-lg font-semibold text-gray-700">Students helped</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Social Proof & Reviews -->
+<section class="py-14 bg-gradient-to-b from-blue-50 to-slate-50 -mt-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 pt-16">
+      <h2 class="text-5xl font-bold text-gray-900 mb-6">
+        Proven Results from <span class="text-edu-green">Real Students</span>
+      </h2>
+    </div>
+
+    <!-- Student Testimonials -->
+    <div class="text-center mb-8">
+      <app-badge variant="secondary" class="px-6 py-3 text-base font-medium">
+        Used by students across top-performing districts and competitive schools
+      </app-badge>
+    </div>
+    
+    <div class="relative overflow-hidden mb-16">
+      <div class="flex animate-scroll gap-8" *ngIf="testimonials$ | async as testimonials">
+        <ng-container *ngFor="let testimonial of testimonials.concat(testimonials)">
+          <app-card class="bg-white shadow-lg hover:shadow-xl transition-shadow duration-300 flex-shrink-0 w-80">
+            <app-card-content class="p-6">
+              <div class="flex items-center mb-4">
+                <ng-container *ngFor="let star of [1,2,3,4,5]; let i = index">
+                  <svg class="w-5 h-5" 
+                       [class]="i < testimonial.rating ? 'text-yellow-400 fill-current' : 'text-gray-300'"
+                       fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                  </svg>
+                </ng-container>
+              </div>
+              <blockquote class="text-edu-gray-700 mb-4 italic">
+                "{{ testimonial.quote }}"
+              </blockquote>
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="font-semibold text-edu-gray-800">{{ testimonial.name }}</div>
+                  <div class="text-sm text-edu-gray-600">{{ testimonial.grade }}</div>
+                </div>
+                <app-badge variant="secondary" class="bg-edu-green/10 text-edu-green border-edu-green/20">
+                  {{ testimonial.improvement }}
+                </app-badge>
+              </div>
+            </app-card-content>
+          </app-card>
+        </ng-container>
+      </div>
+    </div>
+
+    <!-- Parent & Teacher Quotes -->
+    <div class="grid md:grid-cols-2 gap-8" *ngIf="parentQuotes$ | async as parentQuotes">
+      <app-card *ngFor="let quote of parentQuotes" class="bg-white/80 backdrop-blur-sm">
+        <app-card-content class="p-6">
+          <blockquote class="text-lg text-edu-gray-700 mb-4 italic">
+            "{{ quote.quote }}"
+          </blockquote>
+          <div class="font-semibold text-edu-gray-800">{{ quote.name }}</div>
+        </app-card-content>
+      </app-card>
+    </div>
+  </div>
+</section>
+
+<!-- Key Benefits -->
+<section class="py-16 bg-gradient-to-b from-slate-50 to-indigo-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-5xl font-bold text-gray-900 mb-6">
+        Everything You Need to <span class="text-edu-blue">Excel</span>
+      </h2>
+      <p class="text-xl text-edu-gray-600 max-w-2xl mx-auto">
+        Comprehensive tools and features designed to maximize your learning efficiency and test performance
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" *ngIf="benefits$ | async as benefits">
+      <app-card *ngFor="let benefit of benefits" class="p-8 border-0 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 bg-gradient-to-br from-white to-gray-50">
+        <app-card-content class="p-0">
+          <div class="text-center">
+            <h3 class="font-bold text-edu-gray-800 text-xl leading-tight">
+              {{ benefit.title }}
+            </h3>
+          </div>
+        </app-card-content>
+      </app-card>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="py-16 bg-gradient-to-b from-indigo-50 to-gray-50 relative overflow-hidden">
+  <!-- Background decorations -->
+  <div class="absolute top-20 left-10 w-32 h-32 bg-blue-300/20 rounded-full blur-2xl"></div>
+  <div class="absolute bottom-20 right-10 w-40 h-40 bg-purple-300/20 rounded-full blur-2xl"></div>
+  <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-indigo-300/20 rounded-full blur-xl"></div>
+  
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center mb-16">
+      <h2 class="text-5xl font-bold text-gray-900 mb-6">
+        How It <span class="text-edu-blue">Works</span>
+      </h2>
+      <p class="text-xl text-gray-700 max-w-2xl mx-auto">
+        Get started in minutes with our proven 4-step process
+      </p>
+    </div>
+
+    <div class="space-y-16" *ngIf="howItWorks$ | async as howItWorks">
+      <div *ngFor="let step of howItWorks; let i = index" class="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
+        <!-- Content Side -->
+        <div [class]="'lg:w-1/3 text-center lg:text-left ' + (i % 2 === 1 ? 'lg:order-2' : '')">
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">
+            {{ step.title.replace(/^\d+\.\s*/, '') }}
+          </h3>
+          <p class="text-lg text-gray-700 leading-relaxed mb-6">
+            {{ step.description }}
+          </p>
+          <div *ngIf="i < howItWorks.length - 1" class="flex justify-center lg:justify-start">
+            <div class="w-12 h-1 bg-gradient-to-r from-edu-blue to-edu-green rounded-full"></div>
+          </div>
+        </div>
+
+        <!-- Mock Screenshot Side -->
+        <div [class]="'lg:w-2/3 ' + (i % 2 === 1 ? 'lg:order-1' : '')">
+          <div class="w-full max-w-4xl mx-auto h-96 rounded-2xl overflow-hidden shadow-2xl hover:shadow-3xl transition-all duration-500 hover:scale-105 bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center">
+            <div class="text-center text-gray-600">
+              <div class="text-6xl mb-4">📊</div>
+              <div class="text-xl font-semibold">{{ step.title }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="flex justify-center mt-16">
+      <a routerLink="/signup">
+        <app-button size="lg" class="bg-blue-600 text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
+          Start Now
+          <svg class="w-8 h-8 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </app-button>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Validation & Trust Markers -->
+<section class="py-20 bg-gradient-to-b from-gray-50 to-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-5xl font-bold text-gray-900 mb-6">
+        Trusted by <span class="text-edu-blue">Education Professionals</span>
+      </h2>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        Our platform is designed and validated by experienced educators who understand what students need to succeed
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+      <div class="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
+        <div class="w-16 h-16 bg-gradient-to-br from-edu-blue to-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+          Expert-Validated Content
+        </h3>
+        <p class="text-gray-600 leading-relaxed">
+          All practice questions and study materials reviewed by former SAT instructors with 10+ years of experience
+        </p>
+      </div>
+
+      <div class="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
+        <div class="w-16 h-16 bg-gradient-to-br from-edu-green to-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C20.832 18.477 19.246 18 17.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+          Curriculum-Aligned Learning
+        </h3>
+        <p class="text-gray-600 leading-relaxed">
+          Built by certified math educators following Common Core and state standards for maximum effectiveness
+        </p>
+      </div>
+
+      <div class="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
+        <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-4">
+          Teacher-Recommended Platform
+        </h3>
+        <p class="text-gray-600 leading-relaxed">
+          Trusted by top math teachers and academic coaches nationwide for student preparation and progress tracking
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Platform Preview/Demo -->
+<section class="py-20 bg-gradient-to-b from-white to-blue-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-5xl font-bold text-gray-900 mb-6">
+        See AcePrep in <span class="text-edu-blue">Action</span>
+      </h2>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        Experience our AI-powered learning platform with real examples of personalized practice and instant feedback
+      </p>
+    </div>
+
+    <!-- Mock Dashboard Preview -->
+    <div class="bg-white rounded-2xl shadow-2xl overflow-hidden mb-12">
+      <div class="bg-gradient-to-r from-edu-blue to-blue-600 px-8 py-6">
+        <h3 class="text-2xl font-bold text-white">Your Personalized Dashboard</h3>
+      </div>
+      <div class="p-8">
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+          <div class="text-center p-6 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl">
+            <div class="text-3xl font-bold text-edu-blue mb-2">85%</div>
+            <div class="text-gray-700">Overall Accuracy</div>
+          </div>
+          <div class="text-center p-6 bg-gradient-to-br from-green-50 to-green-100 rounded-xl">
+            <div class="text-3xl font-bold text-edu-green mb-2">1420</div>
+            <div class="text-gray-700">Current SAT Score</div>
+          </div>
+          <div class="text-center p-6 bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl">
+            <div class="text-3xl font-bold text-purple-600 mb-2">12</div>
+            <div class="text-gray-700">Study Streak (days)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mock Practice Interface -->
+    <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+      <div class="bg-gradient-to-r from-edu-green to-green-600 px-8 py-6">
+        <h3 class="text-2xl font-bold text-white">AI-Powered Practice Session</h3>
+      </div>
+      <div class="p-8">
+        <div class="mb-6">
+          <h4 class="text-xl font-semibold mb-4">Solve: 3x + 7 = 16</h4>
+          <div class="space-y-2">
+            <button class="w-full text-left p-3 rounded-lg border hover:bg-gray-50 transition-colors">
+              A) x = 3
+            </button>
+            <button class="w-full text-left p-3 rounded-lg border hover:bg-gray-50 transition-colors">
+              B) x = 5
+            </button>
+            <button class="w-full text-left p-3 rounded-lg border hover:bg-gray-50 transition-colors">
+              C) x = 7
+            </button>
+            <button class="w-full text-left p-3 rounded-lg border hover:bg-gray-50 transition-colors">
+              D) x = 9
+            </button>
+          </div>
+          <div class="mt-4 flex space-x-4">
+            <button class="px-4 py-2 text-edu-blue border border-edu-blue rounded-lg hover:bg-edu-blue hover:text-white transition-colors">
+              💡 Ask for Hint
+            </button>
+            <button class="px-6 py-2 bg-edu-blue text-white rounded-lg hover:bg-edu-blue/90">
+              Submit Answer
+            </button>
+          </div>
+        </div>
+        
+        <div class="bg-gray-50 rounded-lg p-6">
+          <h5 class="font-semibold mb-2">AI Tutor Chat</h5>
+          <div class="space-y-3">
+            <div class="bg-white p-3 rounded-lg">
+              <div class="text-sm text-gray-600">AI Tutor</div>
+              <div class="text-gray-800">I can help you solve this step by step. Would you like a hint about isolating x?</div>
+            </div>
+            <div class="text-gray-600">Ask me anything about this question!</div>
+            <div class="mt-2 flex space-x-2">
+              <button class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">
+                Explain this step
+              </button>
+              <button class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs">
+                Show similar problem
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <a routerLink="/signup">
+        <app-button size="lg" class="bg-blue-600 text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
+          Try It Now
+          <svg class="w-8 h-8 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </app-button>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-20 bg-gradient-to-b from-blue-50 to-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-5xl font-bold text-gray-900 mb-6">
+        Frequently Asked <span class="text-edu-blue">Questions</span>
+      </h2>
+      <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+        Everything you need to know about AcePrep and how it can help you succeed
+      </p>
+    </div>
+
+    <div class="space-y-4">
+      <div *ngFor="let faq of faqs; let i = index" class="bg-white rounded-lg shadow-lg overflow-hidden">
+        <button 
+          (click)="toggleFAQ(i)"
+          class="w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors">
+          <h3 class="text-xl font-bold text-gray-900 pr-4">{{ faq.question }}</h3>
+          <svg 
+            class="w-6 h-6 text-gray-500 transition-transform duration-200"
+            [class.rotate-180]="faq.isOpen"
+            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div 
+          class="overflow-hidden transition-all duration-300"
+          [class]="faq.isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'">
+          <div class="px-8 pb-6">
+            <p class="text-gray-700 leading-relaxed">{{ faq.answer }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-4 gap-8">
+      <div class="md:col-span-2">
+        <h3 class="text-2xl font-bold mb-4">AcePrep</h3>
+        <p class="text-gray-400 mb-4">
+          AI-powered math learning platform helping students excel in Algebra, Geometry, and SAT preparation.
+        </p>
+      </div>
+      
+      <div>
+        <h4 class="font-semibold mb-4">Quick Links</h4>
+        <ul class="space-y-2 text-gray-400">
+          <li><a routerLink="/courses" class="hover:text-white transition-colors">Courses</a></li>
+          <li><a routerLink="/practice" class="hover:text-white transition-colors">Practice</a></li>
+          <li><a routerLink="/mock-tests" class="hover:text-white transition-colors">Mock Tests</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h4 class="font-semibold mb-4">Support</h4>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+      <p>&copy; 2024 AcePrep. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

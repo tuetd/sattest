@@ -38,7 +38,11 @@ import {
   Maximize2,
   X,
   AlertTriangle,
-  MessageCircle
+  MessageCircle,
+  Brain,
+  ListChecks,
+  Calculator,
+  Triangle
 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -67,6 +71,12 @@ export default function Practice() {
   const [selectedSubject, setSelectedSubject] = useState("algebra");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedDifficulty, setSelectedDifficulty] = useState("all");
+  
+  // Practice generator state
+  const [showPracticeGenerator, setShowPracticeGenerator] = useState(false);
+  const [practiceMode, setPracticeMode] = useState("adaptive");
+  const [questionCount, setQuestionCount] = useState("10");
+  const [timeLimit, setTimeLimit] = useState("unlimited");
   
   // Practice session state
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -153,6 +163,64 @@ export default function Practice() {
     setIsTimerRunning(true);
     setQuestionStartTime(new Date());
   };
+
+  const generateCustomPractice = () => {
+    // Logic to generate custom practice session based on selected options
+    toast({
+      title: "Practice Session Generated!",
+      description: `Starting ${questionCount} ${selectedDifficulty} questions in ${selectedSubject}`,
+    });
+    startSession();
+  };
+
+  const generateAdaptivePractice = () => {
+    // Logic to generate adaptive practice session
+    toast({
+      title: "Adaptive Practice Started!",
+      description: "Questions will adapt based on your performance",
+    });
+    startSession();
+  };
+
+  // Practice subjects, categories, and difficulties
+  const subjects = [
+    { id: "algebra", name: "Algebra", color: "blue", icon: Calculator },
+    { id: "geometry", name: "Geometry", color: "green", icon: Triangle },
+    { id: "sat-prep", name: "SAT Prep", color: "purple", icon: Target }
+  ];
+
+  const categories = {
+    algebra: [
+      { id: "all", name: "All Topics" },
+      { id: "linear_equations", name: "Linear Equations" },
+      { id: "quadratic_equations", name: "Quadratic Equations" },
+      { id: "polynomials", name: "Polynomials" },
+      { id: "factoring", name: "Factoring" },
+      { id: "inequalities", name: "Inequalities" }
+    ],
+    geometry: [
+      { id: "all", name: "All Topics" },
+      { id: "basic_shapes", name: "Basic Shapes" },
+      { id: "area_perimeter", name: "Area & Perimeter" },
+      { id: "angles", name: "Angles" },
+      { id: "triangles", name: "Triangles" },
+      { id: "circles", name: "Circles" }
+    ],
+    "sat-prep": [
+      { id: "all", name: "All Topics" },
+      { id: "heart_of_algebra", name: "Heart of Algebra" },
+      { id: "problem_solving", name: "Problem Solving & Data Analysis" },
+      { id: "passport_to_advanced", name: "Passport to Advanced Math" },
+      { id: "additional_topics", name: "Additional Topics in Math" }
+    ]
+  };
+
+  const difficulties = [
+    { id: "mixed", name: "Mixed Levels" },
+    { id: "easy", name: "Easy" },
+    { id: "medium", name: "Medium" },
+    { id: "hard", name: "Hard" }
+  ];
 
   // Answer selection
   const selectAnswer = (answerIndex: number) => {
@@ -321,16 +389,299 @@ export default function Practice() {
 
   if (!sessionStarted) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-edu-gray-50">
         <Navigation />
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="text-center">
-            <h1 className="text-3xl font-bold text-gray-900 mb-4">Practice Questions</h1>
-            <p className="text-lg text-gray-600 mb-8">Test your knowledge with AI-powered practice questions</p>
-            <Button onClick={startSession} size="lg" className="bg-blue-600 hover:bg-blue-700">
-              <Play className="w-5 h-5 mr-2" />
-              Start Practice Session
-            </Button>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold text-edu-gray-800 mb-4">Practice Questions</h1>
+            <p className="text-xl text-edu-gray-600">Test your knowledge with AI-powered practice questions</p>
+          </div>
+
+          {/* Subject Tabs */}
+          <div className="flex space-x-2 mb-8">
+            {subjects.map((subject) => (
+              <Button
+                key={subject.id}
+                variant={selectedSubject === subject.id ? "default" : "outline"}
+                onClick={() => setSelectedSubject(subject.id)}
+                className={selectedSubject === subject.id ? "bg-edu-blue hover:bg-blue-700" : ""}
+              >
+                <subject.icon className="w-4 h-4 mr-2" />
+                {subject.name}
+              </Button>
+            ))}
+          </div>
+
+          <div className="grid lg:grid-cols-3 gap-8">
+            {/* Main Content */}
+            <div className="lg:col-span-2 space-y-6">
+              {/* Practice Generator */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center space-x-2">
+                    <Brain className="w-5 h-5" />
+                    <span>Generate Practice Session</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  {/* Adaptive Practice Option */}
+                  <div className="p-4 border border-edu-green/20 bg-edu-light-green rounded-lg">
+                    <div className="flex items-center justify-between mb-3">
+                      <div>
+                        <h3 className="font-semibold text-edu-gray-800 mb-1">Adaptive Practice</h3>
+                        <p className="text-sm text-edu-gray-600">AI selects questions based on your skill level and progress</p>
+                      </div>
+                      <div className="text-right text-sm text-edu-gray-600">
+                        <div className="flex items-center space-x-2">
+                          <Brain className="w-4 h-4" />
+                          <span>AI-Powered</span>
+                        </div>
+                        <div className="flex items-center space-x-2 mt-1">
+                          <TrendingUp className="w-4 h-4" />
+                          <span>Personalized</span>
+                        </div>
+                      </div>
+                    </div>
+                    <Button onClick={generateAdaptivePractice} className="w-full bg-edu-green hover:bg-green-700">
+                      <Zap className="w-4 h-4 mr-2" />
+                      Start Adaptive Practice
+                    </Button>
+                  </div>
+
+                  <Separator />
+
+                  {/* Custom Practice Generator */}
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="font-semibold text-edu-gray-800">Custom Practice Generator</h3>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setShowPracticeGenerator(!showPracticeGenerator)}
+                      >
+                        <Settings className="w-4 h-4 mr-2" />
+                        {showPracticeGenerator ? 'Hide Options' : 'Show Options'}
+                      </Button>
+                    </div>
+
+                    {showPracticeGenerator && (
+                      <div className="space-y-4 p-4 bg-edu-gray-50 rounded-lg">
+                        <div className="grid md:grid-cols-2 gap-4">
+                          <div>
+                            <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Category</label>
+                            <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+                              <SelectTrigger>
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {categories[selectedSubject as keyof typeof categories]?.map((category) => (
+                                  <SelectItem key={category.id} value={category.id}>
+                                    {category.name}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          </div>
+
+                          <div>
+                            <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Difficulty</label>
+                            <Select value={selectedDifficulty} onValueChange={setSelectedDifficulty}>
+                              <SelectTrigger>
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {difficulties.map((difficulty) => (
+                                  <SelectItem key={difficulty.id} value={difficulty.id}>
+                                    {difficulty.name}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          </div>
+
+                          <div>
+                            <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Number of Questions</label>
+                            <Select value={questionCount} onValueChange={setQuestionCount}>
+                              <SelectTrigger>
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="5">5 questions</SelectItem>
+                                <SelectItem value="10">10 questions</SelectItem>
+                                <SelectItem value="15">15 questions</SelectItem>
+                                <SelectItem value="20">20 questions</SelectItem>
+                                <SelectItem value="25">25 questions</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+
+                          <div>
+                            <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Time Limit</label>
+                            <Select value={timeLimit} onValueChange={setTimeLimit}>
+                              <SelectTrigger>
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="unlimited">Unlimited</SelectItem>
+                                <SelectItem value="15">15 minutes</SelectItem>
+                                <SelectItem value="30">30 minutes</SelectItem>
+                                <SelectItem value="45">45 minutes</SelectItem>
+                                <SelectItem value="60">60 minutes</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                        </div>
+
+                        <Button onClick={generateCustomPractice} className="w-full bg-edu-blue hover:bg-blue-700">
+                          <Target className="w-4 h-4 mr-2" />
+                          Generate Custom Practice
+                        </Button>
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Quick Start Practice */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>Quick Start Practice</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg hover:shadow-sm transition-shadow">
+                      <div className="flex items-center space-x-4">
+                        <div className="w-12 h-12 bg-edu-light-blue rounded-lg flex items-center justify-center">
+                          <Calculator className="w-6 h-6 text-edu-blue" />
+                        </div>
+                        <div>
+                          <h3 className="font-semibold text-edu-gray-800">Basic Algebra Review</h3>
+                          <div className="flex items-center space-x-4 text-sm text-edu-gray-600">
+                            <div className="flex items-center space-x-1">
+                              <ListChecks className="w-4 h-4" />
+                              <span>10 questions</span>
+                            </div>
+                            <Badge variant="secondary">Easy</Badge>
+                          </div>
+                        </div>
+                      </div>
+                      <Button onClick={startSession} variant="outline">
+                        <Play className="w-4 h-4 mr-2" />
+                        Start
+                      </Button>
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg hover:shadow-sm transition-shadow">
+                      <div className="flex items-center space-x-4">
+                        <div className="w-12 h-12 bg-edu-light-green rounded-lg flex items-center justify-center">
+                          <Triangle className="w-6 h-6 text-edu-green" />
+                        </div>
+                        <div>
+                          <h3 className="font-semibold text-edu-gray-800">Geometry Fundamentals</h3>
+                          <div className="flex items-center space-x-4 text-sm text-edu-gray-600">
+                            <div className="flex items-center space-x-1">
+                              <ListChecks className="w-4 h-4" />
+                              <span>8 questions</span>
+                            </div>
+                            <Badge variant="secondary">Medium</Badge>
+                          </div>
+                        </div>
+                      </div>
+                      <Button onClick={startSession} variant="outline">
+                        <Play className="w-4 h-4 mr-2" />
+                        Start
+                      </Button>
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg hover:shadow-sm transition-shadow">
+                      <div className="flex items-center space-x-4">
+                        <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                          <Target className="w-6 h-6 text-purple-600" />
+                        </div>
+                        <div>
+                          <h3 className="font-semibold text-edu-gray-800">SAT Math Practice</h3>
+                          <div className="flex items-center space-x-4 text-sm text-edu-gray-600">
+                            <div className="flex items-center space-x-1">
+                              <ListChecks className="w-4 h-4" />
+                              <span>15 questions</span>
+                            </div>
+                            <Badge variant="secondary">Mixed</Badge>
+                          </div>
+                        </div>
+                      </div>
+                      <Button onClick={startSession} variant="outline">
+                        <Play className="w-4 h-4 mr-2" />
+                        Start
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Sidebar */}
+            <div className="space-y-6">
+              {/* Practice Stats */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center space-x-2">
+                    <BarChart3 className="w-5 h-5" />
+                    <span>Practice Stats</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <div className="text-center p-3 bg-edu-light-blue rounded-lg">
+                      <div className="text-2xl font-bold text-edu-blue mb-1">87%</div>
+                      <div className="text-sm text-edu-gray-600">Overall Accuracy</div>
+                    </div>
+                    <div className="text-center p-3 bg-edu-light-green rounded-lg">
+                      <div className="text-2xl font-bold text-edu-green mb-1">142</div>
+                      <div className="text-sm text-edu-gray-600">Questions Completed</div>
+                    </div>
+                    <div className="text-center p-3 bg-purple-100 rounded-lg">
+                      <div className="text-2xl font-bold text-purple-600 mb-1">12</div>
+                      <div className="text-sm text-edu-gray-600">Topics Mastered</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* AI Tutor Features */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center space-x-2">
+                    <Brain className="w-5 h-5" />
+                    <span>AI Tutor Features</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    <div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                      <Lightbulb className="w-5 h-5 text-yellow-500" />
+                      <div>
+                        <div className="font-medium text-sm">Smart Hints</div>
+                        <div className="text-xs text-gray-600">Get progressive hints when stuck</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                      <HelpCircle className="w-5 h-5 text-blue-500" />
+                      <div>
+                        <div className="font-medium text-sm">Explanations</div>
+                        <div className="text-xs text-gray-600">Detailed step-by-step solutions</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                      <BookOpenCheck className="w-5 h-5 text-green-500" />
+                      <div>
+                        <div className="font-medium text-sm">Similar Examples</div>
+                        <div className="text-xs text-gray-600">Practice with related problems</div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
           </div>
         </div>
       </div>

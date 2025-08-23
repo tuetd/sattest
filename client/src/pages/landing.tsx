@@ -879,6 +879,326 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* Platform Preview/Demo Section */}
+      <section className="py-20 bg-gradient-to-b from-white to-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-5xl font-bold text-gray-900 mb-6">
+              See Inside <span className="text-edu-blue">AcePrep</span>
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Take a look at the actual platform your student will be using. No surprises, just powerful learning tools.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
+            {/* Dashboard Preview */}
+            <div className="order-2 lg:order-1">
+              <div className="bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200">
+                <div className="bg-gradient-to-r from-edu-blue to-blue-600 px-6 py-4">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-3 h-3 bg-white/30 rounded-full"></div>
+                    <div className="w-3 h-3 bg-white/30 rounded-full"></div>
+                    <div className="w-3 h-3 bg-white/30 rounded-full"></div>
+                    <div className="text-white text-sm ml-4">Dashboard</div>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <div className="flex items-center justify-between mb-6">
+                    <h3 className="text-2xl font-bold text-gray-900">Welcome back, Sarah!</h3>
+                    <div className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">
+                      7-day streak 🔥
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-3 gap-4 mb-6">
+                    <div className="bg-blue-50 p-4 rounded-lg text-center">
+                      <div className="text-2xl font-bold text-edu-blue">1420</div>
+                      <div className="text-sm text-gray-600">Current Score</div>
+                    </div>
+                    <div className="bg-green-50 p-4 rounded-lg text-center">
+                      <div className="text-2xl font-bold text-green-600">+180</div>
+                      <div className="text-sm text-gray-600">Improvement</div>
+                    </div>
+                    <div className="bg-purple-50 p-4 rounded-lg text-center">
+                      <div className="text-2xl font-bold text-purple-600">89%</div>
+                      <div className="text-sm text-gray-600">Accuracy</div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gray-50 p-4 rounded-lg">
+                    <h4 className="font-semibold mb-2">Today's Study Plan</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center">
+                        <div className="w-4 h-4 bg-green-500 rounded-full mr-3"></div>
+                        <span className="text-sm">Linear equations practice (15 min)</span>
+                      </div>
+                      <div className="flex items-center">
+                        <div className="w-4 h-4 bg-edu-blue rounded-full mr-3"></div>
+                        <span className="text-sm">Geometry review (20 min)</span>
+                      </div>
+                      <div className="flex items-center">
+                        <div className="w-4 h-4 bg-gray-300 rounded-full mr-3"></div>
+                        <span className="text-sm">Mock test section (30 min)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="order-1 lg:order-2">
+              <h3 className="text-3xl font-bold text-gray-900 mb-6">Personalized Dashboard</h3>
+              <div className="space-y-4">
+                <div className="flex items-start">
+                  <div className="w-8 h-8 bg-edu-blue rounded-full flex items-center justify-center mr-4 mt-1">
+                    <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-semibold text-gray-900">Real-time Progress Tracking</h4>
+                    <p className="text-gray-600">See your score improvements, accuracy trends, and study streaks</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start">
+                  <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4 mt-1">
+                    <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-semibold text-gray-900">Daily Study Plans</h4>
+                    <p className="text-gray-600">Customized daily goals based on your target score and timeline</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start">
+                  <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center mr-4 mt-1">
+                    <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-semibold text-gray-900">Quick Access</h4>
+                    <p className="text-gray-600">Jump straight into practice, review mistakes, or take mock tests</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
+            {/* Practice Interface Preview */}
+            <div>
+              <h3 className="text-3xl font-bold text-gray-900 mb-6">AI-Powered Practice</h3>
+              <div className="space-y-4">
+                <div className="flex items-start">
+                  <div className="w-8 h-8 bg-edu-blue rounded-full flex items-center justify-center mr-4 mt-1">
+                    <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-semibold text-gray-900">Instant AI Hints</h4>
+                    <p className="text-gray-600">Get step-by-step guidance without giving away the answer</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start">
+                  <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4 mt-1">
+                    <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C20.832 18.477 19.246 18 17.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-semibold text-gray-900">Detailed Explanations</h4>
+                    <p className="text-gray-600">Understand the 'why' behind every answer with clear explanations</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start">
+                  <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center mr-4 mt-1">
+                    <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-semibold text-gray-900">Smart Timing</h4>
+                    <p className="text-gray-600">Practice with real SAT timing or pause to focus on learning</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div className="bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200">
+                <div className="bg-gradient-to-r from-green-500 to-green-600 px-6 py-4">
+                  <div className="flex items-center justify-between">
+                    <div className="text-white text-sm font-semibold">Question 3 of 15</div>
+                    <div className="text-white text-sm">⏱️ 1:45 remaining</div>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <div className="mb-6">
+                    <h4 className="text-lg font-semibold mb-4">If 3x + 2 = 14, what is the value of x?</h4>
+                    <div className="space-y-3">
+                      <button className="w-full text-left p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
+                        A) 2
+                      </button>
+                      <button className="w-full text-left p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
+                        B) 4
+                      </button>
+                      <button className="w-full text-left p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
+                        C) 6
+                      </button>
+                      <button className="w-full text-left p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
+                        D) 8
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-between items-center">
+                    <button className="px-4 py-2 text-edu-blue border border-edu-blue rounded-lg hover:bg-edu-blue hover:text-white transition-colors">
+                      💡 Ask for Hint
+                    </button>
+                    <button className="px-6 py-2 bg-edu-blue text-white rounded-lg hover:bg-edu-blue/90">
+                      Submit Answer
+                    </button>
+                  </div>
+                </div>
+
+                {/* AI Chat Preview */}
+                <div className="bg-gray-50 p-4 border-t">
+                  <div className="text-sm font-semibold text-gray-700 mb-2">💬 AI Tutor</div>
+                  <div className="bg-white p-3 rounded-lg text-sm">
+                    <div className="text-gray-600">Ask me anything about this question!</div>
+                    <div className="mt-2 flex space-x-2">
+                      <button className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">
+                        Explain this step
+                      </button>
+                      <button className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs">
+                        Show similar problem
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="text-center">
+            <Link to="/signup">
+              <Button size="lg" className="bg-edu-blue hover:bg-edu-blue/90 text-white px-12 py-6 text-xl font-bold shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
+                Try It Free Now
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-5xl font-bold text-gray-900 mb-6">
+              Frequently Asked <span className="text-edu-blue">Questions</span>
+            </h2>
+            <p className="text-xl text-gray-600">
+              Everything you need to know about AcePrep
+            </p>
+          </div>
+
+          <div className="space-y-6">
+            <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">
+                How is AcePrep different from other test prep programs?
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                AcePrep combines AI-powered personalization with expert-validated content. Unlike generic test prep, our platform adapts to your specific learning style and pace. You get instant AI tutoring for every question, personalized study plans that evolve with your progress, and practice questions that target your exact weak areas. Most importantly, our content is created and reviewed by former SAT instructors with 10+ years of experience.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">
+                Does AcePrep work on mobile devices?
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                Yes! AcePrep is fully optimized for mobile, tablet, and desktop. You can study anywhere - on the bus, during lunch break, or at home. The AI chat, practice questions, and progress tracking all work seamlessly across all devices. Your progress syncs automatically, so you can start a practice session on your phone and finish it on your computer.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">
+                Can I cancel my subscription anytime?
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                Absolutely. There are no long-term contracts or cancellation fees. You can cancel your premium subscription at any time from your account settings, and you'll continue to have access until the end of your current billing period. Even after canceling, you can still access your free account with basic features and keep all your progress data.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">
+                How long does it typically take to see score improvements?
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                Most students see measurable improvements within 2-4 weeks of consistent practice. Our data shows an average improvement of 150+ points over 8 weeks for students who follow their personalized study plans. However, everyone learns at their own pace - some students see gains in just days, while others take a few months to reach their target scores.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">
+                What subjects and topics does AcePrep cover?
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                AcePrep specializes in mathematics preparation, covering Algebra (linear functions, polynomials, systems of equations), Geometry (triangle theorems, area/perimeter, coordinate geometry), and comprehensive SAT Math prep. We focus deeply on these core areas rather than spreading thin across many subjects, ensuring you get expert-level preparation in the topics that matter most.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">
+                Is there a free trial or free version available?
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                Yes! You can start with our free account that includes access to practice questions, basic progress tracking, and limited AI assistance. This lets you experience the platform and see if it's a good fit. When you're ready for unlimited practice, full AI tutoring, and personalized study plans, you can upgrade to premium at any time.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">
+                How does the AI tutoring actually work?
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                Our AI tutor uses advanced language models trained specifically on math education. When you're stuck on a question, you can ask for hints (it won't give away the answer), request step-by-step explanations, or ask to see similar example problems. The AI understands your learning progress and adapts its teaching style to match how you learn best. It's like having a personal tutor available 24/7.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">
+                What if I'm not satisfied with my progress?
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                We're confident in our platform, but we understand that every student is different. If you're not seeing the progress you expected after following your study plan consistently for 30 days, reach out to our support team. We'll review your usage patterns, adjust your study plan, and provide additional resources. Your success is our priority, and we'll work with you to achieve your goals.
+              </p>
+            </div>
+          </div>
+
+          <div className="text-center mt-12">
+            <p className="text-gray-600 mb-6">Still have questions?</p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button variant="outline" size="lg" className="border-edu-blue text-edu-blue hover:bg-edu-blue hover:text-white">
+                Contact Support
+              </Button>
+              <Link to="/signup">
+                <Button size="lg" className="bg-edu-blue hover:bg-edu-blue/90 text-white">
+                  Start Free Trial
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Footer */}
       <footer className="bg-slate-900 text-white py-16">

@@ -173,7 +173,7 @@ export default function Landing() {
   const benefits = [
     {
       icon: <Target className="w-6 h-6 text-edu-blue" />,
-      title: "20,000+ Expert-Verified Questions with Unlimited Smart Generation",
+      title: "Unlimited Expert-Verified Questions with Unlimited Smart Generation",
       description: "Comprehensive question bank with AI-powered generation for unlimited practice"
     },
     {

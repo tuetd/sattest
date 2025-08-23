@@ -8,6 +8,8 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { 
   Clock, 
   Target, 
@@ -20,11 +22,98 @@ import {
   Zap,
   Brain,
   ListChecks,
-  Timer
+  Timer,
+  FileText,
+  CheckCircle,
+  XCircle
 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { toast } from "@/hooks/use-toast";
 import type { QuizWithResults, MockTestResult } from "@shared/schema";
+
+// Mock detailed test report data
+const mockTestReportData = {
+  id: "test-report-1",
+  testName: "Algebra Assessment",
+  subject: "Algebra",
+  completedAt: "2024-01-15T10:30:00Z",
+  totalQuestions: 15,
+  correctAnswers: 12,
+  score: 80,
+  timeSpent: 1800, // 30 minutes in seconds
+  questions: [
+    {
+      id: 1,
+      section: "Linear Equations",
+      domain: "Algebra",
+      skill: "Solving Linear Equations",
+      difficulty: "Medium",
+      type: "Multiple Choice",
+      question: "Solve for x: 2x + 5 = 13",
+      correctAnswer: "x = 4",
+      userAnswer: "x = 4",
+      isCorrect: true,
+      timeSpent: 120, // 2 minutes
+      explanation: "Subtract 5 from both sides: 2x = 8, then divide by 2: x = 4"
+    },
+    {
+      id: 2,
+      section: "Quadratic Equations",
+      domain: "Algebra",
+      skill: "Factoring Quadratics",
+      difficulty: "Hard",
+      type: "Multiple Choice",
+      question: "Factor: x² - 5x + 6",
+      correctAnswer: "(x - 2)(x - 3)",
+      userAnswer: "(x - 1)(x - 6)",
+      isCorrect: false,
+      timeSpent: 180, // 3 minutes
+      explanation: "Find two numbers that multiply to 6 and add to -5: -2 and -3. So x² - 5x + 6 = (x - 2)(x - 3)"
+    },
+    {
+      id: 3,
+      section: "Linear Equations",
+      domain: "Algebra", 
+      skill: "Systems of Equations",
+      difficulty: "Medium",
+      type: "Multiple Choice",
+      question: "Solve the system: x + y = 5, 2x - y = 1",
+      correctAnswer: "x = 2, y = 3",
+      userAnswer: "x = 2, y = 3",
+      isCorrect: true,
+      timeSpent: 150,
+      explanation: "Add the equations: 3x = 6, so x = 2. Substitute back: 2 + y = 5, so y = 3"
+    },
+    {
+      id: 4,
+      section: "Polynomials",
+      domain: "Algebra",
+      skill: "Polynomial Operations",
+      difficulty: "Easy",
+      type: "Multiple Choice", 
+      question: "Simplify: (2x + 3) + (4x - 1)",
+      correctAnswer: "6x + 2",
+      userAnswer: "6x + 2",
+      isCorrect: true,
+      timeSpent: 90,
+      explanation: "Combine like terms: 2x + 4x = 6x and 3 + (-1) = 2, giving 6x + 2"
+    },
+    {
+      id: 5,
+      section: "Inequalities",
+      domain: "Algebra",
+      skill: "Solving Inequalities",
+      difficulty: "Medium",
+      type: "Multiple Choice",
+      question: "Solve: 3x - 7 > 8",
+      correctAnswer: "x > 5",
+      userAnswer: "x < 5",
+      isCorrect: false,
+      timeSpent: 135,
+      explanation: "Add 7 to both sides: 3x > 15, then divide by 3: x > 5"
+    }
+  ]
+};
 
 export default function MockTests() {
   const [, setLocation] = useLocation();
@@ -366,7 +455,7 @@ export default function MockTests() {
                         key={result.id}
                         className="flex items-center justify-between p-3 bg-edu-gray-50 rounded-lg"
                       >
-                        <div>
+                        <div className="flex-1">
                           <p className="font-medium text-edu-gray-800">
                             {result.subject.charAt(0).toUpperCase() + result.subject.slice(1)} Assessment
                           </p>
@@ -375,16 +464,191 @@ export default function MockTests() {
                             {Math.floor(result.timeSpent / 60)}m {result.timeSpent % 60}s
                           </p>
                         </div>
-                        <div className="text-right">
-                          <div className={`text-lg font-bold ${
-                            result.score >= 80 ? 'text-edu-success' :
-                            result.score >= 60 ? 'text-edu-warning' : 'text-red-500'
-                          }`}>
-                            {result.score}%
+                        <div className="flex items-center space-x-3">
+                          <div className="text-right">
+                            <div className={`text-lg font-bold ${
+                              result.score >= 80 ? 'text-edu-success' :
+                              result.score >= 60 ? 'text-edu-warning' : 'text-red-500'
+                            }`}>
+                              {result.score}%
+                            </div>
+                            <div className="text-sm text-edu-gray-600">
+                              {result.score}/{result.totalQuestions}
+                            </div>
                           </div>
-                          <div className="text-sm text-edu-gray-600">
-                            {result.score}/{result.totalQuestions}
-                          </div>
+                          <Dialog>
+                            <DialogTrigger asChild>
+                              <Button variant="outline" size="sm" data-testid={`test-report-${result.id}`}>
+                                <FileText className="w-4 h-4 mr-1" />
+                                Test Report
+                              </Button>
+                            </DialogTrigger>
+                            <DialogContent className="max-w-6xl max-h-[80vh] overflow-y-auto">
+                              <DialogHeader>
+                                <DialogTitle className="text-2xl font-bold">
+                                  Test Report: {result.subject.charAt(0).toUpperCase() + result.subject.slice(1)} Assessment
+                                </DialogTitle>
+                              </DialogHeader>
+                              
+                              {/* Report Overview */}
+                              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                                <Card>
+                                  <CardContent className="p-4 text-center">
+                                    <div className="text-2xl font-bold text-edu-blue">{result.score}%</div>
+                                    <div className="text-sm text-gray-600">Final Score</div>
+                                  </CardContent>
+                                </Card>
+                                <Card>
+                                  <CardContent className="p-4 text-center">
+                                    <div className="text-2xl font-bold text-edu-green">{result.score}</div>
+                                    <div className="text-sm text-gray-600">Correct Answers</div>
+                                  </CardContent>
+                                </Card>
+                                <Card>
+                                  <CardContent className="p-4 text-center">
+                                    <div className="text-2xl font-bold text-edu-gray-800">{result.totalQuestions}</div>
+                                    <div className="text-sm text-gray-600">Total Questions</div>
+                                  </CardContent>
+                                </Card>
+                                <Card>
+                                  <CardContent className="p-4 text-center">
+                                    <div className="text-2xl font-bold text-edu-warning">
+                                      {Math.floor(result.timeSpent / 60)}m {result.timeSpent % 60}s
+                                    </div>
+                                    <div className="text-sm text-gray-600">Time Spent</div>
+                                  </CardContent>
+                                </Card>
+                              </div>
+
+                              {/* Detailed Question Analysis */}
+                              <div className="space-y-4">
+                                <h3 className="text-xl font-semibold">Detailed Question Analysis</h3>
+                                <Table>
+                                  <TableHeader>
+                                    <TableRow>
+                                      <TableHead className="w-12">#</TableHead>
+                                      <TableHead>Section</TableHead>
+                                      <TableHead>Domain</TableHead>
+                                      <TableHead>Skill</TableHead>
+                                      <TableHead>Difficulty</TableHead>
+                                      <TableHead>Type</TableHead>
+                                      <TableHead>Correct Answer</TableHead>
+                                      <TableHead>Your Answer</TableHead>
+                                      <TableHead>Time</TableHead>
+                                      <TableHead className="w-16">Result</TableHead>
+                                    </TableRow>
+                                  </TableHeader>
+                                  <TableBody>
+                                    {mockTestReportData.questions.map((question, index) => (
+                                      <TableRow key={question.id} className={question.isCorrect ? "" : "bg-red-50"}>
+                                        <TableCell className="font-medium">{index + 1}</TableCell>
+                                        <TableCell className="font-medium">{question.section}</TableCell>
+                                        <TableCell>{question.domain}</TableCell>
+                                        <TableCell>{question.skill}</TableCell>
+                                        <TableCell>
+                                          <Badge 
+                                            variant={
+                                              question.difficulty === "Easy" ? "secondary" :
+                                              question.difficulty === "Medium" ? "default" : "destructive"
+                                            }
+                                          >
+                                            {question.difficulty}
+                                          </Badge>
+                                        </TableCell>
+                                        <TableCell>{question.type}</TableCell>
+                                        <TableCell className="font-mono text-sm">{question.correctAnswer}</TableCell>
+                                        <TableCell className={`font-mono text-sm ${question.isCorrect ? 'text-green-600' : 'text-red-600'}`}>
+                                          {question.userAnswer}
+                                        </TableCell>
+                                        <TableCell>{Math.floor(question.timeSpent / 60)}m {question.timeSpent % 60}s</TableCell>
+                                        <TableCell>
+                                          {question.isCorrect ? (
+                                            <CheckCircle className="w-5 h-5 text-green-500" />
+                                          ) : (
+                                            <XCircle className="w-5 h-5 text-red-500" />
+                                          )}
+                                        </TableCell>
+                                      </TableRow>
+                                    ))}
+                                  </TableBody>
+                                </Table>
+                              </div>
+
+                              {/* Performance Summary */}
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                                <Card>
+                                  <CardHeader>
+                                    <CardTitle>Performance by Section</CardTitle>
+                                  </CardHeader>
+                                  <CardContent>
+                                    <div className="space-y-3">
+                                      <div className="flex justify-between items-center">
+                                        <span>Linear Equations</span>
+                                        <span className="font-bold text-green-600">2/2 (100%)</span>
+                                      </div>
+                                      <div className="flex justify-between items-center">
+                                        <span>Quadratic Equations</span>
+                                        <span className="font-bold text-red-600">0/1 (0%)</span>
+                                      </div>
+                                      <div className="flex justify-between items-center">
+                                        <span>Polynomials</span>
+                                        <span className="font-bold text-green-600">1/1 (100%)</span>
+                                      </div>
+                                      <div className="flex justify-between items-center">
+                                        <span>Inequalities</span>
+                                        <span className="font-bold text-red-600">0/1 (0%)</span>
+                                      </div>
+                                    </div>
+                                  </CardContent>
+                                </Card>
+                                
+                                <Card>
+                                  <CardHeader>
+                                    <CardTitle>Performance by Difficulty</CardTitle>
+                                  </CardHeader>
+                                  <CardContent>
+                                    <div className="space-y-3">
+                                      <div className="flex justify-between items-center">
+                                        <span>Easy</span>
+                                        <span className="font-bold text-green-600">1/1 (100%)</span>
+                                      </div>
+                                      <div className="flex justify-between items-center">
+                                        <span>Medium</span>
+                                        <span className="font-bold text-orange-600">2/3 (67%)</span>
+                                      </div>
+                                      <div className="flex justify-between items-center">
+                                        <span>Hard</span>
+                                        <span className="font-bold text-red-600">0/1 (0%)</span>
+                                      </div>
+                                    </div>
+                                  </CardContent>
+                                </Card>
+                              </div>
+
+                              {/* Recommendations */}
+                              <Card className="mt-6">
+                                <CardHeader>
+                                  <CardTitle>Recommendations for Improvement</CardTitle>
+                                </CardHeader>
+                                <CardContent>
+                                  <div className="space-y-3">
+                                    <div className="p-3 bg-red-50 rounded-lg border-l-4 border-red-400">
+                                      <h4 className="font-semibold text-red-800">Focus Area: Quadratic Equations</h4>
+                                      <p className="text-sm text-red-700">Review factoring techniques and practice identifying factor pairs.</p>
+                                    </div>
+                                    <div className="p-3 bg-red-50 rounded-lg border-l-4 border-red-400">
+                                      <h4 className="font-semibold text-red-800">Focus Area: Inequalities</h4>
+                                      <p className="text-sm text-red-700">Practice solving linear inequalities and remember to flip the inequality sign when dividing by negative numbers.</p>
+                                    </div>
+                                    <div className="p-3 bg-green-50 rounded-lg border-l-4 border-green-400">
+                                      <h4 className="font-semibold text-green-800">Strength: Linear Equations</h4>
+                                      <p className="text-sm text-green-700">Excellent work! You've mastered basic linear equation solving.</p>
+                                    </div>
+                                  </div>
+                                </CardContent>
+                              </Card>
+                            </DialogContent>
+                          </Dialog>
                         </div>
                       </div>
                     ))}

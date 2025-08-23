@@ -492,94 +492,95 @@ export default function Landing() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+          <div className="space-y-16">
             {howItWorks.map((step, index) => (
-              <div key={index} className="relative group">
-                {/* Connecting arrows for desktop */}
-                {index < howItWorks.length - 1 && (
-                  <div className="hidden lg:block absolute top-1/2 -right-4 transform -translate-y-1/2 z-20">
-                    <ChevronRight className="w-8 h-8 text-edu-blue/60" />
-                  </div>
-                )}
-                
-                <div className="text-center p-6 bg-white/95 rounded-2xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-500 border border-white/30 hover:scale-105 hover:-translate-y-2 group-hover:bg-gradient-to-br group-hover:from-white group-hover:to-blue-50/50">
-                  {/* Screenshot graphic */}
-                  <div className="mb-6 mx-auto w-full h-40 bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg overflow-hidden shadow-inner border border-gray-300">
+              <div key={index} className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+                {/* Content Side */}
+                <div className={`lg:w-1/2 text-center lg:text-left ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
+                  <h3 className="text-3xl font-bold text-gray-900 mb-6">
+                    {step.title.replace(/^\d+\.\s*/, '')}
+                  </h3>
+                  <p className="text-xl text-gray-700 leading-relaxed mb-8">
+                    {step.description}
+                  </p>
+                  {index < howItWorks.length - 1 && (
+                    <div className="flex justify-center lg:justify-start">
+                      <div className="w-12 h-1 bg-gradient-to-r from-edu-blue to-edu-green rounded-full"></div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Screenshot Side */}
+                <div className={`lg:w-1/2 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
+                  <div className="w-full max-w-lg mx-auto h-80 bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl overflow-hidden shadow-2xl border border-gray-300 hover:shadow-3xl transition-all duration-500 hover:scale-105">
                     {index === 0 && (
-                      <svg className="w-full h-full" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="200" height="160" fill="#f8fafc"/>
-                        <rect x="20" y="20" width="160" height="120" rx="8" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1"/>
-                        <text x="100" y="40" textAnchor="middle" className="text-xs" fill="#475569" fontFamily="Arial">Assessment Dashboard</text>
-                        <rect x="30" y="50" width="140" height="8" rx="4" fill="#e2e8f0"/>
-                        <rect x="30" y="50" width="84" rx="4" fill="#3b82f6"/>
-                        <circle cx="50" cy="80" r="15" fill="#10b981"/>
-                        <text x="50" y="85" textAnchor="middle" className="text-xs" fill="white" fontFamily="Arial">87%</text>
-                        <rect x="80" y="70" width="90" height="4" rx="2" fill="#e2e8f0"/>
-                        <rect x="80" y="80" width="70" height="4" rx="2" fill="#e2e8f0"/>
-                        <rect x="80" y="90" width="100" height="4" rx="2" fill="#e2e8f0"/>
-                        <rect x="30" y="110" width="60" height="20" rx="4" fill="#3b82f6"/>
-                        <text x="60" y="123" textAnchor="middle" className="text-xs" fill="white" fontFamily="Arial">Start Test</text>
+                      <svg className="w-full h-full" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="320" fill="#f8fafc"/>
+                        <rect x="40" y="40" width="320" height="240" rx="16" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>
+                        <text x="200" y="80" textAnchor="middle" className="text-lg font-semibold" fill="#475569" fontFamily="Arial">Assessment Dashboard</text>
+                        <rect x="60" y="100" width="280" height="16" rx="8" fill="#e2e8f0"/>
+                        <rect x="60" y="100" width="168" height="16" rx="8" fill="#3b82f6"/>
+                        <circle cx="100" cy="160" r="30" fill="#10b981"/>
+                        <text x="100" y="170" textAnchor="middle" className="text-lg font-bold" fill="white" fontFamily="Arial">87%</text>
+                        <rect x="160" y="140" width="180" height="8" rx="4" fill="#e2e8f0"/>
+                        <rect x="160" y="160" width="140" height="8" rx="4" fill="#e2e8f0"/>
+                        <rect x="160" y="180" width="200" height="8" rx="4" fill="#e2e8f0"/>
+                        <rect x="60" y="220" width="120" height="40" rx="8" fill="#3b82f6"/>
+                        <text x="120" y="245" textAnchor="middle" className="text-base font-semibold" fill="white" fontFamily="Arial">Start Test</text>
                       </svg>
                     )}
                     {index === 1 && (
-                      <svg className="w-full h-full" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="200" height="160" fill="#f8fafc"/>
-                        <rect x="20" y="20" width="160" height="120" rx="8" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1"/>
-                        <text x="100" y="40" textAnchor="middle" className="text-xs" fill="#475569" fontFamily="Arial">Personalized Study Plan</text>
-                        <rect x="30" y="50" width="140" height="15" rx="4" fill="#10b981" opacity="0.2"/>
-                        <text x="35" y="60" className="text-xs" fill="#059669" fontFamily="Arial">Algebra: 3 weeks</text>
-                        <rect x="30" y="70" width="140" height="15" rx="4" fill="#3b82f6" opacity="0.2"/>
-                        <text x="35" y="80" className="text-xs" fill="#2563eb" fontFamily="Arial">Geometry: 2 weeks</text>
-                        <rect x="30" y="90" width="140" height="15" rx="4" fill="#f59e0b" opacity="0.2"/>
-                        <text x="35" y="100" className="text-xs" fill="#d97706" fontFamily="Arial">Practice Tests: 1 week</text>
-                        <circle cx="160" cy="120" r="8" fill="#10b981"/>
-                        <path d="M156 120 L159 123 L164 118" stroke="white" strokeWidth="2" fill="none"/>
+                      <svg className="w-full h-full" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="320" fill="#f8fafc"/>
+                        <rect x="40" y="40" width="320" height="240" rx="16" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>
+                        <text x="200" y="80" textAnchor="middle" className="text-lg font-semibold" fill="#475569" fontFamily="Arial">Personalized Study Plan</text>
+                        <rect x="60" y="100" width="280" height="30" rx="8" fill="#10b981" opacity="0.2"/>
+                        <text x="70" y="120" className="text-base font-medium" fill="#059669" fontFamily="Arial">Algebra: 3 weeks</text>
+                        <rect x="60" y="140" width="280" height="30" rx="8" fill="#3b82f6" opacity="0.2"/>
+                        <text x="70" y="160" className="text-base font-medium" fill="#2563eb" fontFamily="Arial">Geometry: 2 weeks</text>
+                        <rect x="60" y="180" width="280" height="30" rx="8" fill="#f59e0b" opacity="0.2"/>
+                        <text x="70" y="200" className="text-base font-medium" fill="#d97706" fontFamily="Arial">Practice Tests: 1 week</text>
+                        <circle cx="320" cy="240" r="16" fill="#10b981"/>
+                        <path d="M312 240 L318 246 L328 236" stroke="white" strokeWidth="3" fill="none"/>
                       </svg>
                     )}
                     {index === 2 && (
-                      <svg className="w-full h-full" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="200" height="160" fill="#f8fafc"/>
-                        <rect x="20" y="20" width="160" height="120" rx="8" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1"/>
-                        <text x="100" y="35" textAnchor="middle" className="text-xs" fill="#475569" fontFamily="Arial">AI Practice Session</text>
-                        <rect x="30" y="45" width="140" height="25" rx="4" fill="#f1f5f9" stroke="#e2e8f0"/>
-                        <text x="35" y="55" className="text-xs" fill="#475569" fontFamily="Arial">Solve: 2x + 5 = 13</text>
-                        <text x="35" y="65" className="text-xs" fill="#475569" fontFamily="Arial">What is x?</text>
-                        <rect x="30" y="80" width="60" height="20" rx="10" fill="#3b82f6"/>
-                        <text x="60" y="93" textAnchor="middle" className="text-xs" fill="white" fontFamily="Arial">Get Hint</text>
-                        <rect x="100" y="80" width="70" height="20" rx="10" fill="#10b981"/>
-                        <text x="135" y="93" textAnchor="middle" className="text-xs" fill="white" fontFamily="Arial">Explain</text>
-                        <circle cx="160" cy="115" r="12" fill="#10b981"/>
-                        <text x="160" y="120" textAnchor="middle" className="text-xs" fill="white" fontFamily="Arial">AI</text>
+                      <svg className="w-full h-full" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="320" fill="#f8fafc"/>
+                        <rect x="40" y="40" width="320" height="240" rx="16" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>
+                        <text x="200" y="70" textAnchor="middle" className="text-lg font-semibold" fill="#475569" fontFamily="Arial">AI Practice Session</text>
+                        <rect x="60" y="90" width="280" height="50" rx="8" fill="#f1f5f9" stroke="#e2e8f0" strokeWidth="2"/>
+                        <text x="70" y="110" className="text-base" fill="#475569" fontFamily="Arial">Solve: 2x + 5 = 13</text>
+                        <text x="70" y="130" className="text-base" fill="#475569" fontFamily="Arial">What is x?</text>
+                        <rect x="60" y="160" width="120" height="40" rx="20" fill="#3b82f6"/>
+                        <text x="120" y="185" textAnchor="middle" className="text-base font-semibold" fill="white" fontFamily="Arial">Get Hint</text>
+                        <rect x="200" y="160" width="140" height="40" rx="20" fill="#10b981"/>
+                        <text x="270" y="185" textAnchor="middle" className="text-base font-semibold" fill="white" fontFamily="Arial">Explain</text>
+                        <circle cx="320" cy="230" r="24" fill="#10b981"/>
+                        <text x="320" y="240" textAnchor="middle" className="text-base font-bold" fill="white" fontFamily="Arial">AI</text>
                       </svg>
                     )}
                     {index === 3 && (
-                      <svg className="w-full h-full" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="200" height="160" fill="#f8fafc"/>
-                        <rect x="20" y="20" width="160" height="120" rx="8" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1"/>
-                        <text x="100" y="35" textAnchor="middle" className="text-xs" fill="#475569" fontFamily="Arial">Progress Analytics</text>
-                        <path d="M30 120 L50 100 L70 80 L90 70 L110 50 L130 40 L150 30 L170 25" stroke="#10b981" strokeWidth="3" fill="none"/>
-                        <circle cx="30" cy="120" r="3" fill="#10b981"/>
-                        <circle cx="50" cy="100" r="3" fill="#10b981"/>
-                        <circle cx="70" cy="80" r="3" fill="#10b981"/>
-                        <circle cx="90" cy="70" r="3" fill="#10b981"/>
-                        <circle cx="110" cy="50" r="3" fill="#10b981"/>
-                        <circle cx="130" cy="40" r="3" fill="#10b981"/>
-                        <circle cx="150" cy="30" r="3" fill="#10b981"/>
-                        <circle cx="170" cy="25" r="3" fill="#10b981"/>
-                        <text x="35" y="135" className="text-xs" fill="#475569" fontFamily="Arial">Week 1</text>
-                        <text x="85" y="135" className="text-xs" fill="#475569" fontFamily="Arial">Week 4</text>
-                        <text x="145" y="135" className="text-xs" fill="#475569" fontFamily="Arial">Week 8</text>
-                        <text x="180" y="55" className="text-xs" fill="#10b981" fontFamily="Arial">+320pts</text>
+                      <svg className="w-full h-full" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="320" fill="#f8fafc"/>
+                        <rect x="40" y="40" width="320" height="240" rx="16" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>
+                        <text x="200" y="70" textAnchor="middle" className="text-lg font-semibold" fill="#475569" fontFamily="Arial">Progress Analytics</text>
+                        <path d="M60 240 L100 200 L140 160 L180 140 L220 100 L260 80 L300 60 L340 50" stroke="#10b981" strokeWidth="6" fill="none"/>
+                        <circle cx="60" cy="240" r="6" fill="#10b981"/>
+                        <circle cx="100" cy="200" r="6" fill="#10b981"/>
+                        <circle cx="140" cy="160" r="6" fill="#10b981"/>
+                        <circle cx="180" cy="140" r="6" fill="#10b981"/>
+                        <circle cx="220" cy="100" r="6" fill="#10b981"/>
+                        <circle cx="260" cy="80" r="6" fill="#10b981"/>
+                        <circle cx="300" cy="60" r="6" fill="#10b981"/>
+                        <circle cx="340" cy="50" r="6" fill="#10b981"/>
+                        <text x="70" y="270" className="text-base" fill="#475569" fontFamily="Arial">Week 1</text>
+                        <text x="170" y="270" className="text-base" fill="#475569" fontFamily="Arial">Week 4</text>
+                        <text x="290" y="270" className="text-base" fill="#475569" fontFamily="Arial">Week 8</text>
+                        <text x="360" y="110" className="text-lg font-bold" fill="#10b981" fontFamily="Arial">+320pts</text>
                       </svg>
                     )}
                   </div>
-                  
-                  <h3 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-edu-blue transition-colors duration-300">
-                    {step.title.replace(/^\d+\.\s*/, '')}
-                  </h3>
-                  <p className="text-gray-700 leading-relaxed text-sm">
-                    {step.description}
-                  </p>
                 </div>
               </div>
             ))}

@@ -426,7 +426,7 @@ export default function MockTests() {
                     <Dialog>
                       <DialogTrigger asChild>
                         <Button 
-                          className="bg-green-700 hover:bg-green-800 text-white"
+                          className="bg-green-600 hover:bg-green-700 text-white"
                           data-testid="report-summary-button"
                         >
                           <BarChart3 className="w-4 h-4 mr-2" />

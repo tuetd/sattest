@@ -167,10 +167,7 @@ export default function Home() {
             {/* Enhanced Learning Progress Dashboard */}
             <div className="relative">
               <Card className="border-0 bg-gradient-to-br from-indigo-50 via-white to-cyan-50 shadow-2xl overflow-hidden">
-                {/* Decorative Background Elements */}
-                <div className="absolute inset-0 bg-gradient-to-br from-purple-600/5 to-blue-600/5"></div>
-                <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-purple-200/20 to-blue-200/20 rounded-full -translate-y-32 translate-x-32"></div>
-                <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-green-200/20 to-purple-200/20 rounded-full translate-y-24 -translate-x-24"></div>
+
                 
                 <div className="relative z-10">
                   <CardHeader className="pb-8 pt-8">

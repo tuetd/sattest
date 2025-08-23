@@ -480,8 +480,6 @@ export default function MockTests() {
                                 <TableHead>Skill</TableHead>
                                 <TableHead>Difficulty</TableHead>
                                 <TableHead>Type</TableHead>
-                                <TableHead>Correct Answer</TableHead>
-                                <TableHead>User Answer</TableHead>
                                 <TableHead>Time Spent</TableHead>
                                 <TableHead className="w-16">Result</TableHead>
                               </TableRow>
@@ -504,10 +502,6 @@ export default function MockTests() {
                                     </Badge>
                                   </TableCell>
                                   <TableCell>{question.type}</TableCell>
-                                  <TableCell className="font-mono text-sm">{question.correctAnswer}</TableCell>
-                                  <TableCell className={`font-mono text-sm ${question.isCorrect ? 'text-green-600' : 'text-red-600'}`}>
-                                    {question.userAnswer}
-                                  </TableCell>
                                   <TableCell>{Math.floor(question.timeSpent / 60)}m {question.timeSpent % 60}s</TableCell>
                                   <TableCell>
                                     {question.isCorrect ? (
@@ -532,19 +526,19 @@ export default function MockTests() {
                               <div className="space-y-3">
                                 <div className="flex justify-between items-center">
                                   <span>Linear Equations</span>
-                                  <span className="font-bold text-green-600">2/2 (100%)</span>
+                                  <span className="font-bold text-green-600">100%</span>
                                 </div>
                                 <div className="flex justify-between items-center">
                                   <span>Quadratic Equations</span>
-                                  <span className="font-bold text-red-600">0/1 (0%)</span>
+                                  <span className="font-bold text-red-600">0%</span>
                                 </div>
                                 <div className="flex justify-between items-center">
                                   <span>Polynomials</span>
-                                  <span className="font-bold text-green-600">1/1 (100%)</span>
+                                  <span className="font-bold text-green-600">100%</span>
                                 </div>
                                 <div className="flex justify-between items-center">
                                   <span>Inequalities</span>
-                                  <span className="font-bold text-red-600">0/1 (0%)</span>
+                                  <span className="font-bold text-red-600">0%</span>
                                 </div>
                               </div>
                             </CardContent>
@@ -558,15 +552,15 @@ export default function MockTests() {
                               <div className="space-y-3">
                                 <div className="flex justify-between items-center">
                                   <span>Easy</span>
-                                  <span className="font-bold text-green-600">1/1 (100%)</span>
+                                  <span className="font-bold text-green-600">100%</span>
                                 </div>
                                 <div className="flex justify-between items-center">
                                   <span>Medium</span>
-                                  <span className="font-bold text-orange-600">2/3 (67%)</span>
+                                  <span className="font-bold text-orange-600">67%</span>
                                 </div>
                                 <div className="flex justify-between items-center">
                                   <span>Hard</span>
-                                  <span className="font-bold text-red-600">0/1 (0%)</span>
+                                  <span className="font-bold text-red-600">0%</span>
                                 </div>
                               </div>
                             </CardContent>

@@ -196,8 +196,8 @@ interface Lecture {
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               <app-card *ngFor="let lecture of group.value" 
-                        [class]="'hover:shadow-lg transition-shadow ' + (lecture.locked ? 'bg-gray-50 border-gray-300 opacity-75' : '')"
-                <app-card-header>
+                        [class]="'hover:shadow-lg transition-shadow flex flex-col h-full ' + (lecture.locked ? 'bg-gray-50 border-gray-300 opacity-75' : '')"
+                <app-card-header class="flex-shrink-0">
                   <div class="flex items-start justify-between">
                     <div class="flex-1">
                       <app-card-title [class]="'text-lg mb-2 ' + (lecture.locked ? 'text-gray-500' : 'text-gray-900')">{{ lecture.title }}</app-card-title>
@@ -213,10 +213,10 @@ interface Lecture {
                   </div>
                 </app-card-header>
                 
-                <app-card-content>
-                  <p [class]="'mb-4 ' + (lecture.locked ? 'text-gray-400' : 'text-gray-600')">{{ lecture.description }}</p>
+                <app-card-content class="flex-1 flex flex-col">
+                  <p [class]="'mb-4 flex-grow ' + (lecture.locked ? 'text-gray-400' : 'text-gray-600')">{{ lecture.description }}</p>
                   
-                  <div class="space-y-4">
+                  <div class="space-y-4 mt-auto">
                     <!-- Duration -->
                     <div [class]="'flex items-center text-sm ' + (lecture.locked ? 'text-gray-400' : 'text-gray-500')">
                       <span class="mr-2">⏱️</span>

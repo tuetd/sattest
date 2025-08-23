@@ -559,8 +559,8 @@ export default function Lectures() {
                   const status = getProgressStatus(lecture);
                   
                   return (
-                    <Card key={lecture.id} className={`hover:shadow-lg transition-shadow ${lecture.locked ? 'bg-gray-50 border-gray-300 opacity-75' : ''}`}>
-                      <CardHeader>
+                    <Card key={lecture.id} className={`hover:shadow-lg transition-shadow flex flex-col h-full ${lecture.locked ? 'bg-gray-50 border-gray-300 opacity-75' : ''}`}>
+                      <CardHeader className="flex-shrink-0">
                         <div className="flex items-start justify-between">
                           <div className="flex-1">
                             <CardTitle className={`text-lg mb-2 ${lecture.locked ? 'text-gray-500' : 'text-gray-900'}`}>{lecture.title}</CardTitle>
@@ -580,10 +580,10 @@ export default function Lectures() {
                         </div>
                       </CardHeader>
                       
-                      <CardContent>
-                        <p className={`mb-4 ${lecture.locked ? 'text-gray-400' : 'text-gray-600'}`}>{lecture.description}</p>
+                      <CardContent className="flex-1 flex flex-col">
+                        <p className={`mb-4 flex-grow ${lecture.locked ? 'text-gray-400' : 'text-gray-600'}`}>{lecture.description}</p>
                         
-                        <div className="space-y-4">
+                        <div className="space-y-4 mt-auto">
                           {/* Duration */}
                           <div className={`flex items-center text-sm ${lecture.locked ? 'text-gray-400' : 'text-gray-500'}`}>
                             <Clock className="w-4 h-4 mr-2" />

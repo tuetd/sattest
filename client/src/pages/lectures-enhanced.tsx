@@ -346,7 +346,7 @@ export default function Lectures() {
                   onClick={() => setSelectedStatus(selectedStatus === "Not Started" ? "all" : "Not Started")}
                   className="h-8"
                 >
-                  📚 Not Started ({mockLectures.filter(l => !l.completed && l.progress === 0).length})
+                  Not Started ({mockLectures.filter(l => !l.completed && l.progress === 0).length})
                 </Button>
                 <Button
                   variant={selectedStatus === "In Progress" ? "default" : "outline"}
@@ -354,7 +354,7 @@ export default function Lectures() {
                   onClick={() => setSelectedStatus(selectedStatus === "In Progress" ? "all" : "In Progress")}
                   className="h-8"
                 >
-                  ⏳ In Progress ({mockLectures.filter(l => !l.completed && l.progress > 0).length})
+                  In Progress ({mockLectures.filter(l => !l.completed && l.progress > 0).length})
                 </Button>
                 <Button
                   variant={selectedStatus === "Completed" ? "default" : "outline"}
@@ -362,7 +362,7 @@ export default function Lectures() {
                   onClick={() => setSelectedStatus(selectedStatus === "Completed" ? "all" : "Completed")}
                   className="h-8"
                 >
-                  ✅ Completed ({mockLectures.filter(l => l.completed).length})
+                  Completed ({mockLectures.filter(l => l.completed).length})
                 </Button>
                 <Button
                   variant={selectedDifficulty === "Easy" ? "default" : "outline"}
@@ -370,7 +370,7 @@ export default function Lectures() {
                   onClick={() => setSelectedDifficulty(selectedDifficulty === "Easy" ? "all" : "Easy")}
                   className="h-8"
                 >
-                  🟢 Easy
+                  Easy
                 </Button>
                 <Button
                   variant={selectedDifficulty === "Medium" ? "default" : "outline"}
@@ -378,7 +378,7 @@ export default function Lectures() {
                   onClick={() => setSelectedDifficulty(selectedDifficulty === "Medium" ? "all" : "Medium")}
                   className="h-8"
                 >
-                  🟡 Medium
+                  Medium
                 </Button>
                 <Button
                   variant={selectedDifficulty === "Hard" ? "default" : "outline"}
@@ -386,7 +386,7 @@ export default function Lectures() {
                   onClick={() => setSelectedDifficulty(selectedDifficulty === "Hard" ? "all" : "Hard")}
                   className="h-8"
                 >
-                  🔴 Hard
+                  Hard
                 </Button>
                 {(selectedStatus !== "all" || selectedDifficulty !== "all") && (
                   <Button
@@ -401,7 +401,7 @@ export default function Lectures() {
                     }}
                     className="h-8 text-gray-500"
                   >
-                    ✕ Clear All
+                    Clear All
                   </Button>
                 )}
               </div>
@@ -411,8 +411,7 @@ export default function Lectures() {
           {/* Advanced Filters */}
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center text-lg">
-                <Filter className="w-5 h-5 mr-2" />
+              <CardTitle className="text-lg">
                 Advanced Filters & Search
               </CardTitle>
             </CardHeader>
@@ -420,27 +419,24 @@ export default function Lectures() {
               <div className="space-y-6">
                 {/* Search Row */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="relative">
-                    <Search className="w-4 h-4 absolute left-3 top-3 text-gray-400" />
+                  <div>
                     <Input
                       placeholder="Search by title, description, or keywords..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-10"
                     />
                   </div>
-                  <div className="flex items-center space-x-2">
-                    <SortAsc className="w-4 h-4 text-gray-500" />
+                  <div>
                     <Select value={sortBy} onValueChange={setSortBy}>
                       <SelectTrigger>
                         <SelectValue placeholder="Sort By" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="unit">📚 By Unit Order</SelectItem>
-                        <SelectItem value="category">🏷️ By Category</SelectItem>
-                        <SelectItem value="difficulty">⚡ By Difficulty</SelectItem>
-                        <SelectItem value="duration">⏱️ By Duration (Short to Long)</SelectItem>
-                        <SelectItem value="progress">📊 By Progress (High to Low)</SelectItem>
+                        <SelectItem value="unit">By Unit Order</SelectItem>
+                        <SelectItem value="category">By Category</SelectItem>
+                        <SelectItem value="difficulty">By Difficulty</SelectItem>
+                        <SelectItem value="duration">By Duration (Short to Long)</SelectItem>
+                        <SelectItem value="progress">By Progress (High to Low)</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -455,10 +451,10 @@ export default function Lectures() {
                         <SelectValue placeholder="All Subjects" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="all">🎯 All Subjects</SelectItem>
-                        <SelectItem value="Algebra">🔢 Algebra ({mockLectures.filter(l => l.subject === "Algebra").length} lectures)</SelectItem>
-                        <SelectItem value="Geometry">📐 Geometry ({mockLectures.filter(l => l.subject === "Geometry").length} lectures)</SelectItem>
-                        <SelectItem value="SAT Prep">🎓 SAT Prep ({mockLectures.filter(l => l.subject === "SAT Prep").length} lectures)</SelectItem>
+                        <SelectItem value="all">All Subjects</SelectItem>
+                        <SelectItem value="Algebra">Algebra ({mockLectures.filter(l => l.subject === "Algebra").length} lectures)</SelectItem>
+                        <SelectItem value="Geometry">Geometry ({mockLectures.filter(l => l.subject === "Geometry").length} lectures)</SelectItem>
+                        <SelectItem value="SAT Prep">SAT Prep ({mockLectures.filter(l => l.subject === "SAT Prep").length} lectures)</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -470,16 +466,12 @@ export default function Lectures() {
                         <SelectValue placeholder="All Units" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="all">📖 All Units</SelectItem>
+                        <SelectItem value="all">All Units</SelectItem>
                         {units.map(unit => {
                           const unitCount = mockLectures.filter(l => l.unit === unit).length;
-                          const unitIcon = unit.includes("Fundamentals") ? "🏗️" : 
-                                          unit.includes("Advanced") ? "🚀" : 
-                                          unit.includes("Basics") ? "📐" : 
-                                          unit.includes("Triangle") ? "📐" : "🎯";
                           return (
                             <SelectItem key={unit} value={unit}>
-                              {unitIcon} {unit} ({unitCount} lectures)
+                              {unit} ({unitCount} lectures)
                             </SelectItem>
                           );
                         })}
@@ -494,17 +486,12 @@ export default function Lectures() {
                         <SelectValue placeholder="All Categories" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="all">🏷️ All Categories</SelectItem>
+                        <SelectItem value="all">All Categories</SelectItem>
                         {categories.map(category => {
                           const categoryCount = mockLectures.filter(l => l.category === category).length;
-                          const categoryIcon = category.includes("Linear") ? "📈" : 
-                                              category.includes("Quadratic") ? "⭕" : 
-                                              category.includes("Basic") ? "🔤" : 
-                                              category.includes("Triangle") ? "📐" : 
-                                              category.includes("Strategy") ? "🎯" : "📚";
                           return (
                             <SelectItem key={category} value={category}>
-                              {categoryIcon} {category} ({categoryCount} lectures)
+                              {category} ({categoryCount} lectures)
                             </SelectItem>
                           );
                         })}
@@ -522,10 +509,10 @@ export default function Lectures() {
                         <SelectValue placeholder="All Durations" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="all">⏱️ All Durations</SelectItem>
-                        <SelectItem value="short">⚡ Quick (15-20 min) ({mockLectures.filter(l => l.duration <= 20).length} lectures)</SelectItem>
-                        <SelectItem value="medium">⏳ Medium (21-30 min) ({mockLectures.filter(l => l.duration > 20 && l.duration <= 30).length} lectures)</SelectItem>
-                        <SelectItem value="long">🕐 Long (31+ min) ({mockLectures.filter(l => l.duration > 30).length} lectures)</SelectItem>
+                        <SelectItem value="all">All Durations</SelectItem>
+                        <SelectItem value="short">Quick (15-20 min) ({mockLectures.filter(l => l.duration <= 20).length} lectures)</SelectItem>
+                        <SelectItem value="medium">Medium (21-30 min) ({mockLectures.filter(l => l.duration > 20 && l.duration <= 30).length} lectures)</SelectItem>
+                        <SelectItem value="long">Long (31+ min) ({mockLectures.filter(l => l.duration > 30).length} lectures)</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -537,10 +524,10 @@ export default function Lectures() {
                         <SelectValue placeholder="All Status" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="all">📊 All Progress Levels</SelectItem>
-                        <SelectItem value="Not Started">📚 Not Started ({mockLectures.filter(l => !l.completed && l.progress === 0).length} lectures)</SelectItem>
-                        <SelectItem value="In Progress">⏳ In Progress ({mockLectures.filter(l => !l.completed && l.progress > 0).length} lectures)</SelectItem>
-                        <SelectItem value="Completed">✅ Completed ({mockLectures.filter(l => l.completed).length} lectures)</SelectItem>
+                        <SelectItem value="all">All Progress Levels</SelectItem>
+                        <SelectItem value="Not Started">Not Started ({mockLectures.filter(l => !l.completed && l.progress === 0).length} lectures)</SelectItem>
+                        <SelectItem value="In Progress">In Progress ({mockLectures.filter(l => !l.completed && l.progress > 0).length} lectures)</SelectItem>
+                        <SelectItem value="Completed">Completed ({mockLectures.filter(l => l.completed).length} lectures)</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>

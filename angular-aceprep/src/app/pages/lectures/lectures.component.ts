@@ -71,43 +71,43 @@ interface Lecture {
                   [class]="selectedStatus === 'Not Started' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700'"
                   class="px-3 py-1 rounded-md text-sm hover:bg-gray-200 transition-colors"
                   (click)="toggleQuickFilter('status', 'Not Started')">
-                  📚 Not Started ({{ getFilteredCount('Not Started') }})
+                  Not Started ({{ getFilteredCount('Not Started') }})
                 </button>
                 <button
                   [class]="selectedStatus === 'In Progress' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700'"
                   class="px-3 py-1 rounded-md text-sm hover:bg-gray-200 transition-colors"
                   (click)="toggleQuickFilter('status', 'In Progress')">
-                  ⏳ In Progress ({{ getFilteredCount('In Progress') }})
+                  In Progress ({{ getFilteredCount('In Progress') }})
                 </button>
                 <button
                   [class]="selectedStatus === 'Completed' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700'"
                   class="px-3 py-1 rounded-md text-sm hover:bg-gray-200 transition-colors"
                   (click)="toggleQuickFilter('status', 'Completed')">
-                  ✅ Completed ({{ getFilteredCount('Completed') }})
+                  Completed ({{ getFilteredCount('Completed') }})
                 </button>
                 <button
                   [class]="selectedDifficulty === 'Easy' ? 'bg-green-600 text-white' : 'bg-gray-100 text-gray-700'"
                   class="px-3 py-1 rounded-md text-sm hover:bg-gray-200 transition-colors"
                   (click)="toggleQuickFilter('difficulty', 'Easy')">
-                  🟢 Easy
+                  Easy
                 </button>
                 <button
                   [class]="selectedDifficulty === 'Medium' ? 'bg-yellow-600 text-white' : 'bg-gray-100 text-gray-700'"
                   class="px-3 py-1 rounded-md text-sm hover:bg-gray-200 transition-colors"
                   (click)="toggleQuickFilter('difficulty', 'Medium')">
-                  🟡 Medium
+                  Medium
                 </button>
                 <button
                   [class]="selectedDifficulty === 'Hard' ? 'bg-red-600 text-white' : 'bg-gray-100 text-gray-700'"
                   class="px-3 py-1 rounded-md text-sm hover:bg-gray-200 transition-colors"
                   (click)="toggleQuickFilter('difficulty', 'Hard')">
-                  🔴 Hard
+                  Hard
                 </button>
                 <button
                   *ngIf="selectedStatus !== 'all' || selectedDifficulty !== 'all'"
                   class="px-3 py-1 rounded-md text-sm text-gray-500 hover:bg-gray-100 transition-colors"
                   (click)="clearAllFilters()">
-                  ✕ Clear All
+                  Clear All
                 </button>
               </div>
             </app-card-content>
@@ -116,8 +116,8 @@ interface Lecture {
           <!-- Advanced Filters -->
           <app-card>
             <app-card-header>
-              <app-card-title class="flex items-center text-lg">
-                📊 Advanced Filters & Search
+              <app-card-title class="text-lg">
+                Advanced Filters & Search
               </app-card-title>
             </app-card-header>
             <app-card-content>
@@ -129,18 +129,17 @@ interface Lecture {
                       type="text"
                       placeholder="Search by title, description, or keywords..."
                       [(ngModel)]="searchTerm"
-                      class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
-                    <div class="absolute left-3 top-3 text-gray-400">🔍</div>
+
                   </div>
-                  <div class="flex items-center space-x-2">
-                    <span class="text-gray-500">📊</span>
-                    <select [(ngModel)]="sortBy" class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                      <option value="unit">📚 By Unit Order</option>
-                      <option value="category">🏷️ By Category</option>
-                      <option value="difficulty">⚡ By Difficulty</option>
-                      <option value="duration">⏱️ By Duration</option>
-                      <option value="progress">📊 By Progress</option>
+                  <div>
+                    <select [(ngModel)]="sortBy" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                      <option value="unit">By Unit Order</option>
+                      <option value="category">By Category</option>
+                      <option value="difficulty">By Difficulty</option>
+                      <option value="duration">By Duration</option>
+                      <option value="progress">By Progress</option>
                     </select>
                   </div>
                 </div>
@@ -150,9 +149,9 @@ interface Lecture {
                   <div>
                     <label class="block text-sm font-medium text-gray-700 mb-2">Subject Area</label>
                     <select [(ngModel)]="selectedSubject" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                      <option value="all">🎯 All Subjects</option>
+                      <option value="all">All Subjects</option>
                       <option *ngFor="let subject of subjects" [value]="subject">
-                        {{ getSubjectIcon(subject) }} {{ subject }} ({{ getSubjectCount(subject) }} lectures)
+                        {{ subject }} ({{ getSubjectCount(subject) }} lectures)
                       </option>
                     </select>
                   </div>
@@ -160,9 +159,9 @@ interface Lecture {
                   <div>
                     <label class="block text-sm font-medium text-gray-700 mb-2">Learning Unit</label>
                     <select [(ngModel)]="selectedUnit" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                      <option value="all">📖 All Units</option>
+                      <option value="all">All Units</option>
                       <option *ngFor="let unit of units" [value]="unit">
-                        {{ getUnitIcon(unit) }} {{ unit }} ({{ getUnitCount(unit) }} lectures)
+                        {{ unit }} ({{ getUnitCount(unit) }} lectures)
                       </option>
                     </select>
                   </div>
@@ -170,9 +169,9 @@ interface Lecture {
                   <div>
                     <label class="block text-sm font-medium text-gray-700 mb-2">Topic Category</label>
                     <select [(ngModel)]="selectedCategory" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                      <option value="all">🏷️ All Categories</option>
+                      <option value="all">All Categories</option>
                       <option *ngFor="let category of categories" [value]="category">
-                        {{ getCategoryIcon(category) }} {{ category }} ({{ getCategoryCount(category) }} lectures)
+                        {{ category }} ({{ getCategoryCount(category) }} lectures)
                       </option>
                     </select>
                   </div>

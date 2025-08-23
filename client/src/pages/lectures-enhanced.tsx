@@ -583,7 +583,7 @@ export default function Lectures() {
                       <CardContent>
                         <p className={`mb-4 ${lecture.locked ? 'text-gray-400' : 'text-gray-600'}`}>{lecture.description}</p>
                         
-                        <div className="space-y-3">
+                        <div className="space-y-4">
                           {/* Duration */}
                           <div className={`flex items-center text-sm ${lecture.locked ? 'text-gray-400' : 'text-gray-500'}`}>
                             <Clock className="w-4 h-4 mr-2" />
@@ -591,18 +591,18 @@ export default function Lectures() {
                           </div>
                           
                           {/* Progress */}
-                          <div>
-                            <div className="flex items-center justify-between text-sm mb-1">
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between text-sm">
                               <span className={status.color}>{status.text}</span>
                               <span className="text-gray-500">{lecture.progress}%</span>
                             </div>
-                            <Progress value={lecture.progress} className="h-2 [&>div]:bg-blue-600 mb-4" />
+                            <Progress value={lecture.progress} className="h-2 [&>div]:bg-blue-600" />
                           </div>
                           
                           {/* Action Button */}
                           <Link href={`/lessons/${lecture.id}`}>
                             <Button 
-                              className="w-full mt-4" 
+                              className="w-full" 
                               disabled={lecture.locked}
                               variant={lecture.completed ? "outline" : "default"}
                             >

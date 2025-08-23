@@ -216,7 +216,7 @@ interface Lecture {
                 <app-card-content>
                   <p [class]="'mb-4 ' + (lecture.locked ? 'text-gray-400' : 'text-gray-600')">{{ lecture.description }}</p>
                   
-                  <div class="space-y-3">
+                  <div class="space-y-4">
                     <!-- Duration -->
                     <div [class]="'flex items-center text-sm ' + (lecture.locked ? 'text-gray-400' : 'text-gray-500')">
                       <span class="mr-2">⏱️</span>
@@ -224,8 +224,8 @@ interface Lecture {
                     </div>
                     
                     <!-- Progress -->
-                    <div>
-                      <div class="flex items-center justify-between text-sm mb-1">
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between text-sm">
                         <span [class]="getProgressStatus(lecture).color">{{ getProgressStatus(lecture).text }}</span>
                         <span class="text-gray-500">{{ lecture.progress }}%</span>
                       </div>
@@ -238,7 +238,7 @@ interface Lecture {
                     <!-- Action Button -->
                     <a [routerLink]="'/lesson/' + lecture.id">
                       <app-button 
-                        class="w-full mt-4" 
+                        class="w-full" 
                         [disabled]="lecture.locked"
                         [variant]="lecture.completed ? 'outline' : 'default'">
                         <span *ngIf="lecture.locked">🔒 Locked</span>

@@ -24,7 +24,7 @@ import TeacherAssignments from "@/pages/teacher-assignments";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Dashboard} />
+      <Route path="/" component={Home} />
       <Route path="/home" component={Home} />
       <Route path="/landing" component={Landing} />
       <Route path="/dashboard" component={Dashboard} />

@@ -9,13 +9,15 @@ import {
   BarChart3, 
   Target,
   Zap,
-  User
+  User,
+  Home
 } from "lucide-react";
 
 export default function Navigation() {
   const [location] = useLocation();
 
   const navItems = [
+    { path: "/home", label: "Home", icon: Home },
     { path: "/dashboard", label: "Dashboard", icon: BarChart3 },
     { path: "/courses", label: "Courses", icon: BookOpen },
     { path: "/mock-tests", label: "Mock Tests", icon: Target },
@@ -30,7 +32,7 @@ export default function Navigation() {
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center space-x-8">
             {/* Logo */}
-            <Link to="/">
+            <Link to="/home">
               <div className="flex items-center space-x-2 cursor-pointer">
                 <div className="w-8 h-8 bg-edu-blue rounded-lg flex items-center justify-center">
                   <GraduationCap className="w-5 h-5 text-white" />

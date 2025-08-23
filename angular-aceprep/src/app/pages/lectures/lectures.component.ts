@@ -541,7 +541,7 @@ export class LecturesComponent {
   getProgressStatus(lecture: Lecture): { text: string; color: string } {
     if (lecture.completed) return { text: "Completed", color: "text-green-600 font-bold text-lg" };
     if (lecture.progress > 0) return { text: "In Progress", color: "text-blue-600 font-bold text-lg" };
-    return { text: "Not Started", color: "text-gray-500 text-lg" };
+    return { text: "Not Started", color: "text-gray-500 font-bold text-lg" };
   }
 
   // Smart filter helper methods

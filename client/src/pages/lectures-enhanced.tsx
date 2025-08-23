@@ -591,7 +591,7 @@ export default function Lectures() {
                           </div>
                           
                           {/* Progress */}
-                          <div className="space-y-2 mb-8">
+                          <div className="space-y-2 mb-10">
                             <div className="flex items-center justify-between text-sm">
                               <span className={status.color}>{status.text}</span>
                               <span className="text-gray-500">{lecture.progress}%</span>

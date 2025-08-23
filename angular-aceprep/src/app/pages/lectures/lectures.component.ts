@@ -55,63 +55,11 @@ interface Lecture {
         <!-- Header -->
         <div class="mb-8">
           <h2 class="text-3xl font-bold text-gray-900 mb-2">Lectures</h2>
-          <p class="text-lg text-gray-600">Comprehensive video lessons organized by units and categories</p>
+
         </div>
 
         <!-- Smart Filters -->
         <div class="space-y-6 mb-8">
-          <!-- Quick Actions Bar -->
-          <app-card>
-            <app-card-content class="py-4">
-              <div class="flex flex-wrap items-center gap-3">
-                <div class="flex items-center space-x-2">
-                  <span class="text-sm font-medium text-gray-700">Quick Filters:</span>
-                </div>
-                <button
-                  [class]="selectedStatus === 'Not Started' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700'"
-                  class="px-3 py-1 rounded-md text-sm hover:bg-gray-200 transition-colors"
-                  (click)="toggleQuickFilter('status', 'Not Started')">
-                  Not Started ({{ getFilteredCount('Not Started') }})
-                </button>
-                <button
-                  [class]="selectedStatus === 'In Progress' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700'"
-                  class="px-3 py-1 rounded-md text-sm hover:bg-gray-200 transition-colors"
-                  (click)="toggleQuickFilter('status', 'In Progress')">
-                  In Progress ({{ getFilteredCount('In Progress') }})
-                </button>
-                <button
-                  [class]="selectedStatus === 'Completed' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700'"
-                  class="px-3 py-1 rounded-md text-sm hover:bg-gray-200 transition-colors"
-                  (click)="toggleQuickFilter('status', 'Completed')">
-                  Completed ({{ getFilteredCount('Completed') }})
-                </button>
-                <button
-                  [class]="selectedDifficulty === 'Easy' ? 'bg-green-600 text-white' : 'bg-gray-100 text-gray-700'"
-                  class="px-3 py-1 rounded-md text-sm hover:bg-gray-200 transition-colors"
-                  (click)="toggleQuickFilter('difficulty', 'Easy')">
-                  Easy
-                </button>
-                <button
-                  [class]="selectedDifficulty === 'Medium' ? 'bg-yellow-600 text-white' : 'bg-gray-100 text-gray-700'"
-                  class="px-3 py-1 rounded-md text-sm hover:bg-gray-200 transition-colors"
-                  (click)="toggleQuickFilter('difficulty', 'Medium')">
-                  Medium
-                </button>
-                <button
-                  [class]="selectedDifficulty === 'Hard' ? 'bg-red-600 text-white' : 'bg-gray-100 text-gray-700'"
-                  class="px-3 py-1 rounded-md text-sm hover:bg-gray-200 transition-colors"
-                  (click)="toggleQuickFilter('difficulty', 'Hard')">
-                  Hard
-                </button>
-                <button
-                  *ngIf="selectedStatus !== 'all' || selectedDifficulty !== 'all'"
-                  class="px-3 py-1 rounded-md text-sm text-gray-500 hover:bg-gray-100 transition-colors"
-                  (click)="clearAllFilters()">
-                  Clear All
-                </button>
-              </div>
-            </app-card-content>
-          </app-card>
 
           <!-- Advanced Filters -->
           <app-card>

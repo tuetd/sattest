@@ -328,86 +328,10 @@ export default function Lectures() {
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Lectures</h1>
-          <p className="text-lg text-gray-600">Comprehensive video lessons organized by units and categories</p>
         </div>
 
         {/* Smart Filters */}
         <div className="space-y-6 mb-8">
-          {/* Quick Actions Bar */}
-          <Card>
-            <CardContent className="py-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="flex items-center space-x-2">
-                  <span className="text-sm font-medium text-gray-700">Quick Filters:</span>
-                </div>
-                <Button
-                  variant={selectedStatus === "Not Started" ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setSelectedStatus(selectedStatus === "Not Started" ? "all" : "Not Started")}
-                  className="h-8"
-                >
-                  Not Started ({mockLectures.filter(l => !l.completed && l.progress === 0).length})
-                </Button>
-                <Button
-                  variant={selectedStatus === "In Progress" ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setSelectedStatus(selectedStatus === "In Progress" ? "all" : "In Progress")}
-                  className="h-8"
-                >
-                  In Progress ({mockLectures.filter(l => !l.completed && l.progress > 0).length})
-                </Button>
-                <Button
-                  variant={selectedStatus === "Completed" ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setSelectedStatus(selectedStatus === "Completed" ? "all" : "Completed")}
-                  className="h-8"
-                >
-                  Completed ({mockLectures.filter(l => l.completed).length})
-                </Button>
-                <Button
-                  variant={selectedDifficulty === "Easy" ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setSelectedDifficulty(selectedDifficulty === "Easy" ? "all" : "Easy")}
-                  className="h-8"
-                >
-                  Easy
-                </Button>
-                <Button
-                  variant={selectedDifficulty === "Medium" ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setSelectedDifficulty(selectedDifficulty === "Medium" ? "all" : "Medium")}
-                  className="h-8"
-                >
-                  Medium
-                </Button>
-                <Button
-                  variant={selectedDifficulty === "Hard" ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setSelectedDifficulty(selectedDifficulty === "Hard" ? "all" : "Hard")}
-                  className="h-8"
-                >
-                  Hard
-                </Button>
-                {(selectedStatus !== "all" || selectedDifficulty !== "all") && (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => {
-                      setSelectedStatus("all");
-                      setSelectedDifficulty("all");
-                      setSelectedSubject("all");
-                      setSelectedUnit("all");
-                      setSelectedCategory("all");
-                    }}
-                    className="h-8 text-gray-500"
-                  >
-                    Clear All
-                  </Button>
-                )}
-              </div>
-            </CardContent>
-          </Card>
-
           {/* Advanced Filters */}
           <Card>
             <CardHeader>

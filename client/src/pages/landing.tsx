@@ -525,22 +525,44 @@ export default function Landing() {
                         
                         {/* Header */}
                         <rect x="0" y="0" width="600" height="80" fill="#3b82f6"/>
+                        <circle cx="50" cy="40" r="15" fill="white" opacity="0.2"/>
+                        <circle cx="550" cy="40" r="12" fill="white" opacity="0.3"/>
+                        <rect x="20" y="30" width="60" height="20" rx="10" fill="white" opacity="0.1"/>
                         
                         {/* Progress Circle */}
-                        <circle cx="180" cy="220" r="80" fill="#ffffff" stroke="#e2e8f0" strokeWidth="8"/>
-                        <circle cx="180" cy="220" r="60" fill="none" stroke="#e2e8f0" strokeWidth="15"/>
-                        <circle cx="180" cy="220" r="60" fill="none" stroke="#10b981" strokeWidth="15" 
-                                strokeDasharray="330" strokeDashoffset="43" transform="rotate(-90 180 220)"/>
+                        <circle cx="180" cy="220" r="85" fill="#ffffff" stroke="#e2e8f0" strokeWidth="10"/>
+                        <circle cx="180" cy="220" r="65" fill="none" stroke="#f1f5f9" strokeWidth="18"/>
+                        <circle cx="180" cy="220" r="65" fill="none" stroke="#10b981" strokeWidth="18" 
+                                strokeDasharray="360" strokeDashoffset="47" transform="rotate(-90 180 220)"/>
+                        <circle cx="180" cy="220" r="45" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="2"/>
                         <text x="180" y="235" textAnchor="middle" className="text-4xl font-bold" fill="#10b981" fontFamily="Arial">87%</text>
+                        <text x="180" y="255" textAnchor="middle" className="text-sm" fill="#64748b" fontFamily="Arial">Complete</text>
                         
-                        {/* Stats Blocks */}
-                        <rect x="350" y="160" width="220" height="60" rx="12" fill="#3b82f6"/>
-                        <rect x="350" y="240" width="220" height="60" rx="12" fill="#f59e0b"/>
-                        <rect x="350" y="320" width="220" height="60" rx="12" fill="#10b981"/>
+                        {/* Stats Blocks with Icons */}
+                        <rect x="350" y="160" width="220" height="60" rx="15" fill="#3b82f6" stroke="#2563eb" strokeWidth="1"/>
+                        <circle cx="375" cy="190" r="12" fill="white"/>
+                        <rect x="371" y="186" width="8" height="8" fill="#3b82f6"/>
+                        <rect x="400" y="175" width="150" height="8" rx="4" fill="white" opacity="0.3"/>
+                        <rect x="400" y="195" width="120" height="6" rx="3" fill="white" opacity="0.5"/>
+                        
+                        <rect x="350" y="240" width="220" height="60" rx="15" fill="#f59e0b" stroke="#d97706" strokeWidth="1"/>
+                        <circle cx="375" cy="270" r="12" fill="white"/>
+                        <path d="M370 270 L375 275 L383 265" stroke="#f59e0b" strokeWidth="3" fill="none"/>
+                        <rect x="400" y="255" width="130" height="8" rx="4" fill="white" opacity="0.3"/>
+                        <rect x="400" y="275" width="100" height="6" rx="3" fill="white" opacity="0.5"/>
+                        
+                        <rect x="350" y="320" width="220" height="60" rx="15" fill="#10b981" stroke="#059669" strokeWidth="1"/>
+                        <circle cx="375" cy="350" r="12" fill="white"/>
+                        <rect x="371" y="346" width="8" height="8" rx="2" fill="#10b981"/>
+                        <rect x="400" y="335" width="140" height="8" rx="4" fill="white" opacity="0.3"/>
+                        <rect x="400" y="355" width="110" height="6" rx="3" fill="white" opacity="0.5"/>
                         
                         {/* CTA Button */}
-                        <rect x="100" y="400" width="400" height="70" rx="20" fill="#3b82f6"/>
+                        <rect x="100" y="400" width="400" height="70" rx="25" fill="#3b82f6" stroke="#2563eb" strokeWidth="2"/>
+                        <rect x="120" y="420" width="360" height="30" rx="15" fill="white" opacity="0.1"/>
                         <text x="300" y="445" textAnchor="middle" className="text-2xl font-bold" fill="white" fontFamily="Arial">START</text>
+                        <circle cx="450" cy="435" r="8" fill="white" opacity="0.3"/>
+                        <path d="M445 435 L450 440 L455 430" stroke="white" strokeWidth="2" fill="none"/>
                       </svg>
                     )}
                     {index === 1 && (
@@ -555,26 +577,49 @@ export default function Landing() {
                         
                         {/* Header */}
                         <rect x="0" y="0" width="600" height="70" fill="#10b981"/>
+                        <rect x="20" y="15" width="80" height="15" rx="7" fill="white" opacity="0.2"/>
+                        <circle cx="550" cy="35" r="10" fill="white" opacity="0.3"/>
+                        <rect x="450" y="25" width="60" height="8" rx="4" fill="white" opacity="0.4"/>
                         
                         {/* Timeline */}
-                        <line x1="90" y1="110" x2="90" y2="370" stroke="#d1d5db" strokeWidth="6"/>
+                        <line x1="90" y1="110" x2="90" y2="370" stroke="#d1d5db" strokeWidth="8"/>
+                        <circle cx="90" cy="110" r="6" fill="#10b981"/>
+                        <circle cx="90" cy="370" r="6" fill="#10b981"/>
                         
-                        {/* Step 1 - Large Color Block */}
-                        <circle cx="90" cy="140" r="20" fill="#10b981"/>
-                        <rect x="130" y="115" width="450" height="50" rx="15" fill="#10b981"/>
+                        {/* Step 1 - Enhanced Color Block */}
+                        <circle cx="90" cy="140" r="22" fill="#10b981" stroke="#059669" strokeWidth="3"/>
+                        <text x="90" y="148" textAnchor="middle" className="text-lg font-bold" fill="white" fontFamily="Arial">1</text>
+                        <rect x="130" y="115" width="450" height="50" rx="18" fill="#10b981" stroke="#059669" strokeWidth="2"/>
+                        <rect x="150" y="130" width="200" height="20" rx="10" fill="white" opacity="0.2"/>
+                        <rect x="370" y="125" width="80" height="12" rx="6" fill="white" opacity="0.3"/>
+                        <rect x="370" y="145" width="120" height="8" rx="4" fill="white" opacity="0.4"/>
+                        <circle cx="550" cy="140" r="8" fill="white" opacity="0.5"/>
                         
-                        {/* Step 2 - Large Color Block */}
-                        <circle cx="90" cy="210" r="20" fill="#3b82f6"/>
-                        <rect x="130" y="185" width="450" height="50" rx="15" fill="#3b82f6"/>
+                        {/* Step 2 - Enhanced Color Block */}
+                        <circle cx="90" cy="210" r="22" fill="#3b82f6" stroke="#2563eb" strokeWidth="3"/>
+                        <text x="90" y="218" textAnchor="middle" className="text-lg font-bold" fill="white" fontFamily="Arial">2</text>
+                        <rect x="130" y="185" width="450" height="50" rx="18" fill="#3b82f6" stroke="#2563eb" strokeWidth="2"/>
+                        <rect x="150" y="200" width="180" height="20" rx="10" fill="white" opacity="0.2"/>
+                        <rect x="350" y="195" width="100" height="12" rx="6" fill="white" opacity="0.3"/>
+                        <rect x="350" y="215" width="140" height="8" rx="4" fill="white" opacity="0.4"/>
+                        <circle cx="550" cy="210" r="8" fill="white" opacity="0.5"/>
                         
-                        {/* Step 3 - Large Color Block */}
-                        <circle cx="90" cy="280" r="20" fill="#f59e0b"/>
-                        <rect x="130" y="255" width="450" height="50" rx="15" fill="#f59e0b"/>
+                        {/* Step 3 - Enhanced Color Block */}
+                        <circle cx="90" cy="280" r="22" fill="#f59e0b" stroke="#d97706" strokeWidth="3"/>
+                        <text x="90" y="288" textAnchor="middle" className="text-lg font-bold" fill="white" fontFamily="Arial">3</text>
+                        <rect x="130" y="255" width="450" height="50" rx="18" fill="#f59e0b" stroke="#d97706" strokeWidth="2"/>
+                        <rect x="150" y="270" width="220" height="20" rx="10" fill="white" opacity="0.2"/>
+                        <rect x="390" y="265" width="90" height="12" rx="6" fill="white" opacity="0.3"/>
+                        <rect x="390" y="285" width="130" height="8" rx="4" fill="white" opacity="0.4"/>
+                        <circle cx="550" cy="280" r="8" fill="white" opacity="0.5"/>
                         
-                        {/* Progress Bar */}
-                        <rect x="50" y="340" width="500" height="30" rx="15" fill="#e2e8f0"/>
-                        <rect x="50" y="340" width="300" height="30" rx="15" fill="#10b981"/>
-                        <text x="300" y="360" textAnchor="middle" className="text-lg font-bold" fill="white" fontFamily="Arial">60%</text>
+                        {/* Enhanced Progress Bar */}
+                        <rect x="50" y="340" width="500" height="35" rx="17" fill="#e2e8f0" stroke="#cbd5e1" strokeWidth="2"/>
+                        <rect x="50" y="340" width="300" height="35" rx="17" fill="#10b981" stroke="#059669" strokeWidth="2"/>
+                        <circle cx="350" cy="357" r="12" fill="#059669"/>
+                        <circle cx="350" cy="357" r="8" fill="white"/>
+                        <text x="200" y="363" textAnchor="middle" className="text-lg font-bold" fill="white" fontFamily="Arial">60%</text>
+                        <rect x="70" y="350" width="260" height="15" rx="7" fill="white" opacity="0.2"/>
                       </svg>
                     )}
                     {index === 2 && (
@@ -589,25 +634,58 @@ export default function Landing() {
                         
                         {/* Question Panel */}
                         <rect x="0" y="0" width="600" height="100" fill="#8b5cf6"/>
+                        <rect x="20" y="20" width="560" height="60" rx="15" fill="white" opacity="0.1"/>
+                        <circle cx="50" cy="25" r="8" fill="white" opacity="0.3"/>
+                        <circle cx="70" cy="25" r="8" fill="white" opacity="0.2"/>
+                        <circle cx="90" cy="25" r="8" fill="white" opacity="0.1"/>
                         <text x="300" y="60" textAnchor="middle" className="text-3xl font-bold" fill="white" fontFamily="Arial">2x + 5 = 13</text>
+                        <rect x="450" y="70" width="120" height="15" rx="7" fill="white" opacity="0.2"/>
                         
                         {/* AI Assistant Panel */}
-                        <rect x="20" y="120" width="260" height="320" rx="20" fill="#8b5cf6"/>
-                        <circle cx="150" cy="180" r="35" fill="white"/>
-                        <text x="150" y="190" textAnchor="middle" className="text-xl font-bold" fill="#8b5cf6" fontFamily="Arial">AI</text>
+                        <rect x="20" y="120" width="260" height="320" rx="25" fill="#8b5cf6" stroke="#7c3aed" strokeWidth="3"/>
+                        <rect x="35" y="135" width="230" height="290" rx="15" fill="white" opacity="0.05"/>
+                        <circle cx="150" cy="180" r="40" fill="white" stroke="#e2e8f0" strokeWidth="3"/>
+                        <circle cx="150" cy="180" r="30" fill="#8b5cf6"/>
+                        <text x="150" y="190" textAnchor="middle" className="text-xl font-bold" fill="white" fontFamily="Arial">AI</text>
+                        <circle cx="135" cy="165" r="3" fill="white" opacity="0.7"/>
+                        <circle cx="165" cy="165" r="3" fill="white" opacity="0.7"/>
                         
                         {/* AI Features */}
-                        <rect x="40" y="220" width="200" height="45" rx="22" fill="#3b82f6"/>
-                        <rect x="40" y="280" width="200" height="45" rx="22" fill="#10b981"/>
-                        <rect x="40" y="340" width="200" height="45" rx="22" fill="#f59e0b"/>
+                        <rect x="40" y="220" width="200" height="45" rx="22" fill="#3b82f6" stroke="#2563eb" strokeWidth="2"/>
+                        <circle cx="65" cy="242" r="8" fill="white" opacity="0.3"/>
+                        <rect x="85" y="235" width="140" height="8" rx="4" fill="white" opacity="0.2"/>
+                        <rect x="85" y="250" width="100" height="6" rx="3" fill="white" opacity="0.3"/>
+                        
+                        <rect x="40" y="280" width="200" height="45" rx="22" fill="#10b981" stroke="#059669" strokeWidth="2"/>
+                        <circle cx="65" cy="302" r="8" fill="white" opacity="0.3"/>
+                        <rect x="85" y="295" width="120" height="8" rx="4" fill="white" opacity="0.2"/>
+                        <rect x="85" y="310" width="150" height="6" rx="3" fill="white" opacity="0.3"/>
+                        
+                        <rect x="40" y="340" width="200" height="45" rx="22" fill="#f59e0b" stroke="#d97706" strokeWidth="2"/>
+                        <circle cx="65" cy="362" r="8" fill="white" opacity="0.3"/>
+                        <rect x="85" y="355" width="130" height="8" rx="4" fill="white" opacity="0.2"/>
+                        <rect x="85" y="370" width="110" height="6" rx="3" fill="white" opacity="0.3"/>
                         
                         {/* Answer Options */}
-                        <rect x="300" y="120" width="280" height="320" rx="20" fill="#ffffff"/>
+                        <rect x="300" y="120" width="280" height="320" rx="25" fill="#ffffff" stroke="#e2e8f0" strokeWidth="3"/>
+                        <rect x="315" y="135" width="250" height="290" rx="15" fill="#f8fafc"/>
                         
-                        <rect x="320" y="160" width="240" height="50" rx="12" fill="#f3f4f6"/>
-                        <rect x="320" y="230" width="240" height="50" rx="12" fill="#10b981"/>
-                        <circle cx="530" cy="255" r="12" fill="white"/>
-                        <rect x="320" y="300" width="240" height="50" rx="12" fill="#f3f4f6"/>
+                        <rect x="320" y="160" width="240" height="50" rx="15" fill="#f3f4f6" stroke="#d1d5db" strokeWidth="2"/>
+                        <circle cx="345" cy="185" r="8" fill="#6b7280"/>
+                        <text x="360" y="190" className="text-sm font-medium" fill="#374151" fontFamily="Arial">A) x = 3</text>
+                        <rect x="480" y="175" width="60" height="8" rx="4" fill="#e2e8f0"/>
+                        
+                        <rect x="320" y="230" width="240" height="50" rx="15" fill="#10b981" stroke="#059669" strokeWidth="3"/>
+                        <circle cx="345" cy="255" r="8" fill="white"/>
+                        <text x="360" y="260" className="text-sm font-medium" fill="white" fontFamily="Arial">B) x = 4</text>
+                        <circle cx="530" cy="255" r="15" fill="white"/>
+                        <path d="M524 255 L528 259 L537 249" stroke="#10b981" strokeWidth="3" fill="none"/>
+                        <rect x="480" y="245" width="40" height="8" rx="4" fill="white" opacity="0.3"/>
+                        
+                        <rect x="320" y="300" width="240" height="50" rx="15" fill="#f3f4f6" stroke="#d1d5db" strokeWidth="2"/>
+                        <circle cx="345" cy="325" r="8" fill="#6b7280"/>
+                        <text x="360" y="330" className="text-sm font-medium" fill="#374151" fontFamily="Arial">C) x = 5</text>
+                        <rect x="480" y="315" width="50" height="8" rx="4" fill="#e2e8f0"/>
                       </svg>
                     )}
                     {index === 3 && (
@@ -621,35 +699,67 @@ export default function Landing() {
                         <rect width="600" height="480" fill="url(#bgGrad4)" rx="16"/>
                         
                         {/* Header Stats */}
-                        <rect x="20" y="20" width="165" height="90" rx="18" fill="#10b981"/>
+                        <rect x="20" y="20" width="165" height="90" rx="20" fill="#10b981" stroke="#059669" strokeWidth="3"/>
+                        <rect x="35" y="35" width="135" height="60" rx="12" fill="white" opacity="0.1"/>
+                        <circle cx="50" cy="50" r="6" fill="white" opacity="0.4"/>
+                        <rect x="65" y="45" width="80" height="8" rx="4" fill="white" opacity="0.3"/>
                         <text x="102" y="75" textAnchor="middle" className="text-2xl font-bold" fill="white" fontFamily="Arial">1450</text>
+                        <rect x="50" y="85" width="104" height="6" rx="3" fill="white" opacity="0.2"/>
                         
-                        <rect x="210" y="20" width="165" height="90" rx="18" fill="#3b82f6"/>
+                        <rect x="210" y="20" width="165" height="90" rx="20" fill="#3b82f6" stroke="#2563eb" strokeWidth="3"/>
+                        <rect x="225" y="35" width="135" height="60" rx="12" fill="white" opacity="0.1"/>
+                        <circle cx="240" cy="50" r="6" fill="white" opacity="0.4"/>
+                        <path d="M235 50 L240 55 L248 45" stroke="white" strokeWidth="2" fill="none" opacity="0.6"/>
                         <text x="292" y="75" textAnchor="middle" className="text-2xl font-bold" fill="white" fontFamily="Arial">+320</text>
+                        <rect x="240" y="85" width="104" height="6" rx="3" fill="white" opacity="0.2"/>
                         
-                        <rect x="400" y="20" width="165" height="90" rx="18" fill="#f59e0b"/>
+                        <rect x="400" y="20" width="165" height="90" rx="20" fill="#f59e0b" stroke="#d97706" strokeWidth="3"/>
+                        <rect x="415" y="35" width="135" height="60" rx="12" fill="white" opacity="0.1"/>
+                        <circle cx="430" cy="50" r="6" fill="white" opacity="0.4"/>
+                        <rect x="445" y="45" width="90" height="8" rx="4" fill="white" opacity="0.3"/>
                         <text x="482" y="75" textAnchor="middle" className="text-2xl font-bold" fill="white" fontFamily="Arial">1600</text>
+                        <rect x="430" y="85" width="104" height="6" rx="3" fill="white" opacity="0.2"/>
                         
                         {/* Progress Chart */}
-                        <rect x="30" y="140" width="540" height="180" rx="18" fill="#ffffff"/>
+                        <rect x="30" y="140" width="540" height="180" rx="22" fill="#ffffff" stroke="#e2e8f0" strokeWidth="3"/>
+                        <rect x="45" y="155" width="510" height="150" rx="15" fill="#f8fafc"/>
+                        
+                        {/* Chart Grid */}
+                        <line x1="60" y1="170" x2="550" y2="170" stroke="#f1f5f9" strokeWidth="2"/>
+                        <line x1="60" y1="200" x2="550" y2="200" stroke="#f1f5f9" strokeWidth="2"/>
+                        <line x1="60" y1="230" x2="550" y2="230" stroke="#f1f5f9" strokeWidth="2"/>
+                        <line x1="60" y1="260" x2="550" y2="260" stroke="#f1f5f9" strokeWidth="2"/>
+                        <line x1="60" y1="290" x2="550" y2="290" stroke="#f1f5f9" strokeWidth="2"/>
                         
                         {/* Progress Line */}
-                        <path d="M70 280 L130 260 L190 240 L250 220 L310 200 L370 190 L430 180 L520 170" stroke="#10b981" strokeWidth="6" fill="none"/>
+                        <path d="M70 280 L130 260 L190 240 L250 220 L310 200 L370 190 L430 180 L520 170" stroke="#10b981" strokeWidth="8" fill="none"/>
+                        <path d="M70 280 L130 260 L190 240 L250 220 L310 200 L370 190 L430 180 L520 170" stroke="white" strokeWidth="3" fill="none" opacity="0.3"/>
                         
                         {/* Data Points */}
-                        <circle cx="70" cy="280" r="10" fill="#10b981"/>
-                        <circle cx="130" cy="260" r="10" fill="#10b981"/>
-                        <circle cx="190" cy="240" r="10" fill="#10b981"/>
-                        <circle cx="250" cy="220" r="10" fill="#10b981"/>
-                        <circle cx="310" cy="200" r="10" fill="#10b981"/>
-                        <circle cx="370" cy="190" r="10" fill="#10b981"/>
-                        <circle cx="430" cy="180" r="10" fill="#10b981"/>
-                        <circle cx="520" cy="170" r="10" fill="#f59e0b"/>
+                        <circle cx="70" cy="280" r="12" fill="#10b981" stroke="white" strokeWidth="3"/>
+                        <circle cx="130" cy="260" r="12" fill="#10b981" stroke="white" strokeWidth="3"/>
+                        <circle cx="190" cy="240" r="12" fill="#10b981" stroke="white" strokeWidth="3"/>
+                        <circle cx="250" cy="220" r="12" fill="#10b981" stroke="white" strokeWidth="3"/>
+                        <circle cx="310" cy="200" r="12" fill="#10b981" stroke="white" strokeWidth="3"/>
+                        <circle cx="370" cy="190" r="12" fill="#10b981" stroke="white" strokeWidth="3"/>
+                        <circle cx="430" cy="180" r="12" fill="#10b981" stroke="white" strokeWidth="3"/>
+                        <circle cx="520" cy="170" r="12" fill="#f59e0b" stroke="white" strokeWidth="3"/>
+                        
+                        {/* Week Labels */}
+                        <text x="70" y="310" textAnchor="middle" className="text-xs" fill="#64748b" fontFamily="Arial">W1</text>
+                        <text x="190" y="310" textAnchor="middle" className="text-xs" fill="#64748b" fontFamily="Arial">W3</text>
+                        <text x="310" y="310" textAnchor="middle" className="text-xs" fill="#64748b" fontFamily="Arial">W5</text>
+                        <text x="430" y="310" textAnchor="middle" className="text-xs" fill="#64748b" fontFamily="Arial">W7</text>
                         
                         {/* Achievement Badge */}
-                        <rect x="30" y="350" width="540" height="50" rx="12" fill="#10b981"/>
-                        <circle cx="80" cy="375" r="15" fill="white"/>
-                        <text x="80" y="382" textAnchor="middle" className="text-sm font-bold" fill="#10b981" fontFamily="Arial">✓</text>
+                        <rect x="30" y="350" width="540" height="50" rx="15" fill="#10b981" stroke="#059669" strokeWidth="3"/>
+                        <rect x="45" y="365" width="510" height="20" rx="10" fill="white" opacity="0.1"/>
+                        <circle cx="80" cy="375" r="18" fill="white" stroke="#10b981" strokeWidth="2"/>
+                        <circle cx="80" cy="375" r="12" fill="#10b981"/>
+                        <text x="80" y="382" textAnchor="middle" className="text-sm font-bold" fill="white" fontFamily="Arial">✓</text>
+                        <rect x="110" y="365" width="200" height="12" rx="6" fill="white" opacity="0.2"/>
+                        <rect x="320" y="370" width="150" height="8" rx="4" fill="white" opacity="0.3"/>
+                        <circle cx="500" cy="375" r="8" fill="white" opacity="0.4"/>
                       </svg>
                     )}
                   </div>

@@ -14,15 +14,12 @@ import {
   Zap,
   Play,
   Users,
-  Award,
   BookOpen,
   Clock,
   Trophy,
   Triangle,
   Flame,
   Brain,
-  CheckCircle,
-  AlertCircle,
   BarChart3,
   Timer
 } from "lucide-react";
@@ -308,7 +305,7 @@ export default function Home() {
                       <div className="flex items-center justify-between">
                         <div className="flex items-center space-x-4">
                           <div className="bg-gradient-to-r from-amber-500 to-orange-500 rounded-full p-3">
-                            <Award className="w-6 h-6 text-white" />
+                            <Trophy className="w-6 h-6 text-white" />
                           </div>
                           <div>
                             <h4 className="font-bold text-lg text-gray-800">Great Progress!</h4>
@@ -474,27 +471,7 @@ export default function Home() {
 
 
 
-            {/* Achievement Badge */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center space-x-2">
-                  <Award className="w-5 h-5" />
-                  <span>Latest Achievement</span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-gradient-to-br from-edu-warning to-orange-500 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <CheckCircle className="w-8 h-8 text-white" />
-                  </div>
-                  <h3 className="font-semibold text-edu-gray-800 mb-1">Week Warrior</h3>
-                  <p className="text-xs text-edu-gray-600">Completed 7 days in a row!</p>
-                  <Badge variant="secondary" className="mt-2 text-xs">
-                    Just earned
-                  </Badge>
-                </div>
-              </CardContent>
-            </Card>
+
           </div>
         </div>
       </div>

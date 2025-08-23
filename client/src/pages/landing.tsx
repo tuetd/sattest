@@ -362,15 +362,15 @@ export default function Landing() {
             {/* Statistics */}
             <div className="grid md:grid-cols-3 gap-8 mt-3">
               <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
-                <AnimatedCounter end={87} suffix="%" duration={2500} />
+                <AnimatedCounter end={87} suffix="%" duration={1200} />
                 <div className="text-lg font-semibold text-gray-700">Students improved within 4 weeks</div>
               </div>
               <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
-                <AnimatedCounter end={320} prefix="+" duration={2200} />
+                <AnimatedCounter end={320} prefix="+" duration={1000} />
                 <div className="text-lg font-semibold text-gray-700">Average point increase</div>
               </div>
               <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
-                <AnimatedCounter end={15000} suffix="+" duration={3000} />
+                <AnimatedCounter end={15000} suffix="+" duration={1500} />
                 <div className="text-lg font-semibold text-gray-700">Students helped</div>
               </div>
             </div>

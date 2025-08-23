@@ -17,7 +17,6 @@ import {
   Award,
   BookOpen,
   Clock,
-  Calendar,
   Trophy,
   Triangle,
   Flame,
@@ -25,9 +24,7 @@ import {
   CheckCircle,
   AlertCircle,
   BarChart3,
-  Timer,
-  BookMarked,
-  RefreshCw
+  Timer
 } from "lucide-react";
 import { Link } from "wouter";
 import type { Subject } from "@shared/schema";
@@ -54,21 +51,7 @@ interface QuickLink {
   path: string;
 }
 
-interface UpcomingTest {
-  id: string;
-  name: string;
-  date: string;
-  daysLeft: number;
-  subject: string;
-}
 
-interface RecentMistake {
-  id: string;
-  question: string;
-  subject: string;
-  topic: string;
-  date: string;
-}
 
 export default function Home() {
   const [isTestModalOpen, setIsTestModalOpen] = useState(false);
@@ -124,45 +107,13 @@ export default function Home() {
       id: "mistakes",
       title: "Review Mistakes",
       description: "Learn from errors",
-      icon: RefreshCw,
+      icon: Target,
       color: "bg-orange-500 text-white",
       path: "/practice?review=mistakes"
     }
   ];
 
-  const upcomingTests: UpcomingTest[] = [
-    {
-      id: "midterm",
-      name: "Algebra Midterm",
-      date: "2025-02-15",
-      daysLeft: 12,
-      subject: "Algebra"
-    },
-    {
-      id: "geometry-quiz",
-      name: "Geometry Quiz",
-      date: "2025-02-08",
-      daysLeft: 5,
-      subject: "Geometry"
-    }
-  ];
 
-  const recentMistakes: RecentMistake[] = [
-    {
-      id: "mistake1",
-      question: "Solve for x: x² - 5x + 6 = 0",
-      subject: "Algebra",
-      topic: "Quadratic Equations",
-      date: "2025-02-01"
-    },
-    {
-      id: "mistake2",
-      question: "Find the area of a triangle with sides 3, 4, 5",
-      subject: "Geometry",
-      topic: "Area Calculation",
-      date: "2025-01-30"
-    }
-  ];
 
   const { data: subjects } = useQuery<Subject[]>({
     queryKey: ["/api/subjects"],
@@ -521,67 +472,7 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            {/* Upcoming Test Dates */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center space-x-2">
-                  <Calendar className="w-5 h-5" />
-                  <span>Upcoming Tests</span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  {upcomingTests.map((test) => (
-                    <div key={test.id} className="p-3 bg-edu-gray-50 rounded-lg">
-                      <div className="flex items-center justify-between mb-2">
-                        <h4 className="font-medium text-edu-gray-800 text-sm">{test.name}</h4>
-                        <Badge 
-                          variant={test.daysLeft <= 7 ? "destructive" : "secondary"}
-                          className="text-xs"
-                        >
-                          {test.daysLeft} days
-                        </Badge>
-                      </div>
-                      <div className="text-xs text-edu-gray-600">
-                        <Calculator className="w-3 h-3 inline mr-1" />
-                        {test.subject} • {new Date(test.date).toLocaleDateString()}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
 
-            {/* Recent Mistakes to Review */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center space-x-2">
-                  <BookMarked className="w-5 h-5" />
-                  <span>Review Mistakes</span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  {recentMistakes.map((mistake) => (
-                    <div key={mistake.id} className="p-3 border border-orange-200 bg-orange-50 rounded-lg">
-                      <div className="text-sm font-medium text-edu-gray-800 mb-1">
-                        {mistake.question}
-                      </div>
-                      <div className="flex items-center justify-between text-xs text-edu-gray-600">
-                        <span>{mistake.topic}</span>
-                        <span>{new Date(mistake.date).toLocaleDateString()}</span>
-                      </div>
-                    </div>
-                  ))}
-                  <Link to="/practice?review=mistakes">
-                    <Button variant="outline" size="sm" className="w-full">
-                      <RefreshCw className="w-3 h-3 mr-2" />
-                      Review All Mistakes
-                    </Button>
-                  </Link>
-                </div>
-              </CardContent>
-            </Card>
 
             {/* Achievement Badge */}
             <Card>

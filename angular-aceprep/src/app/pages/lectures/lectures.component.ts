@@ -58,69 +58,129 @@ interface Lecture {
           <p class="text-lg text-gray-600">Comprehensive video lessons organized by units and categories</p>
         </div>
 
-        <!-- Filters and Search -->
-        <app-card class="mb-8">
-          <app-card-header>
-            <app-card-title class="flex items-center">
-              📊 Filter & Sort Lectures
-            </app-card-title>
-          </app-card-header>
-          <app-card-content>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
-              <!-- Search -->
-              <div class="relative">
-                <input
-                  type="text"
-                  placeholder="Search lectures..."
-                  [(ngModel)]="searchTerm"
-                  class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-                <div class="absolute left-3 top-3 text-gray-400">🔍</div>
+        <!-- Smart Filters -->
+        <div class="space-y-6 mb-8">
+          <!-- Quick Actions Bar -->
+          <app-card>
+            <app-card-content class="py-4">
+              <div class="flex flex-wrap items-center gap-3">
+                <div class="flex items-center space-x-2">
+                  <span class="text-sm font-medium text-gray-700">Quick Filters:</span>
+                </div>
+                <button
+                  [class]="selectedStatus === 'Not Started' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700'"
+                  class="px-3 py-1 rounded-md text-sm hover:bg-gray-200 transition-colors"
+                  (click)="toggleQuickFilter('status', 'Not Started')">
+                  📚 Not Started ({{ getFilteredCount('Not Started') }})
+                </button>
+                <button
+                  [class]="selectedStatus === 'In Progress' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700'"
+                  class="px-3 py-1 rounded-md text-sm hover:bg-gray-200 transition-colors"
+                  (click)="toggleQuickFilter('status', 'In Progress')">
+                  ⏳ In Progress ({{ getFilteredCount('In Progress') }})
+                </button>
+                <button
+                  [class]="selectedStatus === 'Completed' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700'"
+                  class="px-3 py-1 rounded-md text-sm hover:bg-gray-200 transition-colors"
+                  (click)="toggleQuickFilter('status', 'Completed')">
+                  ✅ Completed ({{ getFilteredCount('Completed') }})
+                </button>
+                <button
+                  [class]="selectedDifficulty === 'Easy' ? 'bg-green-600 text-white' : 'bg-gray-100 text-gray-700'"
+                  class="px-3 py-1 rounded-md text-sm hover:bg-gray-200 transition-colors"
+                  (click)="toggleQuickFilter('difficulty', 'Easy')">
+                  🟢 Easy
+                </button>
+                <button
+                  [class]="selectedDifficulty === 'Medium' ? 'bg-yellow-600 text-white' : 'bg-gray-100 text-gray-700'"
+                  class="px-3 py-1 rounded-md text-sm hover:bg-gray-200 transition-colors"
+                  (click)="toggleQuickFilter('difficulty', 'Medium')">
+                  🟡 Medium
+                </button>
+                <button
+                  [class]="selectedDifficulty === 'Hard' ? 'bg-red-600 text-white' : 'bg-gray-100 text-gray-700'"
+                  class="px-3 py-1 rounded-md text-sm hover:bg-gray-200 transition-colors"
+                  (click)="toggleQuickFilter('difficulty', 'Hard')">
+                  🔴 Hard
+                </button>
+                <button
+                  *ngIf="selectedStatus !== 'all' || selectedDifficulty !== 'all'"
+                  class="px-3 py-1 rounded-md text-sm text-gray-500 hover:bg-gray-100 transition-colors"
+                  (click)="clearAllFilters()">
+                  ✕ Clear All
+                </button>
               </div>
+            </app-card-content>
+          </app-card>
 
-              <!-- Subject Filter -->
-              <select [(ngModel)]="selectedSubject" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="all">All Subjects</option>
-                <option *ngFor="let subject of subjects" [value]="subject">{{ subject }}</option>
-              </select>
+          <!-- Advanced Filters -->
+          <app-card>
+            <app-card-header>
+              <app-card-title class="flex items-center text-lg">
+                📊 Advanced Filters & Search
+              </app-card-title>
+            </app-card-header>
+            <app-card-content>
+              <div class="space-y-6">
+                <!-- Search and Sort Row -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="relative">
+                    <input
+                      type="text"
+                      placeholder="Search by title, description, or keywords..."
+                      [(ngModel)]="searchTerm"
+                      class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    />
+                    <div class="absolute left-3 top-3 text-gray-400">🔍</div>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <span class="text-gray-500">📊</span>
+                    <select [(ngModel)]="sortBy" class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                      <option value="unit">📚 By Unit Order</option>
+                      <option value="category">🏷️ By Category</option>
+                      <option value="difficulty">⚡ By Difficulty</option>
+                      <option value="duration">⏱️ By Duration</option>
+                      <option value="progress">📊 By Progress</option>
+                    </select>
+                  </div>
+                </div>
 
-              <!-- Unit Filter -->
-              <select [(ngModel)]="selectedUnit" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="all">All Units</option>
-                <option *ngFor="let unit of units" [value]="unit">{{ unit }}</option>
-              </select>
+                <!-- Subject and Learning Path -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Subject Area</label>
+                    <select [(ngModel)]="selectedSubject" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                      <option value="all">🎯 All Subjects</option>
+                      <option *ngFor="let subject of subjects" [value]="subject">
+                        {{ getSubjectIcon(subject) }} {{ subject }} ({{ getSubjectCount(subject) }} lectures)
+                      </option>
+                    </select>
+                  </div>
 
-              <!-- Category Filter -->
-              <select [(ngModel)]="selectedCategory" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="all">All Categories</option>
-                <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
-              </select>
-            </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Learning Unit</label>
+                    <select [(ngModel)]="selectedUnit" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                      <option value="all">📖 All Units</option>
+                      <option *ngFor="let unit of units" [value]="unit">
+                        {{ getUnitIcon(unit) }} {{ unit }} ({{ getUnitCount(unit) }} lectures)
+                      </option>
+                    </select>
+                  </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <!-- Difficulty Filter -->
-              <select [(ngModel)]="selectedDifficulty" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="all">All Difficulties</option>
-                <option *ngFor="let difficulty of difficulties" [value]="difficulty">{{ difficulty }}</option>
-              </select>
-
-              <!-- Status Filter -->
-              <select [(ngModel)]="selectedStatus" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="all">All Status</option>
-                <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
-              </select>
-
-              <!-- Sort By -->
-              <select [(ngModel)]="sortBy" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="unit">Sort by Unit</option>
-                <option value="category">Sort by Category</option>
-                <option value="difficulty">Sort by Difficulty</option>
-                <option value="duration">Sort by Duration</option>
-                <option value="progress">Sort by Progress</option>
-              </select>
-            </div>
-          </app-card-content>
-        </app-card>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Topic Category</label>
+                    <select [(ngModel)]="selectedCategory" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                      <option value="all">🏷️ All Categories</option>
+                      <option *ngFor="let category of categories" [value]="category">
+                        {{ getCategoryIcon(category) }} {{ category }} ({{ getCategoryCount(category) }} lectures)
+                      </option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </app-card-content>
+          </app-card>
+        </div>
 
         <!-- Results Summary -->
         <div class="mb-6">
@@ -499,5 +559,72 @@ export class LecturesComponent {
     if (lecture.completed) return { text: "Completed", color: "text-green-600" };
     if (lecture.progress > 0) return { text: "In Progress", color: "text-blue-600" };
     return { text: "Not Started", color: "text-gray-500" };
+  }
+
+  // Smart filter helper methods
+  toggleQuickFilter(type: string, value: string): void {
+    if (type === 'status') {
+      this.selectedStatus = this.selectedStatus === value ? 'all' : value;
+    } else if (type === 'difficulty') {
+      this.selectedDifficulty = this.selectedDifficulty === value ? 'all' : value;
+    }
+  }
+
+  clearAllFilters(): void {
+    this.selectedStatus = 'all';
+    this.selectedDifficulty = 'all';
+    this.selectedSubject = 'all';
+    this.selectedUnit = 'all';
+    this.selectedCategory = 'all';
+    this.searchTerm = '';
+  }
+
+  getFilteredCount(status: string): number {
+    if (status === 'Not Started') {
+      return this.mockLectures.filter(l => !l.completed && l.progress === 0).length;
+    } else if (status === 'In Progress') {
+      return this.mockLectures.filter(l => !l.completed && l.progress > 0).length;
+    } else if (status === 'Completed') {
+      return this.mockLectures.filter(l => l.completed).length;
+    }
+    return 0;
+  }
+
+  getSubjectIcon(subject: string): string {
+    switch (subject) {
+      case 'Algebra': return '🔢';
+      case 'Geometry': return '📐';
+      case 'SAT Prep': return '🎓';
+      default: return '📚';
+    }
+  }
+
+  getUnitIcon(unit: string): string {
+    if (unit.includes('Fundamentals')) return '🏗️';
+    if (unit.includes('Advanced')) return '🚀';
+    if (unit.includes('Basics')) return '📐';
+    if (unit.includes('Triangle')) return '📐';
+    return '🎯';
+  }
+
+  getCategoryIcon(category: string): string {
+    if (category.includes('Linear')) return '📈';
+    if (category.includes('Quadratic')) return '⭕';
+    if (category.includes('Basic')) return '🔤';
+    if (category.includes('Triangle')) return '📐';
+    if (category.includes('Strategy')) return '🎯';
+    return '📚';
+  }
+
+  getSubjectCount(subject: string): number {
+    return this.mockLectures.filter(l => l.subject === subject).length;
+  }
+
+  getUnitCount(unit: string): number {
+    return this.mockLectures.filter(l => l.unit === unit).length;
+  }
+
+  getCategoryCount(category: string): number {
+    return this.mockLectures.filter(l => l.category === category).length;
   }
 }

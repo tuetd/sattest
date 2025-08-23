@@ -331,119 +331,264 @@ export default function Lectures() {
           <p className="text-lg text-gray-600">Comprehensive video lessons organized by units and categories</p>
         </div>
 
-        {/* Filters and Search */}
-        <Card className="mb-8">
-          <CardHeader>
-            <CardTitle className="flex items-center">
-              <Filter className="w-5 h-5 mr-2" />
-              Filter & Sort Lectures
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
-              {/* Search */}
-              <div className="relative">
-                <Search className="w-4 h-4 absolute left-3 top-3 text-gray-400" />
-                <Input
-                  placeholder="Search lectures..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10"
-                />
+        {/* Smart Filters */}
+        <div className="space-y-6 mb-8">
+          {/* Quick Actions Bar */}
+          <Card>
+            <CardContent className="py-4">
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="flex items-center space-x-2">
+                  <span className="text-sm font-medium text-gray-700">Quick Filters:</span>
+                </div>
+                <Button
+                  variant={selectedStatus === "Not Started" ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setSelectedStatus(selectedStatus === "Not Started" ? "all" : "Not Started")}
+                  className="h-8"
+                >
+                  📚 Not Started ({mockLectures.filter(l => !l.completed && l.progress === 0).length})
+                </Button>
+                <Button
+                  variant={selectedStatus === "In Progress" ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setSelectedStatus(selectedStatus === "In Progress" ? "all" : "In Progress")}
+                  className="h-8"
+                >
+                  ⏳ In Progress ({mockLectures.filter(l => !l.completed && l.progress > 0).length})
+                </Button>
+                <Button
+                  variant={selectedStatus === "Completed" ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setSelectedStatus(selectedStatus === "Completed" ? "all" : "Completed")}
+                  className="h-8"
+                >
+                  ✅ Completed ({mockLectures.filter(l => l.completed).length})
+                </Button>
+                <Button
+                  variant={selectedDifficulty === "Easy" ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setSelectedDifficulty(selectedDifficulty === "Easy" ? "all" : "Easy")}
+                  className="h-8"
+                >
+                  🟢 Easy
+                </Button>
+                <Button
+                  variant={selectedDifficulty === "Medium" ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setSelectedDifficulty(selectedDifficulty === "Medium" ? "all" : "Medium")}
+                  className="h-8"
+                >
+                  🟡 Medium
+                </Button>
+                <Button
+                  variant={selectedDifficulty === "Hard" ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setSelectedDifficulty(selectedDifficulty === "Hard" ? "all" : "Hard")}
+                  className="h-8"
+                >
+                  🔴 Hard
+                </Button>
+                {(selectedStatus !== "all" || selectedDifficulty !== "all") && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setSelectedStatus("all");
+                      setSelectedDifficulty("all");
+                      setSelectedSubject("all");
+                      setSelectedUnit("all");
+                      setSelectedCategory("all");
+                    }}
+                    className="h-8 text-gray-500"
+                  >
+                    ✕ Clear All
+                  </Button>
+                )}
               </div>
+            </CardContent>
+          </Card>
 
-              {/* Subject Filter */}
-              <Select value={selectedSubject} onValueChange={setSelectedSubject}>
-                <SelectTrigger>
-                  <SelectValue placeholder="All Subjects" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Subjects</SelectItem>
-                  {subjects.map(subject => (
-                    <SelectItem key={subject} value={subject}>{subject}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+          {/* Advanced Filters */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center text-lg">
+                <Filter className="w-5 h-5 mr-2" />
+                Advanced Filters & Search
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-6">
+                {/* Search Row */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="relative">
+                    <Search className="w-4 h-4 absolute left-3 top-3 text-gray-400" />
+                    <Input
+                      placeholder="Search by title, description, or keywords..."
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                      className="pl-10"
+                    />
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <SortAsc className="w-4 h-4 text-gray-500" />
+                    <Select value={sortBy} onValueChange={setSortBy}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Sort By" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="unit">📚 By Unit Order</SelectItem>
+                        <SelectItem value="category">🏷️ By Category</SelectItem>
+                        <SelectItem value="difficulty">⚡ By Difficulty</SelectItem>
+                        <SelectItem value="duration">⏱️ By Duration (Short to Long)</SelectItem>
+                        <SelectItem value="progress">📊 By Progress (High to Low)</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
 
-              {/* Unit Filter */}
-              <Select value={selectedUnit} onValueChange={setSelectedUnit}>
-                <SelectTrigger>
-                  <SelectValue placeholder="All Units" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Units</SelectItem>
-                  {units.map(unit => (
-                    <SelectItem key={unit} value={unit}>{unit}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                {/* Subject and Learning Path */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Subject Area</label>
+                    <Select value={selectedSubject} onValueChange={setSelectedSubject}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="All Subjects" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">🎯 All Subjects</SelectItem>
+                        <SelectItem value="Algebra">🔢 Algebra ({mockLectures.filter(l => l.subject === "Algebra").length} lectures)</SelectItem>
+                        <SelectItem value="Geometry">📐 Geometry ({mockLectures.filter(l => l.subject === "Geometry").length} lectures)</SelectItem>
+                        <SelectItem value="SAT Prep">🎓 SAT Prep ({mockLectures.filter(l => l.subject === "SAT Prep").length} lectures)</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
 
-              {/* Category Filter */}
-              <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                <SelectTrigger>
-                  <SelectValue placeholder="All Categories" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Categories</SelectItem>
-                  {categories.map(category => (
-                    <SelectItem key={category} value={category}>{category}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Learning Unit</label>
+                    <Select value={selectedUnit} onValueChange={setSelectedUnit}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="All Units" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">📖 All Units</SelectItem>
+                        {units.map(unit => {
+                          const unitCount = mockLectures.filter(l => l.unit === unit).length;
+                          const unitIcon = unit.includes("Fundamentals") ? "🏗️" : 
+                                          unit.includes("Advanced") ? "🚀" : 
+                                          unit.includes("Basics") ? "📐" : 
+                                          unit.includes("Triangle") ? "📐" : "🎯";
+                          return (
+                            <SelectItem key={unit} value={unit}>
+                              {unitIcon} {unit} ({unitCount} lectures)
+                            </SelectItem>
+                          );
+                        })}
+                      </SelectContent>
+                    </Select>
+                  </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {/* Difficulty Filter */}
-              <Select value={selectedDifficulty} onValueChange={setSelectedDifficulty}>
-                <SelectTrigger>
-                  <SelectValue placeholder="All Difficulties" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Difficulties</SelectItem>
-                  {difficulties.map(difficulty => (
-                    <SelectItem key={difficulty} value={difficulty}>{difficulty}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Topic Category</label>
+                    <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="All Categories" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">🏷️ All Categories</SelectItem>
+                        {categories.map(category => {
+                          const categoryCount = mockLectures.filter(l => l.category === category).length;
+                          const categoryIcon = category.includes("Linear") ? "📈" : 
+                                              category.includes("Quadratic") ? "⭕" : 
+                                              category.includes("Basic") ? "🔤" : 
+                                              category.includes("Triangle") ? "📐" : 
+                                              category.includes("Strategy") ? "🎯" : "📚";
+                          return (
+                            <SelectItem key={category} value={category}>
+                              {categoryIcon} {category} ({categoryCount} lectures)
+                            </SelectItem>
+                          );
+                        })}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
 
-              {/* Status Filter */}
-              <Select value={selectedStatus} onValueChange={setSelectedStatus}>
-                <SelectTrigger>
-                  <SelectValue placeholder="All Status" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Status</SelectItem>
-                  {statuses.map(status => (
-                    <SelectItem key={status} value={status}>{status}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                {/* Duration and Progress Filters */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Duration Range</label>
+                    <Select value={`${Math.min(...mockLectures.map(l => l.duration))}-${Math.max(...mockLectures.map(l => l.duration))}`} onValueChange={() => {}}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="All Durations" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">⏱️ All Durations</SelectItem>
+                        <SelectItem value="short">⚡ Quick (15-20 min) ({mockLectures.filter(l => l.duration <= 20).length} lectures)</SelectItem>
+                        <SelectItem value="medium">⏳ Medium (21-30 min) ({mockLectures.filter(l => l.duration > 20 && l.duration <= 30).length} lectures)</SelectItem>
+                        <SelectItem value="long">🕐 Long (31+ min) ({mockLectures.filter(l => l.duration > 30).length} lectures)</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
 
-              {/* Sort By */}
-              <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Sort By" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="unit">Unit</SelectItem>
-                  <SelectItem value="category">Category</SelectItem>
-                  <SelectItem value="difficulty">Difficulty</SelectItem>
-                  <SelectItem value="duration">Duration</SelectItem>
-                  <SelectItem value="progress">Progress</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </CardContent>
-        </Card>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">Progress Status</label>
+                    <Select value={selectedStatus} onValueChange={setSelectedStatus}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="All Status" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">📊 All Progress Levels</SelectItem>
+                        <SelectItem value="Not Started">📚 Not Started ({mockLectures.filter(l => !l.completed && l.progress === 0).length} lectures)</SelectItem>
+                        <SelectItem value="In Progress">⏳ In Progress ({mockLectures.filter(l => !l.completed && l.progress > 0).length} lectures)</SelectItem>
+                        <SelectItem value="Completed">✅ Completed ({mockLectures.filter(l => l.completed).length} lectures)</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
 
-        {/* Results Summary */}
+        {/* Smart Results Summary */}
         <div className="mb-6">
-          <p className="text-gray-600">
-            Showing {sortedLectures.length} lectures
-            {selectedSubject !== "all" && ` in ${selectedSubject}`}
-            {selectedDifficulty !== "all" && ` • ${selectedDifficulty} difficulty`}
-            {selectedStatus !== "all" && ` • ${selectedStatus}`}
-          </p>
+          <Card className="border-l-4 border-l-blue-500">
+            <CardContent className="py-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="font-semibold text-gray-900">
+                    {sortedLectures.length === 0 ? 'No lectures found' : 
+                     sortedLectures.length === 1 ? '1 lecture found' : 
+                     `${sortedLectures.length} lectures found`}
+                  </h3>
+                  <p className="text-sm text-gray-600 mt-1">
+                    {selectedSubject !== "all" || selectedDifficulty !== "all" || selectedStatus !== "all" || searchTerm ? (
+                      <span>
+                        Filtered by: {[
+                          selectedSubject !== "all" && `${selectedSubject}`,
+                          selectedDifficulty !== "all" && `${selectedDifficulty} difficulty`,
+                          selectedStatus !== "all" && selectedStatus,
+                          searchTerm && `"${searchTerm}"`
+                        ].filter(Boolean).join(", ")}
+                      </span>
+                    ) : (
+                      `Total: ${mockLectures.length} lectures across ${units.length} units`
+                    )}
+                  </p>
+                </div>
+                {sortedLectures.length > 0 && (
+                  <div className="text-right">
+                    <div className="text-sm text-gray-500">
+                      Total duration: {Math.round(sortedLectures.reduce((sum, l) => sum + l.duration, 0) / 60 * 10) / 10} hours
+                    </div>
+                    <div className="text-sm text-gray-500">
+                      Progress: {Math.round(sortedLectures.reduce((sum, l) => sum + l.progress, 0) / sortedLectures.length)}% average
+                    </div>
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Lecture Groups */}

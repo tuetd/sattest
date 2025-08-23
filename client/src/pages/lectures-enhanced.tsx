@@ -583,15 +583,13 @@ export default function Lectures() {
                       <CardContent className="flex-1 flex flex-col">
                         <p className={`mb-4 flex-grow ${lecture.locked ? 'text-gray-400' : 'text-gray-600'}`}>{lecture.description}</p>
                         
-                        <div className="space-y-4 mt-auto">
+                        <div className="space-y-2 mt-auto">
                           {/* Progress */}
-                          <div className="space-y-2 mb-10">
-                            <div className="flex items-center justify-between text-sm">
-                              <span className={status.color}>{status.text}</span>
-                              <span className="text-gray-500">{lecture.progress}%</span>
-                            </div>
-                            <Progress value={lecture.progress} className="h-2 [&>div]:bg-blue-600" />
+                          <div className="flex items-center justify-between text-sm mb-2">
+                            <span className={status.color}>{status.text}</span>
+                            <span className="text-gray-500">{lecture.progress}%</span>
                           </div>
+                          <Progress value={lecture.progress} className="h-2 [&>div]:bg-blue-600 mb-2" />
                           
                           {/* Action Button */}
                           <Link href={`/lessons/${lecture.id}`}>

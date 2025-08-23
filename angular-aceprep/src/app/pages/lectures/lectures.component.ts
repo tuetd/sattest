@@ -216,17 +216,15 @@ interface Lecture {
                 <app-card-content class="flex-1 flex flex-col">
                   <p [class]="'mb-4 flex-grow ' + (lecture.locked ? 'text-gray-400' : 'text-gray-600')">{{ lecture.description }}</p>
                   
-                  <div class="space-y-4 mt-auto">
+                  <div class="space-y-2 mt-auto">
                     <!-- Progress -->
-                    <div class="space-y-2 mb-10">
-                      <div class="flex items-center justify-between text-sm">
-                        <span [class]="getProgressStatus(lecture).color">{{ getProgressStatus(lecture).text }}</span>
-                        <span class="text-gray-500">{{ lecture.progress }}%</span>
-                      </div>
-                      <div class="w-full bg-gray-200 rounded-full h-2">
-                        <div class="bg-blue-600 h-2 rounded-full transition-all duration-300" 
-                             [style.width.%]="lecture.progress"></div>
-                      </div>
+                    <div class="flex items-center justify-between text-sm mb-2">
+                      <span [class]="getProgressStatus(lecture).color">{{ getProgressStatus(lecture).text }}</span>
+                      <span class="text-gray-500">{{ lecture.progress }}%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                      <div class="bg-blue-600 h-2 rounded-full transition-all duration-300" 
+                           [style.width.%]="lecture.progress"></div>
                     </div>
                     
                     <!-- Action Button -->

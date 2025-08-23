@@ -32,8 +32,14 @@ import { User } from '@/app/models';
               <h1 class="text-xl font-semibold text-gray-900">AcePrep</h1>
             </div>
             <div class="flex items-center space-x-4">
+              <a routerLink="/dashboard">
+                <app-button variant="ghost">Dashboard</app-button>
+              </a>
               <a routerLink="/courses">
                 <app-button variant="ghost">Courses</app-button>
+              </a>
+              <a routerLink="/lectures">
+                <app-button variant="ghost">Lectures</app-button>
               </a>
               <a routerLink="/practice">
                 <app-button variant="ghost">Practice</app-button>

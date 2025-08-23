@@ -1,4 +1,19 @@
-# Angular AcePrep - Current Screen Overview
+# Angular AcePrep - Complete Screen Overview (Updated)
+
+## 🌐 **Access Information**
+- **Angular Frontend**: Port 4200 (`http://localhost:4200`)
+- **React Frontend**: Port 5000 (`http://localhost:5000`)  
+- **Backend API**: Port 5000 (`/api/*` endpoints)
+
+## 🔗 **Complete Navigation Structure**
+Every post-login page now includes comprehensive navigation with links to:
+- **Dashboard** - Main analytics and progress overview
+- **Home** - Goal tracking and quick actions
+- **Courses** - Three main subjects with detailed progress
+- **Lectures** - Video content organized by subject
+- **Practice** - AI-powered question practice
+- **Mock Tests** - Personalized test generation
+- **Profile** - User settings and statistics
 
 ## 🔐 Authentication Flow
 

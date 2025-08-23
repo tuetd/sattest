@@ -32,14 +32,23 @@ import { User, Achievement, Course } from '@/app/models';
               <h1 class="text-xl font-semibold text-gray-900">AcePrep Dashboard</h1>
             </div>
             <div class="flex items-center space-x-4">
-              <a routerLink="/profile">
-                <app-button variant="ghost">Profile</app-button>
+              <a routerLink="/home">
+                <app-button variant="ghost">Home</app-button>
               </a>
               <a routerLink="/courses">
                 <app-button variant="ghost">Courses</app-button>
               </a>
+              <a routerLink="/lectures">
+                <app-button variant="ghost">Lectures</app-button>
+              </a>
               <a routerLink="/practice">
-                <app-button>Practice</app-button>
+                <app-button variant="ghost">Practice</app-button>
+              </a>
+              <a routerLink="/mock-tests">
+                <app-button variant="ghost">Mock Tests</app-button>
+              </a>
+              <a routerLink="/profile">
+                <app-button>Profile</app-button>
               </a>
             </div>
           </div>

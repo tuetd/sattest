@@ -606,7 +606,7 @@ export default function Lectures() {
                               ) : lecture.completed ? (
                                 <>
                                   <Trophy className="w-4 h-4 mr-2" />
-                                  Review
+                                  Restart
                                 </>
                               ) : lecture.progress > 0 ? (
                                 <>

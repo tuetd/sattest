@@ -34,8 +34,13 @@ interface DashboardData {
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 // Goal Progress Card Component with Course Filter
-function GoalProgressCard() {
-  const [selectedCourse, setSelectedCourse] = useState<'algebra' | 'geometry' | 'sat'>('algebra');
+function GoalProgressCard({ 
+  selectedCourse, 
+  setSelectedCourse 
+}: { 
+  selectedCourse: 'algebra' | 'geometry' | 'sat';
+  setSelectedCourse: (course: 'algebra' | 'geometry' | 'sat') => void;
+}) {
   const [goalType, setGoalType] = useState<'score' | 'time'>('score');
   const [targetScore, setTargetScore] = useState(1450);
   const [studyMonths, setStudyMonths] = useState(3);
@@ -336,6 +341,8 @@ function GoalProgressCard() {
 }
 
 export default function Dashboard() {
+  const [selectedCourse, setSelectedCourse] = useState<'algebra' | 'geometry' | 'sat'>('algebra');
+  
   const { data: dashboardData, isLoading } = useQuery<DashboardData>({
     queryKey: ["/api/dashboard"],
   });
@@ -395,35 +402,71 @@ export default function Dashboard() {
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-6">
             {/* Goal Progress Tracking with Filter */}
-            <GoalProgressCard />
+            <GoalProgressCard 
+              selectedCourse={selectedCourse}
+              setSelectedCourse={setSelectedCourse}
+            />
 
             {/* Progress Summary */}
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
                   <BarChart3 className="w-5 h-5" />
-                  <span>Progress Summary</span>
+                  <span>Progress Summary - {selectedCourse === 'algebra' ? 'Algebra' : selectedCourse === 'geometry' ? 'Geometry' : 'SAT Prep'}</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="grid md:grid-cols-4 gap-4">
-                  <div className="text-center p-4 bg-edu-light-blue rounded-lg">
-                    <div className="text-2xl font-bold text-edu-blue mb-1">85%</div>
-                    <div className="text-sm text-edu-gray-600">Overall Accuracy</div>
-                  </div>
-                  <div className="text-center p-4 bg-edu-light-green rounded-lg">
-                    <div className="text-2xl font-bold text-edu-green mb-1">78%</div>
-                    <div className="text-sm text-edu-gray-600">Average Score</div>
-                  </div>
-                  <div className="text-center p-4 bg-purple-100 rounded-lg">
-                    <div className="text-2xl font-bold text-purple-600 mb-1">12</div>
-                    <div className="text-sm text-edu-gray-600">Topics Mastered</div>
-                  </div>
-                  <div className="text-center p-4 bg-orange-100 rounded-lg">
-                    <div className="text-2xl font-bold text-orange-600 mb-1">7</div>
-                    <div className="text-sm text-edu-gray-600">Day Streak</div>
-                  </div>
-                </div>
+                {(() => {
+                  const summaryData = {
+                    algebra: {
+                      accuracy: 82,
+                      avgScore: 85,
+                      topicsMastered: 8,
+                      streak: 5,
+                      bgColors: ['bg-blue-100', 'bg-blue-200', 'bg-indigo-100', 'bg-cyan-100'],
+                      textColors: ['text-blue-600', 'text-blue-700', 'text-indigo-600', 'text-cyan-600']
+                    },
+                    geometry: {
+                      accuracy: 89,
+                      avgScore: 92,
+                      topicsMastered: 15,
+                      streak: 12,
+                      bgColors: ['bg-green-100', 'bg-emerald-100', 'bg-teal-100', 'bg-lime-100'],
+                      textColors: ['text-green-600', 'text-emerald-600', 'text-teal-600', 'text-lime-600']
+                    },
+                    sat: {
+                      accuracy: 76,
+                      avgScore: 68,
+                      topicsMastered: 4,
+                      streak: 3,
+                      bgColors: ['bg-purple-100', 'bg-violet-100', 'bg-fuchsia-100', 'bg-pink-100'],
+                      textColors: ['text-purple-600', 'text-violet-600', 'text-fuchsia-600', 'text-pink-600']
+                    }
+                  };
+                  
+                  const data = summaryData[selectedCourse];
+                  
+                  return (
+                    <div className="grid md:grid-cols-4 gap-4">
+                      <div className={`text-center p-4 ${data.bgColors[0]} rounded-lg`}>
+                        <div className={`text-2xl font-bold ${data.textColors[0]} mb-1`}>{data.accuracy}%</div>
+                        <div className="text-sm text-edu-gray-600">Overall Accuracy</div>
+                      </div>
+                      <div className={`text-center p-4 ${data.bgColors[1]} rounded-lg`}>
+                        <div className={`text-2xl font-bold ${data.textColors[1]} mb-1`}>{data.avgScore}%</div>
+                        <div className="text-sm text-edu-gray-600">Average Score</div>
+                      </div>
+                      <div className={`text-center p-4 ${data.bgColors[2]} rounded-lg`}>
+                        <div className={`text-2xl font-bold ${data.textColors[2]} mb-1`}>{data.topicsMastered}</div>
+                        <div className="text-sm text-edu-gray-600">Topics Mastered</div>
+                      </div>
+                      <div className={`text-center p-4 ${data.bgColors[3]} rounded-lg`}>
+                        <div className={`text-2xl font-bold ${data.textColors[3]} mb-1`}>{data.streak}</div>
+                        <div className="text-sm text-edu-gray-600">Day Streak</div>
+                      </div>
+                    </div>
+                  );
+                })()}
               </CardContent>
             </Card>
 
@@ -432,124 +475,191 @@ export default function Dashboard() {
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
                   <Target className="w-5 h-5" />
-                  <span>Study Plan & Progress</span>
+                  <span>Study Plan & Progress - {selectedCourse === 'algebra' ? 'Algebra' : selectedCourse === 'geometry' ? 'Geometry' : 'SAT Prep'}</span>
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
-                {/* Dynamic Progress Bar */}
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="text-lg font-semibold text-edu-gray-800">SAT Math Target: 1450</h3>
-                      <p className="text-sm text-edu-gray-600">Current Score: 1200 • Need: +250 points</p>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-2xl font-bold text-edu-blue">68%</div>
-                      <div className="text-xs text-edu-gray-500">Complete</div>
-                    </div>
-                  </div>
+                {(() => {
+                  const studyPlanData = {
+                    algebra: {
+                      targetTitle: "Algebra Mastery Target",
+                      currentStatus: "Intermediate Level • Chapter 8 of 12",
+                      progressPercent: 72,
+                      timeRemaining: "2 months",
+                      gradientFrom: "from-blue-500",
+                      gradientTo: "to-blue-600",
+                      textColor: "text-blue-600",
+                      borderColor: "border-blue-200",
+                      bgGradient: "from-blue-50 to-indigo-50",
+                      lessons: { completed: 15, total: 20, remaining: 5, progress: 75 },
+                      practice: { completed: 320, total: 400, remaining: 80, progress: 80 },
+                      mockTests: { completed: 3, total: 4, remaining: 1, progress: 75 },
+                      weeklyPlan: [
+                        { title: "Linear Equations Review", status: "completed", icon: "check" },
+                        { title: "Quadratic Functions", status: "progress", icon: "clock" },
+                        { title: "Polynomial Operations", status: "upcoming", icon: "circle" }
+                      ]
+                    },
+                    geometry: {
+                      targetTitle: "Geometry Excellence Target",
+                      currentStatus: "Advanced Level • Chapter 10 of 12", 
+                      progressPercent: 85,
+                      timeRemaining: "1 month",
+                      gradientFrom: "from-green-500",
+                      gradientTo: "to-emerald-600",
+                      textColor: "text-green-600",
+                      borderColor: "border-green-200",
+                      bgGradient: "from-green-50 to-emerald-50",
+                      lessons: { completed: 18, total: 20, remaining: 2, progress: 90 },
+                      practice: { completed: 480, total: 500, remaining: 20, progress: 96 },
+                      mockTests: { completed: 5, total: 6, remaining: 1, progress: 83 },
+                      weeklyPlan: [
+                        { title: "Triangle Theorems", status: "completed", icon: "check" },
+                        { title: "Circle Properties", status: "progress", icon: "clock" },
+                        { title: "Area & Volume", status: "upcoming", icon: "circle" }
+                      ]
+                    },
+                    sat: {
+                      targetTitle: "SAT Math Target: 1450",
+                      currentStatus: "Current Score: 1200 • Need: +250 points",
+                      progressPercent: 68,
+                      timeRemaining: "3 months",
+                      gradientFrom: "from-purple-500",
+                      gradientTo: "to-violet-600",
+                      textColor: "text-purple-600", 
+                      borderColor: "border-purple-200",
+                      bgGradient: "from-purple-50 to-violet-50",
+                      lessons: { completed: 18, total: 24, remaining: 6, progress: 75 },
+                      practice: { completed: 450, total: 600, remaining: 150, progress: 75 },
+                      mockTests: { completed: 4, total: 6, remaining: 2, progress: 67 },
+                      weeklyPlan: [
+                        { title: "SAT Algebra Practice", status: "completed", icon: "check" },
+                        { title: "Data Analysis Review", status: "progress", icon: "clock" },
+                        { title: "SAT Practice Test #5", status: "upcoming", icon: "circle" }
+                      ]
+                    }
+                  };
                   
-                  {/* Progress Bar with Segments */}
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-xs text-edu-gray-600">
-                      <span>Progress toward target</span>
-                      <span>68% Complete</span>
-                    </div>
-                    <div className="relative">
-                      <Progress value={68} className="h-3 bg-edu-gray-100" />
-                      <div className="absolute inset-0 h-3 rounded-full overflow-hidden">
-                        <div className="h-full w-[68%] bg-gradient-to-r from-edu-blue to-blue-600 rounded-full relative">
-                          <div className="absolute inset-0 bg-white/20 animate-pulse rounded-full"></div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex justify-between text-xs">
-                      <span className="text-edu-gray-500">1200</span>
-                      <span className="text-edu-blue font-medium">Current: 1370</span>
-                      <span className="text-edu-gray-500">1450</span>
-                    </div>
-                  </div>
-
-                  {/* Countdown Timer */}
-                  <div className="bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-lg p-4">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-3">
-                        <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
-                          <Clock className="w-5 h-5 text-white" />
-                        </div>
+                  const data = studyPlanData[selectedCourse];
+                  
+                  return (
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
                         <div>
-                          <h4 className="font-semibold text-edu-gray-800">Time to Target</h4>
-                          <p className="text-sm text-edu-gray-600">Based on current progress</p>
+                          <h3 className="text-lg font-semibold text-edu-gray-800">{data.targetTitle}</h3>
+                          <p className="text-sm text-edu-gray-600">{data.currentStatus}</p>
+                        </div>
+                        <div className="text-right">
+                          <div className={`text-2xl font-bold ${data.textColor}`}>{data.progressPercent}%</div>
+                          <div className="text-xs text-edu-gray-500">Complete</div>
                         </div>
                       </div>
-                      <div className="text-right">
-                        <div className="text-2xl font-bold text-blue-600">3 months</div>
-                        <div className="text-xs text-edu-gray-500">remaining</div>
+                      
+                      {/* Progress Bar with Segments */}
+                      <div className="space-y-2">
+                        <div className="flex justify-between text-xs text-edu-gray-600">
+                          <span>Progress toward target</span>
+                          <span>{data.progressPercent}% Complete</span>
+                        </div>
+                        <div className="relative">
+                          <Progress value={data.progressPercent} className="h-3 bg-edu-gray-100" />
+                          <div className="absolute inset-0 h-3 rounded-full overflow-hidden">
+                            <div className={`h-full bg-gradient-to-r ${data.gradientFrom} ${data.gradientTo} rounded-full relative`} 
+                                 style={{width: `${data.progressPercent}%`}}>
+                              <div className="absolute inset-0 bg-white/20 animate-pulse rounded-full"></div>
+                            </div>
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  </div>
 
-                  {/* Study Plan Breakdown */}
-                  <div className="grid md:grid-cols-3 gap-4">
-                    <div className="bg-edu-light-blue border border-edu-blue rounded-lg p-4">
-                      <div className="flex items-center space-x-2 mb-2">
-                        <BookOpen className="w-4 h-4 text-edu-blue" />
-                        <h4 className="font-medium text-edu-gray-800">Lessons</h4>
+                      {/* Countdown Timer */}
+                      <div className={`bg-gradient-to-r ${data.bgGradient} border ${data.borderColor} rounded-lg p-4`}>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center space-x-3">
+                            <div className={`w-10 h-10 bg-gradient-to-r ${data.gradientFrom} ${data.gradientTo} rounded-full flex items-center justify-center`}>
+                              <Clock className="w-5 h-5 text-white" />
+                            </div>
+                            <div>
+                              <h4 className="font-semibold text-edu-gray-800">Time to Target</h4>
+                              <p className="text-sm text-edu-gray-600">Based on current progress</p>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <div className={`text-2xl font-bold ${data.textColor}`}>{data.timeRemaining}</div>
+                            <div className="text-xs text-edu-gray-500">remaining</div>
+                          </div>
+                        </div>
                       </div>
-                      <div className="text-xl font-bold text-edu-blue mb-1">18 / 24</div>
-                      <div className="text-xs text-edu-gray-600">6 lessons remaining</div>
-                      <Progress value={75} className="h-2 mt-2" />
-                    </div>
-                    
-                    <div className="bg-green-50 border border-green-300 rounded-lg p-4">
-                      <div className="flex items-center space-x-2 mb-2">
-                        <Target className="w-4 h-4 text-green-600" />
-                        <h4 className="font-medium text-edu-gray-800">Practice</h4>
-                      </div>
-                      <div className="text-xl font-bold text-green-600 mb-1">450 / 600</div>
-                      <div className="text-xs text-edu-gray-600">150 questions left</div>
-                      <Progress value={75} className="h-2 mt-2 [&>div]:bg-green-600" />
-                    </div>
-                    
-                    <div className="bg-purple-50 border border-purple-300 rounded-lg p-4">
-                      <div className="flex items-center space-x-2 mb-2">
-                        <Award className="w-4 h-4 text-purple-600" />
-                        <h4 className="font-medium text-edu-gray-800">Mock Tests</h4>
-                      </div>
-                      <div className="text-xl font-bold text-purple-600 mb-1">4 / 6</div>
-                      <div className="text-xs text-edu-gray-600">2 tests remaining</div>
-                      <Progress value={67} className="h-2 mt-2 [&>div]:bg-purple-600" />
-                    </div>
-                  </div>
 
-                  {/* Weekly Schedule */}
-                  <div className="bg-white border border-edu-gray-200 rounded-lg p-4">
-                    <h4 className="font-semibold text-edu-gray-800 mb-3">This Week's Plan</h4>
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between p-2 bg-edu-light-blue rounded">
-                        <div className="flex items-center space-x-2">
-                          <CheckCircle className="w-4 h-4 text-green-500" />
-                          <span className="text-sm">Algebra: Quadratic Functions</span>
+                      {/* Study Plan Breakdown */}
+                      <div className="grid md:grid-cols-3 gap-4">
+                        <div className={`bg-${selectedCourse === 'algebra' ? 'blue' : selectedCourse === 'geometry' ? 'green' : 'purple'}-50 border border-${selectedCourse === 'algebra' ? 'blue' : selectedCourse === 'geometry' ? 'green' : 'purple'}-300 rounded-lg p-4`}>
+                          <div className="flex items-center space-x-2 mb-2">
+                            <BookOpen className={`w-4 h-4 ${data.textColor}`} />
+                            <h4 className="font-medium text-edu-gray-800">Lessons</h4>
+                          </div>
+                          <div className={`text-xl font-bold ${data.textColor} mb-1`}>
+                            {data.lessons.completed} / {data.lessons.total}
+                          </div>
+                          <div className="text-xs text-edu-gray-600">{data.lessons.remaining} lessons remaining</div>
+                          <Progress value={data.lessons.progress} className={`h-2 mt-2 [&>div]:bg-${selectedCourse === 'algebra' ? 'blue' : selectedCourse === 'geometry' ? 'green' : 'purple'}-600`} />
                         </div>
-                        <Badge variant="secondary" className="text-xs">Completed</Badge>
+                        
+                        <div className={`bg-${selectedCourse === 'algebra' ? 'indigo' : selectedCourse === 'geometry' ? 'emerald' : 'violet'}-50 border border-${selectedCourse === 'algebra' ? 'indigo' : selectedCourse === 'geometry' ? 'emerald' : 'violet'}-300 rounded-lg p-4`}>
+                          <div className="flex items-center space-x-2 mb-2">
+                            <Target className={`w-4 h-4 ${selectedCourse === 'algebra' ? 'text-indigo-600' : selectedCourse === 'geometry' ? 'text-emerald-600' : 'text-violet-600'}`} />
+                            <h4 className="font-medium text-edu-gray-800">Practice</h4>
+                          </div>
+                          <div className={`text-xl font-bold ${selectedCourse === 'algebra' ? 'text-indigo-600' : selectedCourse === 'geometry' ? 'text-emerald-600' : 'text-violet-600'} mb-1`}>
+                            {data.practice.completed} / {data.practice.total}
+                          </div>
+                          <div className="text-xs text-edu-gray-600">{data.practice.remaining} questions left</div>
+                          <Progress value={data.practice.progress} className={`h-2 mt-2 [&>div]:bg-${selectedCourse === 'algebra' ? 'indigo' : selectedCourse === 'geometry' ? 'emerald' : 'violet'}-600`} />
+                        </div>
+                        
+                        <div className={`bg-${selectedCourse === 'algebra' ? 'cyan' : selectedCourse === 'geometry' ? 'teal' : 'fuchsia'}-50 border border-${selectedCourse === 'algebra' ? 'cyan' : selectedCourse === 'geometry' ? 'teal' : 'fuchsia'}-300 rounded-lg p-4`}>
+                          <div className="flex items-center space-x-2 mb-2">
+                            <Award className={`w-4 h-4 ${selectedCourse === 'algebra' ? 'text-cyan-600' : selectedCourse === 'geometry' ? 'text-teal-600' : 'text-fuchsia-600'}`} />
+                            <h4 className="font-medium text-edu-gray-800">Mock Tests</h4>
+                          </div>
+                          <div className={`text-xl font-bold ${selectedCourse === 'algebra' ? 'text-cyan-600' : selectedCourse === 'geometry' ? 'text-teal-600' : 'text-fuchsia-600'} mb-1`}>
+                            {data.mockTests.completed} / {data.mockTests.total}
+                          </div>
+                          <div className="text-xs text-edu-gray-600">{data.mockTests.remaining} tests remaining</div>
+                          <Progress value={data.mockTests.progress} className={`h-2 mt-2 [&>div]:bg-${selectedCourse === 'algebra' ? 'cyan' : selectedCourse === 'geometry' ? 'teal' : 'fuchsia'}-600`} />
+                        </div>
                       </div>
-                      <div className="flex items-center justify-between p-2 bg-yellow-50 border border-yellow-200 rounded">
-                        <div className="flex items-center space-x-2">
-                          <Clock className="w-4 h-4 text-orange-500" />
-                          <span className="text-sm">Geometry: Triangle Properties</span>
+
+                      {/* Weekly Schedule */}
+                      <div className="bg-white border border-edu-gray-200 rounded-lg p-4">
+                        <h4 className="font-semibold text-edu-gray-800 mb-3">This Week's Plan</h4>
+                        <div className="space-y-2">
+                          {data.weeklyPlan.map((item, index) => (
+                            <div key={index} className={`flex items-center justify-between p-2 rounded ${
+                              item.status === 'completed' ? 'bg-green-50 border border-green-200' :
+                              item.status === 'progress' ? 'bg-yellow-50 border border-yellow-200' :
+                              'bg-edu-gray-50'
+                            }`}>
+                              <div className="flex items-center space-x-2">
+                                {item.icon === 'check' && <CheckCircle className="w-4 h-4 text-green-500" />}
+                                {item.icon === 'clock' && <Clock className="w-4 h-4 text-orange-500" />}
+                                {item.icon === 'circle' && <div className="w-4 h-4 rounded-full border-2 border-edu-gray-300"></div>}
+                                <span className="text-sm">{item.title}</span>
+                              </div>
+                              <Badge 
+                                variant={item.status === 'completed' ? 'secondary' : 'outline'} 
+                                className={`text-xs ${item.status === 'upcoming' ? 'text-edu-gray-500' : ''}`}
+                              >
+                                {item.status === 'completed' ? 'Completed' : 
+                                 item.status === 'progress' ? 'In Progress' : 'Upcoming'}
+                              </Badge>
+                            </div>
+                          ))}
                         </div>
-                        <Badge variant="outline" className="text-xs">In Progress</Badge>
-                      </div>
-                      <div className="flex items-center justify-between p-2 bg-edu-gray-50 rounded">
-                        <div className="flex items-center space-x-2">
-                          <div className="w-4 h-4 rounded-full border-2 border-edu-gray-300"></div>
-                          <span className="text-sm">SAT Practice Test #5</span>
-                        </div>
-                        <Badge variant="outline" className="text-xs text-edu-gray-500">Upcoming</Badge>
                       </div>
                     </div>
-                  </div>
-                </div>
+                  );
+                })()}
               </CardContent>
             </Card>
 

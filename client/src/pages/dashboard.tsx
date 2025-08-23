@@ -36,14 +36,23 @@ const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 // Goal Progress Card Component with Course Filter
 function GoalProgressCard({ 
   selectedCourse, 
-  setSelectedCourse 
+  setSelectedCourse,
+  goalType,
+  setGoalType,
+  targetScore,
+  setTargetScore,
+  studyMonths,
+  setStudyMonths
 }: { 
   selectedCourse: 'algebra' | 'geometry' | 'sat';
   setSelectedCourse: (course: 'algebra' | 'geometry' | 'sat') => void;
+  goalType: 'score' | 'time';
+  setGoalType: (type: 'score' | 'time') => void;
+  targetScore: number;
+  setTargetScore: (score: number) => void;
+  studyMonths: number;
+  setStudyMonths: (months: number) => void;
 }) {
-  const [goalType, setGoalType] = useState<'score' | 'time'>('score');
-  const [targetScore, setTargetScore] = useState(1450);
-  const [studyMonths, setStudyMonths] = useState(3);
   const [showSettings, setShowSettings] = useState(false);
 
   // Calculate target score based on study time
@@ -342,6 +351,9 @@ function GoalProgressCard({
 
 export default function Dashboard() {
   const [selectedCourse, setSelectedCourse] = useState<'algebra' | 'geometry' | 'sat'>('algebra');
+  const [goalType, setGoalType] = useState<'score' | 'time'>('score');
+  const [targetScore, setTargetScore] = useState(1450);
+  const [studyMonths, setStudyMonths] = useState(3);
   
   const { data: dashboardData, isLoading } = useQuery<DashboardData>({
     queryKey: ["/api/dashboard"],
@@ -405,6 +417,12 @@ export default function Dashboard() {
             <GoalProgressCard 
               selectedCourse={selectedCourse}
               setSelectedCourse={setSelectedCourse}
+              goalType={goalType}
+              setGoalType={setGoalType}
+              targetScore={targetScore}
+              setTargetScore={setTargetScore}
+              studyMonths={studyMonths}
+              setStudyMonths={setStudyMonths}
             />
 
             {/* Progress Summary */}
@@ -435,10 +453,10 @@ export default function Dashboard() {
                       textColors: ['text-green-600', 'text-emerald-600', 'text-teal-600', 'text-lime-600']
                     },
                     sat: {
-                      accuracy: 76,
-                      avgScore: 68,
-                      topicsMastered: 4,
-                      streak: 3,
+                      accuracy: goalType === 'score' ? 76 : 72,
+                      avgScore: goalType === 'score' ? 68 : 74,
+                      topicsMastered: goalType === 'score' ? 4 : 6,
+                      streak: goalType === 'score' ? 3 : 5,
                       bgColors: ['bg-purple-100', 'bg-violet-100', 'bg-fuchsia-100', 'bg-pink-100'],
                       textColors: ['text-purple-600', 'text-violet-600', 'text-fuchsia-600', 'text-pink-600']
                     }
@@ -519,25 +537,69 @@ export default function Dashboard() {
                         { title: "Area & Volume", status: "upcoming", icon: "circle" }
                       ]
                     },
-                    sat: {
-                      targetTitle: "SAT Math Target: 1450",
-                      currentStatus: "Current Score: 1200 • Need: +250 points",
-                      progressPercent: 68,
-                      timeRemaining: "3 months",
-                      gradientFrom: "from-purple-500",
-                      gradientTo: "to-violet-600",
-                      textColor: "text-purple-600", 
-                      borderColor: "border-purple-200",
-                      bgGradient: "from-purple-50 to-violet-50",
-                      lessons: { completed: 18, total: 24, remaining: 6, progress: 75 },
-                      practice: { completed: 450, total: 600, remaining: 150, progress: 75 },
-                      mockTests: { completed: 4, total: 6, remaining: 2, progress: 67 },
-                      weeklyPlan: [
-                        { title: "SAT Algebra Practice", status: "completed", icon: "check" },
-                        { title: "Data Analysis Review", status: "progress", icon: "clock" },
-                        { title: "SAT Practice Test #5", status: "upcoming", icon: "circle" }
-                      ]
-                    }
+                    sat: (() => {
+                      const currentScore = goalType === 'score' ? 1200 + ((targetScore - 1200) * 0.68) : 1200 + (studyMonths * 33);
+                      const progressPercent = goalType === 'score' 
+                        ? Math.round(((currentScore - 1200) / (targetScore - 1200)) * 100)
+                        : Math.round((studyMonths <= 3 ? studyMonths / 3 : 1) * 100);
+                      
+                      const lessonProgress = goalType === 'score' 
+                        ? { completed: Math.round(24 * progressPercent / 100), total: 24, progress: progressPercent }
+                        : { completed: Math.round(studyMonths * 6), total: studyMonths * 8, progress: 75 };
+                      
+                      const practiceProgress = goalType === 'score'
+                        ? { completed: Math.round(600 * progressPercent / 100), total: 600, progress: progressPercent }
+                        : { completed: Math.round(studyMonths * 150), total: studyMonths * 200, progress: 75 };
+                      
+                      const mockTestProgress = goalType === 'score'
+                        ? { completed: Math.round(6 * progressPercent / 100), total: 6, progress: progressPercent }
+                        : { completed: Math.round(studyMonths * 1.5), total: studyMonths * 2, progress: 75 };
+
+                      return {
+                        targetTitle: goalType === 'score' 
+                          ? `SAT Math Target: ${targetScore}`
+                          : `SAT Study Plan: ${studyMonths} Months`,
+                        currentStatus: goalType === 'score'
+                          ? `Current Score: ${Math.round(currentScore)} • Need: +${targetScore - Math.round(currentScore)} points`
+                          : `Study Duration: ${studyMonths} months • Expected Score: ~${Math.round(1200 + studyMonths * 33)}`,
+                        progressPercent,
+                        timeRemaining: goalType === 'score' 
+                          ? `${Math.ceil((targetScore - currentScore) / 33)} months`
+                          : `${studyMonths} months`,
+                        gradientFrom: "from-purple-500",
+                        gradientTo: "to-violet-600",
+                        textColor: "text-purple-600",
+                        borderColor: "border-purple-200", 
+                        bgGradient: "from-purple-50 to-violet-50",
+                        lessons: { 
+                          completed: lessonProgress.completed, 
+                          total: lessonProgress.total, 
+                          remaining: lessonProgress.total - lessonProgress.completed, 
+                          progress: lessonProgress.progress 
+                        },
+                        practice: { 
+                          completed: practiceProgress.completed, 
+                          total: practiceProgress.total, 
+                          remaining: practiceProgress.total - practiceProgress.completed, 
+                          progress: practiceProgress.progress 
+                        },
+                        mockTests: { 
+                          completed: mockTestProgress.completed, 
+                          total: mockTestProgress.total, 
+                          remaining: mockTestProgress.total - mockTestProgress.completed, 
+                          progress: mockTestProgress.progress 
+                        },
+                        weeklyPlan: goalType === 'score' ? [
+                          { title: "Focus on Weak Areas", status: "completed", icon: "check" },
+                          { title: "Targeted Practice Sets", status: "progress", icon: "clock" },
+                          { title: "Score-Focused Mock Test", status: "upcoming", icon: "circle" }
+                        ] : [
+                          { title: "Systematic Chapter Review", status: "completed", icon: "check" },
+                          { title: "Comprehensive Practice", status: "progress", icon: "clock" },
+                          { title: "Monthly Progress Test", status: "upcoming", icon: "circle" }
+                        ]
+                      };
+                    })()
                   };
                   
                   const data = studyPlanData[selectedCourse];

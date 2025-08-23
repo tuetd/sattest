@@ -116,7 +116,7 @@ interface Lecture {
           <!-- Advanced Filters -->
           <app-card>
             <app-card-header>
-              <app-card-title class="text-xl font-bold">
+              <app-card-title class="text-2xl font-bold">
                 Advanced Filters & Search
               </app-card-title>
             </app-card-header>

@@ -411,7 +411,7 @@ export default function Lectures() {
           {/* Advanced Filters */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-xl font-bold">
+              <CardTitle className="text-2xl font-bold">
                 Advanced Filters & Search
               </CardTitle>
             </CardHeader>

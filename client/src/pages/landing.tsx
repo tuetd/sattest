@@ -20,8 +20,38 @@ import {
   BarChart3,
   Clock,
   Shield,
-  ChevronRight
+  ChevronRight,
+  ChevronDown
 } from "lucide-react";
+
+// FAQ Item Component
+function FAQItem({ question, answer, isOpen, onToggle }: {
+  question: string;
+  answer: string;
+  isOpen: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <div className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+      <button
+        onClick={onToggle}
+        className="w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors"
+      >
+        <h3 className="text-xl font-bold text-gray-900 pr-4">{question}</h3>
+        <ChevronDown
+          className={`w-6 h-6 text-gray-500 transition-transform duration-200 ${
+            isOpen ? 'rotate-180' : ''
+          }`}
+        />
+      </button>
+      {isOpen && (
+        <div className="px-8 pb-6">
+          <p className="text-gray-600 leading-relaxed">{answer}</p>
+        </div>
+      )}
+    </div>
+  );
+}
 
 // Animated Counter Component
 function AnimatedCounter({ end, duration = 2000, suffix = "", prefix = "" }: { 
@@ -82,6 +112,47 @@ function AnimatedCounter({ end, duration = 2000, suffix = "", prefix = "" }: {
 }
 
 export default function Landing() {
+  const [openFAQ, setOpenFAQ] = useState<number | null>(null);
+
+  const toggleFAQ = (index: number) => {
+    setOpenFAQ(openFAQ === index ? null : index);
+  };
+
+  const faqData = [
+    {
+      question: "How is AcePrep different from other test prep programs?",
+      answer: "AcePrep combines AI-powered personalization with expert-validated content. Unlike generic test prep, our platform adapts to your specific learning style and pace. You get instant AI tutoring for every question, personalized study plans that evolve with your progress, and practice questions that target your exact weak areas. Most importantly, our content is created and reviewed by former SAT instructors with 10+ years of experience."
+    },
+    {
+      question: "Does AcePrep work on mobile devices?",
+      answer: "Yes! AcePrep is fully optimized for mobile, tablet, and desktop. You can study anywhere - on the bus, during lunch break, or at home. The AI chat, practice questions, and progress tracking all work seamlessly across all devices. Your progress syncs automatically, so you can start a practice session on your phone and finish it on your computer."
+    },
+    {
+      question: "Can I cancel my subscription anytime?",
+      answer: "Absolutely. There are no long-term contracts or cancellation fees. You can cancel your premium subscription at any time from your account settings, and you'll continue to have access until the end of your current billing period. Even after canceling, you can still access your free account with basic features and keep all your progress data."
+    },
+    {
+      question: "How long does it typically take to see score improvements?",
+      answer: "Most students see measurable improvements within 2-4 weeks of consistent practice. Our data shows an average improvement of 150+ points over 8 weeks for students who follow their personalized study plans. However, everyone learns at their own pace - some students see gains in just days, while others take a few months to reach their target scores."
+    },
+    {
+      question: "What subjects and topics does AcePrep cover?",
+      answer: "AcePrep specializes in mathematics preparation, covering Algebra (linear functions, polynomials, systems of equations), Geometry (triangle theorems, area/perimeter, coordinate geometry), and comprehensive SAT Math prep. We focus deeply on these core areas rather than spreading thin across many subjects, ensuring you get expert-level preparation in the topics that matter most."
+    },
+    {
+      question: "Is there a free trial or free version available?",
+      answer: "Yes! You can start with our free account that includes access to practice questions, basic progress tracking, and limited AI assistance. This lets you experience the platform and see if it's a good fit. When you're ready for unlimited practice, full AI tutoring, and personalized study plans, you can upgrade to premium at any time."
+    },
+    {
+      question: "How does the AI tutoring actually work?",
+      answer: "Our AI tutor uses advanced language models trained specifically on math education. When you're stuck on a question, you can ask for hints (it won't give away the answer), request step-by-step explanations, or ask to see similar example problems. The AI understands your learning progress and adapts its teaching style to match how you learn best. It's like having a personal tutor available 24/7."
+    },
+    {
+      question: "What if I'm not satisfied with my progress?",
+      answer: "We're confident in our platform, but we understand that every student is different. If you're not seeing the progress you expected after following your study plan consistently for 30 days, reach out to our support team. We'll review your usage patterns, adjust your study plan, and provide additional resources. Your success is our priority, and we'll work with you to achieve your goals."
+    }
+  ];
+
   const testimonials = [
     {
       name: "Sarah C.",
@@ -1110,78 +1181,16 @@ export default function Landing() {
             </p>
           </div>
 
-          <div className="space-y-6">
-            <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">
-                How is AcePrep different from other test prep programs?
-              </h3>
-              <p className="text-gray-600 leading-relaxed">
-                AcePrep combines AI-powered personalization with expert-validated content. Unlike generic test prep, our platform adapts to your specific learning style and pace. You get instant AI tutoring for every question, personalized study plans that evolve with your progress, and practice questions that target your exact weak areas. Most importantly, our content is created and reviewed by former SAT instructors with 10+ years of experience.
-              </p>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">
-                Does AcePrep work on mobile devices?
-              </h3>
-              <p className="text-gray-600 leading-relaxed">
-                Yes! AcePrep is fully optimized for mobile, tablet, and desktop. You can study anywhere - on the bus, during lunch break, or at home. The AI chat, practice questions, and progress tracking all work seamlessly across all devices. Your progress syncs automatically, so you can start a practice session on your phone and finish it on your computer.
-              </p>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">
-                Can I cancel my subscription anytime?
-              </h3>
-              <p className="text-gray-600 leading-relaxed">
-                Absolutely. There are no long-term contracts or cancellation fees. You can cancel your premium subscription at any time from your account settings, and you'll continue to have access until the end of your current billing period. Even after canceling, you can still access your free account with basic features and keep all your progress data.
-              </p>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">
-                How long does it typically take to see score improvements?
-              </h3>
-              <p className="text-gray-600 leading-relaxed">
-                Most students see measurable improvements within 2-4 weeks of consistent practice. Our data shows an average improvement of 150+ points over 8 weeks for students who follow their personalized study plans. However, everyone learns at their own pace - some students see gains in just days, while others take a few months to reach their target scores.
-              </p>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">
-                What subjects and topics does AcePrep cover?
-              </h3>
-              <p className="text-gray-600 leading-relaxed">
-                AcePrep specializes in mathematics preparation, covering Algebra (linear functions, polynomials, systems of equations), Geometry (triangle theorems, area/perimeter, coordinate geometry), and comprehensive SAT Math prep. We focus deeply on these core areas rather than spreading thin across many subjects, ensuring you get expert-level preparation in the topics that matter most.
-              </p>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">
-                Is there a free trial or free version available?
-              </h3>
-              <p className="text-gray-600 leading-relaxed">
-                Yes! You can start with our free account that includes access to practice questions, basic progress tracking, and limited AI assistance. This lets you experience the platform and see if it's a good fit. When you're ready for unlimited practice, full AI tutoring, and personalized study plans, you can upgrade to premium at any time.
-              </p>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">
-                How does the AI tutoring actually work?
-              </h3>
-              <p className="text-gray-600 leading-relaxed">
-                Our AI tutor uses advanced language models trained specifically on math education. When you're stuck on a question, you can ask for hints (it won't give away the answer), request step-by-step explanations, or ask to see similar example problems. The AI understands your learning progress and adapts its teaching style to match how you learn best. It's like having a personal tutor available 24/7.
-              </p>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">
-                What if I'm not satisfied with my progress?
-              </h3>
-              <p className="text-gray-600 leading-relaxed">
-                We're confident in our platform, but we understand that every student is different. If you're not seeing the progress you expected after following your study plan consistently for 30 days, reach out to our support team. We'll review your usage patterns, adjust your study plan, and provide additional resources. Your success is our priority, and we'll work with you to achieve your goals.
-              </p>
-            </div>
+          <div className="space-y-4">
+            {faqData.map((faq, index) => (
+              <FAQItem
+                key={index}
+                question={faq.question}
+                answer={faq.answer}
+                isOpen={openFAQ === index}
+                onToggle={() => toggleFAQ(index)}
+              />
+            ))}
           </div>
 
           <div className="text-center mt-12">

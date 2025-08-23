@@ -14,7 +14,7 @@ import Lesson from "@/pages/lesson";
 import Quiz from "@/pages/quiz";
 import Dashboard from "@/pages/dashboard";
 import MockTests from "@/pages/mock-tests";
-import Practice from "@/pages/practice";
+import Practice from "@/pages/practice-enhanced";
 import Lectures from "@/pages/lectures-enhanced";
 import Profile from "@/pages/profile";
 import TeacherDashboard from "@/pages/teacher-dashboard";

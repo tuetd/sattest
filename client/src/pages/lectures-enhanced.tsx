@@ -255,9 +255,9 @@ export default function Lectures() {
   const [sortBy, setSortBy] = useState("unit");
 
   // Get unique values for filters
-  const subjects = [...new Set(mockLectures.map(l => l.subject))];
-  const units = [...new Set(mockLectures.map(l => l.unit))];
-  const categories = [...new Set(mockLectures.map(l => l.category))];
+  const subjects = Array.from(new Set(mockLectures.map(l => l.subject)));
+  const units = Array.from(new Set(mockLectures.map(l => l.unit)));
+  const categories = Array.from(new Set(mockLectures.map(l => l.category)));
   const difficulties = ["Easy", "Medium", "Hard"];
   const statuses = ["Not Started", "In Progress", "Completed"];
 

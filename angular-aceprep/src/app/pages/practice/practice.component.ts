@@ -44,9 +44,9 @@ import { BadgeComponent } from '@components/ui/badge.component';
           <p class="text-lg text-gray-600">AI-powered practice with instant feedback and explanations</p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="flex gap-6 relative" [class]="chatbotSize === 'maximized' ? 'relative' : ''"">
           <!-- Main Question Area -->
-          <div class="lg:col-span-2">
+          <div [class]="getMainContentClass() + ' transition-all duration-300'">
             <app-card class="mb-6">
               <app-card-header>
                 <div class="flex items-center justify-between">
@@ -56,6 +56,12 @@ import { BadgeComponent } from '@components/ui/badge.component';
                       {{ currentQuestion.difficulty }}
                     </app-badge>
                     <app-badge variant="outline">{{ currentQuestion.subject }}</app-badge>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <!-- Report Question Button -->
+                    <app-button variant="ghost" size="sm" (click)="openReportDialog()">
+                      🚩
+                    </app-button>
                   </div>
                 </div>
                 <div class="mt-2">
@@ -140,15 +146,52 @@ import { BadgeComponent } from '@components/ui/badge.component';
           </div>
 
           <!-- AI Assistant Sidebar -->
-          <div>
-            <app-card>
-              <app-card-header>
-                <app-card-title>🤖 AI Assistant</app-card-title>
+          <div [class]="getChatbotContainerClass()">
+            <!-- Minimized chatbot - just a floating button -->
+            <app-button 
+              *ngIf="chatbotSize === 'minimized'"
+              (click)="setChatbotSize('normal')"
+              class="w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-700 shadow-lg">
+              💬
+            </app-button>
+
+            <!-- Normal or maximized chatbot -->
+            <div *ngIf="chatbotSize !== 'minimized'" [class]="chatbotSize === 'normal' ? 'w-full h-full' : 'w-full h-full'">
+            <app-card class="flex flex-col h-full">
+              <app-card-header class="pb-3">
+                <div class="flex items-center justify-between">
+                  <app-card-title class="text-lg flex items-center">
+                    💬 AI Tutor
+                  </app-card-title>
+                  <div class="flex items-center space-x-1">
+                    <app-button 
+                      *ngIf="chatbotSize === 'normal'"
+                      variant="ghost" 
+                      size="sm" 
+                      (click)="setChatbotSize('minimized')">
+                      ➖
+                    </app-button>
+                    <app-button 
+                      *ngIf="chatbotSize === 'normal'"
+                      variant="ghost" 
+                      size="sm" 
+                      (click)="setChatbotSize('maximized')">
+                      ⛶
+                    </app-button>
+                    <app-button 
+                      *ngIf="chatbotSize === 'maximized'"
+                      variant="ghost" 
+                      size="sm" 
+                      (click)="setChatbotSize('normal')">
+                      ✕
+                    </app-button>
+                  </div>
+                </div>
               </app-card-header>
-              <app-card-content>
-                <div class="space-y-4">
+              <app-card-content class="flex-1 flex flex-col min-h-0">
+                <div class="space-y-4 flex-1 flex flex-col">
                   <!-- Chat Messages -->
-                  <div class="h-64 overflow-y-auto bg-gray-50 rounded-lg p-3">
+                  <div class="flex-1 overflow-y-auto bg-gray-50 rounded-lg p-3 min-h-[200px]">
                     <div *ngFor="let message of chatMessages" class="mb-3">
                       <div class="text-sm font-medium" [class]="message.sender === 'user' ? 'text-blue-600' : 'text-green-600'">
                         {{ message.sender === 'user' ? 'You' : 'AI Tutor' }}
@@ -228,6 +271,14 @@ export class PracticeComponent implements OnInit {
   timeSpent = '12:34';
   streak = 5;
   points = 150;
+
+  // Chatbot layout state
+  chatbotSize: 'normal' | 'minimized' | 'maximized' = 'normal';
+  
+  // Report question state
+  reportDialogOpen = false;
+  reportReason = '';
+  reportDescription = '';
 
   ngOnInit() {
     // Initialize component

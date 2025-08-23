@@ -398,6 +398,186 @@ export default function MockTests() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
+                  {/* Completed Test Entry */}
+                  <div className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg bg-green-50 hover:shadow-sm transition-shadow">
+                    <div className="flex items-center space-x-4">
+                      <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                        <CheckCircle className="w-6 h-6 text-green-600" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-edu-gray-800">Algebra Assessment</h3>
+                        <div className="flex items-center space-x-4 text-sm text-edu-gray-600">
+                          <div className="flex items-center space-x-1">
+                            <Clock className="w-4 h-4" />
+                            <span>30 minutes</span>
+                          </div>
+                          <div className="flex items-center space-x-1">
+                            <BookOpen className="w-4 h-4" />
+                            <span>15 questions</span>
+                          </div>
+                          <Badge variant="secondary" className="capitalize">
+                            Mixed
+                          </Badge>
+                        </div>
+                        <div className="text-sm text-green-600 mt-1 font-medium">
+                          ✓ Completed • Score: 80% • 3 days ago
+                        </div>
+                      </div>
+                    </div>
+                    <Dialog>
+                      <DialogTrigger asChild>
+                        <Button 
+                          variant="outline"
+                          className="bg-green-50 hover:bg-green-100 text-green-700 border-green-200"
+                          data-testid="report-summary-button"
+                        >
+                          <BarChart3 className="w-4 h-4 mr-2" />
+                          Report Summary
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent className="max-w-6xl max-h-[80vh] overflow-y-auto">
+                        <DialogHeader>
+                          <DialogTitle className="text-2xl font-bold">
+                            Test Report: Algebra Assessment
+                          </DialogTitle>
+                        </DialogHeader>
+                        
+                        {/* Report Overview */}
+                        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                          <Card>
+                            <CardContent className="p-4 text-center">
+                              <div className="text-2xl font-bold text-edu-blue">80%</div>
+                              <div className="text-sm text-gray-600">Final Score</div>
+                            </CardContent>
+                          </Card>
+                          <Card>
+                            <CardContent className="p-4 text-center">
+                              <div className="text-2xl font-bold text-edu-green">12</div>
+                              <div className="text-sm text-gray-600">Correct Answers</div>
+                            </CardContent>
+                          </Card>
+                          <Card>
+                            <CardContent className="p-4 text-center">
+                              <div className="text-2xl font-bold text-edu-gray-800">15</div>
+                              <div className="text-sm text-gray-600">Total Questions</div>
+                            </CardContent>
+                          </Card>
+                          <Card>
+                            <CardContent className="p-4 text-center">
+                              <div className="text-2xl font-bold text-edu-warning">30m 0s</div>
+                              <div className="text-sm text-gray-600">Time Spent</div>
+                            </CardContent>
+                          </Card>
+                        </div>
+
+                        {/* Detailed Question Analysis */}
+                        <div className="space-y-4">
+                          <h3 className="text-xl font-semibold">Detailed Question Analysis</h3>
+                          <Table>
+                            <TableHeader>
+                              <TableRow>
+                                <TableHead className="w-12">#</TableHead>
+                                <TableHead>Section</TableHead>
+                                <TableHead>Domain</TableHead>
+                                <TableHead>Skill</TableHead>
+                                <TableHead>Difficulty</TableHead>
+                                <TableHead>Type</TableHead>
+                                <TableHead>Correct Answer</TableHead>
+                                <TableHead>User Answer</TableHead>
+                                <TableHead>Time Spent</TableHead>
+                                <TableHead className="w-16">Result</TableHead>
+                              </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                              {mockTestReportData.questions.map((question, index) => (
+                                <TableRow key={question.id} className={question.isCorrect ? "" : "bg-red-50"}>
+                                  <TableCell className="font-medium">{index + 1}</TableCell>
+                                  <TableCell className="font-medium">{question.section}</TableCell>
+                                  <TableCell>{question.domain}</TableCell>
+                                  <TableCell>{question.skill}</TableCell>
+                                  <TableCell>
+                                    <Badge 
+                                      variant={
+                                        question.difficulty === "Easy" ? "secondary" :
+                                        question.difficulty === "Medium" ? "default" : "destructive"
+                                      }
+                                    >
+                                      {question.difficulty}
+                                    </Badge>
+                                  </TableCell>
+                                  <TableCell>{question.type}</TableCell>
+                                  <TableCell className="font-mono text-sm">{question.correctAnswer}</TableCell>
+                                  <TableCell className={`font-mono text-sm ${question.isCorrect ? 'text-green-600' : 'text-red-600'}`}>
+                                    {question.userAnswer}
+                                  </TableCell>
+                                  <TableCell>{Math.floor(question.timeSpent / 60)}m {question.timeSpent % 60}s</TableCell>
+                                  <TableCell>
+                                    {question.isCorrect ? (
+                                      <CheckCircle className="w-5 h-5 text-green-500" />
+                                    ) : (
+                                      <XCircle className="w-5 h-5 text-red-500" />
+                                    )}
+                                  </TableCell>
+                                </TableRow>
+                              ))}
+                            </TableBody>
+                          </Table>
+                        </div>
+
+                        {/* Performance Summary */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                          <Card>
+                            <CardHeader>
+                              <CardTitle>Performance by Section</CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                              <div className="space-y-3">
+                                <div className="flex justify-between items-center">
+                                  <span>Linear Equations</span>
+                                  <span className="font-bold text-green-600">2/2 (100%)</span>
+                                </div>
+                                <div className="flex justify-between items-center">
+                                  <span>Quadratic Equations</span>
+                                  <span className="font-bold text-red-600">0/1 (0%)</span>
+                                </div>
+                                <div className="flex justify-between items-center">
+                                  <span>Polynomials</span>
+                                  <span className="font-bold text-green-600">1/1 (100%)</span>
+                                </div>
+                                <div className="flex justify-between items-center">
+                                  <span>Inequalities</span>
+                                  <span className="font-bold text-red-600">0/1 (0%)</span>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                          
+                          <Card>
+                            <CardHeader>
+                              <CardTitle>Performance by Difficulty</CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                              <div className="space-y-3">
+                                <div className="flex justify-between items-center">
+                                  <span>Easy</span>
+                                  <span className="font-bold text-green-600">1/1 (100%)</span>
+                                </div>
+                                <div className="flex justify-between items-center">
+                                  <span>Medium</span>
+                                  <span className="font-bold text-orange-600">2/3 (67%)</span>
+                                </div>
+                                <div className="flex justify-between items-center">
+                                  <span>Hard</span>
+                                  <span className="font-bold text-red-600">0/1 (0%)</span>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </div>
+                      </DialogContent>
+                    </Dialog>
+                  </div>
+
                   {mockTests?.map((test) => (
                     <div 
                       key={test.id}

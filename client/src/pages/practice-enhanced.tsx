@@ -356,7 +356,7 @@ export default function Practice() {
               </Badge>
             </div>
           </div>
-          <Progress value={((currentQuestionIndex + 1) / mockQuestions.length) * 100} className="mt-4 [&>div]:bg-green-500" />
+          <Progress value={((currentQuestionIndex + 1) / mockQuestions.length) * 100} className="mt-4 [&>div]:bg-blue-600" />
         </div>
 
         <div className="flex gap-6 relative">

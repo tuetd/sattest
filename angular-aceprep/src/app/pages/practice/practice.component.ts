@@ -66,7 +66,7 @@ import { BadgeComponent } from '@components/ui/badge.component';
                 </div>
                 <div class="mt-2">
                   <div class="w-full bg-gray-200 rounded-full h-2">
-                    <div class="bg-green-500 h-2 rounded-full transition-all duration-300" 
+                    <div class="bg-blue-600 h-2 rounded-full transition-all duration-300" 
                          [style.width.%]="(currentQuestion.number / totalQuestions) * 100"></div>
                   </div>
                 </div>

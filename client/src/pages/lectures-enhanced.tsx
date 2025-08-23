@@ -635,13 +635,13 @@ export default function Lectures() {
                               <span className={status.color}>{status.text}</span>
                               <span className="text-gray-500">{lecture.progress}%</span>
                             </div>
-                            <Progress value={lecture.progress} className="h-2 [&>div]:bg-green-500" />
+                            <Progress value={lecture.progress} className="h-2 [&>div]:bg-blue-600 mb-4" />
                           </div>
                           
                           {/* Action Button */}
                           <Link href={`/lessons/${lecture.id}`}>
                             <Button 
-                              className="w-full" 
+                              className="w-full mt-4" 
                               disabled={lecture.locked}
                               variant={lecture.completed ? "outline" : "default"}
                             >

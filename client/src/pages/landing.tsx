@@ -448,9 +448,9 @@ export default function Landing() {
       </section>
 
       {/* Key Benefits */}
-      <section className="py-14 bg-gradient-to-b from-slate-50 to-indigo-50">
+      <section className="py-16 bg-gradient-to-b from-slate-50 to-indigo-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-center mb-12">
             <h2 className="text-5xl font-bold text-gray-900 mb-4">
               Everything You Need to <span className="text-edu-blue">Excel</span>
             </h2>
@@ -476,14 +476,14 @@ export default function Landing() {
       </section>
 
       {/* How It Works */}
-      <section className="py-20 bg-gradient-to-b from-indigo-50 to-gray-50 relative overflow-hidden">
+      <section className="py-16 bg-gradient-to-b from-indigo-50 to-gray-50 relative overflow-hidden">
         {/* Background decorations */}
         <div className="absolute top-20 left-10 w-32 h-32 bg-blue-300/20 rounded-full blur-2xl"></div>
         <div className="absolute bottom-20 right-10 w-40 h-40 bg-purple-300/20 rounded-full blur-2xl"></div>
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-indigo-300/20 rounded-full blur-xl"></div>
         
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-16">
-          <div className="text-center mb-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-12">
             <h2 className="text-5xl font-bold text-gray-900 mb-4">
               How It <span className="text-edu-blue">Works</span>
             </h2>
@@ -669,9 +669,9 @@ export default function Landing() {
       </section>
 
       {/* Validation & Trust Markers */}
-      <section className="py-14 bg-gradient-to-b from-gray-50 to-white">
+      <section className="py-16 bg-gradient-to-b from-gray-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-center mb-12">
             <h2 className="text-5xl font-bold text-gray-900 mb-4">
               Trusted by <span className="text-edu-blue">Education Professionals</span>
             </h2>

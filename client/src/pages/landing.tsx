@@ -76,7 +76,7 @@ function AnimatedCounter({ end, duration = 2000, suffix = "", prefix = "" }: {
 
   return (
     <div ref={ref} className="text-4xl font-bold text-black mb-2">
-      {prefix}{count}{suffix}
+      {prefix}{count.toLocaleString()}{suffix}
     </div>
   );
 }

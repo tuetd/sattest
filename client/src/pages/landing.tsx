@@ -524,32 +524,23 @@ export default function Landing() {
                         <rect width="600" height="480" fill="url(#bgGrad)" rx="16"/>
                         
                         {/* Header */}
-                        <rect x="30" y="30" width="540" height="60" rx="16" fill="#3b82f6"/>
-                        <text x="300" y="70" textAnchor="middle" className="text-2xl font-bold" fill="white" fontFamily="Arial">Assessment</text>
+                        <rect x="0" y="0" width="600" height="80" fill="#3b82f6"/>
                         
                         {/* Progress Circle */}
-                        <circle cx="180" cy="200" r="60" fill="#ffffff" stroke="#e2e8f0" strokeWidth="4"/>
-                        <circle cx="180" cy="200" r="45" fill="none" stroke="#e2e8f0" strokeWidth="10"/>
-                        <circle cx="180" cy="200" r="45" fill="none" stroke="#10b981" strokeWidth="10" 
-                                strokeDasharray="250" strokeDashoffset="32" transform="rotate(-90 180 200)"/>
-                        <text x="180" y="210" textAnchor="middle" className="text-3xl font-bold" fill="#10b981" fontFamily="Arial">87%</text>
+                        <circle cx="180" cy="220" r="80" fill="#ffffff" stroke="#e2e8f0" strokeWidth="8"/>
+                        <circle cx="180" cy="220" r="60" fill="none" stroke="#e2e8f0" strokeWidth="15"/>
+                        <circle cx="180" cy="220" r="60" fill="none" stroke="#10b981" strokeWidth="15" 
+                                strokeDasharray="330" strokeDashoffset="43" transform="rotate(-90 180 220)"/>
+                        <text x="180" y="235" textAnchor="middle" className="text-4xl font-bold" fill="#10b981" fontFamily="Arial">87%</text>
                         
-                        {/* Stats Cards */}
-                        <rect x="320" y="150" width="200" height="40" rx="8" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>
-                        <circle cx="340" cy="170" r="10" fill="#3b82f6"/>
-                        <text x="360" y="175" className="text-base font-medium" fill="#374151" fontFamily="Arial">Advanced</text>
-                        
-                        <rect x="320" y="200" width="200" height="40" rx="8" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>
-                        <circle cx="340" cy="220" r="10" fill="#f59e0b"/>
-                        <text x="360" y="225" className="text-base font-medium" fill="#374151" fontFamily="Arial">3 Weak Areas</text>
-                        
-                        <rect x="320" y="250" width="200" height="40" rx="8" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>
-                        <circle cx="340" cy="270" r="10" fill="#10b981"/>
-                        <text x="360" y="275" className="text-base font-medium" fill="#374151" fontFamily="Arial">SAT Ready</text>
+                        {/* Stats Blocks */}
+                        <rect x="350" y="160" width="220" height="60" rx="12" fill="#3b82f6"/>
+                        <rect x="350" y="240" width="220" height="60" rx="12" fill="#f59e0b"/>
+                        <rect x="350" y="320" width="220" height="60" rx="12" fill="#10b981"/>
                         
                         {/* CTA Button */}
-                        <rect x="150" y="340" width="300" height="60" rx="16" fill="#3b82f6"/>
-                        <text x="300" y="380" textAnchor="middle" className="text-xl font-bold" fill="white" fontFamily="Arial">Start Plan</text>
+                        <rect x="100" y="400" width="400" height="70" rx="20" fill="#3b82f6"/>
+                        <text x="300" y="445" textAnchor="middle" className="text-2xl font-bold" fill="white" fontFamily="Arial">START</text>
                       </svg>
                     )}
                     {index === 1 && (
@@ -563,40 +554,27 @@ export default function Landing() {
                         <rect width="600" height="480" fill="url(#bgGrad2)" rx="16"/>
                         
                         {/* Header */}
-                        <rect x="30" y="30" width="540" height="50" rx="12" fill="#10b981"/>
-                        <text x="300" y="65" textAnchor="middle" className="text-xl font-bold" fill="white" fontFamily="Arial">Study Plan</text>
+                        <rect x="0" y="0" width="600" height="70" fill="#10b981"/>
                         
                         {/* Timeline */}
-                        <line x1="90" y1="120" x2="90" y2="380" stroke="#d1d5db" strokeWidth="4"/>
+                        <line x1="90" y1="110" x2="90" y2="370" stroke="#d1d5db" strokeWidth="6"/>
                         
-                        {/* Week 1-3: Algebra */}
-                        <circle cx="90" cy="150" r="16" fill="#10b981"/>
-                        <text x="95" y="156" className="text-base font-bold" fill="white" fontFamily="Arial">1</text>
-                        <rect x="130" y="125" width="400" height="50" rx="10" fill="#10b981" opacity="0.15"/>
-                        <rect x="145" y="135" width="80" height="30" rx="5" fill="#10b981"/>
-                        <text x="185" y="155" textAnchor="middle" className="text-base font-bold" fill="white" fontFamily="Arial">Algebra</text>
-                        <text x="245" y="150" className="text-lg font-semibold" fill="#065f46" fontFamily="Arial">3 weeks</text>
+                        {/* Step 1 - Large Color Block */}
+                        <circle cx="90" cy="140" r="20" fill="#10b981"/>
+                        <rect x="130" y="115" width="450" height="50" rx="15" fill="#10b981"/>
                         
-                        {/* Week 4-5: Geometry */}
-                        <circle cx="90" cy="220" r="16" fill="#3b82f6"/>
-                        <text x="95" y="226" className="text-base font-bold" fill="white" fontFamily="Arial">2</text>
-                        <rect x="130" y="195" width="400" height="50" rx="10" fill="#3b82f6" opacity="0.15"/>
-                        <rect x="145" y="205" width="90" height="30" rx="5" fill="#3b82f6"/>
-                        <text x="190" y="225" textAnchor="middle" className="text-base font-bold" fill="white" fontFamily="Arial">Geometry</text>
-                        <text x="255" y="220" className="text-lg font-semibold" fill="#1e40af" fontFamily="Arial">2 weeks</text>
+                        {/* Step 2 - Large Color Block */}
+                        <circle cx="90" cy="210" r="20" fill="#3b82f6"/>
+                        <rect x="130" y="185" width="450" height="50" rx="15" fill="#3b82f6"/>
                         
-                        {/* Week 6: Practice Tests */}
-                        <circle cx="90" cy="290" r="16" fill="#f59e0b"/>
-                        <text x="95" y="296" className="text-base font-bold" fill="white" fontFamily="Arial">3</text>
-                        <rect x="130" y="265" width="400" height="50" rx="10" fill="#f59e0b" opacity="0.15"/>
-                        <rect x="145" y="275" width="100" height="30" rx="5" fill="#f59e0b"/>
-                        <text x="195" y="295" textAnchor="middle" className="text-base font-bold" fill="white" fontFamily="Arial">Mock Tests</text>
-                        <text x="265" y="290" className="text-lg font-semibold" fill="#92400e" fontFamily="Arial">1 week</text>
+                        {/* Step 3 - Large Color Block */}
+                        <circle cx="90" cy="280" r="20" fill="#f59e0b"/>
+                        <rect x="130" y="255" width="450" height="50" rx="15" fill="#f59e0b"/>
                         
                         {/* Progress Bar */}
-                        <rect x="90" y="350" width="400" height="20" rx="10" fill="#e2e8f0"/>
-                        <rect x="90" y="350" width="240" height="20" rx="10" fill="#10b981"/>
-                        <text x="290" y="364" textAnchor="middle" className="text-sm font-bold" fill="white" fontFamily="Arial">60% Complete</text>
+                        <rect x="50" y="340" width="500" height="30" rx="15" fill="#e2e8f0"/>
+                        <rect x="50" y="340" width="300" height="30" rx="15" fill="#10b981"/>
+                        <text x="300" y="360" textAnchor="middle" className="text-lg font-bold" fill="white" fontFamily="Arial">60%</text>
                       </svg>
                     )}
                     {index === 2 && (
@@ -610,38 +588,26 @@ export default function Landing() {
                         <rect width="600" height="480" fill="url(#bgGrad3)" rx="16"/>
                         
                         {/* Question Panel */}
-                        <rect x="30" y="30" width="540" height="80" rx="16" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>
-                        <text x="60" y="70" className="text-2xl font-semibold" fill="#374151" fontFamily="Arial">2x + 5 = 13</text>
-                        <text x="60" y="95" className="text-lg" fill="#6b7280" fontFamily="Arial">What is x?</text>
+                        <rect x="0" y="0" width="600" height="100" fill="#8b5cf6"/>
+                        <text x="300" y="60" textAnchor="middle" className="text-3xl font-bold" fill="white" fontFamily="Arial">2x + 5 = 13</text>
                         
                         {/* AI Assistant Panel */}
-                        <rect x="30" y="140" width="250" height="300" rx="16" fill="#8b5cf6" opacity="0.1" stroke="#8b5cf6" strokeWidth="2"/>
-                        <circle cx="155" cy="180" r="25" fill="#8b5cf6"/>
-                        <text x="155" y="190" textAnchor="middle" className="text-xl font-bold" fill="white" fontFamily="Arial">AI</text>
+                        <rect x="20" y="120" width="260" height="340" rx="20" fill="#8b5cf6"/>
+                        <circle cx="150" cy="180" r="40" fill="white"/>
+                        <text x="150" y="195" textAnchor="middle" className="text-2xl font-bold" fill="#8b5cf6" fontFamily="Arial">AI</text>
                         
                         {/* AI Features */}
-                        <rect x="50" y="220" width="190" height="35" rx="17" fill="#3b82f6"/>
-                        <text x="145" y="243" textAnchor="middle" className="text-base font-medium" fill="white" fontFamily="Arial">Hint</text>
-                        
-                        <rect x="50" y="270" width="190" height="35" rx="17" fill="#10b981"/>
-                        <text x="145" y="293" textAnchor="middle" className="text-base font-medium" fill="white" fontFamily="Arial">Explain</text>
-                        
-                        <rect x="50" y="320" width="190" height="35" rx="17" fill="#f59e0b"/>
-                        <text x="145" y="343" textAnchor="middle" className="text-base font-medium" fill="white" fontFamily="Arial">Example</text>
+                        <rect x="40" y="240" width="200" height="50" rx="25" fill="#3b82f6"/>
+                        <rect x="40" y="310" width="200" height="50" rx="25" fill="#10b981"/>
+                        <rect x="40" y="380" width="200" height="50" rx="25" fill="#f59e0b"/>
                         
                         {/* Answer Options */}
-                        <rect x="320" y="140" width="250" height="300" rx="16" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>
+                        <rect x="300" y="120" width="280" height="340" rx="20" fill="#ffffff"/>
                         
-                        <rect x="340" y="180" width="210" height="40" rx="10" fill="#f3f4f6" stroke="#d1d5db"/>
-                        <text x="445" y="205" textAnchor="middle" className="text-lg font-medium" fill="#374151" fontFamily="Arial">A) x = 3</text>
-                        
-                        <rect x="340" y="240" width="210" height="40" rx="10" fill="#dcfce7" stroke="#10b981" strokeWidth="2"/>
-                        <text x="445" y="265" textAnchor="middle" className="text-lg font-medium" fill="#166534" fontFamily="Arial">B) x = 4</text>
-                        <circle cx="520" cy="260" r="10" fill="#10b981"/>
-                        <path d="M515 260 L518 263 L525 256" stroke="white" strokeWidth="2" fill="none"/>
-                        
-                        <rect x="340" y="300" width="210" height="40" rx="10" fill="#f3f4f6" stroke="#d1d5db"/>
-                        <text x="445" y="325" textAnchor="middle" className="text-lg font-medium" fill="#374151" fontFamily="Arial">C) x = 5</text>
+                        <rect x="320" y="160" width="240" height="60" rx="15" fill="#f3f4f6"/>
+                        <rect x="320" y="240" width="240" height="60" rx="15" fill="#10b981"/>
+                        <circle cx="540" cy="270" r="15" fill="white"/>
+                        <rect x="320" y="320" width="240" height="60" rx="15" fill="#f3f4f6"/>
                       </svg>
                     )}
                     {index === 3 && (
@@ -655,52 +621,35 @@ export default function Landing() {
                         <rect width="600" height="480" fill="url(#bgGrad4)" rx="16"/>
                         
                         {/* Header Stats */}
-                        <rect x="30" y="30" width="165" height="80" rx="12" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>
-                        <text x="112" y="55" textAnchor="middle" className="text-base font-medium" fill="#6b7280" fontFamily="Arial">Score</text>
-                        <text x="112" y="85" textAnchor="middle" className="text-2xl font-bold" fill="#10b981" fontFamily="Arial">1450</text>
+                        <rect x="20" y="20" width="170" height="100" rx="20" fill="#10b981"/>
+                        <text x="105" y="80" textAnchor="middle" className="text-3xl font-bold" fill="white" fontFamily="Arial">1450</text>
                         
-                        <rect x="217" y="30" width="166" height="80" rx="12" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>
-                        <text x="300" y="55" textAnchor="middle" className="text-base font-medium" fill="#6b7280" fontFamily="Arial">+Points</text>
-                        <text x="300" y="85" textAnchor="middle" className="text-2xl font-bold" fill="#3b82f6" fontFamily="Arial">320</text>
+                        <rect x="215" y="20" width="170" height="100" rx="20" fill="#3b82f6"/>
+                        <text x="300" y="80" textAnchor="middle" className="text-3xl font-bold" fill="white" fontFamily="Arial">+320</text>
                         
-                        <rect x="405" y="30" width="165" height="80" rx="12" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>
-                        <text x="487" y="55" textAnchor="middle" className="text-base font-medium" fill="#6b7280" fontFamily="Arial">Goal</text>
-                        <text x="487" y="85" textAnchor="middle" className="text-2xl font-bold" fill="#f59e0b" fontFamily="Arial">1600</text>
+                        <rect x="410" y="20" width="170" height="100" rx="20" fill="#f59e0b"/>
+                        <text x="495" y="80" textAnchor="middle" className="text-3xl font-bold" fill="white" fontFamily="Arial">1600</text>
                         
                         {/* Progress Chart */}
-                        <rect x="45" y="140" width="510" height="200" rx="12" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2"/>
-                        
-                        {/* Chart Grid */}
-                        <line x1="75" y1="170" x2="525" y2="170" stroke="#f3f4f6" strokeWidth="1"/>
-                        <line x1="75" y1="200" x2="525" y2="200" stroke="#f3f4f6" strokeWidth="1"/>
-                        <line x1="75" y1="230" x2="525" y2="230" stroke="#f3f4f6" strokeWidth="1"/>
-                        <line x1="75" y1="260" x2="525" y2="260" stroke="#f3f4f6" strokeWidth="1"/>
-                        <line x1="75" y1="290" x2="525" y2="290" stroke="#f3f4f6" strokeWidth="1"/>
+                        <rect x="30" y="150" width="540" height="200" rx="20" fill="#ffffff"/>
                         
                         {/* Progress Line */}
-                        <path d="M90 280 L150 260 L210 240 L270 220 L330 200 L390 190 L450 180 L510 170" stroke="#10b981" strokeWidth="4" fill="none"/>
+                        <path d="M70 300 L130 280 L190 260 L250 240 L310 220 L370 210 L430 200 L530 190" stroke="#10b981" strokeWidth="8" fill="none"/>
                         
                         {/* Data Points */}
-                        <circle cx="90" cy="280" r="6" fill="#10b981"/>
-                        <circle cx="150" cy="260" r="6" fill="#10b981"/>
-                        <circle cx="210" cy="240" r="6" fill="#10b981"/>
-                        <circle cx="270" cy="220" r="6" fill="#10b981"/>
-                        <circle cx="330" cy="200" r="6" fill="#10b981"/>
-                        <circle cx="390" cy="190" r="6" fill="#10b981"/>
-                        <circle cx="450" cy="180" r="6" fill="#10b981"/>
-                        <circle cx="510" cy="170" r="6" fill="#f59e0b"/>
+                        <circle cx="70" cy="300" r="12" fill="#10b981"/>
+                        <circle cx="130" cy="280" r="12" fill="#10b981"/>
+                        <circle cx="190" cy="260" r="12" fill="#10b981"/>
+                        <circle cx="250" cy="240" r="12" fill="#10b981"/>
+                        <circle cx="310" cy="220" r="12" fill="#10b981"/>
+                        <circle cx="370" cy="210" r="12" fill="#10b981"/>
+                        <circle cx="430" cy="200" r="12" fill="#10b981"/>
+                        <circle cx="530" cy="190" r="12" fill="#f59e0b"/>
                         
-                        {/* Week Labels */}
-                        <text x="90" y="320" textAnchor="middle" className="text-sm" fill="#6b7280" fontFamily="Arial">W1</text>
-                        <text x="210" y="320" textAnchor="middle" className="text-sm" fill="#6b7280" fontFamily="Arial">W3</text>
-                        <text x="330" y="320" textAnchor="middle" className="text-sm" fill="#6b7280" fontFamily="Arial">W5</text>
-                        <text x="450" y="320" textAnchor="middle" className="text-sm" fill="#6b7280" fontFamily="Arial">W7</text>
-                        
-                        {/* Achievement Badges */}
-                        <rect x="45" y="360" width="510" height="40" rx="8" fill="#10b981" opacity="0.1"/>
-                        <circle cx="90" cy="380" r="10" fill="#10b981"/>
-                        <text x="90" y="385" textAnchor="middle" className="text-sm font-bold" fill="white" fontFamily="Arial">✓</text>
-                        <text x="120" y="385" className="text-base font-medium" fill="#065f46" fontFamily="Arial">Progress Milestones Achieved</text>
+                        {/* Achievement Badge */}
+                        <rect x="30" y="380" width="540" height="60" rx="15" fill="#10b981"/>
+                        <circle cx="90" cy="410" r="20" fill="white"/>
+                        <text x="90" y="420" textAnchor="middle" className="text-lg font-bold" fill="#10b981" fontFamily="Arial">✓</text>
                       </svg>
                     )}
                   </div>

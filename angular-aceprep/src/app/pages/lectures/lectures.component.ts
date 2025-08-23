@@ -547,8 +547,8 @@ export class LecturesComponent {
   }
 
   getProgressStatus(lecture: Lecture): { text: string; color: string } {
-    if (lecture.completed) return { text: "Completed", color: "text-green-600" };
-    if (lecture.progress > 0) return { text: "In Progress", color: "text-blue-600" };
+    if (lecture.completed) return { text: "Completed", color: "text-green-600 font-bold" };
+    if (lecture.progress > 0) return { text: "In Progress", color: "text-blue-600 font-bold" };
     return { text: "Not Started", color: "text-gray-500" };
   }
 

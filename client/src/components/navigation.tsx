@@ -1,12 +1,9 @@
-import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 import { 
   GraduationCap, 
-  Search, 
   Menu, 
   BookOpen, 
   BarChart3, 
@@ -16,17 +13,7 @@ import {
 } from "lucide-react";
 
 export default function Navigation() {
-  const [location, setLocation] = useLocation();
-  const [searchQuery, setSearchQuery] = useState("");
-  
-
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      setLocation(`/courses?search=${encodeURIComponent(searchQuery.trim())}`);
-    }
-  };
+  const [location] = useLocation();
 
   const navItems = [
     { path: "/dashboard", label: "Dashboard", icon: BarChart3 },
@@ -77,18 +64,6 @@ export default function Navigation() {
           </div>
 
           <div className="flex items-center space-x-4">
-            {/* Search */}
-            <form onSubmit={handleSearch} className="relative hidden sm:block">
-              <Search className="absolute left-3 top-3 h-4 w-4 text-edu-gray-600" />
-              <Input
-                type="text"
-                placeholder="Search courses..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-64 pl-10 focus:ring-2 focus:ring-edu-blue focus:border-transparent"
-              />
-            </form>
-
             {/* Auth Buttons */}
             <div className="hidden md:flex items-center space-x-3">
               <Link to="/login">
@@ -112,18 +87,6 @@ export default function Navigation() {
               </SheetTrigger>
               <SheetContent side="right" className="w-[300px]">
                 <div className="flex flex-col space-y-4 mt-8">
-                  {/* Mobile Search */}
-                  <form onSubmit={handleSearch} className="relative">
-                    <Search className="absolute left-3 top-3 h-4 w-4 text-edu-gray-600" />
-                    <Input
-                      type="text"
-                      placeholder="Search courses..."
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      className="pl-10"
-                    />
-                  </form>
-
                   {/* Mobile Navigation */}
                   {navItems.map((item) => {
                     const isActive = location.startsWith(item.path);

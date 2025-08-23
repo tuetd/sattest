@@ -632,7 +632,7 @@ export default function Lectures() {
                               <span className={status.color}>{status.text}</span>
                               <span className="text-gray-500">{lecture.progress}%</span>
                             </div>
-                            <Progress value={lecture.progress} className="h-2" />
+                            <Progress value={lecture.progress} className="h-2 [&>div]:bg-green-500" />
                           </div>
                           
                           {/* Action Button */}

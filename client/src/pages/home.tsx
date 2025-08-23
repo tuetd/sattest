@@ -402,7 +402,7 @@ export default function Home() {
                                 ? (dashboardData?.weeklyProgress?.[index] || 0) >= 3 
                                   ? 'bg-edu-green' 
                                   : (dashboardData?.weeklyProgress?.[index] || 0) >= 2 
-                                  ? 'bg-edu-blue' 
+                                  ? 'bg-green-500' 
                                   : 'bg-edu-warning'
                                 : 'bg-edu-gray-200'
                             }`}

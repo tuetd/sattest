@@ -238,7 +238,7 @@ interface Lecture {
                         <span class="text-gray-500">{{ lecture.progress }}%</span>
                       </div>
                       <div class="w-full bg-gray-200 rounded-full h-2">
-                        <div class="bg-blue-500 h-2 rounded-full transition-all duration-300" 
+                        <div class="bg-green-500 h-2 rounded-full transition-all duration-300" 
                              [style.width.%]="lecture.progress"></div>
                       </div>
                     </div>

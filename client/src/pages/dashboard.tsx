@@ -288,7 +288,7 @@ function GoalProgressCard() {
                 <span>Progress</span>
                 <span className="font-semibold">{currentData.progress}% Complete</span>
               </div>
-              <Progress value={currentData.progress} className="h-4" />
+              <Progress value={currentData.progress} className="h-4 [&>div]:bg-green-500" />
             </div>
           </div>
           
@@ -500,7 +500,7 @@ export default function Dashboard() {
                           <p className="text-sm text-edu-gray-600">Next lesson available</p>
                           <div className="w-full bg-edu-gray-100 rounded-full h-2 mt-2">
                             <div 
-                              className="bg-edu-blue h-2 rounded-full transition-all duration-300" 
+                              className="bg-green-500 h-2 rounded-full transition-all duration-300" 
                               style={{ width: `${course.progress}%` }}
                             />
                           </div>

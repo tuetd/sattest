@@ -129,7 +129,7 @@ export default function Landing() {
     },
     {
       question: "Can I cancel my subscription anytime?",
-      answer: "Absolutely. There are no long-term contracts or cancellation fees. You can cancel your premium subscription at any time from your account settings, and you'll continue to have access until the end of your current billing period. Even after canceling, you can still access your free account with basic features and keep all your progress data."
+      answer: "Absolutely. There are no long-term contracts or cancellation fees. You can cancel your premium subscription at any time from your account settings, and you'll continue to have access until the end of your current billing period. Even after canceling, you can still access your basic account with essential features and keep all your progress data."
     },
     {
       question: "How long does it typically take to see score improvements?",
@@ -140,8 +140,8 @@ export default function Landing() {
       answer: "AcePrep specializes in mathematics preparation, covering Algebra (linear functions, polynomials, systems of equations), Geometry (triangle theorems, area/perimeter, coordinate geometry), and comprehensive SAT Math prep. We focus deeply on these core areas rather than spreading thin across many subjects, ensuring you get expert-level preparation in the topics that matter most."
     },
     {
-      question: "Is there a free trial or free version available?",
-      answer: "Yes! You can start with our free account that includes access to practice questions, basic progress tracking, and limited AI assistance. This lets you experience the platform and see if it's a good fit. When you're ready for unlimited practice, full AI tutoring, and personalized study plans, you can upgrade to premium at any time."
+      question: "Is there a trial or starter version available?",
+      answer: "Yes! You can start with our basic account that includes access to practice questions, essential progress tracking, and limited AI assistance. This lets you experience the platform and see if it's a good fit. When you're ready for unlimited practice, full AI tutoring, and personalized study plans, you can upgrade to premium at any time."
     },
     {
       question: "How does the AI tutoring actually work?",
@@ -323,7 +323,7 @@ export default function Landing() {
     },
     {
       icon: <BookOpen className="w-6 h-6 text-edu-blue" />,
-      title: "Free Lecture Notes & Review Materials Included",
+      title: "Comprehensive Lecture Notes & Review Materials Included",
       description: "Comprehensive study materials and resources at no additional cost"
     },
     {
@@ -1162,7 +1162,7 @@ export default function Landing() {
           <div className="text-center">
             <Link to="/signup">
               <Button size="lg" className="bg-edu-blue hover:bg-edu-blue/90 text-white px-12 py-6 text-xl font-bold shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
-                Try It Free Now
+                Try It Now
               </Button>
             </Link>
           </div>

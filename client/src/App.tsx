@@ -25,7 +25,8 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Landing} />
-      <Route path="/dashboard" component={Home} />
+      <Route path="/home" component={Home} />
+      <Route path="/dashboard" component={Dashboard} />
       <Route path="/login" component={Login} />
       <Route path="/signup" component={Signup} />
       <Route path="/courses" component={Courses} />
@@ -35,7 +36,6 @@ function Router() {
       <Route path="/mock-tests" component={MockTests} />
       <Route path="/practice" component={Practice} />
       <Route path="/lectures" component={Lectures} />
-      <Route path="/dashboard" component={Dashboard} />
       <Route path="/profile" component={Profile} />
       <Route path="/teacher" component={TeacherDashboard} />
       <Route path="/teacher/classes" component={TeacherClasses} />

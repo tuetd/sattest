@@ -410,10 +410,15 @@ export default function Landing() {
               Our system learns what you need and gives you only the most effective questions and lessons.
             </p>
             
-            <div className="flex justify-center mb-8">
-              <Link to="/signup">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+              <Link to="/dashboard">
                 <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
-                  Increase Your Score Now <ChevronRight className="w-8 h-8 ml-4" />
+                  Try Dashboard Now <ChevronRight className="w-8 h-8 ml-4" />
+                </Button>
+              </Link>
+              <Link to="/signup">
+                <Button size="lg" variant="outline" className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 px-24 py-12 text-3xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
+                  Sign Up Free <ChevronRight className="w-8 h-8 ml-4" />
                 </Button>
               </Link>
             </div>

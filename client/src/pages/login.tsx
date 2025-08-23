@@ -24,8 +24,8 @@ export default function Login() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    // Mock login - redirect to home
-    window.location.href = "/";
+    // Mock login - redirect to dashboard
+    window.location.href = "/dashboard";
   };
 
   return (

@@ -598,11 +598,11 @@ export default function Lectures() {
                   const status = getProgressStatus(lecture);
                   
                   return (
-                    <Card key={lecture.id} className={`hover:shadow-lg transition-shadow ${lecture.locked ? 'opacity-60' : ''}`}>
+                    <Card key={lecture.id} className={`hover:shadow-lg transition-shadow ${lecture.locked ? 'bg-gray-50 border-gray-300 opacity-75' : ''}`}>
                       <CardHeader>
                         <div className="flex items-start justify-between">
                           <div className="flex-1">
-                            <CardTitle className="text-lg mb-2">{lecture.title}</CardTitle>
+                            <CardTitle className={`text-lg mb-2 ${lecture.locked ? 'text-gray-500' : 'text-gray-900'}`}>{lecture.title}</CardTitle>
                             <Badge className={getDifficultyColor(lecture.difficulty)} variant="secondary">
                               {lecture.difficulty}
                             </Badge>
@@ -614,17 +614,17 @@ export default function Lectures() {
                             <CheckCircle className="w-6 h-6 text-green-500" />
                           )}
                           {lecture.locked && (
-                            <Lock className="w-6 h-6 text-gray-400" />
+                            <Lock className="w-6 h-6 text-gray-500" />
                           )}
                         </div>
                       </CardHeader>
                       
                       <CardContent>
-                        <p className="text-gray-600 mb-4">{lecture.description}</p>
+                        <p className={`mb-4 ${lecture.locked ? 'text-gray-400' : 'text-gray-600'}`}>{lecture.description}</p>
                         
                         <div className="space-y-3">
                           {/* Duration */}
-                          <div className="flex items-center text-sm text-gray-500">
+                          <div className={`flex items-center text-sm ${lecture.locked ? 'text-gray-400' : 'text-gray-500'}`}>
                             <Clock className="w-4 h-4 mr-2" />
                             {lecture.duration} minutes
                           </div>

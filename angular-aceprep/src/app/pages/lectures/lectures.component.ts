@@ -204,12 +204,11 @@ interface Lecture {
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               <app-card *ngFor="let lecture of group.value" 
-                        class="hover:shadow-lg transition-shadow"
-                        [class.opacity-60]="lecture.locked">
+                        [class]="'hover:shadow-lg transition-shadow ' + (lecture.locked ? 'bg-gray-50 border-gray-300 opacity-75' : '')"
                 <app-card-header>
                   <div class="flex items-start justify-between">
                     <div class="flex-1">
-                      <app-card-title class="text-lg mb-2">{{ lecture.title }}</app-card-title>
+                      <app-card-title [class]="'text-lg mb-2 ' + (lecture.locked ? 'text-gray-500' : 'text-gray-900')">{{ lecture.title }}</app-card-title>
                       <app-badge [class]="getDifficultyClass(lecture.difficulty)" variant="secondary">
                         {{ lecture.difficulty }}
                       </app-badge>
@@ -218,16 +217,16 @@ interface Lecture {
                       </app-badge>
                     </div>
                     <div *ngIf="lecture.completed" class="text-green-500 text-xl">✅</div>
-                    <div *ngIf="lecture.locked" class="text-gray-400 text-xl">🔒</div>
+                    <div *ngIf="lecture.locked" class="text-gray-500 text-xl">🔒</div>
                   </div>
                 </app-card-header>
                 
                 <app-card-content>
-                  <p class="text-gray-600 mb-4">{{ lecture.description }}</p>
+                  <p [class]="'mb-4 ' + (lecture.locked ? 'text-gray-400' : 'text-gray-600')">{{ lecture.description }}</p>
                   
                   <div class="space-y-3">
                     <!-- Duration -->
-                    <div class="flex items-center text-sm text-gray-500">
+                    <div [class]="'flex items-center text-sm ' + (lecture.locked ? 'text-gray-400' : 'text-gray-500')">
                       <span class="mr-2">⏱️</span>
                       {{ lecture.duration }} minutes
                     </div>

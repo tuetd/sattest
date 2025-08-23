@@ -187,7 +187,7 @@ interface Lecture {
         <!-- Lecture Groups -->
         <div class="space-y-8">
           <div *ngFor="let group of getGroupedLectures() | keyvalue" class="space-y-4">
-            <h3 class="text-2xl font-semibold text-gray-900 mb-4 flex items-center">
+            <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center" style="font-size: 1.65rem;">
               📖 {{ group.key }}
               <app-badge variant="outline" class="ml-3">
                 {{ group.value.length }} lectures

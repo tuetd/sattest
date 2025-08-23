@@ -546,7 +546,7 @@ export default function Lectures() {
         <div className="space-y-8">
           {Object.entries(groupedLectures).map(([unit, lectures]) => (
             <div key={unit}>
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4 flex items-center">
+              <h2 className="text-2xl font-bold text-gray-900 mb-4 flex items-center" style={{ fontSize: '1.65rem' }}>
                 <BookOpen className="w-6 h-6 mr-2" />
                 {unit}
                 <Badge variant="outline" className="ml-3">

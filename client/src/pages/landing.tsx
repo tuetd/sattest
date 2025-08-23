@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "wouter";
+import { useState, useEffect, useRef } from "react";
 import { 
   GraduationCap, 
   Target, 
@@ -21,6 +22,64 @@ import {
   Shield,
   ChevronRight
 } from "lucide-react";
+
+// Animated Counter Component
+function AnimatedCounter({ end, duration = 2000, suffix = "", prefix = "" }: { 
+  end: number; 
+  duration?: number; 
+  suffix?: string; 
+  prefix?: string; 
+}) {
+  const [count, setCount] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !isVisible) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+
+    return () => observer.disconnect();
+  }, [isVisible]);
+
+  useEffect(() => {
+    if (!isVisible) return;
+
+    let startTime: number;
+    let animationFrame: number;
+
+    const animate = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      
+      // Easing function for smooth animation
+      const easeOutCubic = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.floor(end * easeOutCubic));
+
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(animate);
+      }
+    };
+
+    animationFrame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(animationFrame);
+  }, [isVisible, end, duration]);
+
+  return (
+    <div ref={ref} className="text-4xl font-bold text-black mb-2">
+      {prefix}{count}{suffix}
+    </div>
+  );
+}
 
 export default function Landing() {
   const testimonials = [
@@ -303,15 +362,15 @@ export default function Landing() {
             {/* Statistics */}
             <div className="grid md:grid-cols-3 gap-8 mt-3">
               <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
-                <div className="text-4xl font-bold text-black mb-2">87%</div>
+                <AnimatedCounter end={87} suffix="%" duration={2500} />
                 <div className="text-lg font-semibold text-gray-700">Students improved within 4 weeks</div>
               </div>
               <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
-                <div className="text-4xl font-bold text-black mb-2">+320</div>
+                <AnimatedCounter end={320} prefix="+" duration={2200} />
                 <div className="text-lg font-semibold text-gray-700">Average point increase</div>
               </div>
               <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
-                <div className="text-4xl font-bold text-black mb-2">15,000+</div>
+                <AnimatedCounter end={15000} suffix="+" duration={3000} />
                 <div className="text-lg font-semibold text-gray-700">Students helped</div>
               </div>
             </div>

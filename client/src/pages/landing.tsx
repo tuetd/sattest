@@ -319,7 +319,7 @@ export default function Landing() {
       </div>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-b from-blue-200 via-indigo-100 to-purple-100 py-24 relative overflow-hidden">
+      <section className="bg-gradient-to-b from-blue-200 to-white py-24 relative overflow-hidden">
         {/* Background decoration */}
         <div className="absolute inset-0 bg-grid-white/[0.1] [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))]" />
         <div className="absolute top-10 right-10 w-72 h-72 bg-gradient-to-l from-blue-400/30 to-indigo-400/30 rounded-full blur-3xl" />
@@ -379,7 +379,7 @@ export default function Landing() {
       </section>
 
       {/* Social Proof & Reviews */}
-      <section className="py-14 bg-gradient-to-b from-purple-100 via-blue-100 to-indigo-100 -mt-24">
+      <section className="py-14 bg-gradient-to-b from-blue-100 to-white -mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 pt-16">
             <h2 className="text-5xl font-bold text-gray-900 mb-4">
@@ -448,7 +448,7 @@ export default function Landing() {
       </section>
 
       {/* Key Benefits */}
-      <section className="py-14 bg-gradient-to-b from-blue-100 via-indigo-100 to-slate-100">
+      <section className="py-14 bg-gradient-to-b from-slate-100 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold text-gray-900 mb-4">
@@ -476,7 +476,7 @@ export default function Landing() {
       </section>
 
       {/* How It Works */}
-      <section className="py-20 bg-gradient-to-b from-slate-100 via-indigo-100 to-purple-100 -mt-24 relative overflow-hidden">
+      <section className="py-20 bg-gradient-to-b from-indigo-100 to-white -mt-24 relative overflow-hidden">
         {/* Background decorations */}
         <div className="absolute top-20 left-10 w-32 h-32 bg-blue-300/20 rounded-full blur-2xl"></div>
         <div className="absolute bottom-20 right-10 w-40 h-40 bg-purple-300/20 rounded-full blur-2xl"></div>
@@ -596,7 +596,7 @@ export default function Landing() {
       </section>
 
       {/* Validation & Trust Markers */}
-      <section className="py-14 bg-gradient-to-b from-purple-100 via-slate-100 to-gray-100">
+      <section className="py-14 bg-gradient-to-b from-gray-100 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold text-gray-900 mb-4">

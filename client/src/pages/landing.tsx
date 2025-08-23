@@ -341,8 +341,8 @@ export default function Landing() {
             
             <div className="flex justify-center mb-8">
               <Link to="/signup">
-                <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-16 py-8 text-2xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
-                  Increase Your Score Now <ChevronRight className="w-6 h-6 ml-3" />
+                <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
+                  Increase Your Score Now <ChevronRight className="w-8 h-8 ml-4" />
                 </Button>
               </Link>
             </div>

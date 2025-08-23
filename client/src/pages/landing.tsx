@@ -476,7 +476,7 @@ export default function Landing() {
       </section>
 
       {/* How It Works */}
-      <section className="py-20 bg-gradient-to-b from-indigo-50 to-gray-50 -mt-24 relative overflow-hidden">
+      <section className="py-20 bg-gradient-to-b from-indigo-50 to-gray-50 relative overflow-hidden">
         {/* Background decorations */}
         <div className="absolute top-20 left-10 w-32 h-32 bg-blue-300/20 rounded-full blur-2xl"></div>
         <div className="absolute bottom-20 right-10 w-40 h-40 bg-purple-300/20 rounded-full blur-2xl"></div>

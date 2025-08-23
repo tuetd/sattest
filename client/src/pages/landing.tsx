@@ -514,7 +514,7 @@ export default function Landing() {
                 <div className={`lg:w-2/3 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
                   <div className="w-full max-w-4xl mx-auto h-96 rounded-2xl overflow-hidden shadow-2xl hover:shadow-3xl transition-all duration-500 hover:scale-105">
                     {index === 0 && (
-                      <svg className="w-full h-full block" viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                      <svg className="w-full h-full block" viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
                         <defs>
                           <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stopColor="#e0f2fe"/>
@@ -544,7 +544,7 @@ export default function Landing() {
                       </svg>
                     )}
                     {index === 1 && (
-                      <svg className="w-full h-full block" viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                      <svg className="w-full h-full block" viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
                         <defs>
                           <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stopColor="#f0fdf4"/>
@@ -578,7 +578,7 @@ export default function Landing() {
                       </svg>
                     )}
                     {index === 2 && (
-                      <svg className="w-full h-full block" viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                      <svg className="w-full h-full block" viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
                         <defs>
                           <linearGradient id="bgGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stopColor="#fdf4ff"/>
@@ -611,7 +611,7 @@ export default function Landing() {
                       </svg>
                     )}
                     {index === 3 && (
-                      <svg className="w-full h-full block" viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                      <svg className="w-full h-full block" viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
                         <defs>
                           <linearGradient id="bgGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stopColor="#f0fdfa"/>

@@ -840,8 +840,8 @@ export default function Landing() {
           
           <div className="flex justify-center mt-16">
             <Link to="/signup">
-              <Button size="lg" className="bg-edu-blue hover:bg-edu-blue/90 text-white px-24 py-12 text-3xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
-                Start Now
+              <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
+                Start Now <ChevronRight className="w-8 h-8 ml-4" />
               </Button>
             </Link>
           </div>
@@ -1161,8 +1161,8 @@ export default function Landing() {
 
           <div className="text-center">
             <Link to="/signup">
-              <Button size="lg" className="bg-edu-blue hover:bg-edu-blue/90 text-white px-12 py-6 text-xl font-bold shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
-                Try It Now
+              <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
+                Try It Now <ChevronRight className="w-8 h-8 ml-4" />
               </Button>
             </Link>
           </div>

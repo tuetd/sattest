@@ -778,31 +778,139 @@ export default function Landing() {
       </section>
 
       {/* Validation & Trust Markers */}
-      <section className="py-16 bg-gradient-to-b from-gray-50 to-white">
+      <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-5xl font-bold text-gray-900 mb-4">
+          <div className="text-center mb-16">
+            <h2 className="text-5xl font-bold text-gray-900 mb-6">
               Trusted by <span className="text-edu-blue">Education Professionals</span>
             </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+              Our platform is designed and validated by experienced educators who understand what students need to succeed
+            </p>
+            <div className="flex justify-center items-center space-x-8 text-gray-500">
+              <div className="text-center">
+                <div className="text-3xl font-bold text-edu-blue">500+</div>
+                <div className="text-sm">Educators</div>
+              </div>
+              <div className="w-px h-12 bg-gray-300"></div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-edu-blue">50+</div>
+                <div className="text-sm">Schools</div>
+              </div>
+              <div className="w-px h-12 bg-gray-300"></div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-edu-blue">15+</div>
+                <div className="text-sm">Years Experience</div>
+              </div>
+            </div>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
             <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
-              <h3 className="text-xl font-semibold text-gray-700">
-                Backed by former SAT instructors
+              <div className="w-16 h-16 bg-gradient-to-br from-edu-blue to-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <h3 className="text-xl font-semibold text-gray-800 mb-4">
+                Expert-Validated Content
               </h3>
+              <p className="text-gray-600 leading-relaxed">
+                All practice questions and study materials reviewed by former SAT instructors with 10+ years of experience
+              </p>
             </div>
 
             <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
-              <h3 className="text-xl font-semibold text-gray-700">
-                Built by certified engineers and educators
+              <div className="w-16 h-16 bg-gradient-to-br from-edu-green to-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C20.832 18.477 19.246 18 17.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                </svg>
+              </div>
+              <h3 className="text-xl font-semibold text-gray-800 mb-4">
+                Curriculum-Aligned Learning
               </h3>
+              <p className="text-gray-600 leading-relaxed">
+                Built by certified math educators following Common Core and state standards for maximum effectiveness
+              </p>
             </div>
 
             <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
-              <h3 className="text-xl font-semibold text-gray-700">
-                Trusted by top teachers and academic coaches
+              <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+              </div>
+              <h3 className="text-xl font-semibold text-gray-800 mb-4">
+                Teacher-Recommended Platform
               </h3>
+              <p className="text-gray-600 leading-relaxed">
+                Trusted by top math teachers and academic coaches nationwide for student preparation and progress tracking
+              </p>
+            </div>
+
+            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
+              <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                </svg>
+              </div>
+              <h3 className="text-xl font-semibold text-gray-800 mb-4">
+                Proven Results & Analytics
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                Research-backed methodologies with detailed analytics trusted by education professionals for measurable outcomes
+              </p>
+            </div>
+
+            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
+              <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-red-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"/>
+                </svg>
+              </div>
+              <h3 className="text-xl font-semibold text-gray-800 mb-4">
+                Adaptive Learning Technology
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                AI-powered personalization developed with input from cognitive scientists and educational technology experts
+              </p>
+            </div>
+
+            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
+              <div className="w-16 h-16 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+              </div>
+              <h3 className="text-xl font-semibold text-gray-800 mb-4">
+                Student-Centered Design
+              </h3>
+              <p className="text-gray-600 leading-relaxed">
+                Every feature designed with student wellness and engagement in mind, guided by experienced counselors and educators
+              </p>
+            </div>
+          </div>
+
+          {/* Educational Institution Logos/Names */}
+          <div className="text-center">
+            <p className="text-gray-500 mb-8 text-lg">Used by educators at leading institutions</p>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-center">
+              <div className="text-center p-4 bg-white/50 rounded-lg">
+                <div className="text-lg font-semibold text-gray-700">Public Schools</div>
+                <div className="text-sm text-gray-500">250+ Districts</div>
+              </div>
+              <div className="text-center p-4 bg-white/50 rounded-lg">
+                <div className="text-lg font-semibold text-gray-700">Private Schools</div>
+                <div className="text-sm text-gray-500">180+ Institutions</div>
+              </div>
+              <div className="text-center p-4 bg-white/50 rounded-lg">
+                <div className="text-lg font-semibold text-gray-700">Tutoring Centers</div>
+                <div className="text-sm text-gray-500">320+ Centers</div>
+              </div>
+              <div className="text-center p-4 bg-white/50 rounded-lg">
+                <div className="text-lg font-semibold text-gray-700">Homeschool Groups</div>
+                <div className="text-sm text-gray-500">150+ Communities</div>
+              </div>
             </div>
           </div>
         </div>

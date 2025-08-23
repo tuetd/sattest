@@ -112,7 +112,7 @@ export class MemStorage implements IStorage {
     const demoUser: User = {
       id: "demo-user",
       username: "demo",
-      email: "demo@edutracker.com",
+      email: "demo@aceprep.com",
       name: "Demo User",
       avatar: null,
       createdAt: new Date(),

@@ -38,7 +38,7 @@ export default function Login() {
               <div className="bg-edu-blue rounded-lg p-2">
                 <GraduationCap className="w-6 h-6 text-white" />
               </div>
-              <span className="text-xl font-bold text-edu-gray-800">EduTracker</span>
+              <span className="text-xl font-bold text-edu-gray-800">AcePrep</span>
             </Link>
             
             <div className="flex items-center space-x-4">

@@ -87,7 +87,7 @@ export default function Signup() {
               <div className="bg-edu-blue rounded-lg p-2">
                 <GraduationCap className="w-6 h-6 text-white" />
               </div>
-              <span className="text-xl font-bold text-edu-gray-800">EduTracker</span>
+              <span className="text-xl font-bold text-edu-gray-800">AcePrep</span>
             </Link>
             
             <div className="flex items-center space-x-4">
@@ -106,7 +106,7 @@ export default function Signup() {
         <div className="hidden lg:flex lg:w-2/5 bg-gradient-to-br from-blue-400 to-green-400 p-12 text-white">
           <div className="flex flex-col justify-center max-w-md mx-auto">
             <div className="mb-8">
-              <h1 className="text-4xl font-bold mb-4">Join EduTracker!</h1>
+              <h1 className="text-4xl font-bold mb-4">Join AcePrep!</h1>
               <p className="text-xl text-blue-100">
                 Start your learning journey today
               </p>

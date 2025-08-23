@@ -1,6 +1,6 @@
 # Overview
 
-EduTracker is a specialized mathematics learning platform focused on Algebra and Geometry. Built with React and Express.js, the application provides interactive practice questions with AI assistance, mock tests that generate personalized study plans, and comprehensive progress tracking. The platform features a modern, responsive design using shadcn/ui components and Tailwind CSS, with an in-memory storage system for rapid development.
+AcePrep is a specialized mathematics learning platform focused on Algebra and Geometry. Built with React and Express.js, the application provides interactive practice questions with AI assistance, mock tests that generate personalized study plans, and comprehensive progress tracking. The platform features a modern, responsive design using shadcn/ui components and Tailwind CSS, with an in-memory storage system for rapid development.
 
 ## Recent Changes (January 2025)
 - **Landing Page Enhancements**: Enhanced gradient saturation by 20%, created seamless gradient flow between all sections eliminating visual separations, removed background color animations for cleaner experience, shortened footer, and improved section order placing social proof before benefits

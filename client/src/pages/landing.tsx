@@ -225,7 +225,7 @@ export default function Landing() {
     },
     {
       name: "David M., Math Teacher",
-      quote: "I recommend EduTracker to all my students. The diagnostic accuracy is impressive and the results speak for themselves."
+      quote: "I recommend AcePrep to all my students. The diagnostic accuracy is impressive and the results speak for themselves."
     }
   ];
 
@@ -299,7 +299,7 @@ export default function Landing() {
               <div className="bg-edu-blue rounded-lg p-2">
                 <GraduationCap className="w-6 h-6 text-white" />
               </div>
-              <span className="text-xl font-bold text-edu-gray-800">EduTracker</span>
+              <span className="text-xl font-bold text-edu-gray-800">AcePrep</span>
             </div>
             
             <div className="flex items-center space-x-4">
@@ -572,14 +572,14 @@ export default function Landing() {
       <footer className="bg-edu-gray-800 text-white py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <div className="text-lg font-bold mb-3">EduTracker</div>
+            <div className="text-lg font-bold mb-3">AcePrep</div>
             <div className="flex flex-wrap justify-center gap-4 text-sm mb-3">
               <Link to="/terms" className="text-gray-400 hover:text-white">Terms</Link>
               <Link to="/privacy" className="text-gray-400 hover:text-white">Privacy</Link>
               <Link to="/contact" className="text-gray-400 hover:text-white">Contact</Link>
             </div>
             <div className="text-xs text-gray-400">
-              © 2024 EduTracker. All rights reserved.
+              © 2024 AcePrep. All rights reserved.
             </div>
           </div>
         </div>

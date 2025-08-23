@@ -4,7 +4,7 @@ import App from "./App";
 import "./index.css";
 
 createRoot(document.getElementById("root")!).render(
-  <ThemeProvider defaultTheme="light" storageKey="edutracker-ui-theme">
+  <ThemeProvider defaultTheme="light" storageKey="aceprep-ui-theme">
     <App />
   </ThemeProvider>
 );

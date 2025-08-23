@@ -513,7 +513,7 @@ export default function Lectures() {
                             <span className={status.color}>{status.text}</span>
                             <span className="text-gray-500">{lecture.progress}%</span>
                           </div>
-                          <Progress value={lecture.progress} className="h-2 [&>div]:bg-blue-600 mb-8" />
+                          <Progress value={lecture.progress} className="h-2 [&>div]:bg-blue-600 mb-10" />
                           
                           {/* Action Button */}
                           <Link href={`/lessons/${lecture.id}`}>

@@ -584,12 +584,6 @@ export default function Lectures() {
                         <p className={`mb-4 flex-grow ${lecture.locked ? 'text-gray-400' : 'text-gray-600'}`}>{lecture.description}</p>
                         
                         <div className="space-y-4 mt-auto">
-                          {/* Duration */}
-                          <div className={`flex items-center text-sm ${lecture.locked ? 'text-gray-400' : 'text-gray-500'}`}>
-                            <Clock className="w-4 h-4 mr-2" />
-                            {lecture.duration} minutes
-                          </div>
-                          
                           {/* Progress */}
                           <div className="space-y-2 mb-10">
                             <div className="flex items-center justify-between text-sm">

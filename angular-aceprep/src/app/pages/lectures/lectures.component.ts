@@ -217,12 +217,6 @@ interface Lecture {
                   <p [class]="'mb-4 flex-grow ' + (lecture.locked ? 'text-gray-400' : 'text-gray-600')">{{ lecture.description }}</p>
                   
                   <div class="space-y-4 mt-auto">
-                    <!-- Duration -->
-                    <div [class]="'flex items-center text-sm ' + (lecture.locked ? 'text-gray-400' : 'text-gray-500')">
-                      <span class="mr-2">⏱️</span>
-                      {{ lecture.duration }} minutes
-                    </div>
-                    
                     <!-- Progress -->
                     <div class="space-y-2 mb-10">
                       <div class="flex items-center justify-between text-sm">

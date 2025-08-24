@@ -9,6 +9,8 @@ AcePrep is a specialized mathematics learning platform focused on Algebra and Ge
 - **Button Standardization**: Unified all primary CTA buttons ("Increase Your Score Now", "Start Now", "Try It Now") with consistent blue color scheme (bg-blue-600/hover:bg-blue-700), large size (px-24 py-12, text-3xl), chevron arrows, and hover effects
 - **Angular Framework Addition**: Created complete Angular 17 recreation of the React platform with 100% feature parity, identical design, same components, and equivalent functionality. Both frameworks now available as parallel implementations
 - **Design Consistency**: Maintained privacy-focused testimonials with first name + last initial format, applied seamless gradient transitions throughout landing page, removed icons from footer for minimalist design
+- **Flat Design Implementation**: Removed all box shadows throughout application for complete flat design aesthetic, updated global CSS to disable shadow utilities, replaced shadow effects with subtle color transitions for interactive elements
+- **Practice Questions Enhancement**: Removed "Start Adaptive Practice" and added "Generate Full Test" section based on past materials and progress, updated custom practice generator with multiple difficulty level selection using checkboxes
 
 # User Preferences
 

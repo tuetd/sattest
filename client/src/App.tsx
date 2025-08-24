@@ -17,7 +17,6 @@ import MockTests from "@/pages/mock-tests";
 import Practice from "@/pages/practice-enhanced";
 import Lectures from "@/pages/lectures-enhanced";
 import Profile from "@/pages/profile";
-import Milestones from "@/pages/milestones";
 import TeacherDashboard from "@/pages/teacher-dashboard";
 import TeacherClasses from "@/pages/teacher-classes";
 import TeacherAssignments from "@/pages/teacher-assignments";
@@ -39,7 +38,6 @@ function Router() {
       <Route path="/practice" component={Practice} />
       <Route path="/lectures" component={Lectures} />
       <Route path="/profile" component={Profile} />
-      <Route path="/milestones" component={Milestones} />
       <Route path="/teacher" component={TeacherDashboard} />
       <Route path="/teacher/classes" component={TeacherClasses} />
       <Route path="/teacher/assignments" component={TeacherAssignments} />

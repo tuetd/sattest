@@ -49,8 +49,6 @@ import {
 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
-import BadgeCelebration from "@/components/badge-celebration";
-import { useAchievements } from "@/hooks/use-achievements";
 import type { Quiz, PracticeResult } from "@shared/schema";
 
 interface ChatMessage {
@@ -76,9 +74,6 @@ export default function Practice() {
   const [selectedSubject, setSelectedSubject] = useState("algebra");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedDifficulties, setSelectedDifficulties] = useState<string[]>(["mixed"]);
-  
-  // Achievement system
-  const { newAchievements, dismissNewAchievements, updateProgress } = useAchievements();
   
   // Practice generator state
   const [showPracticeGenerator, setShowPracticeGenerator] = useState(false);
@@ -1080,15 +1075,7 @@ export default function Practice() {
         </div>
       </div>
       
-      {/* Achievement Celebrations */}
-      {newAchievements.map((achievement, index) => (
-        <BadgeCelebration
-          key={achievement.id}
-          achievement={achievement}
-          isVisible={true}
-          onClose={() => dismissNewAchievements()}
-        />
-      ))}
+
     </div>
   );
 }

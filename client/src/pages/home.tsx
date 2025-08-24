@@ -405,7 +405,7 @@ export default function Home() {
                         <Button
                           size="sm"
                           onClick={() => window.location.href = '/practice?subject=geometry&category=triangles'}
-                          className="bg-edu-green hover:bg-green-700"
+                          className="bg-edu-blue hover:bg-blue-700"
                         >
                           <Play className="w-4 h-4 mr-1" />
                           Start
@@ -419,7 +419,7 @@ export default function Home() {
                         <Button
                           size="sm"
                           onClick={() => window.location.href = '/mock-tests?subject=sat-prep&category=heart_of_algebra'}
-                          className="bg-purple-600 hover:bg-purple-700"
+                          className="bg-edu-blue hover:bg-blue-700"
                         >
                           <Timer className="w-4 h-4 mr-1" />
                           Start

@@ -162,7 +162,7 @@ function GoalProgressCard({
           ? `Target SAT Score: ${targetScore}`
           : `SAT Study Plan: ${studyMonths} Months`,
         level: goalType === 'score' 
-          ? `Current: ${Math.round(currentScore)} (${Math.round((currentScore/targetScore)*100)}% of target)`
+          ? `Current Score: ${Math.round(currentScore)} (${Math.round((currentScore/targetScore)*100)}% of target)`
           : `Expected: ~${Math.round(1200 + studyMonths * 33)}`,
         milestone,
         milestoneProgress: progressPercent,

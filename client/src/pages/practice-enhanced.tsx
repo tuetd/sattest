@@ -259,7 +259,6 @@ export default function Practice() {
   };
 
   const difficulties = [
-    { id: "mixed", name: "Mixed Levels" },
     { id: "easy", name: "Easy" },
     { id: "medium", name: "Medium" },
     { id: "hard", name: "Hard" }
@@ -705,7 +704,6 @@ export default function Practice() {
                             <Select 
                               value={
                                 selectedDifficulties.length === 0 ? "" :
-                                selectedDifficulties.includes("easy") && selectedDifficulties.includes("medium") && selectedDifficulties.includes("hard") ? "mixed" :
                                 selectedDifficulties.length === 1 ? selectedDifficulties[0] :
                                 "multiple"
                               }
@@ -714,7 +712,6 @@ export default function Practice() {
                               <SelectTrigger>
                                 <SelectValue placeholder="Select Difficulty">
                                   {selectedDifficulties.length === 0 ? "Select Difficulty" :
-                                  selectedDifficulties.includes("easy") && selectedDifficulties.includes("medium") && selectedDifficulties.includes("hard") ? "Mixed Levels" :
                                   selectedDifficulties.length === 1 ? difficulties.find(d => d.id === selectedDifficulties[0])?.name :
                                   `${selectedDifficulties.length} selected`}
                                 </SelectValue>
@@ -724,30 +721,15 @@ export default function Practice() {
                                   <div key={difficulty.id} className="flex items-center space-x-2 px-2 py-1.5 hover:bg-gray-50">
                                     <Checkbox 
                                       id={`difficulty-${difficulty.id}`}
-                                      checked={
-                                        difficulty.id === "mixed" 
-                                          ? selectedDifficulties.includes("easy") && selectedDifficulties.includes("medium") && selectedDifficulties.includes("hard")
-                                          : selectedDifficulties.includes(difficulty.id)
-                                      }
+                                      checked={selectedDifficulties.includes(difficulty.id)}
                                       onCheckedChange={(e) => {
                                         e?.preventDefault?.();
-                                        if (difficulty.id === "mixed") {
-                                          // Toggle all difficulties when "Mixed Levels" is clicked
-                                          const allIndividual = ["easy", "medium", "hard"];
-                                          const hasAll = allIndividual.every(d => selectedDifficulties.includes(d));
-                                          if (hasAll) {
-                                            setSelectedDifficulties([]);
-                                          } else {
-                                            setSelectedDifficulties(allIndividual);
-                                          }
-                                        } else {
-                                          // Toggle individual difficulty
-                                          setSelectedDifficulties(prev => 
-                                            prev.includes(difficulty.id)
-                                              ? prev.filter(d => d !== difficulty.id)
-                                              : [...prev.filter(d => d !== "mixed"), difficulty.id]
-                                          );
-                                        }
+                                        // Toggle individual difficulty
+                                        setSelectedDifficulties(prev => 
+                                          prev.includes(difficulty.id)
+                                            ? prev.filter(d => d !== difficulty.id)
+                                            : [...prev, difficulty.id]
+                                        );
                                       }}
                                       data-testid={`checkbox-difficulty-${difficulty.id}`}
                                     />
@@ -756,21 +738,11 @@ export default function Practice() {
                                       className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer flex-1"
                                       onClick={(e) => {
                                         e.preventDefault();
-                                        if (difficulty.id === "mixed") {
-                                          const allIndividual = ["easy", "medium", "hard"];
-                                          const hasAll = allIndividual.every(d => selectedDifficulties.includes(d));
-                                          if (hasAll) {
-                                            setSelectedDifficulties([]);
-                                          } else {
-                                            setSelectedDifficulties(allIndividual);
-                                          }
-                                        } else {
-                                          setSelectedDifficulties(prev => 
-                                            prev.includes(difficulty.id)
-                                              ? prev.filter(d => d !== difficulty.id)
-                                              : [...prev.filter(d => d !== "mixed"), difficulty.id]
-                                          );
-                                        }
+                                        setSelectedDifficulties(prev => 
+                                          prev.includes(difficulty.id)
+                                            ? prev.filter(d => d !== difficulty.id)
+                                            : [...prev, difficulty.id]
+                                        );
                                       }}
                                     >
                                       {difficulty.name}

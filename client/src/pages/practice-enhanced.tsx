@@ -460,21 +460,9 @@ export default function Practice() {
                 <CardContent className="space-y-6">
                   {/* Comprehensive Practice Option */}
                   <div className="p-4 border border-edu-blue/40 bg-edu-light-blue rounded-lg">
-                    <div className="flex items-center justify-between mb-3">
-                      <div>
-                        <h3 className="font-semibold text-edu-gray-800 mb-1">Comprehensive Practice</h3>
-                        <p className="text-sm text-edu-gray-600">Based on all your past material and progress</p>
-                      </div>
-                      <div className="text-right text-sm text-edu-gray-600">
-                        <div className="flex items-center space-x-2">
-                          <Timer className="w-4 h-4" />
-                          <span>Unlimited time</span>
-                        </div>
-                        <div className="flex items-center space-x-2 mt-1">
-                          <ListChecks className="w-4 h-4" />
-                          <span>35 questions</span>
-                        </div>
-                      </div>
+                    <div className="mb-3">
+                      <h3 className="font-semibold text-edu-gray-800 mb-1">Comprehensive Practice</h3>
+                      <p className="text-sm text-edu-gray-600">Based on all your past material and progress</p>
                     </div>
                     <Button onClick={generateFullTest} className="w-full bg-edu-blue hover:bg-blue-700">
                       <Zap className="w-4 h-4 mr-2" />

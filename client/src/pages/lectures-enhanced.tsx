@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import Navigation from "@/components/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -246,8 +247,31 @@ const mockLectures: Lecture[] = [
 ];
 
 export default function Lectures() {
+  const [location] = useLocation();
+  const searchParams = new URLSearchParams(location.split('?')[1] || '');
+  const subjectParam = searchParams.get('subject');
+  
+  // Convert subject IDs to display names
+  const getSubjectDisplayName = (subjectId: string) => {
+    switch(subjectId) {
+      case 'algebra': return 'Algebra';
+      case 'geometry': return 'Geometry';
+      case 'sat-prep': return 'SAT Prep';
+      default: return 'all';
+    }
+  };
+  
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedSubject, setSelectedSubject] = useState("all");
+  const [selectedSubject, setSelectedSubject] = useState(
+    subjectParam ? getSubjectDisplayName(subjectParam) : "all"
+  );
+  
+  // Update selected subject when URL changes
+  useEffect(() => {
+    if (subjectParam) {
+      setSelectedSubject(getSubjectDisplayName(subjectParam));
+    }
+  }, [subjectParam]);
   const [selectedUnit, setSelectedUnit] = useState("all");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedDifficulty, setSelectedDifficulty] = useState("all");

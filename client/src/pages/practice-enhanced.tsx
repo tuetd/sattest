@@ -89,6 +89,8 @@ export default function Practice() {
   const [bookmarkedQuestions, setBookmarkedQuestions] = useState<Set<string>>(new Set());
   const [userAnswers, setUserAnswers] = useState<Map<number, number>>(new Map());
   const [submittedQuestions, setSubmittedQuestions] = useState<Set<number>>(new Set());
+  const [showSimilarQuestion, setShowSimilarQuestion] = useState(false);
+  const [similarQuestion, setSimilarQuestion] = useState<Question | null>(null);
   
   // Timer state
   const [timeSpent, setTimeSpent] = useState(0);
@@ -385,13 +387,48 @@ export default function Practice() {
   };
 
   const showSimilarExample = () => {
-    const exampleMessage: ChatMessage = {
-      id: Date.now().toString(),
-      type: 'ai',
-      content: "Here's a similar example: Solve 2x + 5 = 11. First subtract 5: 2x = 6, then divide by 2: x = 3. Try applying the same steps!",
-      timestamp: new Date()
-    };
-    setChatMessages(prev => [...prev, exampleMessage]);
+    // Generate a similar question based on the current question's category and difficulty
+    const currentQ = currentQuestion;
+    let exampleQuestion: Question;
+    
+    if (currentQ.category === "Linear Equations") {
+      exampleQuestion = {
+        id: "similar_example",
+        question: "Solve for x: 2x + 5 = 11",
+        options: ["x = 2", "x = 3", "x = 4", "x = 6"],
+        correctAnswer: 1,
+        explanation: "To solve 2x + 5 = 11, first subtract 5 from both sides: 2x = 6, then divide by 2: x = 3.",
+        subject: currentQ.subject,
+        category: currentQ.category,
+        difficulty: currentQ.difficulty
+      };
+    } else if (currentQ.category === "Quadratic Equations") {
+      exampleQuestion = {
+        id: "similar_example",
+        question: "Solve: x² - 5x + 6 = 0",
+        options: ["x = 1, 6", "x = 2, 3", "x = -2, -3", "x = 3, 4"],
+        correctAnswer: 1,
+        explanation: "Factor the quadratic: (x - 2)(x - 3) = 0. So x = 2 or x = 3.",
+        subject: currentQ.subject,
+        category: currentQ.category,
+        difficulty: currentQ.difficulty
+      };
+    } else {
+      // Default similar example
+      exampleQuestion = {
+        id: "similar_example",
+        question: "Similar problem: Find the value of y when 3y - 4 = 8",
+        options: ["y = 2", "y = 3", "y = 4", "y = 5"],
+        correctAnswer: 2,
+        explanation: "To solve 3y - 4 = 8, first add 4 to both sides: 3y = 12, then divide by 3: y = 4.",
+        subject: currentQ.subject,
+        category: currentQ.category,
+        difficulty: currentQ.difficulty
+      };
+    }
+    
+    setSimilarQuestion(exampleQuestion);
+    setShowSimilarQuestion(true);
   };
 
   // Report question
@@ -834,6 +871,66 @@ export default function Practice() {
                         </span>
                       </div>
                       <p className="text-gray-700">{currentQuestion.explanation}</p>
+                    </div>
+                  )}
+
+                  {/* Similar Question Example */}
+                  {showSimilarQuestion && similarQuestion && (
+                    <div className="p-4 rounded-lg border border-blue-200 bg-blue-50">
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="flex items-center space-x-2">
+                          <BookOpenCheck className="w-5 h-5 text-blue-600" />
+                          <span className="font-semibold text-blue-800">Similar Example</span>
+                        </div>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => setShowSimilarQuestion(false)}
+                          className="text-blue-600 hover:text-blue-800"
+                        >
+                          <X className="w-4 h-4" />
+                        </Button>
+                      </div>
+                      
+                      <div className="space-y-4">
+                        <h4 className="text-lg font-medium text-blue-900">{similarQuestion.question}</h4>
+                        
+                        <div className="space-y-2">
+                          {similarQuestion.options.map((option, index) => (
+                            <div
+                              key={index}
+                              className={`p-3 rounded-lg border ${
+                                index === similarQuestion.correctAnswer
+                                  ? 'border-green-400 bg-green-100'
+                                  : 'border-gray-300 bg-white'
+                              }`}
+                            >
+                              <div className="flex items-center space-x-3">
+                                <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center text-sm font-medium ${
+                                  index === similarQuestion.correctAnswer
+                                    ? 'border-green-500 bg-green-500 text-white'
+                                    : 'border-gray-400'
+                                }`}>
+                                  {String.fromCharCode(65 + index)}
+                                </div>
+                                <span className={index === similarQuestion.correctAnswer ? 'font-medium' : ''}>
+                                  {option}
+                                </span>
+                                {index === similarQuestion.correctAnswer && (
+                                  <CheckCircle className="w-4 h-4 text-green-600 ml-auto" />
+                                )}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                        
+                        <div className="p-3 rounded-lg bg-green-50 border border-green-200">
+                          <div className="flex items-center mb-2">
+                            <span className="font-semibold text-green-800">💡 Solution Explanation</span>
+                          </div>
+                          <p className="text-green-700">{similarQuestion.explanation}</p>
+                        </div>
+                      </div>
                     </div>
                   )}
 

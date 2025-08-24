@@ -454,55 +454,7 @@ export default function MockTests() {
             </Card>
 
             {/* Available Preset Tests */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Quick Start Tests</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  {mockTests?.map((test) => (
-                    <div 
-                      key={test.id}
-                      className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg hover:bg-gray-50 transition-colors"
-                    >
-                      <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-edu-light-blue rounded-lg flex items-center justify-center">
-                          <Target className="w-6 h-6 text-edu-blue" />
-                        </div>
-                        <div>
-                          <h3 className="font-semibold text-edu-gray-800">{test.title}</h3>
-                          <div className="flex items-center space-x-4 text-sm text-edu-gray-600">
-                            <div className="flex items-center space-x-1">
-                              <Clock className="w-4 h-4" />
-                              <span>{test.timeLimit} minutes</span>
-                            </div>
-                            <div className="flex items-center space-x-1">
-                              <BookOpen className="w-4 h-4" />
-                              <span>{(test.questions as any[]).length} questions</span>
-                            </div>
-                            <Badge variant="secondary" className="capitalize">
-                              {test.difficulty}
-                            </Badge>
-                          </div>
-                          {test.lastScore && (
-                            <div className="text-sm text-edu-green mt-1">
-                              Last score: {test.lastScore}% • {test.attempts} attempts
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                      <Button 
-                        onClick={() => startTest(test.id)}
-                        variant="outline"
-                      >
-                        <Play className="w-4 h-4 mr-2" />
-                        Start Test
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+
 
             {/* Completed Tests Section */}
             {filteredResults.length > 0 && (
@@ -973,21 +925,7 @@ export default function MockTests() {
             )}
 
             {/* Quick Actions */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Quick Actions</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <Button className="w-full bg-edu-blue hover:bg-blue-700">
-                  <BarChart3 className="w-4 h-4 mr-2" />
-                  View Analytics
-                </Button>
-                <Button variant="outline" className="w-full">
-                  <Calendar className="w-4 h-4 mr-2" />
-                  Schedule Test
-                </Button>
-              </CardContent>
-            </Card>
+
           </div>
         </div>
       </div>

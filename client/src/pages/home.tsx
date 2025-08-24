@@ -258,7 +258,7 @@ export default function Home() {
                             </div>
                           </div>
                           <h4 className="font-bold text-xl text-gray-800 mb-4">Algebra</h4>
-                          <p className="text-sm text-gray-600 mb-6">Test your current understanding of algebra concepts and get personalized recommendations</p>
+                          <p className="text-sm text-gray-600 mb-6">Test your current understanding of algebra concepts and get personalized study recommendations</p>
                           <Button 
                             className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-semibold py-3"
                             onClick={() => handleEvaluateLevel('algebra', 'Algebra')}
@@ -279,7 +279,7 @@ export default function Home() {
                             </div>
                           </div>
                           <h4 className="font-bold text-xl text-gray-800 mb-4">Geometry</h4>
-                          <p className="text-sm text-gray-600 mb-6">Assess your geometry skills and discover areas for improvement</p>
+                          <p className="text-sm text-gray-600 mb-6">Assess your geometry skills and discover areas that need improvement with personalized insights</p>
                           <Button 
                             className="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-semibold py-3"
                             onClick={() => handleEvaluateLevel('geometry', 'Geometry')}
@@ -300,7 +300,7 @@ export default function Home() {
                             </div>
                           </div>
                           <h4 className="font-bold text-xl text-gray-800 mb-4">SAT Prep</h4>
-                          <p className="text-sm text-gray-600 mb-6">Take a quick SAT assessment to gauge your readiness and get study recommendations</p>
+                          <p className="text-sm text-gray-600 mb-6">Take a quick SAT assessment to gauge your readiness and get personalized study recommendations</p>
                           <Button 
                             className="w-full bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700 text-white font-semibold py-3"
                             onClick={() => handleEvaluateLevel('sat-prep', 'SAT Prep')}

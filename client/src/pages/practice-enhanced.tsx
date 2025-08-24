@@ -846,14 +846,14 @@ export default function Practice() {
                       data-testid="button-previous-question"
                     >
                       <ChevronLeft className="w-4 h-4 mr-2" />
-                      Back to Previous Question
+                      Back
                     </Button>
                     <Button
                       onClick={nextQuestion}
                       disabled={currentQuestionIndex === mockQuestions.length - 1}
                       data-testid="button-next-question"
                     >
-                      Forward to Next Question
+                      Next
                       <ChevronRight className="w-4 h-4 ml-2" />
                     </Button>
                   </div>

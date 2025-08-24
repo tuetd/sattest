@@ -827,28 +827,7 @@ export default function Dashboard() {
               </CardContent>
             </Card>
 
-            {/* Quick Actions */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Quick Actions</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <Link to="/courses">
-                  <Button className="w-full bg-edu-blue hover:bg-blue-700">
-                    <BookOpen className="w-4 h-4 mr-2" />
-                    Browse Courses
-                  </Button>
-                </Link>
-                <Button variant="outline" className="w-full">
-                  <Calendar className="w-4 h-4 mr-2" />
-                  Study Schedule
-                </Button>
-                <Button variant="outline" className="w-full">
-                  <TrendingUp className="w-4 h-4 mr-2" />
-                  Progress Report
-                </Button>
-              </CardContent>
-            </Card>
+
           </div>
         </div>
       </div>

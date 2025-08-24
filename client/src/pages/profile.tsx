@@ -331,9 +331,8 @@ export default function Profile() {
         </div>
 
         <Tabs defaultValue="profile" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-5">
+          <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="profile">Profile</TabsTrigger>
-            <TabsTrigger value="progress">Progress</TabsTrigger>
             <TabsTrigger value="analytics">Analytics</TabsTrigger>
             <TabsTrigger value="billing">Billing</TabsTrigger>
             <TabsTrigger value="settings">Settings</TabsTrigger>
@@ -439,121 +438,7 @@ export default function Profile() {
             </Card>
           </TabsContent>
 
-          <TabsContent value="progress" className="space-y-6">
-            <div className="grid gap-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center space-x-2">
-                    <History className="w-5 h-5" />
-                    <span>Recent Test Results</span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    {testResults.slice(0, 3).map((result) => (
-                      <div key={result.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-edu-gray-50 transition-colors">
-                        <div className="flex items-center space-x-4">
-                          <div className={`w-12 h-12 rounded-full flex items-center justify-center ${
-                            result.score >= 90 ? 'bg-green-100 text-green-600' :
-                            result.score >= 80 ? 'bg-blue-100 text-blue-600' :
-                            result.score >= 70 ? 'bg-yellow-100 text-yellow-600' :
-                            'bg-red-100 text-red-600'
-                          }`}>
-                            <TrendingUp className="w-5 h-5" />
-                          </div>
-                          <div>
-                            <h4 className="font-semibold">{result.testName}</h4>
-                            <p className="text-sm text-edu-gray-600">{result.subject} • {result.completedAt}</p>
-                            <div className="flex items-center space-x-3 mt-1">
-                              <span className="text-xs text-edu-gray-500">
-                                <Clock className="w-3 h-3 inline mr-1" />
-                                {result.timeSpent}min
-                              </span>
-                              <span className="text-xs text-edu-gray-500">
-                                {result.accuracy}% accuracy
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="text-right">
-                          <div className="text-lg font-bold">{result.score}%</div>
-                          <Badge variant={result.score >= 90 ? "default" : result.score >= 80 ? "secondary" : "outline"}>
-                            {result.score >= 90 ? "Excellent" : result.score >= 80 ? "Good" : "Needs Work"}
-                          </Badge>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <Button variant="outline" className="w-full mt-4">
-                    <FileText className="w-4 h-4 mr-2" />
-                    View All Test Results
-                  </Button>
-                </CardContent>
-              </Card>
 
-              <div className="grid md:grid-cols-2 gap-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center space-x-2">
-                      <MessageSquare className="w-5 h-5" />
-                      <span>AI Chat History</span>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      {chatHistory.slice(0, 2).map((chat) => (
-                        <div key={chat.id} className="flex items-start space-x-4 p-4 border rounded-lg">
-                          <div className="w-10 h-10 rounded-full bg-edu-light-blue flex items-center justify-center">
-                            <Brain className="w-5 h-5 text-edu-blue" />
-                          </div>
-                          <div className="flex-1">
-                            <div className="flex items-center space-x-2 mb-1">
-                              <h4 className="font-semibold text-sm">{chat.subject}</h4>
-                              <Badge variant="outline" className="text-xs">{chat.messageCount} msgs</Badge>
-                            </div>
-                            <p className="text-xs text-edu-gray-600 mb-1">{chat.topic}</p>
-                            <p className="text-xs text-edu-gray-500">{chat.date}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                    <Button variant="outline" className="w-full mt-4">
-                      View All Conversations
-                    </Button>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center space-x-2">
-                      <BookOpen className="w-5 h-5" />
-                      <span>Study Sessions</span>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      {studySessions.slice(0, 2).map((session) => (
-                        <div key={session.id} className="p-4 border rounded-lg">
-                          <div className="flex items-center justify-between mb-2">
-                            <h4 className="font-semibold text-sm">{session.subject}</h4>
-                            <Badge variant="secondary">{session.duration}min</Badge>
-                          </div>
-                          <div className="grid grid-cols-2 gap-2 text-xs text-edu-gray-600">
-                            <span>{session.questionsAnswered} questions</span>
-                            <span>{session.accuracy}% accuracy</span>
-                          </div>
-                          <p className="text-xs text-edu-gray-500 mt-2">{session.date}</p>
-                        </div>
-                      ))}
-                    </div>
-                    <Button variant="outline" className="w-full mt-4">
-                      View All Sessions
-                    </Button>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
-          </TabsContent>
 
 
 

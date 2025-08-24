@@ -638,7 +638,7 @@ export default function Home() {
             {/* Competitive Rankings */}
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center space-x-2">
+                <CardTitle className="flex items-center justify-center space-x-2">
                   <Trophy className="w-5 h-5" />
                   <span>Competitive Rankings</span>
                 </CardTitle>

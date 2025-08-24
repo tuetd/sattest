@@ -81,7 +81,6 @@ Try these problems to test your understanding:
 1. What is the slope of f(x) = 3x - 7?
 2. What is the y-intercept of f(x) = -2x + 5?
 3. Write the equation of a line with slope 4 and y-intercept -2.`,
-    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     courseId: "algebra-basics",
     completed: false
   },
@@ -132,7 +131,6 @@ A linear equation is an equation where the highest power of the variable is 1. E
 
 ## Check Your Answer
 Always substitute your answer back into the original equation to verify!`,
-    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     courseId: "algebra-basics", 
     completed: false
   }
@@ -337,30 +335,6 @@ export default function Lesson() {
             
             {/* Lecture Notes Tab */}
             <TabsContent value="lecture" className="space-y-6">
-              {/* Video Player */}
-              <Card>
-                <CardContent className="p-0">
-                  <div className="aspect-video bg-black relative rounded-lg overflow-hidden">
-                    {lesson.videoUrl ? (
-                      <iframe 
-                        src={lesson.videoUrl}
-                        className="w-full h-full"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowFullScreen
-                      />
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center bg-gray-900 text-white">
-                        <div className="text-center">
-                          <Play className="w-16 h-16 mx-auto mb-4 opacity-50" />
-                          <p className="text-lg">Video: {lesson.title}</p>
-                          <p className="text-sm opacity-75">Duration: {lesson.duration}</p>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </CardContent>
-              </Card>
-
               {/* Lesson Notes */}
               <Card>
                 <CardHeader>

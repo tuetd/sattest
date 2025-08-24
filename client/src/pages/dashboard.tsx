@@ -20,7 +20,9 @@ import {
   Target,
   CheckCircle,
   BarChart3,
-  Settings
+  Settings,
+  ChevronDown,
+  ChevronRight
 } from "lucide-react";
 import { Link } from "wouter";
 import type { CourseWithSubject, Achievement, DashboardStats } from "@shared/schema";
@@ -356,6 +358,17 @@ export default function Dashboard() {
   const [targetScore, setTargetScore] = useState(1450);
   const [studyMonths, setStudyMonths] = useState(3);
   const [progressView, setProgressView] = useState<'today' | 'week' | 'full'>('full');
+  const [expandedDays, setExpandedDays] = useState<Set<string>>(new Set());
+  
+  const toggleExpanded = (day: string) => {
+    const newExpanded = new Set(expandedDays);
+    if (newExpanded.has(day)) {
+      newExpanded.delete(day);
+    } else {
+      newExpanded.add(day);
+    }
+    setExpandedDays(newExpanded);
+  };
   
   const { data: dashboardData, isLoading } = useQuery<DashboardData>({
     queryKey: ["/api/dashboard"],
@@ -659,15 +672,167 @@ export default function Dashboard() {
                           targetTime: "2h 0m"
                         };
                       case 'week':
+                        const weeklyUnits = {
+                          algebra: [
+                            { 
+                              day: "Monday", 
+                              topic: "Linear Equations", 
+                              status: "completed",
+                              units: [
+                                { name: "Solving Basic Linear Equations", status: "completed" },
+                                { name: "Graphing Linear Functions", status: "completed" },
+                                { name: "Word Problems with Linear Equations", status: "completed" }
+                              ]
+                            },
+                            { 
+                              day: "Tuesday", 
+                              topic: "Quadratic Functions", 
+                              status: "completed",
+                              units: [
+                                { name: "Introduction to Quadratics", status: "completed" },
+                                { name: "Factoring Quadratic Expressions", status: "completed" },
+                                { name: "Quadratic Formula", status: "progress" }
+                              ]
+                            },
+                            { 
+                              day: "Wednesday", 
+                              topic: "Practice Test", 
+                              status: "progress",
+                              units: [
+                                { name: "Mixed Practice Problems", status: "completed" },
+                                { name: "Timed Practice Session", status: "progress" },
+                                { name: "Review Incorrect Answers", status: "pending" }
+                              ]
+                            },
+                            { 
+                              day: "Thursday", 
+                              topic: "Review Session", 
+                              status: "pending",
+                              units: [
+                                { name: "Review Linear Equations", status: "pending" },
+                                { name: "Review Quadratic Functions", status: "pending" },
+                                { name: "Practice Mixed Problems", status: "pending" }
+                              ]
+                            },
+                            { 
+                              day: "Friday", 
+                              topic: "Mock Test", 
+                              status: "pending",
+                              units: [
+                                { name: "Full Practice Test", status: "pending" },
+                                { name: "Performance Analysis", status: "pending" },
+                                { name: "Study Plan Update", status: "pending" }
+                              ]
+                            }
+                          ],
+                          geometry: [
+                            { 
+                              day: "Monday", 
+                              topic: "Triangle Properties", 
+                              status: "completed",
+                              units: [
+                                { name: "Triangle Types and Classification", status: "completed" },
+                                { name: "Pythagorean Theorem", status: "completed" },
+                                { name: "Triangle Inequality", status: "completed" }
+                              ]
+                            },
+                            { 
+                              day: "Tuesday", 
+                              topic: "Circle Theorems", 
+                              status: "completed",
+                              units: [
+                                { name: "Circle Properties", status: "completed" },
+                                { name: "Arc and Angle Relationships", status: "completed" },
+                                { name: "Inscribed and Central Angles", status: "progress" }
+                              ]
+                            },
+                            { 
+                              day: "Wednesday", 
+                              topic: "Area Calculations", 
+                              status: "progress",
+                              units: [
+                                { name: "Triangle Area Formulas", status: "completed" },
+                                { name: "Circle Area and Circumference", status: "progress" },
+                                { name: "Composite Shapes", status: "pending" }
+                              ]
+                            },
+                            { 
+                              day: "Thursday", 
+                              topic: "Review Session", 
+                              status: "pending",
+                              units: [
+                                { name: "Review Triangle Properties", status: "pending" },
+                                { name: "Review Circle Theorems", status: "pending" },
+                                { name: "Practice Area Problems", status: "pending" }
+                              ]
+                            },
+                            { 
+                              day: "Friday", 
+                              topic: "Mock Test", 
+                              status: "pending",
+                              units: [
+                                { name: "Geometry Practice Test", status: "pending" },
+                                { name: "Performance Analysis", status: "pending" },
+                                { name: "Weak Areas Identification", status: "pending" }
+                              ]
+                            }
+                          ],
+                          SAT: [
+                            { 
+                              day: "Monday", 
+                              topic: "Algebra Review", 
+                              status: "completed",
+                              units: [
+                                { name: "Linear Functions Review", status: "completed" },
+                                { name: "Systems of Equations", status: "completed" },
+                                { name: "Exponential Functions", status: "completed" }
+                              ]
+                            },
+                            { 
+                              day: "Tuesday", 
+                              topic: "Geometry Review", 
+                              status: "completed",
+                              units: [
+                                { name: "Coordinate Geometry", status: "completed" },
+                                { name: "Volume and Surface Area", status: "completed" },
+                                { name: "Trigonometry Basics", status: "progress" }
+                              ]
+                            },
+                            { 
+                              day: "Wednesday", 
+                              topic: "Data Analysis", 
+                              status: "progress",
+                              units: [
+                                { name: "Statistics and Probability", status: "completed" },
+                                { name: "Data Interpretation", status: "progress" },
+                                { name: "Scatterplots and Correlation", status: "pending" }
+                              ]
+                            },
+                            { 
+                              day: "Thursday", 
+                              topic: "Practice Test", 
+                              status: "pending",
+                              units: [
+                                { name: "Full SAT Math Section", status: "pending" },
+                                { name: "Calculator vs No-Calculator", status: "pending" },
+                                { name: "Time Management Practice", status: "pending" }
+                              ]
+                            },
+                            { 
+                              day: "Friday", 
+                              topic: "Review and Strategy", 
+                              status: "pending",
+                              units: [
+                                { name: "Review Incorrect Answers", status: "pending" },
+                                { name: "Test-Taking Strategies", status: "pending" },
+                                { name: "Final Prep for Next Test", status: "pending" }
+                              ]
+                            }
+                          ]
+                        };
                         return {
                           title: `This Week's ${selectedCourse === 'algebra' ? 'Algebra' : selectedCourse === 'geometry' ? 'Geometry' : 'SAT'} Progress`,
-                          tasks: [
-                            { name: "Monday: Linear equations", completed: 1, total: 1, status: "completed" },
-                            { name: "Tuesday: Quadratic functions", completed: 1, total: 1, status: "completed" },
-                            { name: "Wednesday: Practice test", completed: 1, total: 1, status: "progress" },
-                            { name: "Thursday: Review session", completed: 0, total: 1, status: "pending" },
-                            { name: "Friday: Mock test", completed: 0, total: 1, status: "pending" }
-                          ],
+                          weeklyUnits: weeklyUnits[selectedCourse],
                           timeSpent: "6h 45m",
                           targetTime: "10h 0m"
                         };
@@ -692,6 +857,8 @@ export default function Dashboard() {
                               <div className={`text-2xl font-bold ${data.textColor}`}>
                                 {viewData.units ? 
                                   Math.round((viewData.units.filter(u => u.status === 'completed').length / viewData.units.length) * 100) :
+                                  viewData.weeklyUnits ? 
+                                    Math.round((viewData.weeklyUnits.filter(d => d.status === 'completed').length / viewData.weeklyUnits.length) * 100) :
                                   viewData.tasks ? 
                                     Math.round((viewData.tasks.filter(t => t.status === 'completed').length / viewData.tasks.length) * 100) :
                                     0
@@ -725,6 +892,79 @@ export default function Dashboard() {
                                   {unit.status === 'completed' ? 'Completed' :
                                    unit.status === 'progress' ? 'In Progress' : 'To Study'}
                                 </span>
+                              </div>
+                            )) : viewData.weeklyUnits ? viewData.weeklyUnits.map((dayData, index) => (
+                              <div key={index} className="bg-white rounded-lg border border-edu-gray-100 overflow-hidden">
+                                {/* Day Header with Dropdown */}
+                                <div 
+                                  className="flex items-center justify-between p-3 cursor-pointer hover:bg-edu-gray-50"
+                                  onClick={() => toggleExpanded(dayData.day)}
+                                >
+                                  <div className="flex items-center space-x-3">
+                                    <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
+                                      dayData.status === 'completed' ? 'bg-green-100 text-green-600' :
+                                      dayData.status === 'progress' ? 'bg-blue-100 text-blue-600' :
+                                      'bg-gray-100 text-gray-400'
+                                    }`}>
+                                      {dayData.status === 'completed' ? <CheckCircle className="w-4 h-4" /> :
+                                       dayData.status === 'progress' ? <Clock className="w-4 h-4" /> :
+                                       <Calendar className="w-4 h-4" />}
+                                    </div>
+                                    <div>
+                                      <span className="text-sm font-medium text-edu-gray-800">{dayData.day}: {dayData.topic}</span>
+                                      <div className="text-xs text-edu-gray-500">
+                                        {dayData.units.filter(u => u.status === 'completed').length} / {dayData.units.length} units completed
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div className="flex items-center space-x-2">
+                                    <span className={`text-xs px-2 py-1 rounded ${
+                                      dayData.status === 'completed' ? 'bg-green-100 text-green-700' :
+                                      dayData.status === 'progress' ? 'bg-blue-100 text-blue-700' :
+                                      'bg-gray-100 text-gray-700'
+                                    }`}>
+                                      {dayData.status === 'completed' ? 'Completed' :
+                                       dayData.status === 'progress' ? 'In Progress' : 'Upcoming'}
+                                    </span>
+                                    {expandedDays.has(dayData.day) ? (
+                                      <ChevronDown className="w-4 h-4 text-edu-gray-400" />
+                                    ) : (
+                                      <ChevronRight className="w-4 h-4 text-edu-gray-400" />
+                                    )}
+                                  </div>
+                                </div>
+                                
+                                {/* Expanded Units */}
+                                {expandedDays.has(dayData.day) && (
+                                  <div className="border-t border-edu-gray-100 bg-edu-gray-25 p-3">
+                                    <div className="space-y-2">
+                                      {dayData.units.map((unit, unitIndex) => (
+                                        <div key={unitIndex} className="flex items-center justify-between p-2 bg-white rounded border border-edu-gray-100">
+                                          <div className="flex items-center space-x-2">
+                                            <div className={`w-4 h-4 rounded-full flex items-center justify-center ${
+                                              unit.status === 'completed' ? 'bg-green-100 text-green-600' :
+                                              unit.status === 'progress' ? 'bg-blue-100 text-blue-600' :
+                                              'bg-orange-100 text-orange-600'
+                                            }`}>
+                                              {unit.status === 'completed' ? <CheckCircle className="w-3 h-3" /> :
+                                               unit.status === 'progress' ? <Clock className="w-3 h-3" /> :
+                                               <BookOpen className="w-3 h-3" />}
+                                            </div>
+                                            <span className="text-xs text-edu-gray-800">{unit.name}</span>
+                                          </div>
+                                          <span className={`text-xs px-1.5 py-0.5 rounded ${
+                                            unit.status === 'completed' ? 'bg-green-100 text-green-700' :
+                                            unit.status === 'progress' ? 'bg-blue-100 text-blue-700' :
+                                            'bg-orange-100 text-orange-700'
+                                          }`}>
+                                            {unit.status === 'completed' ? 'Done' :
+                                             unit.status === 'progress' ? 'Active' : 'Todo'}
+                                          </span>
+                                        </div>
+                                      ))}
+                                    </div>
+                                  </div>
+                                )}
                               </div>
                             )) : viewData.tasks && viewData.tasks.map((task, index) => (
                               <div key={index} className="flex items-center justify-between p-3 bg-white rounded-lg border border-edu-gray-100">

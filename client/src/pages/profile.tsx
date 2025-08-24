@@ -467,16 +467,6 @@ export default function Profile() {
                       <p className="text-sm text-edu-gray-600">
                         ${currentPlan.price}/{currentPlan.period} • Next billing: {currentPlan.nextBilling}
                       </p>
-                      <div className="flex items-center space-x-4 mt-2">
-                        <Button variant="outline" size="sm">
-                          <Pause className="w-3 h-3 mr-1" />
-                          Pause
-                        </Button>
-                        <Button variant="outline" size="sm">
-                          <X className="w-3 h-3 mr-1" />
-                          Cancel
-                        </Button>
-                      </div>
                     </div>
                   </div>
                   <div className="text-right">

@@ -404,25 +404,19 @@ export default function Practice() {
 
   // Get chatbot container class based on size
   const getChatbotContainerClass = () => {
-    switch (chatbotSize) {
-      case 'minimized':
-        return 'w-12 h-12 fixed bottom-4 right-4 z-50';
-      case 'maximized':
-        return 'fixed inset-4 z-50';
-      default:
-        return 'w-full h-full';
+    if (chatbotSize === 'minimized') {
+      return 'w-12 h-12 fixed bottom-4 right-4 z-50';
+    } else {
+      return 'w-96 h-[calc(100vh-10rem)] flex-shrink-0';
     }
   };
 
   // Get main content class based on chatbot size
   const getMainContentClass = () => {
-    switch (chatbotSize) {
-      case 'minimized':
-        return 'w-full';
-      case 'maximized':
-        return 'w-full';
-      default:
-        return 'w-2/3';
+    if (chatbotSize === 'minimized') {
+      return 'w-full';
+    } else {
+      return 'flex-1';
     }
   };
 
@@ -915,43 +909,14 @@ export default function Practice() {
                 <MessageCircle className="w-6 h-6" />
               </Button>
             ) : (
-              // Normal or maximized chatbot
-              <Card className={`${chatbotSize === 'normal' ? 'w-full h-full' : 'w-full h-full'} flex flex-col`}>
+              // Normal chatbot
+              <Card className="w-full h-full flex flex-col">
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-lg flex items-center">
                       <MessageCircle className="w-5 h-5 mr-2" />
                       AI Tutor
                     </CardTitle>
-                    <div className="flex items-center space-x-1">
-                      {chatbotSize === 'normal' && (
-                        <>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => setChatbotSize('minimized')}
-                          >
-                            <Minimize2 className="w-4 h-4" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => setChatbotSize('maximized')}
-                          >
-                            <Maximize2 className="w-4 h-4" />
-                          </Button>
-                        </>
-                      )}
-                      {chatbotSize === 'maximized' && (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => setChatbotSize('normal')}
-                        >
-                          <X className="w-4 h-4" />
-                        </Button>
-                      )}
-                    </div>
                   </div>
                 </CardHeader>
                 

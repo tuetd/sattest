@@ -653,7 +653,7 @@ export default function MockTests() {
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-edu-gray-600">Tests Completed</span>
-                    <span className="font-bold text-edu-gray-800">{results?.length || 0}</span>
+                    <span className="font-bold text-edu-gray-800">{filteredResults?.length || 0}</span>
                   </div>
                   {latestResult && (
                     <div className="flex justify-between items-center">

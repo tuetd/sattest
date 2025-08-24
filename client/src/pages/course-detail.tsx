@@ -147,6 +147,85 @@ export default function CourseDetail() {
                 </ul>
               </CardContent>
             </Card>
+
+            {/* Practice Questions Preview */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2">
+                  <Target className="w-5 h-5 text-edu-blue" />
+                  <span>Practice Questions</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <p className="text-edu-gray-600 text-sm">
+                    Test your understanding with interactive practice questions designed for this course.
+                  </p>
+                  
+                  {/* Sample Question Preview */}
+                  <div className="border border-gray-200 rounded-lg p-4 bg-gray-50">
+                    <div className="flex items-center space-x-2 mb-3">
+                      <Badge className="bg-green-100 text-green-800">Easy</Badge>
+                      <Badge variant="outline">{course.subject.name}</Badge>
+                      <Badge variant="outline">Fundamentals</Badge>
+                    </div>
+                    <h4 className="font-medium text-edu-gray-800 mb-3">
+                      Sample Question: What is the result of 2x + 3 when x = 5?
+                    </h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center space-x-3">
+                        <div className="w-4 h-4 border border-gray-300 rounded-full"></div>
+                        <span className="text-sm">A) 10</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <div className="w-4 h-4 border border-gray-300 rounded-full"></div>
+                        <span className="text-sm">B) 13</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <div className="w-4 h-4 border border-gray-300 rounded-full"></div>
+                        <span className="text-sm">C) 15</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <div className="w-4 h-4 border border-gray-300 rounded-full"></div>
+                        <span className="text-sm">D) 8</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Practice Stats Preview */}
+                  <div className="grid grid-cols-3 gap-3">
+                    <div className="text-center p-3 bg-edu-blue-light rounded-lg">
+                      <div className="text-lg font-bold text-edu-blue mb-1">25+</div>
+                      <div className="text-xs text-edu-gray-600">Questions</div>
+                    </div>
+                    <div className="text-center p-3 bg-edu-green-light rounded-lg">
+                      <div className="text-lg font-bold text-edu-green mb-1">3</div>
+                      <div className="text-xs text-edu-gray-600">Difficulty Levels</div>
+                    </div>
+                    <div className="text-center p-3 bg-edu-purple-light rounded-lg">
+                      <div className="text-lg font-bold text-edu-purple mb-1">AI</div>
+                      <div className="text-xs text-edu-gray-600">Tutor Help</div>
+                    </div>
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="flex space-x-3">
+                    <Link to={`/practice?subject=${course.subject.id}`} className="flex-1">
+                      <Button className="w-full bg-edu-blue hover:bg-blue-700">
+                        <Play className="w-4 h-4 mr-2" />
+                        Start Practice
+                      </Button>
+                    </Link>
+                    <Link to={`/practice-enhanced?subject=${course.subject.id}`} className="flex-1">
+                      <Button variant="outline" className="w-full border-edu-blue text-edu-blue hover:bg-edu-blue hover:text-white">
+                        <Target className="w-4 h-4 mr-2" />
+                        Enhanced Mode
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
 
           {/* Sidebar */}
@@ -231,7 +310,7 @@ export default function CourseDetail() {
                       key={lesson.id}
                       className={`flex items-center space-x-3 p-3 rounded-lg transition-colors ${
                         lesson.completed 
-                          ? 'bg-edu-light-green' 
+                          ? 'bg-edu-green-light' 
                           : index === 0 || lessons[index - 1]?.completed
                           ? 'bg-white hover:bg-gray-50 cursor-pointer' 
                           : 'bg-gray-50 opacity-60'

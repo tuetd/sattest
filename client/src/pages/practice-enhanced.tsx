@@ -702,16 +702,12 @@ export default function Practice() {
                           <div>
                             <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Difficulty</label>
                             <Select 
-                              value={
-                                selectedDifficulties.length === 0 ? "" :
-                                selectedDifficulties.length === 1 ? selectedDifficulties[0] :
-                                "multiple"
-                              }
+                              value={selectedDifficulties.length === 0 ? undefined : "selected"}
                               onValueChange={() => {}}
                             >
                               <SelectTrigger>
                                 <SelectValue placeholder="Select Difficulty">
-                                  {selectedDifficulties.length === 0 ? "Select Difficulty" :
+                                  {selectedDifficulties.length === 0 ? undefined :
                                   selectedDifficulties.length === 1 ? difficulties.find(d => d.id === selectedDifficulties[0])?.name :
                                   `${selectedDifficulties.length} selected`}
                                 </SelectValue>

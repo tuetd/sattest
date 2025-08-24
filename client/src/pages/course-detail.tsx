@@ -178,7 +178,7 @@ export default function CourseDetail() {
                 <div className="mt-3 space-y-2">
                   {nextLesson ? (
                     <>
-                      <Link to={`/lessons/${nextLesson.id}`}>
+                      <Link to={`/lectures?subject=${course.subject.id}`}>
                         <Button className="w-full bg-edu-blue hover:bg-blue-700">
                           <BookOpen className="w-4 h-4 mr-2" />
                           Continue Lecture
@@ -201,7 +201,7 @@ export default function CourseDetail() {
                     </div>
                   ) : (
                     <>
-                      <Link to={`/lessons/${lessons?.[0]?.id}`}>
+                      <Link to={`/lectures?subject=${course.subject.id}`}>
                         <Button className="w-full bg-edu-blue hover:bg-blue-700">
                           <BookOpen className="w-4 h-4 mr-2" />
                           Start Lectures

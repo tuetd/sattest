@@ -995,15 +995,15 @@ export default function Practice() {
                       </div>
                       
                       {similarQuestions.map((similarQuestion, qIndex) => (
-                        <Card key={similarQuestion.id} className="border-blue-200 bg-blue-50">
+                        <Card key={similarQuestion.id}>
                           <CardHeader className="pb-3">
                             <div className="flex items-center justify-between">
                               <div className="flex items-center space-x-3">
-                                <div className="text-sm font-medium text-blue-700">Question {currentQuestionIndex + 1}.{qIndex + 1}</div>
-                                <Badge variant="outline" className="text-xs bg-blue-100 text-blue-700 border-blue-300">
+                                <div className="text-sm font-medium text-gray-600">Question {currentQuestionIndex + 1}.{qIndex + 1}</div>
+                                <Badge variant="outline" className="text-xs">
                                   {similarQuestion.difficulty}
                                 </Badge>
-                                <Badge variant="outline" className="text-xs bg-blue-100 text-blue-700 border-blue-300">{similarQuestion.subject}</Badge>
+                                <Badge variant="outline" className="text-xs">{similarQuestion.subject}</Badge>
                               </div>
                               <div className="flex items-center space-x-2">
                                 <Button
@@ -1013,7 +1013,7 @@ export default function Practice() {
                                     // Add to bookmarks
                                     setBookmarkedQuestions(prev => new Set(prev.add(similarQuestion.id)));
                                   }}
-                                  className={bookmarkedQuestions.has(similarQuestion.id) ? 'text-yellow-600' : 'text-blue-600'}
+                                  className={bookmarkedQuestions.has(similarQuestion.id) ? 'text-yellow-600' : 'text-gray-600'}
                                   data-testid={`button-save-similar-${qIndex}`}
                                 >
                                   {bookmarkedQuestions.has(similarQuestion.id) ? (
@@ -1034,7 +1034,7 @@ export default function Practice() {
                                   onClick={() => {
                                     setSimilarQuestions(prev => prev.filter((_, index) => index !== qIndex));
                                   }}
-                                  className="text-blue-600 hover:text-blue-800"
+                                  className="text-gray-600 hover:text-gray-800"
                                   data-testid={`button-remove-example-${qIndex}`}
                                 >
                                   <Flag className="w-4 h-4 mr-2" />

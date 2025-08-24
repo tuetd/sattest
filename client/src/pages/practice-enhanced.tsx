@@ -1280,7 +1280,7 @@ export default function Practice() {
             ) : (
               // Normal chatbot
               <Card className="w-full h-full flex flex-col">
-                <CardHeader className="pb-3">
+                <CardHeader className="pb-2 pt-4">
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-lg flex items-center">
                       <MessageCircle className="w-5 h-5 mr-2" />

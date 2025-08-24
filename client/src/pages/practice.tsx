@@ -772,9 +772,9 @@ export default function Practice() {
                     </div>
                     
                     <div className="text-center p-4 bg-edu-purple-light rounded-lg">
-                      <div className="text-2xl font-bold text-edu-purple mb-1">12</div>
-                      <div className="text-sm text-edu-gray-600">Study Streak</div>
-                      <div className="text-xs text-edu-gray-500 mt-1">Days in a row</div>
+                      <div className="text-2xl font-bold text-edu-purple mb-1">8</div>
+                      <div className="text-sm text-edu-gray-600">Topics Mastered</div>
+                      <div className="text-xs text-edu-gray-500 mt-1">This week</div>
                     </div>
                   </div>
                 </CardContent>

@@ -993,6 +993,35 @@ export default function Dashboard() {
                             </div>
                           </div>
 
+                          {/* Progress Bar */}
+                          <div className="space-y-2">
+                            <div className="flex justify-between text-sm text-edu-gray-700">
+                              <span>Progress</span>
+                              <span className="font-semibold">
+                                {viewData.units ? 
+                                  Math.round((viewData.units.filter(u => u.status === 'completed').length / viewData.units.length) * 100) :
+                                  viewData.weeklyUnits ? 
+                                    Math.round((viewData.weeklyUnits.filter(d => d.status === 'completed').length / viewData.weeklyUnits.length) * 100) :
+                                  viewData.tasks ? 
+                                    Math.round((viewData.tasks.filter(t => t.status === 'completed').length / viewData.tasks.length) * 100) :
+                                    0
+                                }% Complete
+                              </span>
+                            </div>
+                            <Progress 
+                              value={
+                                viewData.units ? 
+                                  Math.round((viewData.units.filter(u => u.status === 'completed').length / viewData.units.length) * 100) :
+                                  viewData.weeklyUnits ? 
+                                    Math.round((viewData.weeklyUnits.filter(d => d.status === 'completed').length / viewData.weeklyUnits.length) * 100) :
+                                  viewData.tasks ? 
+                                    Math.round((viewData.tasks.filter(t => t.status === 'completed').length / viewData.tasks.length) * 100) :
+                                    0
+                              } 
+                              className={`h-4 [&>div]:${data.bgColor}`} 
+                            />
+                          </div>
+
                           {/* Study Units List */}
                           <div className="space-y-2">
                             {viewData.units ? viewData.units.map((unit, index) => (

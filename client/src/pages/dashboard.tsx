@@ -757,76 +757,7 @@ export default function Dashboard() {
               </CardContent>
             </Card>
 
-            {/* Current Courses */}
-            <Card>
-              <CardHeader>
-                <div className="flex justify-between items-center">
-                  <CardTitle>Current Courses</CardTitle>
-                  <Link to="/courses">
-                    <Button variant="ghost" size="sm">View All</Button>
-                  </Link>
-                </div>
-              </CardHeader>
-              <CardContent>
-                {currentCourses.length > 0 ? (
-                  <div className="space-y-4">
-                    {currentCourses.map((course) => (
-                      <div 
-                        key={course.id} 
-                        className="flex items-center space-x-4 p-4 border border-edu-gray-100 rounded-lg hover:bg-gray-50 transition-colors"
-                      >
-                        <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${
-                          course.subject.name === 'Programming' 
-                            ? 'bg-purple-100' 
-                            : course.subject.name === 'Mathematics'
-                            ? 'bg-edu-light-blue'
-                            : 'bg-edu-light-green'
-                        }`}>
-                          <BookOpen className={`w-6 h-6 ${
-                            course.subject.name === 'Programming' 
-                              ? 'text-purple-500' 
-                              : course.subject.name === 'Mathematics'
-                              ? 'text-edu-blue'
-                              : 'text-edu-green'
-                          }`} />
-                        </div>
-                        <div className="flex-1">
-                          <h4 className="font-semibold text-edu-gray-800">{course.title}</h4>
-                          <p className="text-sm text-edu-gray-600">Next lesson available</p>
-                          <div className="w-full bg-edu-gray-100 rounded-full h-2 mt-2">
-                            <div 
-                              className="bg-blue-600 h-2 rounded-full transition-all duration-300" 
-                              style={{ width: `${course.progress}%` }}
-                            />
-                          </div>
-                        </div>
-                        <div className="text-right">
-                          <div className="text-lg font-bold text-edu-blue">{course.progress}%</div>
-                          <div className="text-xs text-edu-gray-600">
-                            {course.lessonsRemaining} lessons left
-                          </div>
-                        </div>
-                        <Link to={`/courses/${course.id}`}>
-                          <Button size="sm" className="bg-edu-blue hover:bg-blue-700">
-                            Continue
-                          </Button>
-                        </Link>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="text-center py-8">
-                    <BookOpen className="w-12 h-12 text-edu-gray-600 mx-auto mb-4" />
-                    <p className="text-edu-gray-600 mb-4">No courses in progress</p>
-                    <Link to="/courses">
-                      <Button className="bg-edu-blue hover:bg-blue-700">
-                        Browse Courses
-                      </Button>
-                    </Link>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
+
           </div>
 
           {/* Sidebar */}

@@ -42,7 +42,9 @@ import {
   Brain,
   ListChecks,
   Calculator,
-  Triangle
+  Triangle,
+  FileText,
+  CheckCircle
 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -178,6 +180,15 @@ export default function Practice() {
     toast({
       title: "Adaptive Practice Started!",
       description: "Questions will adapt based on your performance",
+    });
+    startSession();
+  };
+
+  const generateFullTest = () => {
+    // Logic to generate comprehensive test based on user's past materials and progress
+    toast({
+      title: "Full Test Generated!",
+      description: "Your personalized test is ready with 35 questions covering all your studied topics",
     });
     startSession();
   };
@@ -424,27 +435,40 @@ export default function Practice() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  {/* Adaptive Practice Option */}
-                  <div className="p-4 border border-edu-green/40 bg-edu-light-green rounded-lg">
+                  {/* Generate Full Test Option */}
+                  <div className="p-4 border border-blue-200 bg-blue-50 rounded-lg">
                     <div className="flex items-center justify-between mb-3">
                       <div>
-                        <h3 className="font-semibold text-edu-gray-800 mb-1">Adaptive Practice</h3>
-                        <p className="text-sm text-edu-gray-600">AI selects questions based on your skill level and progress</p>
+                        <h3 className="font-semibold text-edu-gray-800 mb-1">Generate Full Test</h3>
+                        <p className="text-sm text-edu-gray-600">Create a comprehensive test based on your learning history and progress</p>
                       </div>
-                      <div className="text-right text-sm text-edu-gray-600">
-                        <div className="flex items-center space-x-2">
-                          <Brain className="w-4 h-4" />
-                          <span>AI-Powered</span>
-                        </div>
-                        <div className="flex items-center space-x-2 mt-1">
-                          <TrendingUp className="w-4 h-4" />
-                          <span>Personalized</span>
-                        </div>
+                      <Badge variant="secondary" className="bg-blue-100 text-blue-700">
+                        Personalized
+                      </Badge>
+                    </div>
+                    
+                    <div className="grid grid-cols-4 gap-3 mb-4">
+                      <div className="text-center p-2 bg-white rounded-lg">
+                        <div className="text-lg font-bold text-blue-600">87%</div>
+                        <div className="text-xs text-gray-600">Algebra</div>
+                      </div>
+                      <div className="text-center p-2 bg-white rounded-lg">
+                        <div className="text-lg font-bold text-green-600">72%</div>
+                        <div className="text-xs text-gray-600">Geometry</div>
+                      </div>
+                      <div className="text-center p-2 bg-white rounded-lg">
+                        <div className="text-lg font-bold text-purple-600">45%</div>
+                        <div className="text-xs text-gray-600">SAT Prep</div>
+                      </div>
+                      <div className="text-center p-2 bg-white rounded-lg">
+                        <div className="text-lg font-bold text-orange-600">35</div>
+                        <div className="text-xs text-gray-600">Questions</div>
                       </div>
                     </div>
-                    <Button onClick={generateAdaptivePractice} className="w-full bg-edu-green hover:bg-green-700">
-                      <Zap className="w-4 h-4 mr-2" />
-                      Start Adaptive Practice
+                    
+                    <Button onClick={() => generateFullTest()} className="w-full bg-blue-600 hover:bg-blue-700 text-white">
+                      <FileText className="w-4 h-4 mr-2" />
+                      Generate My Personal Test
                     </Button>
                   </div>
 

@@ -28,9 +28,9 @@ export default function CourseCard({ course }: CourseCardProps) {
           <Badge 
             variant="secondary" 
             className={`text-xs font-semibold px-3 py-1 ${
-              course.subject.color === 'purple' ? 'bg-purple-100 text-purple-800' :
-              course.subject.color === 'blue' ? 'bg-edu-light-blue text-edu-blue' :
-              course.subject.color === 'green' ? 'bg-edu-light-green text-edu-green' :
+              course.subject.name === 'Algebra' ? 'bg-edu-light-blue text-edu-blue' :
+              course.subject.name === 'Geometry' ? 'bg-edu-light-green text-edu-green' :
+              course.subject.name === 'SAT Prep' ? 'bg-edu-light-purple text-edu-purple' :
               'bg-gray-100 text-gray-800'
             }`}
           >

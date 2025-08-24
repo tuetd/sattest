@@ -383,23 +383,47 @@ export default function Home() {
                       </div>
                     </div>
                     <div className="space-y-3">
-                      <div className="flex items-center p-3 border border-gray-200 rounded-lg">
+                      <div className="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
                         <div>
                           <div className="font-medium text-gray-800">Algebra Practice</div>
                           <div className="text-sm text-gray-600">Linear equations - 15 questions</div>
                         </div>
+                        <Button
+                          size="sm"
+                          onClick={() => window.location.href = '/practice?subject=algebra&category=linear_equations'}
+                          className="bg-edu-blue hover:bg-blue-700"
+                        >
+                          <Play className="w-4 h-4 mr-1" />
+                          Start
+                        </Button>
                       </div>
-                      <div className="flex items-center p-3 border border-gray-200 rounded-lg">
+                      <div className="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
                         <div>
                           <div className="font-medium text-gray-800">Geometry Review</div>
                           <div className="text-sm text-gray-600">Triangle theorems - 20 min study</div>
                         </div>
+                        <Button
+                          size="sm"
+                          onClick={() => window.location.href = '/practice?subject=geometry&category=triangles'}
+                          className="bg-edu-green hover:bg-green-700"
+                        >
+                          <Play className="w-4 h-4 mr-1" />
+                          Start
+                        </Button>
                       </div>
-                      <div className="flex items-center p-3 border border-gray-200 rounded-lg">
+                      <div className="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
                         <div>
                           <div className="font-medium text-gray-800">SAT Mock Test</div>
                           <div className="text-sm text-gray-600">Heart of Algebra section</div>
                         </div>
+                        <Button
+                          size="sm"
+                          onClick={() => window.location.href = '/mock-tests?subject=sat-prep&category=heart_of_algebra'}
+                          className="bg-purple-600 hover:bg-purple-700"
+                        >
+                          <Timer className="w-4 h-4 mr-1" />
+                          Start
+                        </Button>
                       </div>
                     </div>
                   </div>

@@ -300,7 +300,6 @@ export default function Practice() {
   const submitAnswer = () => {
     if (selectedAnswer !== null) {
       setShowAnswer(true);
-      setIsTimerRunning(false);
       setSubmittedQuestions(prev => new Set(prev.add(currentQuestionIndex)));
       
       // Add AI feedback to chat

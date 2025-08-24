@@ -22,7 +22,8 @@ import {
   BarChart3,
   Settings,
   ChevronDown,
-  ChevronRight
+  ChevronRight,
+  ChevronLeft
 } from "lucide-react";
 import { Link } from "wouter";
 import type { CourseWithSubject, Achievement, DashboardStats } from "@shared/schema";
@@ -359,6 +360,7 @@ export default function Dashboard() {
   const [studyMonths, setStudyMonths] = useState(3);
   const [progressView, setProgressView] = useState<'today' | 'week' | 'full'>('full');
   const [expandedDays, setExpandedDays] = useState<Set<string>>(new Set());
+  const [currentWeekOffset, setCurrentWeekOffset] = useState<number>(0); // 0 = this week, -1 = last week, 1 = next week
   
   const toggleExpanded = (day: string) => {
     const newExpanded = new Set(expandedDays);
@@ -368,6 +370,23 @@ export default function Dashboard() {
       newExpanded.add(day);
     }
     setExpandedDays(newExpanded);
+  };
+
+  const navigateWeek = (direction: 'forward' | 'backward') => {
+    if (direction === 'forward') {
+      setCurrentWeekOffset(currentWeekOffset + 1);
+    } else {
+      setCurrentWeekOffset(currentWeekOffset - 1);
+    }
+    setExpandedDays(new Set()); // Reset expanded days when changing weeks
+  };
+
+  const getWeekTitle = (offset: number) => {
+    if (offset === 0) return 'This Week';
+    if (offset === -1) return 'Last Week';
+    if (offset === 1) return 'Next Week';
+    if (offset < -1) return `${Math.abs(offset)} Weeks Ago`;
+    return `${offset} Weeks From Now`;
   };
   
   const { data: dashboardData, isLoading } = useQuery<DashboardData>({
@@ -672,12 +691,39 @@ export default function Dashboard() {
                           targetTime: "2h 0m"
                         };
                       case 'week':
-                        const weeklyUnits = {
-                          algebra: [
+                        const getWeeklyUnits = (offset: number) => {
+                          // Generate different content based on week offset
+                          const baseStatuses = offset === 0 ? ['completed', 'completed', 'progress', 'pending', 'pending'] :
+                                             offset === -1 ? ['completed', 'completed', 'completed', 'completed', 'completed'] :
+                                             ['pending', 'pending', 'pending', 'pending', 'pending'];
+                          
+                          const weekTopics = {
+                            current: {
+                              algebra: ['Linear Equations', 'Quadratic Functions', 'Practice Test', 'Review Session', 'Mock Test'],
+                              geometry: ['Triangle Properties', 'Circle Theorems', 'Area Calculations', 'Review Session', 'Mock Test'],
+                              SAT: ['Algebra Review', 'Geometry Review', 'Data Analysis', 'Practice Test', 'Review and Strategy']
+                            },
+                            past: {
+                              algebra: ['Basic Algebra', 'Polynomial Operations', 'Systems of Equations', 'Factoring', 'Practice Test'],
+                              geometry: ['Basic Shapes', 'Angles and Lines', 'Coordinate Geometry', 'Similarity', 'Practice Test'],
+                              SAT: ['Math Fundamentals', 'Problem Solving', 'Heart of Algebra', 'Passport to Advanced Math', 'Additional Topics']
+                            },
+                            future: {
+                              algebra: ['Advanced Functions', 'Logarithms', 'Sequences and Series', 'Complex Numbers', 'Advanced Test'],
+                              geometry: ['3D Geometry', 'Transformations', 'Advanced Theorems', 'Coordinate Geometry', 'Final Assessment'],
+                              SAT: ['Advanced Practice', 'Test Strategies', 'Time Management', 'Full Practice Test', 'Final Review']
+                            }
+                          };
+                          
+                          const currentTopics = offset === 0 ? weekTopics.current : 
+                                              offset < 0 ? weekTopics.past : weekTopics.future;
+                          
+                          return {
+                            algebra: [
                             { 
                               day: "Monday", 
-                              topic: "Linear Equations", 
-                              status: "completed",
+                              topic: currentTopics.algebra[0], 
+                              status: baseStatuses[0],
                               units: [
                                 { name: "Solving Basic Linear Equations", status: "completed" },
                                 { name: "Graphing Linear Functions", status: "completed" },
@@ -686,8 +732,8 @@ export default function Dashboard() {
                             },
                             { 
                               day: "Tuesday", 
-                              topic: "Quadratic Functions", 
-                              status: "completed",
+                              topic: currentTopics.algebra[1], 
+                              status: baseStatuses[1],
                               units: [
                                 { name: "Introduction to Quadratics", status: "completed" },
                                 { name: "Factoring Quadratic Expressions", status: "completed" },
@@ -696,8 +742,8 @@ export default function Dashboard() {
                             },
                             { 
                               day: "Wednesday", 
-                              topic: "Practice Test", 
-                              status: "progress",
+                              topic: currentTopics.algebra[2], 
+                              status: baseStatuses[2],
                               units: [
                                 { name: "Mixed Practice Problems", status: "completed" },
                                 { name: "Timed Practice Session", status: "progress" },
@@ -830,8 +876,11 @@ export default function Dashboard() {
                             }
                           ]
                         };
+                        };
+                        
+                        const weeklyUnits = getWeeklyUnits(currentWeekOffset);
                         return {
-                          title: `This Week's ${selectedCourse === 'algebra' ? 'Algebra' : selectedCourse === 'geometry' ? 'Geometry' : 'SAT'} Progress`,
+                          title: `${getWeekTitle(currentWeekOffset)}'s ${selectedCourse === 'algebra' ? 'Algebra' : selectedCourse === 'geometry' ? 'Geometry' : 'SAT'} Progress`,
                           weeklyUnits: weeklyUnits[selectedCourse],
                           timeSpent: "6h 45m",
                           targetTime: "10h 0m"
@@ -849,9 +898,35 @@ export default function Dashboard() {
                         // Today/This Week View
                         <div className="space-y-4">
                           <div className="flex items-center justify-between">
-                            <div>
-                              <h3 className="text-lg font-semibold text-edu-gray-800">{viewData.title}</h3>
-                              <p className="text-sm text-edu-gray-600">Time spent: {viewData.timeSpent} / {viewData.targetTime}</p>
+                            <div className="flex items-center space-x-4">
+                              <div>
+                                <h3 className="text-lg font-semibold text-edu-gray-800">{viewData.title}</h3>
+                                <p className="text-sm text-edu-gray-600">Time spent: {viewData.timeSpent} / {viewData.targetTime}</p>
+                              </div>
+                              
+                              {/* Week Navigation Buttons - Only show for weekly view */}
+                              {progressView === 'week' && (
+                                <div className="flex items-center space-x-2">
+                                  <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => navigateWeek('backward')}
+                                    className="h-8 w-8 p-0"
+                                    data-testid="button-previous-week"
+                                  >
+                                    <ChevronLeft className="w-4 h-4" />
+                                  </Button>
+                                  <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => navigateWeek('forward')}
+                                    className="h-8 w-8 p-0"
+                                    data-testid="button-next-week"
+                                  >
+                                    <ChevronRight className="w-4 h-4" />
+                                  </Button>
+                                </div>
+                              )}
                             </div>
                             <div className="text-right">
                               <div className={`text-2xl font-bold ${data.textColor}`}>

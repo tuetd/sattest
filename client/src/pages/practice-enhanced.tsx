@@ -729,7 +729,8 @@ export default function Practice() {
                     <Dialog open={reportDialogOpen} onOpenChange={setReportDialogOpen}>
                       <DialogTrigger asChild>
                         <Button variant="ghost" size="sm">
-                          <Flag className="w-4 h-4" />
+                          <Flag className="w-4 h-4 mr-2" />
+                          Report
                         </Button>
                       </DialogTrigger>
                       <DialogContent>

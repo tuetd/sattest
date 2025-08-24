@@ -458,6 +458,17 @@ export default function Practice() {
     );
   };
 
+  const toggleMixedLevels = () => {
+    const allDifficulties = ["easy", "medium", "hard"];
+    const allSelected = allDifficulties.every(diff => selectedDifficulties.includes(diff));
+    
+    if (allSelected) {
+      setSelectedDifficulties([]);
+    } else {
+      setSelectedDifficulties(allDifficulties);
+    }
+  };
+
   // Helper functions
   const startPracticeSession = () => {
     if (!practiceQuestions || practiceQuestions.length === 0) {
@@ -873,12 +884,29 @@ export default function Practice() {
                     <div>
                       <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Difficulty</label>
                       <div className="space-y-2">
+                        {/* Mixed Levels Option */}
+                        <div className="flex items-center space-x-2 pb-1 border-b border-gray-200">
+                          <Checkbox 
+                            id="difficulty-mixed"
+                            checked={selectedDifficulties.length === 3 && selectedDifficulties.includes("easy") && selectedDifficulties.includes("medium") && selectedDifficulties.includes("hard")}
+                            onCheckedChange={toggleMixedLevels}
+                          />
+                          <label 
+                            htmlFor="difficulty-mixed"
+                            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                          >
+                            Mixed Levels
+                          </label>
+                        </div>
+                        
+                        {/* Individual Difficulty Options */}
                         {difficulties.map((difficulty) => (
                           <div key={difficulty.id} className="flex items-center space-x-2">
                             <Checkbox 
                               id={`difficulty-${difficulty.id}`}
                               checked={selectedDifficulties.includes(difficulty.id)}
                               onCheckedChange={() => toggleDifficulty(difficulty.id)}
+                              data-testid={`checkbox-difficulty-${difficulty.id}`}
                             />
                             <label 
                               htmlFor={`difficulty-${difficulty.id}`}

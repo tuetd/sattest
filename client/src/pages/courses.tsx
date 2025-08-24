@@ -1,41 +1,12 @@
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useLocation } from "wouter";
 import Navigation from "@/components/navigation";
 import CourseCard from "@/components/course-card";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Search, Filter } from "lucide-react";
-import type { Subject, CourseWithSubject } from "@shared/schema";
+import type { CourseWithSubject } from "@shared/schema";
 
 export default function Courses() {
-  const [location] = useLocation();
-  const searchParams = new URLSearchParams(location.split('?')[1]);
-  const initialSubject = searchParams.get('subject') || '';
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedSubject, setSelectedSubject] = useState(initialSubject || "algebra");
-
-  const { data: subjects } = useQuery<Subject[]>({
-    queryKey: ["/api/subjects"],
-  });
-
   const { data: courses, isLoading } = useQuery<CourseWithSubject[]>({
-    queryKey: ["/api/courses", { subject: selectedSubject, search: searchQuery }],
-    queryFn: ({ queryKey }) => {
-      const [, params] = queryKey;
-      const { subject, search } = params as { subject: string; search: string };
-      const url = new URL("/api/courses", window.location.origin);
-      if (subject) url.searchParams.set("subject", subject);
-      if (search) url.searchParams.set("search", search);
-      return fetch(url.toString()).then(res => res.json());
-    },
+    queryKey: ["/api/courses"],
   });
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Search is handled by the query key change
-  };
 
 
 
@@ -49,35 +20,7 @@ export default function Courses() {
           <p className="text-xl text-edu-gray-600">Discover our comprehensive course catalog</p>
         </div>
 
-        {/* Search and Filters */}
-        <div className="mb-8 space-y-4">
-          <form onSubmit={handleSearch} className="relative max-w-md">
-            <Search className="absolute left-3 top-3 h-4 w-4 text-edu-gray-600" />
-            <Input
-              type="text"
-              placeholder="Search courses..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10"
-            />
-          </form>
 
-          <div className="flex flex-wrap gap-2 items-center">
-            <span className="text-sm font-medium text-edu-gray-600">Filter by subject:</span>
-            {subjects?.map((subject) => (
-              <Button
-                key={subject.id}
-                variant={selectedSubject === subject.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSelectedSubject(subject.id)}
-                className={selectedSubject === subject.id ? "bg-edu-blue hover:bg-blue-700" : ""}
-              >
-                {subject.name}
-              </Button>
-            ))}
-
-          </div>
-        </div>
 
         {/* Course Grid */}
         {isLoading ? (
@@ -99,9 +42,9 @@ export default function Courses() {
         ) : (
           <div className="text-center py-12">
             <div className="text-6xl mb-4">📚</div>
-            <h3 className="text-xl font-semibold text-edu-gray-800 mb-2">No courses found</h3>
+            <h3 className="text-xl font-semibold text-edu-gray-800 mb-2">No courses available</h3>
             <p className="text-edu-gray-600">
-              Try adjusting your search or filter criteria
+              Check back later for new courses
             </p>
           </div>
         )}

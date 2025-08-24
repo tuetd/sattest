@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
@@ -204,7 +205,7 @@ export default function Practice() {
   const [, setLocation] = useLocation();
   const [selectedSubject, setSelectedSubject] = useState("algebra");
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [selectedDifficulty, setSelectedDifficulty] = useState("all");
+  const [selectedDifficulties, setSelectedDifficulties] = useState<string[]>(["easy", "medium", "hard"]);
   
   // Practice session state
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -240,12 +241,11 @@ export default function Practice() {
   });
 
   const { data: practiceQuestions, isLoading } = useQuery<Question[]>({
-    queryKey: ["/api/practice-questions", selectedSubject, selectedCategory, selectedDifficulty],
+    queryKey: ["/api/practice-questions", selectedSubject, selectedCategory, selectedDifficulties],
     queryFn: async () => {
       const params = new URLSearchParams({
         subject: selectedSubject,
-        ...(selectedCategory !== "all" && { category: selectedCategory }),
-        ...(selectedDifficulty !== "all" && { difficulty: selectedDifficulty })
+        ...(selectedCategory !== "all" && { category: selectedCategory })
       });
       
       // Mock data for practice questions
@@ -283,7 +283,7 @@ export default function Practice() {
       ].filter(q => 
         (selectedSubject === "all" || q.subject === selectedSubject) &&
         (selectedCategory === "all" || q.category === selectedCategory) &&
-        (selectedDifficulty === "all" || q.difficulty === selectedDifficulty)
+        (selectedDifficulties.length === 0 || selectedDifficulties.includes(q.difficulty))
       );
     },
   });
@@ -341,11 +341,18 @@ export default function Practice() {
   };
 
   const difficulties = [
-    { id: "all", name: "All Levels" },
     { id: "easy", name: "Easy" },
     { id: "medium", name: "Medium" },
     { id: "hard", name: "Hard" }
   ];
+
+  const toggleDifficulty = (difficultyId: string) => {
+    setSelectedDifficulties(prev => 
+      prev.includes(difficultyId)
+        ? prev.filter(d => d !== difficultyId)
+        : [...prev, difficultyId]
+    );
+  };
 
   // Helper functions
   const startPracticeSession = () => {
@@ -720,18 +727,23 @@ export default function Practice() {
                     
                     <div>
                       <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Difficulty</label>
-                      <Select value={selectedDifficulty} onValueChange={setSelectedDifficulty}>
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {difficulties.map((difficulty) => (
-                            <SelectItem key={difficulty.id} value={difficulty.id}>
+                      <div className="space-y-2">
+                        {difficulties.map((difficulty) => (
+                          <div key={difficulty.id} className="flex items-center space-x-2">
+                            <Checkbox 
+                              id={`difficulty-${difficulty.id}`}
+                              checked={selectedDifficulties.includes(difficulty.id)}
+                              onCheckedChange={() => toggleDifficulty(difficulty.id)}
+                            />
+                            <label 
+                              htmlFor={`difficulty-${difficulty.id}`}
+                              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                            >
                               {difficulty.name}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                            </label>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </div>
                   

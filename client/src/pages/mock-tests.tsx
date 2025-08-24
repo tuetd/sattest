@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -121,7 +122,7 @@ export default function MockTests() {
   const [selectedSubject, setSelectedSubject] = useState("algebra");
   const [showTestPlanGenerator, setShowTestPlanGenerator] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [selectedDifficulty, setSelectedDifficulty] = useState("mixed");
+  const [selectedDifficulties, setSelectedDifficulties] = useState<string[]>(["easy", "medium", "hard"]);
   const [testDuration, setTestDuration] = useState("30");
   const [questionCount, setQuestionCount] = useState("20");
 
@@ -269,11 +270,18 @@ export default function MockTests() {
   };
 
   const difficulties = [
-    { id: "mixed", name: "Mixed Levels" },
     { id: "easy", name: "Easy" },
     { id: "medium", name: "Medium" },
     { id: "hard", name: "Hard" }
   ];
+
+  const toggleDifficulty = (difficultyId: string) => {
+    setSelectedDifficulties(prev => 
+      prev.includes(difficultyId)
+        ? prev.filter(d => d !== difficultyId)
+        : [...prev, difficultyId]
+    );
+  };
 
   if (isLoading) {
     return (
@@ -397,18 +405,23 @@ export default function MockTests() {
 
                         <div>
                           <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Difficulty</label>
-                          <Select value={selectedDifficulty} onValueChange={setSelectedDifficulty}>
-                            <SelectTrigger>
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {difficulties.map((difficulty) => (
-                                <SelectItem key={difficulty.id} value={difficulty.id}>
+                          <div className="space-y-2">
+                            {difficulties.map((difficulty) => (
+                              <div key={difficulty.id} className="flex items-center space-x-2">
+                                <Checkbox 
+                                  id={`test-difficulty-${difficulty.id}`}
+                                  checked={selectedDifficulties.includes(difficulty.id)}
+                                  onCheckedChange={() => toggleDifficulty(difficulty.id)}
+                                />
+                                <label 
+                                  htmlFor={`test-difficulty-${difficulty.id}`}
+                                  className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                                >
                                   {difficulty.name}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
+                                </label>
+                              </div>
+                            ))}
+                          </div>
                         </div>
 
                         <div>

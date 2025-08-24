@@ -28,9 +28,9 @@ export default function CourseCard({ course }: CourseCardProps) {
           <Badge 
             variant="secondary" 
             className={`text-xs font-semibold px-3 py-1 ${
-              course.subject.name === 'Algebra' ? 'bg-edu-light-blue text-edu-blue' :
-              course.subject.name === 'Geometry' ? 'bg-edu-light-green text-edu-green' :
-              course.subject.name === 'SAT Prep' ? 'bg-edu-light-purple text-edu-purple' :
+              course.subject.name === 'Algebra' ? 'bg-edu-blue-light text-edu-blue' :
+              course.subject.name === 'Geometry' ? 'bg-edu-green-light text-edu-green' :
+              course.subject.name === 'SAT Prep' ? 'bg-edu-purple-light text-edu-purple' :
               'bg-gray-100 text-gray-800'
             }`}
           >
@@ -55,7 +55,7 @@ export default function CourseCard({ course }: CourseCardProps) {
               <span className="text-sm font-medium text-edu-gray-600">Progress</span>
               <span className="text-sm text-edu-blue font-semibold">{course.progress}%</span>
             </div>
-            <ProgressBar progress={course.progress} />
+            <ProgressBar progress={course.progress || 0} />
             <Button 
               variant="outline" 
               size="sm" 

@@ -36,42 +36,48 @@
   --shadow-lg: none;
   --shadow-xl: none;
   
-  /* AcePrep custom colors - Updated Palette */
-  --edu-primary: #5646ff;
-  --edu-blue: #0074ff;
-  --edu-cyan: #008cff;
-  --edu-green: #00bf8f;
-  --edu-pink: #ff0079;
-  --edu-purple: #b300b6;
-  --edu-orange: #ff7247;
-  --edu-teal: #00bf8f;
+  /* AcePrep custom colors - High Saturation Palette */
+  --edu-primary: #4A37FF;
+  --edu-blue: #0066FF;
+  --edu-cyan: #0099FF;
+  --edu-green: #00CC7A;
+  --edu-pink: #FF0066;
+  --edu-purple: #CC00CC;
+  --edu-orange: #FF5722;
+  --edu-teal: #00CC7A;
   
-  /* Light variants (30% opacity) */
-  --edu-primary-light: #5646ff4d;
-  --edu-blue-light: #0074ff4d;
-  --edu-cyan-light: #008cff4d;
-  --edu-green-light: #00bf8f4d;
-  --edu-pink-light: #ff00794d;
-  --edu-purple-light: #b300b64d;
-  --edu-orange-light: #ff72474d;
+  /* Light variants (25% opacity for more vibrancy) */
+  --edu-primary-light: #4A37FF40;
+  --edu-blue-light: #0066FF40;
+  --edu-cyan-light: #0099FF40;
+  --edu-green-light: #00CC7A40;
+  --edu-pink-light: #FF006640;
+  --edu-purple-light: #CC00CC40;
+  --edu-orange-light: #FF572240;
   
-  /* Ultra light variants (15% opacity) */
-  --edu-primary-ultralight: #5646ff26;
-  --edu-blue-ultralight: #0074ff26;
-  --edu-cyan-ultralight: #008cff26;
-  --edu-green-ultralight: #00bf8f26;
-  --edu-pink-ultralight: #ff007926;
-  --edu-purple-ultralight: #b300b626;
-  --edu-orange-ultralight: #ff724726;
+  /* Ultra light variants (12% opacity) */
+  --edu-primary-ultralight: #4A37FF1F;
+  --edu-blue-ultralight: #0066FF1F;
+  --edu-cyan-ultralight: #0099FF1F;
+  --edu-green-ultralight: #00CC7A1F;
+  --edu-pink-ultralight: #FF00661F;
+  --edu-purple-ultralight: #CC00CC1F;
+  --edu-orange-ultralight: #FF57221F;
   
   /* Status colors */
-  --edu-success: #00bf8f;
-  --edu-warning: #ff7247;
-  --edu-error: #ff0079;
+  --edu-success: #00CC7A;
+  --edu-warning: #FF5722;
+  --edu-error: #FF0066;
+  
+  /* Modern off-white and cream backgrounds */
+  --edu-cream: #FEFCF8;
+  --edu-off-white: #FAFAFA;
+  --edu-warm-white: #FDF9F5;
+  --edu-pearl: #F8F6F2;
   
   /* Neutral grays */
-  --edu-gray-50: hsl(210, 35%, 96%);
-  --edu-gray-100: hsl(220, 25%, 82%);
+  --edu-gray-50: hsl(30, 15%, 97%);
+  --edu-gray-100: hsl(30, 10%, 88%);
   --edu-gray-600: hsl(215, 25%, 45%);
   --edu-gray-800: hsl(222, 100%, 5%);
 }
@@ -152,6 +158,12 @@
   .bg-edu-success { background-color: var(--edu-success); }
   .bg-edu-warning { background-color: var(--edu-warning); }
   .bg-edu-error { background-color: var(--edu-error); }
+  
+  /* Modern off-white and cream backgrounds */
+  .bg-edu-cream { background-color: var(--edu-cream); }
+  .bg-edu-off-white { background-color: var(--edu-off-white); }
+  .bg-edu-warm-white { background-color: var(--edu-warm-white); }
+  .bg-edu-pearl { background-color: var(--edu-pearl); }
   
   /* Neutral colors */
   .bg-edu-gray-50 { background-color: var(--edu-gray-50); }

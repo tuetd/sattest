@@ -159,20 +159,20 @@ export default function Home() {
               </CardHeader>
               <CardContent>
                 <div className="grid md:grid-cols-4 gap-6">
-                  <div className="text-center p-4 bg-edu-light-blue rounded-lg">
+                  <div className="text-center p-4 bg-edu-blue-light rounded-lg">
                     <div className="text-2xl font-bold text-edu-blue mb-1">{dashboardData.overallAccuracy}%</div>
                     <div className="text-sm text-edu-gray-600">Overall Accuracy</div>
                   </div>
-                  <div className="text-center p-4 bg-edu-light-green rounded-lg">
+                  <div className="text-center p-4 bg-edu-green-light rounded-lg">
                     <div className="text-2xl font-bold text-edu-green mb-1">{dashboardData.averageScore}%</div>
                     <div className="text-sm text-edu-gray-600">Average Score</div>
                   </div>
-                  <div className="text-center p-4 bg-purple-100 rounded-lg">
-                    <div className="text-2xl font-bold text-purple-600 mb-1">{dashboardData.topicsMastered}</div>
+                  <div className="text-center p-4 bg-edu-purple-light rounded-lg">
+                    <div className="text-2xl font-bold text-edu-purple mb-1">{dashboardData.topicsMastered}</div>
                     <div className="text-sm text-edu-gray-600">Topics Mastered</div>
                   </div>
-                  <div className="text-center p-4 bg-orange-100 rounded-lg">
-                    <div className="text-2xl font-bold text-orange-600 mb-1">{dashboardData.studyStreak}</div>
+                  <div className="text-center p-4 bg-edu-orange-light rounded-lg">
+                    <div className="text-2xl font-bold text-edu-orange mb-1">{dashboardData.studyStreak}</div>
                     <div className="text-sm text-edu-gray-600">Day Streak</div>
                   </div>
                 </div>

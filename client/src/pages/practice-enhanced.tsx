@@ -78,7 +78,7 @@ export default function Practice() {
   // Practice generator state
   const [showPracticeGenerator, setShowPracticeGenerator] = useState(false);
   const [practiceMode, setPracticeMode] = useState("adaptive");
-  const [questionCount, setQuestionCount] = useState("10");
+  const [questionCount, setQuestionCount] = useState(10);
   const [timeLimit, setTimeLimit] = useState("unlimited");
   
   // Practice session state
@@ -523,18 +523,15 @@ export default function Practice() {
 
                           <div>
                             <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Questions</label>
-                            <Select value={questionCount} onValueChange={setQuestionCount}>
-                              <SelectTrigger>
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                <SelectItem value="5">5 questions</SelectItem>
-                                <SelectItem value="10">10 questions</SelectItem>
-                                <SelectItem value="15">15 questions</SelectItem>
-                                <SelectItem value="20">20 questions</SelectItem>
-                                <SelectItem value="25">25 questions</SelectItem>
-                              </SelectContent>
-                            </Select>
+                            <Input
+                              type="number"
+                              value={questionCount}
+                              onChange={(e) => setQuestionCount(Math.max(1, Math.min(50, parseInt(e.target.value) || 1)))}
+                              min="1"
+                              max="50"
+                              placeholder="Enter number of questions"
+                              className="text-center"
+                            />
                           </div>
                         </div>
 

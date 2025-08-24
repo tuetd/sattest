@@ -272,7 +272,7 @@ function GoalProgressCard({
               {/* SAT Goal Selection - Compact Inline Version */}
               {selectedCourse === 'SAT' && (
                 <div className="bg-white border border-edu-gray-200 rounded-lg p-3 mt-3">
-                  <div className="text-sm font-medium text-edu-gray-700 mb-2">Goal Settings</div>
+                  <div className="text-sm font-medium text-edu-gray-700 mb-2">Goal Estimator Settings</div>
                   <div className="grid grid-cols-2 gap-3 text-sm">
                     <div>
                       <Label htmlFor="quick-score" className="text-xs">Target Score</Label>

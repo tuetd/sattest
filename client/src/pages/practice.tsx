@@ -792,51 +792,7 @@ export default function Practice() {
                 </CardContent>
               </Card>
 
-              {/* Quick Start Practice */}
-              <Card className="bg-edu-off-white">
-                <CardHeader>
-                  <CardTitle className="text-lg">Quick Start</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3">
-                    <Button 
-                      variant="outline" 
-                      className="w-full justify-start text-left"
-                      onClick={() => {
-                        setSelectedSubject("algebra");
-                        setSelectedCategory("linear_equations");
-                        setSelectedDifficulty("medium");
-                      }}
-                    >
-                      <div className="flex items-center space-x-3">
-                        <div className="w-3 h-3 bg-edu-blue rounded-full"></div>
-                        <div>
-                          <div className="font-medium">Continue Algebra</div>
-                          <div className="text-xs text-edu-gray-500">Linear equations</div>
-                        </div>
-                      </div>
-                    </Button>
-                    
-                    <Button 
-                      variant="outline" 
-                      className="w-full justify-start text-left"
-                      onClick={() => {
-                        setSelectedSubject("geometry");
-                        setSelectedCategory("area_perimeter");
-                        setSelectedDifficulty("easy");
-                      }}
-                    >
-                      <div className="flex items-center space-x-3">
-                        <div className="w-3 h-3 bg-edu-green rounded-full"></div>
-                        <div>
-                          <div className="font-medium">Practice Geometry</div>
-                          <div className="text-xs text-edu-gray-500">Area & perimeter</div>
-                        </div>
-                      </div>
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
+
             </div>
 
           </div>
@@ -1126,85 +1082,7 @@ export default function Practice() {
                 </CardContent>
               </Card>
 
-              {/* AI Assistant */}
-              <Card className="h-96 flex flex-col">
-                <CardHeader>
-                  <CardTitle className="text-sm flex items-center space-x-2">
-                    <MessageSquare className="w-4 h-4" />
-                    <span>AI Assistant</span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex-1 flex flex-col p-0">
-                  {/* AI Action Buttons */}
-                  <div className="px-4 pb-3 space-y-2">
-                    <Button 
-                      size="sm" 
-                      variant="outline" 
-                      className="w-full text-left justify-start"
-                      onClick={askForHint}
-                      disabled={!currentQuestion || showAnswer}
-                    >
-                      <Lightbulb className="w-4 h-4 mr-2" />
-                      Ask for Hint
-                    </Button>
-                    <Button 
-                      size="sm" 
-                      variant="outline" 
-                      className="w-full text-left justify-start"
-                      onClick={explainQuestion}
-                      disabled={!currentQuestion}
-                    >
-                      <HelpCircle className="w-4 h-4 mr-2" />
-                      Explain This Question
-                    </Button>
 
-                  </div>
-
-                  <Separator />
-
-                  {/* Chat Messages */}
-                  <ScrollArea className="flex-1 px-4 py-3">
-                    <div className="space-y-3">
-                      {chatMessages.length === 0 ? (
-                        <div className="text-center text-sm text-edu-gray-500 py-8">
-                          Ask me for help with this question!
-                        </div>
-                      ) : (
-                        chatMessages.map((message) => (
-                          <div
-                            key={message.id}
-                            className={`p-3 rounded-lg text-sm ${
-                              message.type === 'user'
-                                ? 'bg-edu-blue text-white ml-4'
-                                : 'bg-edu-gray-100 text-edu-gray-800 mr-4'
-                            }`}
-                          >
-                            {message.content}
-                          </div>
-                        ))
-                      )}
-                    </div>
-                  </ScrollArea>
-
-                  <Separator />
-
-                  {/* Chat Input */}
-                  <div className="p-4">
-                    <div className="flex space-x-2">
-                      <Input
-                        placeholder="Ask a question..."
-                        value={chatInput}
-                        onChange={(e) => setChatInput(e.target.value)}
-                        onKeyPress={(e) => e.key === 'Enter' && sendChatMessage()}
-                        className="text-sm"
-                      />
-                      <Button size="sm" onClick={sendChatMessage} disabled={!chatInput.trim()}>
-                        <Send className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
             </div>
           </div>
         )}

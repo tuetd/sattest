@@ -66,19 +66,31 @@ interface GeneratedQuestionCardProps {
   exampleGenerationsUsed: number;
   freeLimit: number;
   isLatest: boolean;
+  onSelectAnswer: (questionId: string, answerIndex: number) => void;
+  onSubmitAnswer: (questionId: string) => void;
+  answerState: { selectedAnswer: number | null; isSubmitted: boolean };
 }
 
-function GeneratedQuestionCard({ question, questionNumber, onGenerateMore, exampleGenerationsUsed, freeLimit, isLatest }: GeneratedQuestionCardProps) {
-  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
-  const [showAnswer, setShowAnswer] = useState(false);
+function GeneratedQuestionCard({ 
+  question, 
+  questionNumber, 
+  onGenerateMore, 
+  exampleGenerationsUsed, 
+  freeLimit, 
+  isLatest,
+  onSelectAnswer,
+  onSubmitAnswer,
+  answerState
+}: GeneratedQuestionCardProps) {
+  const { selectedAnswer, isSubmitted } = answerState;
 
   const selectAnswer = (answerIndex: number) => {
-    setSelectedAnswer(answerIndex);
+    onSelectAnswer(question.id, answerIndex);
   };
 
   const submitAnswer = () => {
     if (selectedAnswer === null) return;
-    setShowAnswer(true);
+    onSubmitAnswer(question.id);
     
     const isCorrect = selectedAnswer === question.correctAnswer;
     toast({ 
@@ -120,17 +132,17 @@ function GeneratedQuestionCard({ question, questionNumber, onGenerateMore, examp
               <button
                 key={index}
                 onClick={() => selectAnswer(index)}
-                disabled={showAnswer}
+                disabled={isSubmitted}
                 className={`w-full p-3 text-left border-2 rounded-lg transition-all text-sm ${
                   selectedAnswer === index
-                    ? showAnswer
+                    ? isSubmitted
                       ? index === question.correctAnswer
                         ? 'border-green-500 bg-green-50'
                         : 'border-red-500 bg-red-50'
                       : 'border-edu-blue bg-edu-light-blue'
                     : 'border-edu-gray-200 hover:border-edu-gray-300'
                 } ${
-                  showAnswer && index === question.correctAnswer
+                  isSubmitted && index === question.correctAnswer
                     ? 'border-green-500 bg-green-50'
                     : ''
                 }`}
@@ -138,14 +150,14 @@ function GeneratedQuestionCard({ question, questionNumber, onGenerateMore, examp
                 <div className="flex items-center space-x-2">
                   <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center text-xs font-medium ${
                     selectedAnswer === index
-                      ? showAnswer
+                      ? isSubmitted
                         ? index === question.correctAnswer
                           ? 'border-green-500 bg-green-500 text-white'
                           : 'border-red-500 bg-red-500 text-white'
                         : 'border-edu-blue bg-edu-blue text-white'
                       : 'border-edu-gray-300'
                   } ${
-                    showAnswer && index === question.correctAnswer
+                    isSubmitted && index === question.correctAnswer
                       ? 'border-green-500 bg-green-500 text-white'
                       : ''
                   }`}>
@@ -158,7 +170,7 @@ function GeneratedQuestionCard({ question, questionNumber, onGenerateMore, examp
           </div>
 
           {/* Answer Explanation */}
-          {showAnswer && (
+          {isSubmitted && (
             <div className="bg-green-50 border border-green-200 rounded-lg p-3">
               <h4 className="font-medium text-green-800 mb-1 text-sm">✓ Explanation:</h4>
               <p className="text-green-700 text-sm">{question.explanation}</p>
@@ -183,7 +195,7 @@ function GeneratedQuestionCard({ question, questionNumber, onGenerateMore, examp
                   : `More Examples (${freeLimit - exampleGenerationsUsed} left)`
                 }
               </Button>
-              {!showAnswer && (
+              {!isSubmitted && (
                 <Button
                   onClick={submitAnswer}
                   disabled={selectedAnswer === null}
@@ -225,8 +237,15 @@ export default function Practice() {
   const [chatInput, setChatInput] = useState("");
   const [hintsRevealed, setHintsRevealed] = useState<string[]>([]);
   
-  // Additional questions state
+  // Additional questions state - organized per original question
   const [generatedQuestions, setGeneratedQuestions] = useState<Question[]>([]);
+  const [questionHistory, setQuestionHistory] = useState<Map<string, {
+    similarQuestions: Question[];
+    selectedAnswers: Map<string, number>;
+    submittedAnswers: Set<string>;
+    chatMessages: ChatMessage[];
+    hintsRevealed: string[];
+  }>>(new Map());
   
   // Usage tracking for free tier limits
   const [exampleGenerationsUsed, setExampleGenerationsUsed] = useState(0);
@@ -307,6 +326,84 @@ export default function Practice() {
   }, [isTimerRunning]);
 
   const currentQuestion = allQuestions[currentQuestionIndex];
+
+  // Helper functions for question history management
+  const saveCurrentQuestionState = () => {
+    if (!currentQuestion) return;
+    
+    const currentHistory = questionHistory.get(currentQuestion.id) || {
+      similarQuestions: [],
+      selectedAnswers: new Map(),
+      submittedAnswers: new Set(),
+      chatMessages: [],
+      hintsRevealed: []
+    };
+
+    const updatedHistory = {
+      similarQuestions: generatedQuestions,
+      selectedAnswers: currentHistory.selectedAnswers,
+      submittedAnswers: currentHistory.submittedAnswers,
+      chatMessages: chatMessages,
+      hintsRevealed: hintsRevealed
+    };
+
+    setQuestionHistory(prev => new Map(prev.set(currentQuestion.id, updatedHistory)));
+  };
+
+  const loadQuestionState = (questionId: string) => {
+    const history = questionHistory.get(questionId);
+    if (history) {
+      setGeneratedQuestions(history.similarQuestions);
+      setChatMessages(history.chatMessages);
+      setHintsRevealed(history.hintsRevealed);
+    } else {
+      // Reset state for new question
+      setGeneratedQuestions([]);
+      setChatMessages([]);
+      setHintsRevealed([]);
+    }
+  };
+
+  // Similar question answer management
+  const selectSimilarAnswer = (questionId: string, answerIndex: number) => {
+    if (!currentQuestion) return;
+    
+    const currentHistory = questionHistory.get(currentQuestion.id) || {
+      similarQuestions: generatedQuestions,
+      selectedAnswers: new Map(),
+      submittedAnswers: new Set(),
+      chatMessages: chatMessages,
+      hintsRevealed: hintsRevealed
+    };
+
+    currentHistory.selectedAnswers.set(questionId, answerIndex);
+    setQuestionHistory(prev => new Map(prev.set(currentQuestion.id, currentHistory)));
+  };
+
+  const submitSimilarAnswer = (questionId: string) => {
+    if (!currentQuestion) return;
+    
+    const currentHistory = questionHistory.get(currentQuestion.id) || {
+      similarQuestions: generatedQuestions,
+      selectedAnswers: new Map(),
+      submittedAnswers: new Set(),
+      chatMessages: chatMessages,
+      hintsRevealed: hintsRevealed
+    };
+
+    currentHistory.submittedAnswers.add(questionId);
+    setQuestionHistory(prev => new Map(prev.set(currentQuestion.id, currentHistory)));
+  };
+
+  const getSimilarAnswerState = (questionId: string) => {
+    if (!currentQuestion) return { selectedAnswer: null, isSubmitted: false };
+    
+    const history = questionHistory.get(currentQuestion.id);
+    return {
+      selectedAnswer: history?.selectedAnswers.get(questionId) ?? null,
+      isSubmitted: history?.submittedAnswers.has(questionId) ?? false
+    };
+  };
 
   const subjects = [
     { id: "algebra", name: "Algebra" },
@@ -401,23 +498,39 @@ export default function Practice() {
   const nextQuestion = () => {
     if (!allQuestions || currentQuestionIndex >= allQuestions.length - 1) return;
     
-    setCurrentQuestionIndex(prev => prev + 1);
+    // Save current question state before moving
+    saveCurrentQuestionState();
+    
+    const nextIndex = currentQuestionIndex + 1;
+    setCurrentQuestionIndex(nextIndex);
     setSelectedAnswer(null);
     setShowAnswer(false);
-    setHintsRevealed([]);
     setQuestionStartTime(new Date());
     setIsTimerRunning(true);
+    
+    // Load state for next question
+    if (allQuestions[nextIndex]) {
+      loadQuestionState(allQuestions[nextIndex].id);
+    }
   };
 
   const previousQuestion = () => {
     if (currentQuestionIndex <= 0) return;
     
-    setCurrentQuestionIndex(prev => prev - 1);
+    // Save current question state before moving
+    saveCurrentQuestionState();
+    
+    const prevIndex = currentQuestionIndex - 1;
+    setCurrentQuestionIndex(prevIndex);
     setSelectedAnswer(null);
     setShowAnswer(false);
-    setHintsRevealed([]);
     setQuestionStartTime(new Date());
     setIsTimerRunning(true);
+    
+    // Load state for previous question
+    if (allQuestions[prevIndex]) {
+      loadQuestionState(allQuestions[prevIndex].id);
+    }
   };
 
   const toggleTimer = () => {
@@ -1059,6 +1172,9 @@ export default function Practice() {
                       exampleGenerationsUsed={exampleGenerationsUsed}
                       freeLimit={FREE_TIER_LIMIT}
                       isLatest={index === generatedQuestions.length - 1}
+                      onSelectAnswer={selectSimilarAnswer}
+                      onSubmitAnswer={submitSimilarAnswer}
+                      answerState={getSimilarAnswerState(question.id)}
                     />
                   ))}
                 </div>

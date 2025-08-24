@@ -573,29 +573,7 @@ export default function Profile() {
                 </CardContent>
               </Card>
 
-              <div className="grid md:grid-cols-3 gap-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center space-x-2">
-                      <Gift className="w-5 h-5" />
-                      <span>Apply Coupon</span>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <Input placeholder="Enter coupon code" />
-                    <Button className="w-full" variant="outline">
-                      Apply Coupon
-                    </Button>
-                    <div className="text-sm text-edu-gray-500">
-                      <p>Available codes:</p>
-                      <ul className="mt-1 space-y-1 text-xs">
-                        <li>• STUDENT20 (20% off first month)</li>
-                        <li>• YEARLY25 (25% off annual plans)</li>
-                        <li>• FRIEND15 (15% off referral)</li>
-                      </ul>
-                    </div>
-                  </CardContent>
-                </Card>
+              <div className="grid md:grid-cols-2 gap-6">
 
                 <Card>
                   <CardHeader>

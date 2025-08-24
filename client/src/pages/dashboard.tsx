@@ -273,7 +273,7 @@ function GoalProgressCard({
           <div className="space-y-3">
             <div>
               <h3 className="text-2xl font-bold mb-1 text-edu-gray-800">{currentData.target}</h3>
-              <p className="text-edu-gray-600">Current Level: {currentData.level}</p>
+              <p className="text-edu-gray-600">{currentData.level}</p>
               
               {/* SAT Goal Selection - Compact Inline Version */}
               {selectedCourse === 'SAT' && (

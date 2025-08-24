@@ -36,8 +36,9 @@ import Footer from "@/components/footer";
 
 // Helper function to properly format subject names
 const formatSubjectName = (subject: string): string => {
-  if (subject.toLowerCase() === 'sat prep' || subject.toLowerCase() === 'sat_prep') {
-    return 'SAT Prep';
+  const lowerSubject = subject.toLowerCase();
+  if (lowerSubject === 'sat prep' || lowerSubject === 'sat_prep' || lowerSubject === 'sat') {
+    return lowerSubject === 'sat' ? 'SAT' : 'SAT Prep';
   }
   return subject.charAt(0).toUpperCase() + subject.slice(1);
 };

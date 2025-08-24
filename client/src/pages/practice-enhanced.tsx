@@ -603,7 +603,7 @@ export default function Practice() {
     if (chatbotSize === 'minimized') {
       return 'w-12 h-12 fixed bottom-4 right-4 z-50';
     } else {
-      return 'w-[28rem] h-[calc(100vh-16rem)] fixed top-44 right-4 z-40';
+      return 'w-[25.5rem] h-[calc(100vh-16rem)] fixed top-44 right-4 z-40';
     }
   };
 

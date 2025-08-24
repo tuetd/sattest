@@ -995,9 +995,9 @@ export default function Dashboard() {
 
                           {/* Progress Bar */}
                           <div className="space-y-2">
-                            <div className="flex justify-between text-sm text-edu-gray-700">
-                              <span>Progress</span>
-                              <span className="font-semibold">
+                            <div className="flex justify-between text-xs text-edu-gray-600">
+                              <span>Progress toward target</span>
+                              <span>
                                 {viewData.units ? 
                                   Math.round((viewData.units.filter(u => u.status === 'completed').length / viewData.units.length) * 100) :
                                   viewData.weeklyUnits ? 
@@ -1008,18 +1008,33 @@ export default function Dashboard() {
                                 }% Complete
                               </span>
                             </div>
-                            <Progress 
-                              value={
-                                viewData.units ? 
-                                  Math.round((viewData.units.filter(u => u.status === 'completed').length / viewData.units.length) * 100) :
-                                  viewData.weeklyUnits ? 
-                                    Math.round((viewData.weeklyUnits.filter(d => d.status === 'completed').length / viewData.weeklyUnits.length) * 100) :
-                                  viewData.tasks ? 
-                                    Math.round((viewData.tasks.filter(t => t.status === 'completed').length / viewData.tasks.length) * 100) :
-                                    0
-                              } 
-                              className={`h-4 [&>div]:${data.bgColor}`} 
-                            />
+                            <div className="relative">
+                              <Progress 
+                                value={
+                                  viewData.units ? 
+                                    Math.round((viewData.units.filter(u => u.status === 'completed').length / viewData.units.length) * 100) :
+                                    viewData.weeklyUnits ? 
+                                      Math.round((viewData.weeklyUnits.filter(d => d.status === 'completed').length / viewData.weeklyUnits.length) * 100) :
+                                    viewData.tasks ? 
+                                      Math.round((viewData.tasks.filter(t => t.status === 'completed').length / viewData.tasks.length) * 100) :
+                                      0
+                                } 
+                                className="h-3 bg-edu-gray-100" 
+                              />
+                              <div className="absolute inset-0 h-3 rounded-full overflow-hidden">
+                                <div className={`h-full ${data.bgColor} rounded-full relative`} 
+                                     style={{width: `${viewData.units ? 
+                                       Math.round((viewData.units.filter(u => u.status === 'completed').length / viewData.units.length) * 100) :
+                                       viewData.weeklyUnits ? 
+                                         Math.round((viewData.weeklyUnits.filter(d => d.status === 'completed').length / viewData.weeklyUnits.length) * 100) :
+                                       viewData.tasks ? 
+                                         Math.round((viewData.tasks.filter(t => t.status === 'completed').length / viewData.tasks.length) * 100) :
+                                         0
+                                     }%`}}>
+                                  <div className="absolute inset-0 bg-white/20 animate-pulse rounded-full"></div>
+                                </div>
+                              </div>
+                            </div>
                           </div>
 
                           {/* Study Units List */}

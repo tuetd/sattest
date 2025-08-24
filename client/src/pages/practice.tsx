@@ -231,6 +231,7 @@ export default function Practice() {
   // Usage tracking for free tier limits
   const [exampleGenerationsUsed, setExampleGenerationsUsed] = useState(0);
   const [showUpgradePrompt, setShowUpgradePrompt] = useState(false);
+  const [showMobileChatbot, setShowMobileChatbot] = useState(false);
   const FREE_TIER_LIMIT = 3; // Allow 3 free generations per session
   
   // Performance tracking
@@ -813,9 +814,9 @@ export default function Practice() {
           </div>
         ) : (
           /* Practice Session Screen */
-          <div className="grid lg:grid-cols-4 gap-6">
+          <div className="flex flex-col lg:grid lg:grid-cols-4 gap-6">
             {/* Main Question Area */}
-            <div className="lg:col-span-3 space-y-6">
+            <div className="lg:col-span-3 space-y-6 min-h-0 w-full max-w-full">
               {/* Progress Tracker */}
               <Card className="bg-edu-blue text-white">
                 <CardContent className="py-4">
@@ -1064,8 +1065,52 @@ export default function Practice() {
               )}
             </div>
 
-            {/* AI Chatbot Panel - Sticky positioning */}
-            <div className="space-y-6 sticky top-4 self-start">
+            {/* Mobile Chatbot Toggle */}
+            <div className="lg:hidden order-first">
+              <Card>
+                <CardHeader className="pb-3">
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="text-sm">AI Assistant & Performance</CardTitle>
+                    <Button 
+                      variant="ghost" 
+                      size="sm"
+                      onClick={() => setShowMobileChatbot(!showMobileChatbot)}
+                    >
+                      {showMobileChatbot ? 'Hide' : 'Show'}
+                    </Button>
+                  </div>
+                </CardHeader>
+                {showMobileChatbot && (
+                  <CardContent className="space-y-3">
+                    <div className="grid grid-cols-3 gap-3 text-center">
+                      <div>
+                        <div className="text-lg font-bold text-edu-blue">
+                          {sessionStats.questionsAnswered > 0 
+                            ? Math.round((sessionStats.correctAnswers / sessionStats.questionsAnswered) * 100)
+                            : 0}%
+                        </div>
+                        <div className="text-xs text-gray-600">Accuracy</div>
+                      </div>
+                      <div>
+                        <div className="text-lg font-bold text-edu-green">{sessionStats.questionsAnswered}</div>
+                        <div className="text-xs text-gray-600">Answered</div>
+                      </div>
+                      <div>
+                        <div className="text-lg font-bold text-edu-purple">
+                          {sessionStats.questionsAnswered > 0 
+                            ? `${Math.round(sessionStats.averageTimePerQuestion)}s`
+                            : '0s'}
+                        </div>
+                        <div className="text-xs text-gray-600">Avg Time</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                )}
+              </Card>
+            </div>
+
+            {/* Desktop AI Chatbot Panel - Improved positioning */}
+            <div className="space-y-6 sticky top-4 self-start max-h-[calc(100vh-2rem)] overflow-hidden hidden lg:block order-last">
               {/* Performance Widget */}
               <Card>
                 <CardHeader>

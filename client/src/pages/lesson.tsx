@@ -30,7 +30,8 @@ import {
   Bookmark,
   BookmarkCheck,
   BarChart3,
-  Flag
+  Flag,
+  Plus
 } from "lucide-react";
 
 // Mock lesson data since the API lesson doesn't exist
@@ -312,7 +313,7 @@ export default function Lesson() {
         id: `similar_lesson_${questionNumber}`,
         ...selectedEquation,
         subject: currentQ.subject,
-        difficulty: currentQ.difficulty
+        difficulty: currentQ.difficulty as 'Easy' | 'Medium' | 'Hard'
       };
     }
     // Default fallback
@@ -323,7 +324,7 @@ export default function Lesson() {
       correctAnswer: 0,
       explanation: "This is a similar example.",
       subject: currentQ.subject,
-      difficulty: currentQ.difficulty
+      difficulty: currentQ.difficulty as 'Easy' | 'Medium' | 'Hard'
     };
   };
 
@@ -554,7 +555,12 @@ export default function Lesson() {
                   <CardContent className="space-y-4">
                     <p className="text-gray-600">Ready to practice? You'll work through {totalQuestions} questions one at a time with AI assistance.</p>
                     <Button 
-                      onClick={() => setPracticeStarted(true)}
+                      onClick={() => {
+                        setPracticeStarted(true);
+                        setIsTimerRunning(true);
+                        setQuestionStartTime(new Date());
+                        setQuestionCountdown(SUGGESTED_TIME_PER_QUESTION);
+                      }}
                       className="w-full bg-blue-600 hover:bg-blue-700 text-lg py-3"
                     >
                       <Play className="w-5 h-5 mr-2" />

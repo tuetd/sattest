@@ -112,6 +112,13 @@ AcePrep supports both React and Angular frameworks with identical functionality 
 - **Timeline Features**: Shows time and courses remaining.
 - **Dynamic Milestones**: Course-specific progress with next steps.
 
+# Recent Changes
+## December 2024
+- **Fixed AI Chatbot Consistency**: Updated Practice page AI chatbot to match Lesson page floating design with identical positioning, styling, and functionality
+- **Fixed Similar Question Persistence**: Enhanced state management to properly save and restore generated similar questions when navigating between practice questions
+- **Fixed Countdown Timer Issue**: Resolved bug where countdown timers would stop after submitting answers or generating new examples by properly initializing isTimerRunning state
+- **Improved Flat Design Compliance**: Removed all shadow effects from AI chatbot components to maintain flat design aesthetic
+
 # External Dependencies
 - **Database**: Neon PostgreSQL serverless database.
 - **UI Framework Primitives**: Radix UI.

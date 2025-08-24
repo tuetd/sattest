@@ -91,6 +91,8 @@ export default function Practice() {
   const [submittedQuestions, setSubmittedQuestions] = useState<Set<number>>(new Set());
   const [showSimilarQuestion, setShowSimilarQuestion] = useState(false);
   const [similarQuestions, setSimilarQuestions] = useState<Question[]>([]);
+  const [similarAnswers, setSimilarAnswers] = useState<Map<string, number>>(new Map());
+  const [similarSubmitted, setSimilarSubmitted] = useState<Set<string>>(new Set());
   
   // Timer state
   const [timeSpent, setTimeSpent] = useState(0);
@@ -501,6 +503,18 @@ export default function Practice() {
   const addAnotherExample = () => {
     const newQuestion = generateSimilarQuestion(similarQuestions.length);
     setSimilarQuestions(prev => [...prev, newQuestion]);
+  };
+
+  const selectSimilarAnswer = (questionId: string, answerIndex: number) => {
+    if (!similarSubmitted.has(questionId)) {
+      setSimilarAnswers(prev => new Map(prev.set(questionId, answerIndex)));
+    }
+  };
+
+  const submitSimilarAnswer = (questionId: string) => {
+    if (similarAnswers.has(questionId)) {
+      setSimilarSubmitted(prev => new Set(prev.add(questionId)));
+    }
   };
 
   // Report question
@@ -1001,40 +1015,85 @@ export default function Practice() {
                             </div>
                             
                             <div className="space-y-2">
-                              {similarQuestion.options.map((option, index) => (
-                                <div
-                                  key={index}
-                                  className={`p-3 rounded-lg border ${
-                                    index === similarQuestion.correctAnswer
-                                      ? 'border-green-400 bg-green-100'
-                                      : 'border-gray-300 bg-white'
-                                  }`}
-                                >
-                                  <div className="flex items-center space-x-3">
-                                    <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center text-sm font-medium ${
-                                      index === similarQuestion.correctAnswer
-                                        ? 'border-green-500 bg-green-500 text-white'
-                                        : 'border-gray-400'
-                                    }`}>
-                                      {String.fromCharCode(65 + index)}
+                              {similarQuestion.options.map((option, index) => {
+                                const selectedAnswer = similarAnswers.get(similarQuestion.id);
+                                const isSubmitted = similarSubmitted.has(similarQuestion.id);
+                                return (
+                                  <button
+                                    key={index}
+                                    onClick={() => selectSimilarAnswer(similarQuestion.id, index)}
+                                    disabled={isSubmitted}
+                                    className={`w-full p-3 text-left rounded-lg border-2 transition-all ${
+                                      selectedAnswer === index
+                                        ? isSubmitted
+                                          ? index === similarQuestion.correctAnswer
+                                            ? 'border-green-500 bg-green-50'
+                                            : 'border-red-500 bg-red-50'
+                                          : 'border-blue-500 bg-blue-50'
+                                        : 'border-gray-300 hover:border-gray-400'
+                                    } ${
+                                      isSubmitted && index === similarQuestion.correctAnswer
+                                        ? 'border-green-500 bg-green-50'
+                                        : ''
+                                    }`}
+                                  >
+                                    <div className="flex items-center space-x-3">
+                                      <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center text-sm font-medium ${
+                                        selectedAnswer === index
+                                          ? isSubmitted
+                                            ? index === similarQuestion.correctAnswer
+                                              ? 'border-green-500 bg-green-500 text-white'
+                                              : 'border-red-500 bg-red-500 text-white'
+                                            : 'border-blue-500 bg-blue-500 text-white'
+                                          : 'border-gray-400'
+                                      } ${
+                                        isSubmitted && index === similarQuestion.correctAnswer
+                                          ? 'border-green-500 bg-green-500 text-white'
+                                          : ''
+                                      }`}>
+                                        {String.fromCharCode(65 + index)}
+                                      </div>
+                                      <span className={isSubmitted && index === similarQuestion.correctAnswer ? 'font-medium' : ''}>
+                                        {option}
+                                      </span>
+                                      {isSubmitted && index === similarQuestion.correctAnswer && (
+                                        <CheckCircle className="w-4 h-4 text-green-600 ml-auto" />
+                                      )}
                                     </div>
-                                    <span className={index === similarQuestion.correctAnswer ? 'font-medium' : ''}>
-                                      {option}
-                                    </span>
-                                    {index === similarQuestion.correctAnswer && (
-                                      <CheckCircle className="w-4 h-4 text-green-600 ml-auto" />
-                                    )}
-                                  </div>
-                                </div>
-                              ))}
+                                  </button>
+                                );
+                              })}
                             </div>
                             
-                            <div className="p-3 rounded-lg bg-green-50 border border-green-200">
-                              <div className="flex items-center mb-2">
-                                <span className="font-semibold text-green-800">💡 Solution Explanation</span>
+                            {/* Submit Button for Similar Question */}
+                            {!similarSubmitted.has(similarQuestion.id) && (
+                              <div className="flex justify-center">
+                                <Button
+                                  onClick={() => submitSimilarAnswer(similarQuestion.id)}
+                                  disabled={!similarAnswers.has(similarQuestion.id)}
+                                  className="bg-blue-600 hover:bg-blue-700"
+                                  data-testid={`button-submit-similar-${qIndex}`}
+                                >
+                                  Submit Answer
+                                </Button>
                               </div>
-                              <p className="text-green-700">{similarQuestion.explanation}</p>
-                            </div>
+                            )}
+                            
+                            {/* Solution Explanation - only show after submission */}
+                            {similarSubmitted.has(similarQuestion.id) && (
+                              <div className={`p-3 rounded-lg border ${
+                                similarAnswers.get(similarQuestion.id) === similarQuestion.correctAnswer
+                                  ? 'bg-green-50 border-green-200'
+                                  : 'bg-red-50 border-red-200'
+                              }`}>
+                                <div className="flex items-center mb-2">
+                                  <span className="font-semibold">
+                                    {similarAnswers.get(similarQuestion.id) === similarQuestion.correctAnswer ? '✅ Correct!' : '❌ Incorrect'}
+                                  </span>
+                                </div>
+                                <p className="text-gray-700">{similarQuestion.explanation}</p>
+                              </div>
+                            )}
                           </div>
                         </div>
                       ))}

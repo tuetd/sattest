@@ -1194,13 +1194,14 @@ export default function Dashboard() {
                                 {item.icon === 'circle' && <div className="w-4 h-4 rounded-full border-2 border-edu-gray-300"></div>}
                                 <span className="text-sm">{item.title}</span>
                               </div>
-                              <Badge 
-                                variant={item.status === 'completed' ? 'secondary' : 'outline'} 
-                                className={`text-xs ${item.status === 'upcoming' ? 'text-edu-gray-500' : ''}`}
-                              >
+                              <span className={`text-xs px-2 py-1 rounded ${
+                                item.status === 'completed' ? 'bg-edu-green-light text-edu-green' :
+                                item.status === 'progress' ? 'bg-edu-blue-light text-edu-blue' :
+                                'bg-gray-100 text-gray-700'
+                              }`}>
                                 {item.status === 'completed' ? 'Completed' : 
                                  item.status === 'progress' ? 'In Progress' : 'Upcoming'}
-                              </Badge>
+                              </span>
                             </div>
                           ))}
                         </div>

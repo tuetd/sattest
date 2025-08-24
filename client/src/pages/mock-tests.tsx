@@ -34,6 +34,14 @@ import { toast } from "@/hooks/use-toast";
 import type { QuizWithResults, MockTestResult } from "@shared/schema";
 import Footer from "@/components/footer";
 
+// Helper function to properly format subject names
+const formatSubjectName = (subject: string): string => {
+  if (subject.toLowerCase() === 'sat prep' || subject.toLowerCase() === 'sat_prep') {
+    return 'SAT Prep';
+  }
+  return subject.charAt(0).toUpperCase() + subject.slice(1);
+};
+
 // Mock detailed test report data
 const mockTestReportData = {
   id: "test-report-1",
@@ -456,7 +464,7 @@ export default function MockTests() {
                           </div>
                           <div>
                             <h3 className="font-semibold text-edu-gray-800">
-                              {result.subject.charAt(0).toUpperCase() + result.subject.slice(1)} Assessment
+                              {formatSubjectName(result.subject)} Assessment
                             </h3>
                             <div className="flex items-center space-x-4 text-sm text-edu-gray-600">
                               <div className="flex items-center space-x-1">
@@ -487,7 +495,7 @@ export default function MockTests() {
                           <DialogContent className="max-w-6xl max-h-[80vh] overflow-y-auto">
                             <DialogHeader>
                               <DialogTitle className="text-2xl font-bold">
-                                Test Report: {result.subject.charAt(0).toUpperCase() + result.subject.slice(1)} Assessment
+                                Test Report: {formatSubjectName(result.subject)} Assessment
                               </DialogTitle>
                             </DialogHeader>
                         

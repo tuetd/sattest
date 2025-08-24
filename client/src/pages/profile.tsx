@@ -331,9 +331,8 @@ export default function Profile() {
         </div>
 
         <Tabs defaultValue="profile" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4">
+          <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="profile">Profile</TabsTrigger>
-            <TabsTrigger value="analytics">Analytics</TabsTrigger>
             <TabsTrigger value="billing">Billing</TabsTrigger>
             <TabsTrigger value="settings">Settings</TabsTrigger>
           </TabsList>
@@ -442,141 +441,7 @@ export default function Profile() {
 
 
 
-          <TabsContent value="analytics" className="space-y-6">
-            <div className="grid gap-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center space-x-2">
-                    <BarChart3 className="w-5 h-5" />
-                    <span>Performance Analytics</span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid md:grid-cols-3 gap-6">
-                    <div className="text-center p-4 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg">
-                      <div className="text-3xl font-bold text-blue-600 mb-2">88%</div>
-                      <div className="text-sm text-edu-gray-600">Overall Accuracy</div>
-                      <div className="text-xs text-green-600 mt-1">↗ +5% this week</div>
-                    </div>
-                    <div className="text-center p-4 bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg">
-                      <div className="text-3xl font-bold text-green-600 mb-2">42min</div>
-                      <div className="text-sm text-edu-gray-600">Avg Session Time</div>
-                      <div className="text-xs text-blue-600 mt-1">↗ +8min this week</div>
-                    </div>
-                    <div className="text-center p-4 bg-gradient-to-br from-purple-50 to-violet-50 rounded-lg">
-                      <div className="text-3xl font-bold text-purple-600 mb-2">187</div>
-                      <div className="text-sm text-edu-gray-600">Questions This Week</div>
-                      <div className="text-xs text-green-600 mt-1">↗ +23 from last week</div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
 
-              <div className="grid md:grid-cols-2 gap-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center space-x-2">
-                      <TrendingUp className="w-5 h-5" />
-                      <span>Subject Strengths</span>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      <div>
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="text-sm font-medium">Algebra</span>
-                          <span className="text-sm text-edu-gray-600">92%</span>
-                        </div>
-                        <div className="w-full bg-gray-200 rounded-full h-2">
-                          <div className="bg-blue-600 h-2 rounded-full" style={{width: '92%'}}></div>
-                        </div>
-                      </div>
-                      <div>
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="text-sm font-medium">Geometry</span>
-                          <span className="text-sm text-edu-gray-600">85%</span>
-                        </div>
-                        <div className="w-full bg-gray-200 rounded-full h-2">
-                          <div className="bg-green-600 h-2 rounded-full" style={{width: '85%'}}></div>
-                        </div>
-                      </div>
-                      <div>
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="text-sm font-medium">SAT Prep</span>
-                          <span className="text-sm text-edu-gray-600">78%</span>
-                        </div>
-                        <div className="w-full bg-gray-200 rounded-full h-2">
-                          <div className="bg-orange-600 h-2 rounded-full" style={{width: '78%'}}></div>
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center space-x-2">
-                      <Clock className="w-5 h-5" />
-                      <span>Study Patterns</span>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between p-3 bg-edu-gray-50 rounded-lg">
-                        <div>
-                          <h4 className="font-medium text-sm">Peak Performance Time</h4>
-                          <p className="text-xs text-edu-gray-600">4:00 PM - 6:00 PM</p>
-                        </div>
-                        <Badge variant="secondary">+15% accuracy</Badge>
-                      </div>
-                      <div className="flex items-center justify-between p-3 bg-edu-gray-50 rounded-lg">
-                        <div>
-                          <h4 className="font-medium text-sm">Preferred Session Length</h4>
-                          <p className="text-xs text-edu-gray-600">30-45 minutes</p>
-                        </div>
-                        <Badge variant="secondary">Optimal</Badge>
-                      </div>
-                      <div className="flex items-center justify-between p-3 bg-edu-gray-50 rounded-lg">
-                        <div>
-                          <h4 className="font-medium text-sm">Most Active Day</h4>
-                          <p className="text-xs text-edu-gray-600">Tuesday</p>
-                        </div>
-                        <Badge variant="secondary">3.2 hrs avg</Badge>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center space-x-2">
-                    <Target className="w-5 h-5" />
-                    <span>Weekly Progress Chart</span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex items-end space-x-2 h-40 p-4">
-                    {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, index) => {
-                      const heights = [60, 80, 45, 95, 70, 85, 75];
-                      return (
-                        <div key={day} className="flex-1 flex flex-col items-center">
-                          <div 
-                            className="w-full bg-gradient-to-t from-blue-500 to-blue-600 rounded-t"
-                            style={{ height: `${heights[index]}%` }}
-                          ></div>
-                          <span className="text-xs text-edu-gray-600 mt-2">{day}</span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                  <div className="text-center text-sm text-edu-gray-600 mt-4">
-                    Study hours per day (This week: 8.5 hours total)
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </TabsContent>
 
           <TabsContent value="billing" className="space-y-6">
             <Card>

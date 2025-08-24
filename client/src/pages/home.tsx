@@ -498,32 +498,7 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            {/* Quick Links */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Quick Actions</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="grid md:grid-cols-3 gap-4">
-                  {quickLinks.map((link) => {
-                    const IconComponent = link.icon;
-                    return (
-                      <Link key={link.id} to={link.path}>
-                        <Card className="hover:bg-gray-50 transition-colors cursor-pointer group">
-                          <CardContent className="p-6 text-center">
-                            <div className={`w-12 h-12 ${link.color} rounded-lg flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform`}>
-                              <IconComponent className="w-6 h-6" />
-                            </div>
-                            <h3 className="font-semibold text-edu-gray-800 mb-1">{link.title}</h3>
-                            <p className="text-sm text-edu-gray-600">{link.description}</p>
-                          </CardContent>
-                        </Card>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </CardContent>
-            </Card>
+
           </div>
 
           {/* Sidebar */}

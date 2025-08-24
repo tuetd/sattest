@@ -382,21 +382,36 @@ export default function MockTests() {
 
                   {showTestPlanGenerator && (
                     <div className="space-y-4 p-4 bg-edu-gray-50 rounded-lg">
-                      <div className="grid md:grid-cols-2 gap-4">
-                        <div>
-                          <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Category</label>
-                          <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                            <SelectTrigger>
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {categories[selectedSubject as keyof typeof categories]?.map((category) => (
-                                <SelectItem key={category.id} value={category.id}>
-                                  {category.name}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
+                      <div className="space-y-4">
+                        <div className="grid md:grid-cols-2 gap-3">
+                          <div>
+                            <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Category</label>
+                            <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+                              <SelectTrigger>
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {categories[selectedSubject as keyof typeof categories]?.map((category) => (
+                                  <SelectItem key={category.id} value={category.id}>
+                                    {category.name}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          </div>
+
+                          <div>
+                            <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Number of Questions</label>
+                            <Input
+                              type="number"
+                              value={questionCount}
+                              onChange={(e) => setQuestionCount(Math.max(1, Math.min(50, parseInt(e.target.value) || 1)))}
+                              min="1"
+                              max="50"
+                              placeholder="Enter number of questions"
+                              className="text-center"
+                            />
+                          </div>
                         </div>
 
                         <div>
@@ -418,19 +433,6 @@ export default function MockTests() {
                               </div>
                             ))}
                           </div>
-                        </div>
-
-                        <div>
-                          <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Number of Questions</label>
-                          <Input
-                            type="number"
-                            value={questionCount}
-                            onChange={(e) => setQuestionCount(Math.max(1, Math.min(50, parseInt(e.target.value) || 1)))}
-                            min="1"
-                            max="50"
-                            placeholder="Enter number of questions"
-                            className="text-center"
-                          />
                         </div>
                       </div>
 

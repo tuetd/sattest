@@ -284,7 +284,7 @@ export default function Home() {
                           <h4 className="font-bold text-xl text-gray-800 mb-4">Geometry</h4>
                           <p className="text-sm text-gray-600 mb-6">Assess your geometry skills and discover areas that need improvement with personalized insights</p>
                           <Button 
-                            className="w-full bg-edu-green hover:bg-edu-teal text-white font-semibold py-3"
+                            className="w-full bg-edu-green hover:bg-green-700 text-white font-semibold py-3"
                             onClick={() => handleEvaluateLevel('geometry', 'Geometry')}
                           >
                             <Target className="w-4 h-4 mr-2" />

@@ -618,30 +618,7 @@ export default function Profile() {
                   </CardContent>
                 </Card>
 
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center space-x-2">
-                      <Settings className="w-5 h-5" />
-                      <span>Usage Analytics</span>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      <div className="text-center p-3 bg-edu-gray-50 rounded-lg">
-                        <div className="text-lg font-bold text-edu-blue">Unlimited</div>
-                        <div className="text-xs text-edu-gray-600">Mock Tests Used</div>
-                      </div>
-                      <div className="text-center p-3 bg-edu-gray-50 rounded-lg">
-                        <div className="text-lg font-bold text-edu-green">47 hrs</div>
-                        <div className="text-xs text-edu-gray-600">AI Tutoring This Month</div>
-                      </div>
-                      <div className="text-center p-3 bg-edu-gray-50 rounded-lg">
-                        <div className="text-lg font-bold text-purple-600">12</div>
-                        <div className="text-xs text-edu-gray-600">Reports Generated</div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+
               </div>
             </div>
           </TabsContent>

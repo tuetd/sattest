@@ -275,7 +275,7 @@ export default function MockTests() {
               </CardHeader>
               <CardContent className="space-y-6">
                 {/* Full Test Option */}
-                <div className="p-4 border border-edu-blue/20 bg-edu-light-blue rounded-lg">
+                <div className="p-4 border border-edu-blue/30 bg-edu-light-blue rounded-lg">
                   <div className="flex items-center justify-between mb-3">
                     <div>
                       <h3 className="font-semibold text-edu-gray-800 mb-1">Comprehensive Test</h3>

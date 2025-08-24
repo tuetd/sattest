@@ -680,13 +680,13 @@ export default function Home() {
                   </div>
 
                   {/* Study Streak */}
-                  <div className="text-center p-3 bg-edu-pink-light rounded-lg">
+                  <div className="text-center p-3 bg-edu-orange-light rounded-lg">
                     <div className="mb-2">
-                      <span className="text-lg font-bold text-orange-800">Study Streak</span>
+                      <span className="text-lg font-bold text-edu-orange">Study Streak</span>
                     </div>
-                    <div className="text-xl font-bold text-orange-700">{dashboardData.studyStreak} days</div>
-                    <div className="text-xs text-orange-600">Current streak</div>
-                    <div className="text-xs text-orange-600 mt-1">Fire streak!</div>
+                    <div className="text-xl font-bold text-edu-orange">{dashboardData.studyStreak} days</div>
+                    <div className="text-xs text-edu-orange">Current streak</div>
+                    <div className="text-xs text-edu-orange mt-1">Fire streak!</div>
                   </div>
 
                   {/* Performance Trend */}

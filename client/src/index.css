@@ -36,13 +36,14 @@
   --shadow-lg: none;
   --shadow-xl: none;
   
-  /* AcePrep custom colors - New Palette */
+  /* AcePrep custom colors - Updated Palette */
   --edu-primary: #5646ff;
   --edu-blue: #0074ff;
   --edu-cyan: #008cff;
   --edu-green: #00bf8f;
   --edu-pink: #ff0079;
   --edu-purple: #b300b6;
+  --edu-orange: #ff7247;
   --edu-teal: #00bf8f;
   
   /* Light variants (30% opacity) */
@@ -52,6 +53,7 @@
   --edu-green-light: #00bf8f4d;
   --edu-pink-light: #ff00794d;
   --edu-purple-light: #b300b64d;
+  --edu-orange-light: #ff72474d;
   
   /* Ultra light variants (15% opacity) */
   --edu-primary-ultralight: #5646ff26;
@@ -60,10 +62,11 @@
   --edu-green-ultralight: #00bf8f26;
   --edu-pink-ultralight: #ff007926;
   --edu-purple-ultralight: #b300b626;
+  --edu-orange-ultralight: #ff724726;
   
   /* Status colors */
   --edu-success: #00bf8f;
-  --edu-warning: #ff8c00;
+  --edu-warning: #ff7247;
   --edu-error: #ff0079;
   
   /* Neutral grays */
@@ -114,6 +117,7 @@
   .text-edu-green { color: var(--edu-green); }
   .text-edu-pink { color: var(--edu-pink); }
   .text-edu-purple { color: var(--edu-purple); }
+  .text-edu-orange { color: var(--edu-orange); }
   .text-edu-teal { color: var(--edu-teal); }
   
   /* Background colors - Main */
@@ -123,6 +127,7 @@
   .bg-edu-green { background-color: var(--edu-green); }
   .bg-edu-pink { background-color: var(--edu-pink); }
   .bg-edu-purple { background-color: var(--edu-purple); }
+  .bg-edu-orange { background-color: var(--edu-orange); }
   .bg-edu-teal { background-color: var(--edu-teal); }
   
   /* Background colors - Light variants */
@@ -132,6 +137,7 @@
   .bg-edu-green-light { background-color: var(--edu-green-light); }
   .bg-edu-pink-light { background-color: var(--edu-pink-light); }
   .bg-edu-purple-light { background-color: var(--edu-purple-light); }
+  .bg-edu-orange-light { background-color: var(--edu-orange-light); }
   
   /* Background colors - Ultra light variants */
   .bg-edu-primary-ultralight { background-color: var(--edu-primary-ultralight); }
@@ -140,6 +146,7 @@
   .bg-edu-green-ultralight { background-color: var(--edu-green-ultralight); }
   .bg-edu-pink-ultralight { background-color: var(--edu-pink-ultralight); }
   .bg-edu-purple-ultralight { background-color: var(--edu-purple-ultralight); }
+  .bg-edu-orange-ultralight { background-color: var(--edu-orange-ultralight); }
   
   /* Status colors */
   .bg-edu-success { background-color: var(--edu-success); }

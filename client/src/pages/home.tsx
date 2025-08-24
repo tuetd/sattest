@@ -356,7 +356,7 @@ export default function Home() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between mb-3">
                     <div className="text-sm font-medium text-edu-gray-600">Today's Schedule - Monday, Jan 27</div>
-                    <div className="text-xs px-2 py-1 bg-green-100 text-green-700 rounded-full">
+                    <div className="text-xs px-2 py-1 bg-edu-green-light text-edu-green rounded">
                       On Track
                     </div>
                   </div>

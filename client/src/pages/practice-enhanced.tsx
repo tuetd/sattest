@@ -276,6 +276,7 @@ export default function Practice() {
       setIsTimerRunning(false);
       
       // Add AI feedback to chat
+      const isCorrect = selectedAnswer === currentQuestion.correctAnswer;
       const feedbackMessage: ChatMessage = {
         id: Date.now().toString(),
         type: 'ai',
@@ -614,7 +615,7 @@ export default function Practice() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    <div className="text-center p-3 bg-edu-light-blue rounded-lg">
+                    <div className="text-center p-3 bg-edu-blue-light rounded-lg">
                       <div className="text-2xl font-bold text-edu-blue mb-1">87%</div>
                       <div className="text-sm text-edu-gray-600">Overall Accuracy</div>
                     </div>
@@ -702,7 +703,7 @@ export default function Practice() {
                   <div className="flex items-center space-x-2">
                     <Badge className={
                       currentQuestion.difficulty === 'Easy' ? 'bg-green-100 text-green-800' :
-                      currentQuestion.difficulty === 'medium' ? 'bg-yellow-100 text-yellow-800' :
+                      currentQuestion.difficulty === 'Medium' ? 'bg-yellow-100 text-yellow-800' :
                       'bg-red-100 text-red-800'
                     }>
                       {currentQuestion.difficulty}

@@ -27,7 +27,8 @@ import {
   Timer,
   FileText,
   CheckCircle,
-  XCircle
+  XCircle,
+  PieChart
 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { toast } from "@/hooks/use-toast";
@@ -629,6 +630,110 @@ export default function MockTests() {
                                   </div>
                                 </CardContent>
                               </Card>
+
+                              {/* SAT Section Scores - Only show for SAT tests */}
+                              {(result.subject.toLowerCase().includes('sat') || result.subject.toLowerCase().includes('prep')) && (
+                                <Card>
+                                  <CardHeader>
+                                    <CardTitle className="flex items-center space-x-2">
+                                      <PieChart className="w-5 h-5" />
+                                      <span>SAT Section Scores</span>
+                                    </CardTitle>
+                                  </CardHeader>
+                                  <CardContent>
+                                    <div className="space-y-4">
+                                      {/* Pie Chart Representation */}
+                                      <div className="relative w-32 h-32 mx-auto mb-4">
+                                        <svg className="w-32 h-32 transform -rotate-90" viewBox="0 0 32 32">
+                                          {/* Reading section (35% - 210 out of 600) */}
+                                          <circle
+                                            cx="16"
+                                            cy="16"
+                                            r="15.91549430918954"
+                                            fill="transparent"
+                                            stroke="#0066FF"
+                                            strokeWidth="2"
+                                            strokeDasharray="35 65"
+                                            strokeDashoffset="0"
+                                          />
+                                          {/* Writing section (30% - 180 out of 600) */}
+                                          <circle
+                                            cx="16"
+                                            cy="16"
+                                            r="15.91549430918954"
+                                            fill="transparent"
+                                            stroke="#00CC7A"
+                                            strokeWidth="2"
+                                            strokeDasharray="30 70"
+                                            strokeDashoffset="-35"
+                                          />
+                                          {/* Math No Calculator (20% - 120 out of 600) */}
+                                          <circle
+                                            cx="16"
+                                            cy="16"
+                                            r="15.91549430918954"
+                                            fill="transparent"
+                                            stroke="#CC00CC"
+                                            strokeWidth="2"
+                                            strokeDasharray="20 80"
+                                            strokeDashoffset="-65"
+                                          />
+                                          {/* Math Calculator (15% - 90 out of 600) */}
+                                          <circle
+                                            cx="16"
+                                            cy="16"
+                                            r="15.91549430918954"
+                                            fill="transparent"
+                                            stroke="#FF5722"
+                                            strokeWidth="2"
+                                            strokeDasharray="15 85"
+                                            strokeDashoffset="-85"
+                                          />
+                                        </svg>
+                                      </div>
+
+                                      {/* Score Breakdown */}
+                                      <div className="space-y-3">
+                                        <div className="flex items-center justify-between">
+                                          <div className="flex items-center space-x-2">
+                                            <div className="w-3 h-3 bg-edu-blue rounded-full"></div>
+                                            <span className="text-sm">Reading</span>
+                                          </div>
+                                          <span className="font-bold text-edu-blue">210/600</span>
+                                        </div>
+                                        <div className="flex items-center justify-between">
+                                          <div className="flex items-center space-x-2">
+                                            <div className="w-3 h-3 bg-edu-green rounded-full"></div>
+                                            <span className="text-sm">Writing</span>
+                                          </div>
+                                          <span className="font-bold text-edu-green">180/600</span>
+                                        </div>
+                                        <div className="flex items-center justify-between">
+                                          <div className="flex items-center space-x-2">
+                                            <div className="w-3 h-3 bg-edu-purple rounded-full"></div>
+                                            <span className="text-sm">Math (No Calc)</span>
+                                          </div>
+                                          <span className="font-bold text-edu-purple">120/600</span>
+                                        </div>
+                                        <div className="flex items-center justify-between">
+                                          <div className="flex items-center space-x-2">
+                                            <div className="w-3 h-3 bg-edu-orange rounded-full"></div>
+                                            <span className="text-sm">Math (Calculator)</span>
+                                          </div>
+                                          <span className="font-bold text-edu-orange">90/600</span>
+                                        </div>
+                                      </div>
+
+                                      {/* Total Score */}
+                                      <Separator />
+                                      <div className="flex items-center justify-between">
+                                        <span className="font-semibold">Total SAT Score</span>
+                                        <span className="text-xl font-bold text-gray-800">600/1600</span>
+                                      </div>
+                                    </div>
+                                  </CardContent>
+                                </Card>
+                              )}
                             </div>
                           </DialogContent>
                         </Dialog>

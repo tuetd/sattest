@@ -87,6 +87,8 @@ export default function Practice() {
   const [showAnswer, setShowAnswer] = useState(false);
   const [sessionStarted, setSessionStarted] = useState(false);
   const [bookmarkedQuestions, setBookmarkedQuestions] = useState<Set<string>>(new Set());
+  const [userAnswers, setUserAnswers] = useState<Map<number, number>>(new Map());
+  const [submittedQuestions, setSubmittedQuestions] = useState<Set<number>>(new Set());
   
   // Timer state
   const [timeSpent, setTimeSpent] = useState(0);
@@ -264,8 +266,10 @@ export default function Practice() {
 
   // Answer selection
   const selectAnswer = (answerIndex: number) => {
-    if (!showAnswer) {
+    if (!submittedQuestions.has(currentQuestionIndex)) {
       setSelectedAnswer(answerIndex);
+      // Save the answer for this question
+      setUserAnswers(prev => new Map(prev.set(currentQuestionIndex, answerIndex)));
     }
   };
 
@@ -274,6 +278,7 @@ export default function Practice() {
     if (selectedAnswer !== null) {
       setShowAnswer(true);
       setIsTimerRunning(false);
+      setSubmittedQuestions(prev => new Set(prev.add(currentQuestionIndex)));
       
       // Add AI feedback to chat
       const isCorrect = selectedAnswer === currentQuestion.correctAnswer;
@@ -292,22 +297,42 @@ export default function Practice() {
   // Next question
   const nextQuestion = () => {
     if (currentQuestionIndex < mockQuestions.length - 1) {
-      setCurrentQuestionIndex(prev => prev + 1);
-      setSelectedAnswer(null);
-      setShowAnswer(false);
-      setQuestionStartTime(new Date());
-      setIsTimerRunning(true);
+      const nextIndex = currentQuestionIndex + 1;
+      setCurrentQuestionIndex(nextIndex);
+      
+      // Load saved answer for next question
+      const savedAnswer = userAnswers.get(nextIndex);
+      setSelectedAnswer(savedAnswer ?? null);
+      
+      // Check if question was already submitted
+      const wasSubmitted = submittedQuestions.has(nextIndex);
+      setShowAnswer(wasSubmitted);
+      
+      if (!wasSubmitted) {
+        setQuestionStartTime(new Date());
+        setIsTimerRunning(true);
+      }
     }
   };
 
   // Previous question
   const previousQuestion = () => {
     if (currentQuestionIndex > 0) {
-      setCurrentQuestionIndex(prev => prev - 1);
-      setSelectedAnswer(null);
-      setShowAnswer(false);
-      setQuestionStartTime(new Date());
-      setIsTimerRunning(true);
+      const prevIndex = currentQuestionIndex - 1;
+      setCurrentQuestionIndex(prevIndex);
+      
+      // Load saved answer for previous question
+      const savedAnswer = userAnswers.get(prevIndex);
+      setSelectedAnswer(savedAnswer ?? null);
+      
+      // Check if question was already submitted
+      const wasSubmitted = submittedQuestions.has(prevIndex);
+      setShowAnswer(wasSubmitted);
+      
+      if (!wasSubmitted) {
+        setQuestionStartTime(new Date());
+        setIsTimerRunning(true);
+      }
     }
   };
 
@@ -733,7 +758,7 @@ export default function Practice() {
                       <button
                         key={index}
                         onClick={() => selectAnswer(index)}
-                        disabled={showAnswer}
+                        disabled={submittedQuestions.has(currentQuestionIndex)}
                         className={`w-full p-4 text-left border-2 rounded-lg transition-all ${
                           selectedAnswer === index
                             ? showAnswer
@@ -772,23 +797,24 @@ export default function Practice() {
 
                   {/* Action Buttons */}
                   <div className="flex items-center justify-between space-x-3">
-                    <Button variant="outline" onClick={askForHint} disabled={showAnswer} className="flex-1">
+                    <Button variant="outline" onClick={askForHint} disabled={submittedQuestions.has(currentQuestionIndex)} className="flex-1">
                       <Lightbulb className="w-4 h-4 mr-2" />
                       Ask for Hint
                     </Button>
-                    <Button variant="outline" onClick={explainQuestion} disabled={showAnswer} className="flex-1">
+                    <Button variant="outline" onClick={explainQuestion} disabled={submittedQuestions.has(currentQuestionIndex)} className="flex-1">
                       <HelpCircle className="w-4 h-4 mr-2" />
                       Explain Question
                     </Button>
-                    <Button variant="outline" onClick={showSimilarExample} disabled={showAnswer} className="flex-1">
+                    <Button variant="outline" onClick={showSimilarExample} disabled={submittedQuestions.has(currentQuestionIndex)} className="flex-1">
                       <BookOpenCheck className="w-4 h-4 mr-2" />
                       Similar Example
                     </Button>
-                    {!showAnswer && (
+                    {!submittedQuestions.has(currentQuestionIndex) && (
                       <Button
                         onClick={submitAnswer}
                         disabled={selectedAnswer === null}
                         className="bg-blue-600 hover:bg-blue-700 flex-1"
+                        data-testid="button-submit-answer"
                       >
                         Submit Answer
                       </Button>

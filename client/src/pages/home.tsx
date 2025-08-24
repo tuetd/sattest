@@ -21,7 +21,9 @@ import {
   Flame,
   Brain,
   BarChart3,
-  Timer
+  Timer,
+  ChevronDown,
+  CheckCircle
 } from "lucide-react";
 import { Link } from "wouter";
 import type { Subject } from "@shared/schema";
@@ -57,6 +59,7 @@ export default function Home() {
   // Study plan state
   const [studyPlanView, setStudyPlanView] = useState<'day' | 'week' | 'full'>('day');
   const [completedTasks, setCompletedTasks] = useState<Set<string>>(new Set(['algebra-practice']));
+  const [expandedWeeks, setExpandedWeeks] = useState<Set<number>>(new Set());
 
   const handleEvaluateLevel = (subjectId: string, subjectName: string) => {
     setSelectedSubject({ id: subjectId, name: subjectName });
@@ -80,6 +83,18 @@ export default function Home() {
         newSet.delete(taskId);
       } else {
         newSet.add(taskId);
+      }
+      return newSet;
+    });
+  };
+
+  const toggleWeekExpansion = (weekNumber: number) => {
+    setExpandedWeeks(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(weekNumber)) {
+        newSet.delete(weekNumber);
+      } else {
+        newSet.add(weekNumber);
       }
       return newSet;
     });
@@ -476,37 +491,216 @@ export default function Home() {
                       </div>
                     </div>
                     <div className="space-y-3">
+                      {/* Week 1 */}
                       <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
-                        <div className="flex items-center justify-between mb-2">
-                          <div className="font-medium text-green-800">Week 1: Algebra Foundations</div>
+                        <div 
+                          className="flex items-center justify-between mb-2 cursor-pointer"
+                          onClick={() => toggleWeekExpansion(1)}
+                        >
+                          <div className="flex items-center space-x-2">
+                            <ChevronDown className={`w-4 h-4 text-green-600 transition-transform ${
+                              expandedWeeks.has(1) ? 'rotate-180' : ''
+                            }`} />
+                            <div className="font-medium text-green-800">Week 1: Algebra Foundations</div>
+                          </div>
                           <Badge className="bg-green-600 text-white">Completed</Badge>
                         </div>
                         <div className="text-sm text-green-600">Linear equations, basic polynomials</div>
                         <Progress value={100} className="mt-2" />
+                        
+                        {expandedWeeks.has(1) && (
+                          <div className="mt-4 space-y-3 bg-white p-3 rounded-lg border border-green-100">
+                            <div>
+                              <h5 className="font-medium text-green-800 mb-2">Unit 1: Linear Equations</h5>
+                              <div className="space-y-1 text-sm">
+                                <div className="flex items-center space-x-2">
+                                  <CheckCircle className="w-3 h-3 text-green-500" />
+                                  <span className="text-green-700">Lecture 1.1: Introduction to Linear Equations</span>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <CheckCircle className="w-3 h-3 text-green-500" />
+                                  <span className="text-green-700">Lecture 1.2: Solving Single-Variable Equations</span>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <CheckCircle className="w-3 h-3 text-green-500" />
+                                  <span className="text-green-700">Lecture 1.3: Word Problems with Linear Equations</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div>
+                              <h5 className="font-medium text-green-800 mb-2">Unit 2: Basic Polynomials</h5>
+                              <div className="space-y-1 text-sm">
+                                <div className="flex items-center space-x-2">
+                                  <CheckCircle className="w-3 h-3 text-green-500" />
+                                  <span className="text-green-700">Lecture 2.1: Polynomial Basics and Terminology</span>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <CheckCircle className="w-3 h-3 text-green-500" />
+                                  <span className="text-green-700">Lecture 2.2: Adding and Subtracting Polynomials</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        )}
                       </div>
+
+                      {/* Week 2 */}
                       <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                        <div className="flex items-center justify-between mb-2">
-                          <div className="font-medium text-blue-800">Week 2: Geometry Basics</div>
+                        <div 
+                          className="flex items-center justify-between mb-2 cursor-pointer"
+                          onClick={() => toggleWeekExpansion(2)}
+                        >
+                          <div className="flex items-center space-x-2">
+                            <ChevronDown className={`w-4 h-4 text-blue-600 transition-transform ${
+                              expandedWeeks.has(2) ? 'rotate-180' : ''
+                            }`} />
+                            <div className="font-medium text-blue-800">Week 2: Geometry Basics</div>
+                          </div>
                           <Badge className="bg-blue-600 text-white">In Progress</Badge>
                         </div>
                         <div className="text-sm text-blue-600">Triangles, area calculations, angle theorems</div>
                         <Progress value={67} className="mt-2" />
+                        
+                        {expandedWeeks.has(2) && (
+                          <div className="mt-4 space-y-3 bg-white p-3 rounded-lg border border-blue-100">
+                            <div>
+                              <h5 className="font-medium text-blue-800 mb-2">Unit 3: Triangle Properties</h5>
+                              <div className="space-y-1 text-sm">
+                                <div className="flex items-center space-x-2">
+                                  <CheckCircle className="w-3 h-3 text-green-500" />
+                                  <span className="text-blue-700">Lecture 3.1: Types of Triangles</span>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <CheckCircle className="w-3 h-3 text-green-500" />
+                                  <span className="text-blue-700">Lecture 3.2: Triangle Angle Sum Theorem</span>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <Clock className="w-3 h-3 text-orange-500" />
+                                  <span className="text-edu-gray-600">Lecture 3.3: Congruent Triangles</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div>
+                              <h5 className="font-medium text-blue-800 mb-2">Unit 4: Area and Perimeter</h5>
+                              <div className="space-y-1 text-sm">
+                                <div className="flex items-center space-x-2">
+                                  <div className="w-3 h-3 rounded-full border-2 border-edu-gray-300"></div>
+                                  <span className="text-edu-gray-600">Lecture 4.1: Area of Basic Shapes</span>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <div className="w-3 h-3 rounded-full border-2 border-edu-gray-300"></div>
+                                  <span className="text-edu-gray-600">Lecture 4.2: Perimeter Calculations</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        )}
                       </div>
+
+                      {/* Week 3 */}
                       <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                        <div className="flex items-center justify-between mb-2">
-                          <div className="font-medium text-gray-800">Week 3: Advanced Algebra</div>
+                        <div 
+                          className="flex items-center justify-between mb-2 cursor-pointer"
+                          onClick={() => toggleWeekExpansion(3)}
+                        >
+                          <div className="flex items-center space-x-2">
+                            <ChevronDown className={`w-4 h-4 text-gray-600 transition-transform ${
+                              expandedWeeks.has(3) ? 'rotate-180' : ''
+                            }`} />
+                            <div className="font-medium text-gray-800">Week 3: Advanced Algebra</div>
+                          </div>
                           <Badge variant="outline">Upcoming</Badge>
                         </div>
                         <div className="text-sm text-gray-600">Quadratic equations, factoring, inequalities</div>
                         <Progress value={0} className="mt-2" />
+                        
+                        {expandedWeeks.has(3) && (
+                          <div className="mt-4 space-y-3 bg-white p-3 rounded-lg border border-gray-100">
+                            <div>
+                              <h5 className="font-medium text-gray-800 mb-2">Unit 5: Quadratic Equations</h5>
+                              <div className="space-y-1 text-sm">
+                                <div className="flex items-center space-x-2">
+                                  <div className="w-3 h-3 rounded-full border-2 border-edu-gray-300"></div>
+                                  <span className="text-edu-gray-600">Lecture 5.1: Introduction to Quadratics</span>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <div className="w-3 h-3 rounded-full border-2 border-edu-gray-300"></div>
+                                  <span className="text-edu-gray-600">Lecture 5.2: Solving by Factoring</span>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <div className="w-3 h-3 rounded-full border-2 border-edu-gray-300"></div>
+                                  <span className="text-edu-gray-600">Lecture 5.3: Quadratic Formula</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div>
+                              <h5 className="font-medium text-gray-800 mb-2">Unit 6: Inequalities</h5>
+                              <div className="space-y-1 text-sm">
+                                <div className="flex items-center space-x-2">
+                                  <div className="w-3 h-3 rounded-full border-2 border-edu-gray-300"></div>
+                                  <span className="text-edu-gray-600">Lecture 6.1: Linear Inequalities</span>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <div className="w-3 h-3 rounded-full border-2 border-edu-gray-300"></div>
+                                  <span className="text-edu-gray-600">Lecture 6.2: Compound Inequalities</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        )}
                       </div>
+
+                      {/* Week 4 */}
                       <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                        <div className="flex items-center justify-between mb-2">
-                          <div className="font-medium text-gray-800">Week 4: SAT Prep Review</div>
+                        <div 
+                          className="flex items-center justify-between mb-2 cursor-pointer"
+                          onClick={() => toggleWeekExpansion(4)}
+                        >
+                          <div className="flex items-center space-x-2">
+                            <ChevronDown className={`w-4 h-4 text-gray-600 transition-transform ${
+                              expandedWeeks.has(4) ? 'rotate-180' : ''
+                            }`} />
+                            <div className="font-medium text-gray-800">Week 4: SAT Prep Review</div>
+                          </div>
                           <Badge variant="outline">Upcoming</Badge>
                         </div>
                         <div className="text-sm text-gray-600">Mixed practice, timed tests, final review</div>
                         <Progress value={0} className="mt-2" />
+                        
+                        {expandedWeeks.has(4) && (
+                          <div className="mt-4 space-y-3 bg-white p-3 rounded-lg border border-gray-100">
+                            <div>
+                              <h5 className="font-medium text-gray-800 mb-2">Unit 7: SAT Math Review</h5>
+                              <div className="space-y-1 text-sm">
+                                <div className="flex items-center space-x-2">
+                                  <div className="w-3 h-3 rounded-full border-2 border-edu-gray-300"></div>
+                                  <span className="text-edu-gray-600">Lecture 7.1: SAT Math Strategy Overview</span>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <div className="w-3 h-3 rounded-full border-2 border-edu-gray-300"></div>
+                                  <span className="text-edu-gray-600">Lecture 7.2: Calculator vs No-Calculator Sections</span>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <div className="w-3 h-3 rounded-full border-2 border-edu-gray-300"></div>
+                                  <span className="text-edu-gray-600">Lecture 7.3: Time Management Techniques</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div>
+                              <h5 className="font-medium text-gray-800 mb-2">Unit 8: Practice Tests</h5>
+                              <div className="space-y-1 text-sm">
+                                <div className="flex items-center space-x-2">
+                                  <div className="w-3 h-3 rounded-full border-2 border-edu-gray-300"></div>
+                                  <span className="text-edu-gray-600">Lecture 8.1: Full-Length Practice Test</span>
+                                </div>
+                                <div className="flex items-center space-x-2">
+                                  <div className="w-3 h-3 rounded-full border-2 border-edu-gray-300"></div>
+                                  <span className="text-edu-gray-600">Lecture 8.2: Error Analysis and Review</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>

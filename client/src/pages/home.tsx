@@ -400,7 +400,7 @@ export default function Home() {
                       <div className="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
                         <div>
                           <div className="font-medium text-gray-800">Geometry Review</div>
-                          <div className="text-sm text-gray-600">Triangle theorems - 20 min study</div>
+                          <div className="text-sm text-gray-600">Triangle theorems</div>
                         </div>
                         <Button
                           size="sm"

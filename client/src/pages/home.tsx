@@ -383,50 +383,23 @@ export default function Home() {
                       </div>
                     </div>
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg">
-                        <div className="flex items-center space-x-3">
-                          <input 
-                            type="checkbox" 
-                            checked={completedTasks.has('algebra-practice')}
-                            onChange={() => toggleTask('algebra-practice')}
-                            className="w-4 h-4 text-green-600" 
-                          />
-                          <div>
-                            <div className="font-medium text-green-800">Algebra Practice</div>
-                            <div className="text-sm text-green-600">Linear equations - 15 questions</div>
-                          </div>
+                      <div className="flex items-center p-3 border border-gray-200 rounded-lg">
+                        <div>
+                          <div className="font-medium text-gray-800">Algebra Practice</div>
+                          <div className="text-sm text-gray-600">Linear equations - 15 questions</div>
                         </div>
-                        <div className="text-sm text-green-600">9:00 AM</div>
                       </div>
-                      <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                        <div className="flex items-center space-x-3">
-                          <input 
-                            type="checkbox" 
-                            checked={completedTasks.has('geometry-review')}
-                            onChange={() => toggleTask('geometry-review')}
-                            className="w-4 h-4 text-blue-600" 
-                          />
-                          <div>
-                            <div className="font-medium text-blue-800">Geometry Review</div>
-                            <div className="text-sm text-blue-600">Triangle theorems - 20 min study</div>
-                          </div>
+                      <div className="flex items-center p-3 border border-gray-200 rounded-lg">
+                        <div>
+                          <div className="font-medium text-gray-800">Geometry Review</div>
+                          <div className="text-sm text-gray-600">Triangle theorems - 20 min study</div>
                         </div>
-                        <div className="text-sm text-blue-600">2:30 PM</div>
                       </div>
-                      <div className="flex items-center justify-between p-3 bg-purple-50 border border-purple-200 rounded-lg">
-                        <div className="flex items-center space-x-3">
-                          <input 
-                            type="checkbox" 
-                            checked={completedTasks.has('sat-mock')}
-                            onChange={() => toggleTask('sat-mock')}
-                            className="w-4 h-4 text-purple-600" 
-                          />
-                          <div>
-                            <div className="font-medium text-purple-800">SAT Mock Test</div>
-                            <div className="text-sm text-purple-600">Heart of Algebra section</div>
-                          </div>
+                      <div className="flex items-center p-3 border border-gray-200 rounded-lg">
+                        <div>
+                          <div className="font-medium text-gray-800">SAT Mock Test</div>
+                          <div className="text-sm text-gray-600">Heart of Algebra section</div>
                         </div>
-                        <div className="text-sm text-purple-600">7:00 PM</div>
                       </div>
                     </div>
                   </div>

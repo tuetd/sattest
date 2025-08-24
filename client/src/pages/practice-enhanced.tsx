@@ -526,9 +526,8 @@ export default function Practice() {
                             <Input
                               type="number"
                               value={questionCount}
-                              onChange={(e) => setQuestionCount(Math.max(1, Math.min(50, parseInt(e.target.value) || 1)))}
+                              onChange={(e) => setQuestionCount(Math.max(1, parseInt(e.target.value) || 1))}
                               min="1"
-                              max="50"
                               placeholder="Enter number of questions"
                               className="text-center"
                             />

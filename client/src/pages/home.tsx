@@ -646,7 +646,7 @@ export default function Home() {
               <CardContent>
                 <div className="space-y-4">
                   {/* Global AcePrep Ranking */}
-                  <div className="text-center p-4 bg-gradient-to-br from-yellow-100 to-orange-100 border border-yellow-300 rounded-lg">
+                  <div className="text-center p-4 bg-gradient-to-br from-yellow-200 to-orange-200 border border-yellow-400 rounded-lg">
                     <div className="mb-2">
                       <span className="text-lg font-bold text-yellow-800">AcePrep Global</span>
                     </div>
@@ -658,7 +658,7 @@ export default function Home() {
                   </div>
 
                   {/* State Ranking */}
-                  <div className="text-center p-3 bg-gradient-to-br from-blue-100 to-indigo-100 border border-blue-300 rounded-lg">
+                  <div className="text-center p-3 bg-gradient-to-br from-blue-200 to-indigo-200 border border-blue-400 rounded-lg">
                     <div className="mb-2">
                       <span className="text-lg font-bold text-blue-800">California State</span>
                     </div>
@@ -668,7 +668,7 @@ export default function Home() {
                   </div>
 
                   {/* School Ranking */}
-                  <div className="text-center p-3 bg-gradient-to-br from-green-100 to-emerald-100 border border-green-300 rounded-lg">
+                  <div className="text-center p-3 bg-gradient-to-br from-green-200 to-emerald-200 border border-green-400 rounded-lg">
                     <div className="mb-2">
                       <span className="text-lg font-bold text-green-800">Lincoln High School</span>
                     </div>
@@ -678,7 +678,7 @@ export default function Home() {
                   </div>
 
                   {/* Study Streak */}
-                  <div className="text-center p-3 bg-gradient-to-br from-orange-100 to-red-100 border border-orange-300 rounded-lg">
+                  <div className="text-center p-3 bg-gradient-to-br from-orange-200 to-red-200 border border-orange-400 rounded-lg">
                     <div className="mb-2">
                       <span className="text-lg font-bold text-orange-800">Study Streak</span>
                     </div>
@@ -688,7 +688,7 @@ export default function Home() {
                   </div>
 
                   {/* Performance Trend */}
-                  <div className="text-center p-3 bg-gradient-to-br from-purple-100 to-violet-100 border border-purple-300 rounded-lg">
+                  <div className="text-center p-3 bg-gradient-to-br from-purple-200 to-violet-200 border border-purple-400 rounded-lg">
                     <div className="mb-2">
                       <span className="text-lg font-bold text-purple-800">This Week</span>
                     </div>

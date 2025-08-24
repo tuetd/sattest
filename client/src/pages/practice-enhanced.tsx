@@ -1065,19 +1065,62 @@ export default function Practice() {
                               })}
                             </div>
                             
-                            {/* Submit Button for Similar Question */}
-                            {!similarSubmitted.has(similarQuestion.id) && (
-                              <div className="flex justify-center">
+                            {/* Action Buttons for Similar Question */}
+                            <div className="flex items-center justify-between space-x-3">
+                              <Button 
+                                variant="outline" 
+                                onClick={() => {
+                                  const hintMessage: ChatMessage = {
+                                    id: Date.now().toString(),
+                                    type: 'ai',
+                                    content: `Hint for Example ${qIndex + 1}: Look at the structure of the equation. What operation will help you isolate the variable?`,
+                                    timestamp: new Date()
+                                  };
+                                  setChatMessages(prev => [...prev, hintMessage]);
+                                }}
+                                disabled={similarSubmitted.has(similarQuestion.id)} 
+                                className="flex-1"
+                              >
+                                <Lightbulb className="w-4 h-4 mr-2" />
+                                Ask for Hint
+                              </Button>
+                              <Button 
+                                variant="outline" 
+                                onClick={() => {
+                                  const explanationMessage: ChatMessage = {
+                                    id: Date.now().toString(),
+                                    type: 'ai',
+                                    content: `This Example ${qIndex + 1} is a ${similarQuestion.difficulty} level ${similarQuestion.category} question. Focus on applying the same solving techniques as the main question.`,
+                                    timestamp: new Date()
+                                  };
+                                  setChatMessages(prev => [...prev, explanationMessage]);
+                                }}
+                                disabled={similarSubmitted.has(similarQuestion.id)} 
+                                className="flex-1"
+                              >
+                                <HelpCircle className="w-4 h-4 mr-2" />
+                                Explain Question
+                              </Button>
+                              <Button 
+                                variant="outline" 
+                                onClick={addAnotherExample}
+                                disabled={similarSubmitted.has(similarQuestion.id)} 
+                                className="flex-1"
+                              >
+                                <BookOpenCheck className="w-4 h-4 mr-2" />
+                                Similar Example
+                              </Button>
+                              {!similarSubmitted.has(similarQuestion.id) && (
                                 <Button
                                   onClick={() => submitSimilarAnswer(similarQuestion.id)}
                                   disabled={!similarAnswers.has(similarQuestion.id)}
-                                  className="bg-blue-600 hover:bg-blue-700"
+                                  className="bg-blue-600 hover:bg-blue-700 flex-1"
                                   data-testid={`button-submit-similar-${qIndex}`}
                                 >
                                   Submit Answer
                                 </Button>
-                              </div>
-                            )}
+                              )}
+                            </div>
                             
                             {/* Solution Explanation - only show after submission */}
                             {similarSubmitted.has(similarQuestion.id) && (

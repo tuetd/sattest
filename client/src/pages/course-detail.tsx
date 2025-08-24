@@ -175,14 +175,22 @@ export default function CourseDetail() {
                     Retest My Level
                   </Button>
                 </div>
-                <div className="mt-3">
+                <div className="mt-3 space-y-2">
                   {nextLesson ? (
-                  <Link to={`/lessons/${nextLesson.id}`}>
-                    <Button className="w-full bg-edu-blue hover:bg-blue-700">
-                      <Play className="w-4 h-4 mr-2" />
-                      Continue Learning
-                    </Button>
-                  </Link>
+                    <>
+                      <Link to={`/lessons/${nextLesson.id}`}>
+                        <Button className="w-full bg-edu-blue hover:bg-blue-700">
+                          <BookOpen className="w-4 h-4 mr-2" />
+                          Continue Lecture
+                        </Button>
+                      </Link>
+                      <Link to={`/practice?subject=${course.subject.id}`}>
+                        <Button variant="outline" className="w-full border-edu-blue text-edu-blue hover:bg-edu-blue hover:text-white">
+                          <Play className="w-4 h-4 mr-2" />
+                          Practice Questions
+                        </Button>
+                      </Link>
+                    </>
                   ) : progress === 100 ? (
                     <div className="text-center space-y-2">
                       <div className="text-edu-success font-semibold">Course Completed!</div>
@@ -192,11 +200,20 @@ export default function CourseDetail() {
                       </Button>
                     </div>
                   ) : (
-                    <Link to={`/lessons/${lessons?.[0]?.id}`}>
-                      <Button className="w-full bg-edu-blue hover:bg-blue-700">
-                        Start Course
-                      </Button>
-                    </Link>
+                    <>
+                      <Link to={`/lessons/${lessons?.[0]?.id}`}>
+                        <Button className="w-full bg-edu-blue hover:bg-blue-700">
+                          <BookOpen className="w-4 h-4 mr-2" />
+                          Start Lectures
+                        </Button>
+                      </Link>
+                      <Link to={`/practice?subject=${course.subject.id}`}>
+                        <Button variant="outline" className="w-full border-edu-blue text-edu-blue hover:bg-edu-blue hover:text-white">
+                          <Play className="w-4 h-4 mr-2" />
+                          Practice Questions
+                        </Button>
+                      </Link>
+                    </>
                   )}
                 </div>
               </CardContent>

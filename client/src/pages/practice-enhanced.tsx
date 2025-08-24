@@ -812,25 +812,25 @@ export default function Practice() {
                   )}
 
                   {/* Navigation */}
-                  {showAnswer && (
-                    <div className="flex justify-between">
-                      <Button
-                        variant="outline"
-                        onClick={previousQuestion}
-                        disabled={currentQuestionIndex === 0}
-                      >
-                        <ChevronLeft className="w-4 h-4 mr-2" />
-                        Previous
-                      </Button>
-                      <Button
-                        onClick={nextQuestion}
-                        disabled={currentQuestionIndex === mockQuestions.length - 1}
-                      >
-                        Next
-                        <ChevronRight className="w-4 h-4 ml-2" />
-                      </Button>
-                    </div>
-                  )}
+                  <div className="flex justify-between">
+                    <Button
+                      variant="outline"
+                      onClick={previousQuestion}
+                      disabled={currentQuestionIndex === 0}
+                      data-testid="button-previous-question"
+                    >
+                      <ChevronLeft className="w-4 h-4 mr-2" />
+                      Back to Previous Question
+                    </Button>
+                    <Button
+                      onClick={nextQuestion}
+                      disabled={currentQuestionIndex === mockQuestions.length - 1}
+                      data-testid="button-next-question"
+                    >
+                      Forward to Next Question
+                      <ChevronRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
                 </div>
               </CardContent>
             </Card>

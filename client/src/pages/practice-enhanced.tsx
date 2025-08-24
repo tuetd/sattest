@@ -1279,53 +1279,76 @@ export default function Practice() {
               </Button>
             ) : (
               // Normal chatbot
-              <Card className="w-full h-full flex flex-col">
-                <CardHeader className="pb-3">
+              <Card className="border-2 border-blue-200">
+                <CardHeader className="pb-3 bg-blue-50">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-lg flex items-center">
+                    <CardTitle className="text-lg flex items-center text-blue-700">
                       <MessageCircle className="w-5 h-5 mr-2" />
                       AI Tutor
                     </CardTitle>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setChatbotSize('minimized')}
+                      className="text-blue-600 hover:text-blue-700"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </Button>
                   </div>
                 </CardHeader>
                 
-                <CardContent className="flex-1 flex flex-col min-h-0">
+                <CardContent className="flex flex-col" style={{ height: '400px' }}>
                   {/* Chat Messages */}
-                  <ScrollArea className="flex-1 pr-4">
-                    <div className="space-y-4">
-                      {chatMessages.map((message) => (
-                        <div
-                          key={message.id}
-                          className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
-                        >
+                  <ScrollArea className="flex-1 pr-2 mb-4">
+                    <div className="space-y-3">
+                      {chatMessages.length === 0 ? (
+                        <div className="text-center text-gray-500 py-6">
+                          <MessageCircle className="w-6 h-6 mx-auto mb-2 opacity-50" />
+                          <p className="text-xs">Hi! I'm your AI tutor. I can help you with hints, explanations, and similar examples. What would you like to know?</p>
+                        </div>
+                      ) : (
+                        chatMessages.map((message) => (
                           <div
-                            className={`max-w-[80%] p-3 rounded-lg ${
+                            key={message.id}
+                            className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
+                          >
+                            <div className={`max-w-[80%] p-2 rounded-lg text-sm ${
                               message.type === 'user'
                                 ? 'bg-blue-600 text-white'
                                 : 'bg-gray-100 text-gray-900'
-                            }`}
-                          >
-                            <p className="text-sm">{message.content}</p>
-                            <p className="text-xs mt-1 opacity-70">
-                              {message.timestamp.toLocaleTimeString()}
-                            </p>
+                            }`}>
+                              <p className="whitespace-pre-wrap">{message.content}</p>
+                            </div>
                           </div>
-                        </div>
-                      ))}
+                        ))
+                      )}
                     </div>
                   </ScrollArea>
 
+                  {/* Quick Action Buttons */}
+                  <div className="grid grid-cols-3 gap-2 mb-3">
+                    <Button variant="outline" size="sm" onClick={askForHint} className="text-xs">
+                      💡 Hint
+                    </Button>
+                    <Button variant="outline" size="sm" onClick={explainQuestion} className="text-xs">
+                      📖 Explain
+                    </Button>
+                    <Button variant="outline" size="sm" onClick={addAnotherExample} className="text-xs">
+                      🔄 Similar
+                    </Button>
+                  </div>
+
                   {/* Chat Input */}
-                  <div className="mt-4 flex space-x-2">
+                  <div className="flex space-x-2">
                     <Input
                       value={chatInput}
                       onChange={(e) => setChatInput(e.target.value)}
+                      onKeyDown={(e) => e.key === 'Enter' && sendChatMessage()}
                       placeholder="Ask me anything..."
-                      onKeyPress={(e) => e.key === 'Enter' && sendChatMessage()}
-                      className="flex-1"
+                      className="text-sm"
                     />
-                    <Button onClick={sendChatMessage} size="sm">
-                      <Send className="w-4 h-4" />
+                    <Button onClick={sendChatMessage} size="sm" disabled={!chatInput.trim()}>
+                      <Send className="w-3 h-3" />
                     </Button>
                   </div>
                 </CardContent>

@@ -90,7 +90,7 @@ export default function Practice() {
   const [userAnswers, setUserAnswers] = useState<Map<number, number>>(new Map());
   const [submittedQuestions, setSubmittedQuestions] = useState<Set<number>>(new Set());
   const [showSimilarQuestion, setShowSimilarQuestion] = useState(false);
-  const [similarQuestion, setSimilarQuestion] = useState<Question | null>(null);
+  const [similarQuestions, setSimilarQuestions] = useState<Question[]>([]);
   
   // Timer state
   const [timeSpent, setTimeSpent] = useState(0);
@@ -386,49 +386,121 @@ export default function Practice() {
     setChatMessages(prev => [...prev, explanationMessage]);
   };
 
-  const showSimilarExample = () => {
-    // Generate a similar question based on the current question's category and difficulty
+  const generateSimilarQuestion = (questionNumber: number): Question => {
     const currentQ = currentQuestion;
-    let exampleQuestion: Question;
     
     if (currentQ.category === "Linear Equations") {
-      exampleQuestion = {
-        id: "similar_example",
-        question: "Solve for x: 2x + 5 = 11",
-        options: ["x = 2", "x = 3", "x = 4", "x = 6"],
-        correctAnswer: 1,
-        explanation: "To solve 2x + 5 = 11, first subtract 5 from both sides: 2x = 6, then divide by 2: x = 3.",
+      const equations = [
+        {
+          question: "Solve for x: 2x + 5 = 11",
+          options: ["x = 2", "x = 3", "x = 4", "x = 6"],
+          correctAnswer: 1,
+          explanation: "To solve 2x + 5 = 11, first subtract 5 from both sides: 2x = 6, then divide by 2: x = 3."
+        },
+        {
+          question: "Solve for y: 4y - 3 = 13",
+          options: ["y = 3", "y = 4", "y = 5", "y = 6"],
+          correctAnswer: 1,
+          explanation: "To solve 4y - 3 = 13, first add 3 to both sides: 4y = 16, then divide by 4: y = 4."
+        },
+        {
+          question: "Solve for z: 5z + 2 = 17",
+          options: ["z = 2", "z = 3", "z = 4", "z = 5"],
+          correctAnswer: 1,
+          explanation: "To solve 5z + 2 = 17, first subtract 2 from both sides: 5z = 15, then divide by 5: z = 3."
+        },
+        {
+          question: "Solve for a: 3a - 7 = 14",
+          options: ["a = 6", "a = 7", "a = 8", "a = 9"],
+          correctAnswer: 1,
+          explanation: "To solve 3a - 7 = 14, first add 7 to both sides: 3a = 21, then divide by 3: a = 7."
+        },
+        {
+          question: "Solve for x: 6x + 1 = 25",
+          options: ["x = 3", "x = 4", "x = 5", "x = 6"],
+          correctAnswer: 1,
+          explanation: "To solve 6x + 1 = 25, first subtract 1 from both sides: 6x = 24, then divide by 6: x = 4."
+        }
+      ];
+      const selectedEquation = equations[questionNumber % equations.length];
+      return {
+        id: `similar_example_${questionNumber}`,
+        ...selectedEquation,
         subject: currentQ.subject,
         category: currentQ.category,
         difficulty: currentQ.difficulty
       };
     } else if (currentQ.category === "Quadratic Equations") {
-      exampleQuestion = {
-        id: "similar_example",
-        question: "Solve: x² - 5x + 6 = 0",
-        options: ["x = 1, 6", "x = 2, 3", "x = -2, -3", "x = 3, 4"],
-        correctAnswer: 1,
-        explanation: "Factor the quadratic: (x - 2)(x - 3) = 0. So x = 2 or x = 3.",
+      const equations = [
+        {
+          question: "Solve: x² - 5x + 6 = 0",
+          options: ["x = 1, 6", "x = 2, 3", "x = -2, -3", "x = 3, 4"],
+          correctAnswer: 1,
+          explanation: "Factor the quadratic: (x - 2)(x - 3) = 0. So x = 2 or x = 3."
+        },
+        {
+          question: "Solve: x² - 7x + 12 = 0",
+          options: ["x = 2, 6", "x = 3, 4", "x = 1, 12", "x = 2, 5"],
+          correctAnswer: 1,
+          explanation: "Factor the quadratic: (x - 3)(x - 4) = 0. So x = 3 or x = 4."
+        },
+        {
+          question: "Solve: x² + 5x + 6 = 0",
+          options: ["x = -2, -3", "x = 2, 3", "x = -1, -6", "x = 1, 6"],
+          correctAnswer: 0,
+          explanation: "Factor the quadratic: (x + 2)(x + 3) = 0. So x = -2 or x = -3."
+        }
+      ];
+      const selectedEquation = equations[questionNumber % equations.length];
+      return {
+        id: `similar_example_${questionNumber}`,
+        ...selectedEquation,
         subject: currentQ.subject,
         category: currentQ.category,
         difficulty: currentQ.difficulty
       };
     } else {
-      // Default similar example
-      exampleQuestion = {
-        id: "similar_example",
-        question: "Similar problem: Find the value of y when 3y - 4 = 8",
-        options: ["y = 2", "y = 3", "y = 4", "y = 5"],
-        correctAnswer: 2,
-        explanation: "To solve 3y - 4 = 8, first add 4 to both sides: 3y = 12, then divide by 3: y = 4.",
+      // Default similar examples
+      const equations = [
+        {
+          question: "Find the value of y when 3y - 4 = 8",
+          options: ["y = 2", "y = 3", "y = 4", "y = 5"],
+          correctAnswer: 2,
+          explanation: "To solve 3y - 4 = 8, first add 4 to both sides: 3y = 12, then divide by 3: y = 4."
+        },
+        {
+          question: "Solve for w: 2w + 6 = 16",
+          options: ["w = 4", "w = 5", "w = 6", "w = 7"],
+          correctAnswer: 1,
+          explanation: "To solve 2w + 6 = 16, first subtract 6 from both sides: 2w = 10, then divide by 2: w = 5."
+        },
+        {
+          question: "Find x when 4x - 1 = 15",
+          options: ["x = 3", "x = 4", "x = 5", "x = 6"],
+          correctAnswer: 1,
+          explanation: "To solve 4x - 1 = 15, first add 1 to both sides: 4x = 16, then divide by 4: x = 4."
+        }
+      ];
+      const selectedEquation = equations[questionNumber % equations.length];
+      return {
+        id: `similar_example_${questionNumber}`,
+        ...selectedEquation,
         subject: currentQ.subject,
         category: currentQ.category,
         difficulty: currentQ.difficulty
       };
     }
-    
-    setSimilarQuestion(exampleQuestion);
+  };
+
+  const showSimilarExample = () => {
+    const newQuestion = generateSimilarQuestion(similarQuestions.length);
+    setSimilarQuestions(prev => [...prev, newQuestion]);
     setShowSimilarQuestion(true);
+  };
+
+  const addAnotherExample = () => {
+    const newQuestion = generateSimilarQuestion(similarQuestions.length);
+    setSimilarQuestions(prev => [...prev, newQuestion]);
   };
 
   // Report question
@@ -874,63 +946,98 @@ export default function Practice() {
                     </div>
                   )}
 
-                  {/* Similar Question Example */}
-                  {showSimilarQuestion && similarQuestion && (
-                    <div className="p-4 rounded-lg border border-blue-200 bg-blue-50">
-                      <div className="flex items-center justify-between mb-4">
+                  {/* Similar Question Examples */}
+                  {showSimilarQuestion && similarQuestions.length > 0 && (
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
                         <div className="flex items-center space-x-2">
                           <BookOpenCheck className="w-5 h-5 text-blue-600" />
-                          <span className="font-semibold text-blue-800">Similar Example</span>
+                          <span className="font-semibold text-blue-800">Similar Examples ({similarQuestions.length})</span>
                         </div>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => setShowSimilarQuestion(false)}
-                          className="text-blue-600 hover:text-blue-800"
-                        >
-                          <X className="w-4 h-4" />
-                        </Button>
+                        <div className="flex items-center space-x-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={addAnotherExample}
+                            className="text-blue-600 border-blue-200 hover:bg-blue-50"
+                            data-testid="button-add-example"
+                          >
+                            <BookOpenCheck className="w-4 h-4 mr-2" />
+                            Generate Another
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => {
+                              setShowSimilarQuestion(false);
+                              setSimilarQuestions([]);
+                            }}
+                            className="text-blue-600 hover:text-blue-800"
+                            data-testid="button-close-examples"
+                          >
+                            <X className="w-4 h-4" />
+                          </Button>
+                        </div>
                       </div>
                       
-                      <div className="space-y-4">
-                        <h4 className="text-lg font-medium text-blue-900">{similarQuestion.question}</h4>
-                        
-                        <div className="space-y-2">
-                          {similarQuestion.options.map((option, index) => (
-                            <div
-                              key={index}
-                              className={`p-3 rounded-lg border ${
-                                index === similarQuestion.correctAnswer
-                                  ? 'border-green-400 bg-green-100'
-                                  : 'border-gray-300 bg-white'
-                              }`}
-                            >
-                              <div className="flex items-center space-x-3">
-                                <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center text-sm font-medium ${
-                                  index === similarQuestion.correctAnswer
-                                    ? 'border-green-500 bg-green-500 text-white'
-                                    : 'border-gray-400'
-                                }`}>
-                                  {String.fromCharCode(65 + index)}
-                                </div>
-                                <span className={index === similarQuestion.correctAnswer ? 'font-medium' : ''}>
-                                  {option}
-                                </span>
-                                {index === similarQuestion.correctAnswer && (
-                                  <CheckCircle className="w-4 h-4 text-green-600 ml-auto" />
-                                )}
-                              </div>
+                      {similarQuestions.map((similarQuestion, qIndex) => (
+                        <div key={similarQuestion.id} className="p-4 rounded-lg border border-blue-200 bg-blue-50">
+                          <div className="space-y-4">
+                            <div className="flex items-center justify-between">
+                              <h4 className="text-lg font-medium text-blue-900">
+                                Example {qIndex + 1}: {similarQuestion.question}
+                              </h4>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => {
+                                  setSimilarQuestions(prev => prev.filter((_, index) => index !== qIndex));
+                                }}
+                                className="text-blue-600 hover:text-blue-800"
+                                data-testid={`button-remove-example-${qIndex}`}
+                              >
+                                <X className="w-4 h-4" />
+                              </Button>
                             </div>
-                          ))}
-                        </div>
-                        
-                        <div className="p-3 rounded-lg bg-green-50 border border-green-200">
-                          <div className="flex items-center mb-2">
-                            <span className="font-semibold text-green-800">💡 Solution Explanation</span>
+                            
+                            <div className="space-y-2">
+                              {similarQuestion.options.map((option, index) => (
+                                <div
+                                  key={index}
+                                  className={`p-3 rounded-lg border ${
+                                    index === similarQuestion.correctAnswer
+                                      ? 'border-green-400 bg-green-100'
+                                      : 'border-gray-300 bg-white'
+                                  }`}
+                                >
+                                  <div className="flex items-center space-x-3">
+                                    <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center text-sm font-medium ${
+                                      index === similarQuestion.correctAnswer
+                                        ? 'border-green-500 bg-green-500 text-white'
+                                        : 'border-gray-400'
+                                    }`}>
+                                      {String.fromCharCode(65 + index)}
+                                    </div>
+                                    <span className={index === similarQuestion.correctAnswer ? 'font-medium' : ''}>
+                                      {option}
+                                    </span>
+                                    {index === similarQuestion.correctAnswer && (
+                                      <CheckCircle className="w-4 h-4 text-green-600 ml-auto" />
+                                    )}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                            
+                            <div className="p-3 rounded-lg bg-green-50 border border-green-200">
+                              <div className="flex items-center mb-2">
+                                <span className="font-semibold text-green-800">💡 Solution Explanation</span>
+                              </div>
+                              <p className="text-green-700">{similarQuestion.explanation}</p>
+                            </div>
                           </div>
-                          <p className="text-green-700">{similarQuestion.explanation}</p>
                         </div>
-                      </div>
+                      ))}
                     </div>
                   )}
 

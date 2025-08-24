@@ -702,46 +702,83 @@ export default function Practice() {
 
                           <div>
                             <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Difficulty</label>
-                            <div className="space-y-2">
-                              {difficulties.map((difficulty) => (
-                                <div key={difficulty.id} className="flex items-center space-x-2">
-                                  <Checkbox 
-                                    id={`difficulty-${difficulty.id}`}
-                                    checked={
-                                      difficulty.id === "mixed" 
-                                        ? selectedDifficulties.includes("easy") && selectedDifficulties.includes("medium") && selectedDifficulties.includes("hard")
-                                        : selectedDifficulties.includes(difficulty.id)
-                                    }
-                                    onCheckedChange={() => {
-                                      if (difficulty.id === "mixed") {
-                                        // Toggle all difficulties when "Mixed Levels" is clicked
-                                        const allIndividual = ["easy", "medium", "hard"];
-                                        const hasAll = allIndividual.every(d => selectedDifficulties.includes(d));
-                                        if (hasAll) {
-                                          setSelectedDifficulties([]);
-                                        } else {
-                                          setSelectedDifficulties(allIndividual);
-                                        }
-                                      } else {
-                                        // Toggle individual difficulty
-                                        setSelectedDifficulties(prev => 
-                                          prev.includes(difficulty.id)
-                                            ? prev.filter(d => d !== difficulty.id)
-                                            : [...prev.filter(d => d !== "mixed"), difficulty.id]
-                                        );
+                            <Select 
+                              value={
+                                selectedDifficulties.length === 0 ? "" :
+                                selectedDifficulties.includes("easy") && selectedDifficulties.includes("medium") && selectedDifficulties.includes("hard") ? "mixed" :
+                                selectedDifficulties.length === 1 ? selectedDifficulties[0] :
+                                "multiple"
+                              }
+                              onValueChange={() => {}}
+                            >
+                              <SelectTrigger>
+                                <SelectValue placeholder={
+                                  selectedDifficulties.length === 0 ? "Select difficulty" :
+                                  selectedDifficulties.includes("easy") && selectedDifficulties.includes("medium") && selectedDifficulties.includes("hard") ? "Mixed Levels" :
+                                  selectedDifficulties.length === 1 ? difficulties.find(d => d.id === selectedDifficulties[0])?.name :
+                                  `${selectedDifficulties.length} selected`
+                                } />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {difficulties.map((difficulty) => (
+                                  <div key={difficulty.id} className="flex items-center space-x-2 px-2 py-1.5 hover:bg-gray-50">
+                                    <Checkbox 
+                                      id={`difficulty-${difficulty.id}`}
+                                      checked={
+                                        difficulty.id === "mixed" 
+                                          ? selectedDifficulties.includes("easy") && selectedDifficulties.includes("medium") && selectedDifficulties.includes("hard")
+                                          : selectedDifficulties.includes(difficulty.id)
                                       }
-                                    }}
-                                    data-testid={`checkbox-difficulty-${difficulty.id}`}
-                                  />
-                                  <label 
-                                    htmlFor={`difficulty-${difficulty.id}`}
-                                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                                  >
-                                    {difficulty.name}
-                                  </label>
-                                </div>
-                              ))}
-                            </div>
+                                      onCheckedChange={(e) => {
+                                        e?.preventDefault?.();
+                                        if (difficulty.id === "mixed") {
+                                          // Toggle all difficulties when "Mixed Levels" is clicked
+                                          const allIndividual = ["easy", "medium", "hard"];
+                                          const hasAll = allIndividual.every(d => selectedDifficulties.includes(d));
+                                          if (hasAll) {
+                                            setSelectedDifficulties([]);
+                                          } else {
+                                            setSelectedDifficulties(allIndividual);
+                                          }
+                                        } else {
+                                          // Toggle individual difficulty
+                                          setSelectedDifficulties(prev => 
+                                            prev.includes(difficulty.id)
+                                              ? prev.filter(d => d !== difficulty.id)
+                                              : [...prev.filter(d => d !== "mixed"), difficulty.id]
+                                          );
+                                        }
+                                      }}
+                                      data-testid={`checkbox-difficulty-${difficulty.id}`}
+                                    />
+                                    <label 
+                                      htmlFor={`difficulty-${difficulty.id}`}
+                                      className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer flex-1"
+                                      onClick={(e) => {
+                                        e.preventDefault();
+                                        if (difficulty.id === "mixed") {
+                                          const allIndividual = ["easy", "medium", "hard"];
+                                          const hasAll = allIndividual.every(d => selectedDifficulties.includes(d));
+                                          if (hasAll) {
+                                            setSelectedDifficulties([]);
+                                          } else {
+                                            setSelectedDifficulties(allIndividual);
+                                          }
+                                        } else {
+                                          setSelectedDifficulties(prev => 
+                                            prev.includes(difficulty.id)
+                                              ? prev.filter(d => d !== difficulty.id)
+                                              : [...prev.filter(d => d !== "mixed"), difficulty.id]
+                                          );
+                                        }
+                                      }}
+                                    >
+                                      {difficulty.name}
+                                    </label>
+                                  </div>
+                                ))}
+                              </SelectContent>
+                            </Select>
                           </div>
 
                           <div>

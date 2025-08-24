@@ -758,20 +758,20 @@ export default function Practice() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    <div className="text-center p-4 bg-edu-card-white rounded-lg border border-edu-gray-100">
-                      <div className="text-2xl font-bold text-edu-blue">87%</div>
+                    <div className="text-center p-4 bg-edu-blue-light rounded-lg">
+                      <div className="text-2xl font-bold text-edu-blue mb-1">87%</div>
                       <div className="text-sm text-edu-gray-600">Overall Accuracy</div>
                       <div className="text-xs text-edu-gray-500 mt-1">Last 50 questions</div>
                     </div>
                     
-                    <div className="text-center p-4 bg-edu-card-white rounded-lg border border-edu-gray-100">
-                      <div className="text-2xl font-bold text-edu-green">142</div>
+                    <div className="text-center p-4 bg-edu-green-light rounded-lg">
+                      <div className="text-2xl font-bold text-edu-green mb-1">142</div>
                       <div className="text-sm text-edu-gray-600">Questions Completed</div>
                       <div className="text-xs text-edu-gray-500 mt-1">This week</div>
                     </div>
                     
-                    <div className="text-center p-4 bg-edu-card-white rounded-lg border border-edu-gray-100">
-                      <div className="text-2xl font-bold text-edu-purple">12</div>
+                    <div className="text-center p-4 bg-edu-purple-light rounded-lg">
+                      <div className="text-2xl font-bold text-edu-purple mb-1">12</div>
                       <div className="text-sm text-edu-gray-600">Study Streak</div>
                       <div className="text-xs text-edu-gray-500 mt-1">Days in a row</div>
                     </div>

@@ -746,31 +746,7 @@ export default function Practice() {
               </Card>
             </div>
             
-            <div className="space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Session Features</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="flex items-center space-x-3">
-                    <Timer className="w-5 h-5 text-edu-blue" />
-                    <span className="text-sm">Built-in timer with pause/resume</span>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <Lightbulb className="w-5 h-5 text-edu-warning" />
-                    <span className="text-sm">AI hints and explanations</span>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <Bookmark className="w-5 h-5 text-edu-green" />
-                    <span className="text-sm">Bookmark difficult questions</span>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <BarChart3 className="w-5 h-5 text-edu-purple" />
-                    <span className="text-sm">Real-time performance tracking</span>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+
           </div>
         ) : (
           /* Practice Session Screen */

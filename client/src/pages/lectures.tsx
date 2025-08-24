@@ -6,14 +6,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Input } from "@/components/ui/input";
 import { 
   BookOpen,
   Play,
   Clock,
   Users,
   Star,
-  Search,
   Calculator,
   Triangle,
   Square,
@@ -26,18 +24,13 @@ import {
 import type { CourseWithSubject } from "@shared/schema";
 
 export default function Lectures() {
-  const [searchTerm, setSearchTerm] = useState("");
   const [selectedSubject, setSelectedSubject] = useState("algebra");
 
   const { data: courses, isLoading } = useQuery<CourseWithSubject[]>({
     queryKey: ["/api/courses"],
   });
 
-  const filteredCourses = courses?.filter(course => 
-    course.subject.id === selectedSubject &&
-    (course.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-     course.description.toLowerCase().includes(searchTerm.toLowerCase()))
-  );
+
 
   const algebraTopics = [
     {
@@ -224,19 +217,7 @@ export default function Lectures() {
           <p className="text-xl text-edu-gray-600">Comprehensive courses in Algebra, Geometry, and SAT Prep</p>
         </div>
 
-        {/* Search Bar */}
-        <div className="mb-8">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-edu-gray-400 w-4 h-4" />
-            <Input
-              type="text"
-              placeholder="Search courses..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 max-w-md"
-            />
-          </div>
-        </div>
+
 
         {/* Subject Tabs */}
         <Tabs value={selectedSubject} onValueChange={setSelectedSubject} className="mb-8">

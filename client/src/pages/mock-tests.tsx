@@ -30,6 +30,7 @@ import {
 import { apiRequest } from "@/lib/queryClient";
 import { toast } from "@/hooks/use-toast";
 import type { QuizWithResults, MockTestResult } from "@shared/schema";
+import Footer from "@/components/footer";
 
 // Mock detailed test report data
 const mockTestReportData = {
@@ -990,6 +991,8 @@ export default function MockTests() {
           </div>
         </div>
       </div>
+      
+      <Footer />
     </div>
   );
 }

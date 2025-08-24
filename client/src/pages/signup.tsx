@@ -22,6 +22,7 @@ import {
   IdCard,
   CheckCircle
 } from "lucide-react";
+import Footer from "@/components/footer";
 
 const signupSchema = z.object({
   firstName: z.string().min(2, "First name must be at least 2 characters"),
@@ -456,6 +457,8 @@ export default function Signup() {
           </div>
         </div>
       </div>
+      
+      <Footer />
     </div>
   );
 }

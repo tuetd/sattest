@@ -37,6 +37,7 @@ import {
 import { toast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import type { Quiz, PracticeResult } from "@shared/schema";
+import Footer from "@/components/footer";
 
 interface ChatMessage {
   id: string;
@@ -1239,6 +1240,8 @@ export default function Practice() {
           </DialogContent>
         </Dialog>
       </div>
+      
+      <Footer />
     </div>
   );
 }

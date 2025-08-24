@@ -16,6 +16,7 @@ import {
   Target,
   Users
 } from "lucide-react";
+import Footer from "@/components/footer";
 
 export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
@@ -226,6 +227,8 @@ export default function Login() {
           </div>
         </div>
       </div>
+      
+      <Footer />
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import Navigation from "@/components/navigation";
 import CourseCard from "@/components/course-card";
 import type { CourseWithSubject } from "@shared/schema";
+import Footer from "@/components/footer";
 
 export default function Courses() {
   const { data: courses, isLoading } = useQuery<CourseWithSubject[]>({
@@ -49,6 +50,8 @@ export default function Courses() {
           </div>
         )}
       </div>
+      
+      <Footer />
     </div>
   );
 }

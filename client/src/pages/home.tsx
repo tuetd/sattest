@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import type { Subject } from "@shared/schema";
+import Footer from "@/components/footer";
 
 interface DashboardStats {
   overallAccuracy: number;
@@ -947,6 +948,8 @@ export default function Home() {
           </div>
         </DialogContent>
       </Dialog>
+      
+      <Footer />
     </div>
   );
 }

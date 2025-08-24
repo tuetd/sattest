@@ -47,6 +47,7 @@ import {
   RotateCcw
 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import Footer from "@/components/footer";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 
 interface UserProfile {
@@ -1074,6 +1075,8 @@ export default function Profile() {
           </TabsContent>
         </Tabs>
       </div>
+      
+      <Footer />
     </div>
   );
 }

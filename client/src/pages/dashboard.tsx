@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import type { CourseWithSubject, Achievement, DashboardStats } from "@shared/schema";
+import Footer from "@/components/footer";
 
 interface DashboardData {
   stats: DashboardStats;
@@ -851,6 +852,8 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
+      
+      <Footer />
     </div>
   );
 }

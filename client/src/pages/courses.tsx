@@ -14,7 +14,7 @@ export default function Courses() {
   const searchParams = new URLSearchParams(location.split('?')[1]);
   const initialSubject = searchParams.get('subject') || '';
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedSubject, setSelectedSubject] = useState(initialSubject);
+  const [selectedSubject, setSelectedSubject] = useState(initialSubject || "algebra");
 
   const { data: subjects } = useQuery<Subject[]>({
     queryKey: ["/api/subjects"],
@@ -69,14 +69,6 @@ export default function Courses() {
 
           <div className="flex flex-wrap gap-2 items-center">
             <span className="text-sm font-medium text-edu-gray-600">Filter by subject:</span>
-            <Button
-              variant={selectedSubject === "" ? "default" : "outline"}
-              size="sm"
-              onClick={() => setSelectedSubject("")}
-              className={selectedSubject === "" ? "bg-edu-blue hover:bg-blue-700" : ""}
-            >
-              All Subjects
-            </Button>
             {subjects?.map((subject) => (
               <Button
                 key={subject.id}

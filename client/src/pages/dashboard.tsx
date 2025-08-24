@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import Navigation from "@/components/navigation";
 import CourseCard from "@/components/course-card";
@@ -86,6 +86,12 @@ function GoalProgressCard({
   // Update study time when target score changes
   const handleTargetScoreChange = (score: number) => {
     setTargetScore(score);
+    // Save target score to localStorage for access in mock tests
+    try {
+      localStorage.setItem('satTargetScore', score.toString());
+    } catch (error) {
+      console.error('Failed to save target score to localStorage:', error);
+    }
     if (goalType === 'score') {
       setStudyMonths(calculateStudyTime(score));
     }
@@ -383,9 +389,26 @@ function GoalProgressCard({
 export default function Dashboard() {
   const [selectedCourse, setSelectedCourse] = useState<'algebra' | 'geometry' | 'SAT'>('algebra');
   const [goalType, setGoalType] = useState<'score' | 'time'>('score');
-  const [targetScore, setTargetScore] = useState(1450);
+  const [targetScore, setTargetScore] = useState(() => {
+    // Initialize from localStorage if available
+    try {
+      const stored = localStorage.getItem('satTargetScore');
+      return stored ? parseInt(stored) : 1450;
+    } catch {
+      return 1450;
+    }
+  });
   const [studyMonths, setStudyMonths] = useState(3);
   const [progressView, setProgressView] = useState<'today' | 'week' | 'full'>('full');
+  
+  // Initialize localStorage with target score on mount
+  useEffect(() => {
+    try {
+      localStorage.setItem('satTargetScore', targetScore.toString());
+    } catch (error) {
+      console.error('Failed to initialize target score in localStorage:', error);
+    }
+  }, [targetScore]);
   const [expandedDays, setExpandedDays] = useState<Set<string>>(new Set());
   const [currentWeekOffset, setCurrentWeekOffset] = useState<number>(0); // 0 = this week, -1 = last week, 1 = next week
   

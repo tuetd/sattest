@@ -134,6 +134,16 @@ export default function MockTests() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedDifficulties, setSelectedDifficulties] = useState<string[]>(["easy", "medium", "hard"]);
   const [questionCount, setQuestionCount] = useState(20);
+  
+  // Get target score from localStorage (set in Dashboard)
+  const getTargetScore = () => {
+    try {
+      const stored = localStorage.getItem('satTargetScore');
+      return stored ? parseInt(stored) : 1450; // Default to 1450 if not set
+    } catch {
+      return 1450;
+    }
+  };
 
   const { data: mockTests, isLoading } = useQuery<QuizWithResults[]>({
     queryKey: ["/api/mock-tests", selectedSubject],
@@ -506,7 +516,14 @@ export default function MockTests() {
                               <div className="text-6xl font-bold text-edu-purple mb-2">1370</div>
                               <div className="text-2xl font-semibold text-edu-gray-800 mb-1">Total SAT Score</div>
                               <div className="text-lg text-edu-purple font-medium">82nd Percentile</div>
-                              <div className="text-sm text-gray-600 mt-2">137% over target goal (1000)</div>
+                              <div className="text-sm text-gray-600 mt-2">
+                                {(() => {
+                                  const targetScore = getTargetScore();
+                                  const currentScore = 1370; // This would come from the actual test result
+                                  const percentage = Math.round((currentScore / targetScore) * 100);
+                                  return `${percentage}% of target goal (${targetScore})`;
+                                })()}
+                              </div>
                             </div>
                             
                             <h3 className="text-lg font-semibold mb-4">Section Breakdown</h3>

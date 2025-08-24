@@ -424,7 +424,8 @@ export default function Lesson() {
                                 )}
                               </Button>
                               <Button variant="ghost" size="sm">
-                                <Flag className="w-4 h-4" />
+                                <Flag className="w-4 h-4 mr-2" />
+                                Report
                               </Button>
                             </div>
                           </div>

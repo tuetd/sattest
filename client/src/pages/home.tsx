@@ -646,14 +646,14 @@ export default function Home() {
               <CardContent>
                 <div className="space-y-4">
                   {/* Global AcePrep Ranking */}
-                  <div className="text-center p-4 bg-edu-primary-light rounded-lg">
+                  <div className="text-center p-4 bg-edu-cyan-light rounded-lg">
                     <div className="mb-2">
-                      <span className="text-lg font-bold text-yellow-800">AcePrep Global</span>
+                      <span className="text-lg font-bold text-edu-cyan">AcePrep Global</span>
                     </div>
-                    <div className="text-2xl font-bold text-yellow-700">#{dashboardData.rank}</div>
-                    <div className="text-sm text-yellow-600">out of 12,847 students</div>
+                    <div className="text-2xl font-bold text-edu-cyan">#{dashboardData.rank}</div>
+                    <div className="text-sm text-cyan-700">out of 12,847 students</div>
                     <div className="flex justify-center mt-2">
-                      <Badge className="bg-yellow-600 text-white">
+                      <Badge className="bg-edu-cyan text-white">
                         {dashboardData.currentLevel}
                       </Badge>
                     </div>

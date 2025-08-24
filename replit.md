@@ -25,6 +25,7 @@ AcePrep is a specialized mathematics learning platform focused on Algebra and Ge
 - **Custom Question Input Enhancement**: Replaced Questions dropdown with custom number input field allowing users to type any number of questions (1-50) in practice generator
 - **Design Consistency Improvement**: Updated Mock Tests Custom Test Generator to match Practice page layout with 3-column grid, single difficulty dropdown, and consistent field arrangement
 - **Unlimited Questions Support**: Removed maximum limit constraints from question input fields, allowing unlimited questions while maintaining minimum of 1 for both Practice and Mock Tests generators
+- **AI Tutor Features Card Removal**: Eliminated AI Tutor Features card from practice-enhanced.tsx sidebar continuing UI simplification while maintaining underlying functionality through action buttons
 
 # User Preferences
 

@@ -599,40 +599,7 @@ export default function Practice() {
                 </CardContent>
               </Card>
 
-              {/* AI Tutor Features */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center space-x-2">
-                    <Brain className="w-5 h-5" />
-                    <span>AI Tutor Features</span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
-                      <Lightbulb className="w-5 h-5 text-yellow-500" />
-                      <div>
-                        <div className="font-medium text-sm">Smart Hints</div>
-                        <div className="text-xs text-gray-600">Get progressive hints when stuck</div>
-                      </div>
-                    </div>
-                    <div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
-                      <HelpCircle className="w-5 h-5 text-blue-500" />
-                      <div>
-                        <div className="font-medium text-sm">Explanations</div>
-                        <div className="text-xs text-gray-600">Detailed step-by-step solutions</div>
-                      </div>
-                    </div>
-                    <div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
-                      <BookOpenCheck className="w-5 h-5 text-green-500" />
-                      <div>
-                        <div className="font-medium text-sm">Similar Examples</div>
-                        <div className="text-xs text-gray-600">Practice with related problems</div>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+
             </div>
           </div>
         </div>

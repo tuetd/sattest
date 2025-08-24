@@ -839,27 +839,24 @@ export default function Practice() {
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="flex items-center justify-between">
-                    <div className="flex space-x-3">
-                      <Button variant="outline" onClick={askForHint} disabled={showAnswer}>
-                        <Lightbulb className="w-4 h-4 mr-2" />
-                        Ask for Hint
-                      </Button>
-                      <Button variant="outline" onClick={explainQuestion} disabled={showAnswer}>
-                        <HelpCircle className="w-4 h-4 mr-2" />
-                        Explain Question
-                      </Button>
-                      <Button variant="outline" onClick={showSimilarExample} disabled={showAnswer}>
-                        <BookOpenCheck className="w-4 h-4 mr-2" />
-                        Similar Example
-                      </Button>
-                    </div>
-                    
+                  <div className="flex items-center justify-between space-x-3">
+                    <Button variant="outline" onClick={askForHint} disabled={showAnswer} className="flex-1">
+                      <Lightbulb className="w-4 h-4 mr-2" />
+                      Ask for Hint
+                    </Button>
+                    <Button variant="outline" onClick={explainQuestion} disabled={showAnswer} className="flex-1">
+                      <HelpCircle className="w-4 h-4 mr-2" />
+                      Explain Question
+                    </Button>
+                    <Button variant="outline" onClick={showSimilarExample} disabled={showAnswer} className="flex-1">
+                      <BookOpenCheck className="w-4 h-4 mr-2" />
+                      Similar Example
+                    </Button>
                     {!showAnswer && (
                       <Button
                         onClick={submitAnswer}
                         disabled={selectedAnswer === null}
-                        className="bg-blue-600 hover:bg-blue-700"
+                        className="bg-blue-600 hover:bg-blue-700 flex-1"
                       >
                         Submit Answer
                       </Button>

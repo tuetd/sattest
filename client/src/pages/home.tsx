@@ -249,11 +249,11 @@ export default function Home() {
                     {/* Course Progress Cards */}
                     <div className="grid md:grid-cols-3 gap-6">
                       {/* Algebra Card */}
-                      <Card className="group relative overflow-hidden border bg-blue-50 hover:bg-blue-100 transition-all duration-300 hover:scale-105">
-                        <div className="absolute inset-0 bg-blue-500/10"></div>
+                      <Card className="group relative overflow-hidden border bg-edu-blue-ultralight hover:bg-edu-blue-light transition-all duration-300 hover:scale-105">
+                        <div className="absolute inset-0 bg-edu-blue-ultralight"></div>
                         <CardContent className="relative p-6 text-center">
                           <div className="flex justify-center mb-4">
-                            <div className="bg-blue-600 rounded-full p-3">
+                            <div className="bg-edu-blue rounded-full p-3">
                               <Calculator className="w-6 h-6 text-white" />
                             </div>
                           </div>

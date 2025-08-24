@@ -36,13 +36,37 @@
   --shadow-lg: none;
   --shadow-xl: none;
   
-  /* AcePrep custom colors with enhanced vibrancy */
-  --edu-blue: hsl(207, 100%, 54%);
-  --edu-green: hsl(158, 77%, 52%);
-  --edu-light-blue: hsl(207, 95%, 85%);
-  --edu-light-green: hsl(158, 70%, 85%);
-  --edu-success: hsl(158, 100%, 39%);
-  --edu-warning: hsl(38, 100%, 50%);
+  /* AcePrep custom colors - New Palette */
+  --edu-primary: #5646ff;
+  --edu-blue: #0074ff;
+  --edu-cyan: #008cff;
+  --edu-green: #00bf8f;
+  --edu-pink: #ff0079;
+  --edu-purple: #b300b6;
+  --edu-teal: #00bf8f;
+  
+  /* Light variants (30% opacity) */
+  --edu-primary-light: #5646ff4d;
+  --edu-blue-light: #0074ff4d;
+  --edu-cyan-light: #008cff4d;
+  --edu-green-light: #00bf8f4d;
+  --edu-pink-light: #ff00794d;
+  --edu-purple-light: #b300b64d;
+  
+  /* Ultra light variants (15% opacity) */
+  --edu-primary-ultralight: #5646ff26;
+  --edu-blue-ultralight: #0074ff26;
+  --edu-cyan-ultralight: #008cff26;
+  --edu-green-ultralight: #00bf8f26;
+  --edu-pink-ultralight: #ff007926;
+  --edu-purple-ultralight: #b300b626;
+  
+  /* Status colors */
+  --edu-success: #00bf8f;
+  --edu-warning: #ff8c00;
+  --edu-error: #ff0079;
+  
+  /* Neutral grays */
   --edu-gray-50: hsl(210, 35%, 96%);
   --edu-gray-100: hsl(220, 25%, 82%);
   --edu-gray-600: hsl(215, 25%, 45%);
@@ -83,53 +107,50 @@
 }
 
 @layer utilities {
-  .edu-blue {
-    color: var(--edu-blue);
-  }
+  /* Text colors */
+  .text-edu-primary { color: var(--edu-primary); }
+  .text-edu-blue { color: var(--edu-blue); }
+  .text-edu-cyan { color: var(--edu-cyan); }
+  .text-edu-green { color: var(--edu-green); }
+  .text-edu-pink { color: var(--edu-pink); }
+  .text-edu-purple { color: var(--edu-purple); }
+  .text-edu-teal { color: var(--edu-teal); }
   
-  .edu-green {
-    color: var(--edu-green);
-  }
+  /* Background colors - Main */
+  .bg-edu-primary { background-color: var(--edu-primary); }
+  .bg-edu-blue { background-color: var(--edu-blue); }
+  .bg-edu-cyan { background-color: var(--edu-cyan); }
+  .bg-edu-green { background-color: var(--edu-green); }
+  .bg-edu-pink { background-color: var(--edu-pink); }
+  .bg-edu-purple { background-color: var(--edu-purple); }
+  .bg-edu-teal { background-color: var(--edu-teal); }
   
-  .bg-edu-blue {
-    background-color: var(--edu-blue);
-  }
+  /* Background colors - Light variants */
+  .bg-edu-primary-light { background-color: var(--edu-primary-light); }
+  .bg-edu-blue-light { background-color: var(--edu-blue-light); }
+  .bg-edu-cyan-light { background-color: var(--edu-cyan-light); }
+  .bg-edu-green-light { background-color: var(--edu-green-light); }
+  .bg-edu-pink-light { background-color: var(--edu-pink-light); }
+  .bg-edu-purple-light { background-color: var(--edu-purple-light); }
   
-  .bg-edu-green {
-    background-color: var(--edu-green);
-  }
+  /* Background colors - Ultra light variants */
+  .bg-edu-primary-ultralight { background-color: var(--edu-primary-ultralight); }
+  .bg-edu-blue-ultralight { background-color: var(--edu-blue-ultralight); }
+  .bg-edu-cyan-ultralight { background-color: var(--edu-cyan-ultralight); }
+  .bg-edu-green-ultralight { background-color: var(--edu-green-ultralight); }
+  .bg-edu-pink-ultralight { background-color: var(--edu-pink-ultralight); }
+  .bg-edu-purple-ultralight { background-color: var(--edu-purple-ultralight); }
   
-  .bg-edu-light-blue {
-    background-color: var(--edu-light-blue);
-  }
+  /* Status colors */
+  .bg-edu-success { background-color: var(--edu-success); }
+  .bg-edu-warning { background-color: var(--edu-warning); }
+  .bg-edu-error { background-color: var(--edu-error); }
   
-  .bg-edu-light-green {
-    background-color: var(--edu-light-green);
-  }
-  
-  .bg-edu-success {
-    background-color: var(--edu-success);
-  }
-  
-  .bg-edu-warning {
-    background-color: var(--edu-warning);
-  }
-  
-  .bg-edu-gray-50 {
-    background-color: var(--edu-gray-50);
-  }
-  
-  .bg-edu-gray-100 {
-    background-color: var(--edu-gray-100);
-  }
-  
-  .text-edu-gray-600 {
-    color: var(--edu-gray-600);
-  }
-  
-  .text-edu-gray-800 {
-    color: var(--edu-gray-800);
-  }
+  /* Neutral colors */
+  .bg-edu-gray-50 { background-color: var(--edu-gray-50); }
+  .bg-edu-gray-100 { background-color: var(--edu-gray-100); }
+  .text-edu-gray-600 { color: var(--edu-gray-600); }
+  .text-edu-gray-800 { color: var(--edu-gray-800); }
   
   /* Remove all box shadows */
   * {

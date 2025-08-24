@@ -131,13 +131,13 @@ function GoalProgressCard({
       
       // Calculate time remaining based on goal type
       const timeRemaining = goalType === 'score' 
-        ? `${Math.ceil((targetScore - currentScore) / 33)} months`
-        : `${studyMonths} months`;
+        ? `~${Math.ceil((targetScore - currentScore) / 33)} months estimated`
+        : `${studyMonths} months planned`;
       
       // Calculate milestone based on goal type
       const milestone = goalType === 'score'
-        ? `Need +${targetScore - Math.round(currentScore)} points to reach target`
-        : `${studyMonths} months of study to reach ~${Math.round(1200 + studyMonths * 33)}`;
+        ? `Estimated +${targetScore - Math.round(currentScore)} points needed`
+        : `Expected score: ~${Math.round(1200 + studyMonths * 33)} (estimated)`;
       
       // Calculate courses remaining
       const monthsToTarget = goalType === 'score' 
@@ -255,8 +255,8 @@ function GoalProgressCard({
               
               <div className="text-sm text-edu-gray-600 bg-edu-light-blue p-3 rounded-lg">
                 {goalType === 'score' 
-                  ? `To reach ${targetScore}, you'll need approximately ${studyMonths} months of study.`
-                  : `With ${studyMonths} months of study, you can expect to reach approximately ${targetScore}.`
+                  ? `Estimated timeline: ~${studyMonths} months to reach ${targetScore} (based on average progress).`
+                  : `Projected score: ~${targetScore} after ${studyMonths} months of study (estimate).`
                 }
               </div>
             </CardContent>
@@ -352,7 +352,7 @@ function GoalProgressCard({
         {/* Timeline Section */}
         <div className="bg-white border border-edu-gray-200 rounded-lg p-4">
           <div className="flex items-center justify-between mb-3">
-            <h4 className="font-semibold text-edu-gray-800">Timeline to Target</h4>
+            <h4 className="font-semibold text-edu-gray-800">Estimated Timeline</h4>
             <div className="flex items-center space-x-4">
               <div className="flex items-center space-x-2">
                 <Clock className="w-4 h-4 text-edu-gray-500" />
@@ -360,18 +360,18 @@ function GoalProgressCard({
               </div>
               <div className="flex items-center space-x-2">
                 <BookOpen className="w-4 h-4 text-edu-gray-500" />
-                <span className="text-sm font-medium text-edu-gray-700">{currentData.coursesRemaining} courses</span>
+                <span className="text-sm font-medium text-edu-gray-700">~{currentData.coursesRemaining} courses estimated</span>
               </div>
             </div>
           </div>
           <div className="flex items-center justify-between">
             <div>
-              <h5 className="font-medium mb-1 text-edu-gray-800">Next Milestone</h5>
+              <h5 className="font-medium mb-1 text-edu-gray-800">Projected Milestone</h5>
               <p className="text-sm text-edu-gray-600">{currentData.milestone}</p>
             </div>
             <div className="text-right">
               <div className={`text-lg font-bold ${currentData.textColorClass}`}>{currentData.milestoneProgress}%</div>
-              <div className="text-xs text-edu-gray-500">progress</div>
+              <div className="text-xs text-edu-gray-500">estimated progress</div>
             </div>
           </div>
         </div>

@@ -32,7 +32,7 @@ function FAQItem({ question, answer, isOpen, onToggle }: {
   onToggle: () => void;
 }) {
   return (
-    <div className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+    <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
       <button
         onClick={onToggle}
         className="w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors"
@@ -363,7 +363,7 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b sticky top-0 z-50">
+      <div className="bg-white border-b sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center space-x-2">
@@ -412,12 +412,12 @@ export default function Landing() {
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
               <Link to="/dashboard">
-                <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
+                <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold transform hover:scale-105 transition-all duration-300">
                   Try Dashboard Now <ChevronRight className="w-8 h-8 ml-4" />
                 </Button>
               </Link>
               <Link to="/signup">
-                <Button size="lg" variant="outline" className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 px-24 py-12 text-3xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
+                <Button size="lg" variant="outline" className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 px-24 py-12 text-3xl font-bold transform hover:scale-105 transition-all duration-300">
                   Sign Up Free <ChevronRight className="w-8 h-8 ml-4" />
                 </Button>
               </Link>
@@ -437,15 +437,15 @@ export default function Landing() {
 
             {/* Statistics */}
             <div className="grid md:grid-cols-3 gap-8 mt-3">
-              <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
+              <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
                 <AnimatedCounter end={87} suffix="%" duration={1200} />
                 <div className="text-lg font-semibold text-gray-700">Students improved within 4 weeks</div>
               </div>
-              <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
+              <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
                 <AnimatedCounter end={320} prefix="+" duration={1000} />
                 <div className="text-lg font-semibold text-gray-700">Average point increase</div>
               </div>
-              <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
+              <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
                 <AnimatedCounter end={15000} suffix="+" duration={1500} />
                 <div className="text-lg font-semibold text-gray-700">Students helped</div>
               </div>
@@ -475,7 +475,7 @@ export default function Landing() {
               animationDuration: `${testimonials.length * 6.8}s`
             }}>
               {testimonials.concat(testimonials).map((testimonial, index) => (
-                <Card key={index} className="bg-white shadow-lg hover:shadow-xl transition-shadow duration-300 flex-shrink-0 w-80">
+                <Card key={index} className="bg-white hover:transition-shadow duration-300 flex-shrink-0 w-80">
                   <CardContent className="p-6">
                     <div className="flex items-center mb-4">
                       {[...Array(5)].map((_, i) => (
@@ -537,7 +537,7 @@ export default function Landing() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {benefits.map((benefit, index) => (
-              <Card key={index} className="p-8 border-0 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 bg-gradient-to-br from-white to-gray-50">
+              <Card key={index} className="p-8 border-0 hover:transition-all duration-300 hover:-translate-y-2 bg-gradient-to-br from-white to-gray-50">
                 <CardContent className="p-0">
                   <div className="text-center">
                     <h3 className="font-bold text-edu-gray-800 text-xl leading-tight">
@@ -588,7 +588,7 @@ export default function Landing() {
 
                 {/* Screenshot Side */}
                 <div className={`lg:w-2/3 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
-                  <div className="w-full max-w-4xl mx-auto h-96 rounded-2xl overflow-hidden shadow-2xl hover:shadow-3xl transition-all duration-500 hover:scale-105">
+                  <div className="w-full max-w-4xl mx-auto h-96 rounded-2xl overflow-hidden hover:transition-all duration-500 hover:scale-105">
                     {index === 0 && (
                       <svg className="w-full h-full block" viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
                         <defs>
@@ -845,7 +845,7 @@ export default function Landing() {
           
           <div className="flex justify-center mt-16">
             <Link to="/signup">
-              <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
+              <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold hover:transform hover:scale-105 transition-all duration-300">
                 Start Now <ChevronRight className="w-8 h-8 ml-4" />
               </Button>
             </Link>
@@ -866,7 +866,7 @@ export default function Landing() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
+            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105">
               <div className="w-16 h-16 bg-gradient-to-br from-edu-blue to-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -880,7 +880,7 @@ export default function Landing() {
               </p>
             </div>
 
-            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
+            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105">
               <div className="w-16 h-16 bg-gradient-to-br from-edu-green to-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C20.832 18.477 19.246 18 17.5 18c-1.746 0-3.332.477-4.5 1.253"/>
@@ -894,7 +894,7 @@ export default function Landing() {
               </p>
             </div>
 
-            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
+            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105">
               <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
@@ -908,7 +908,7 @@ export default function Landing() {
               </p>
             </div>
 
-            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
+            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105">
               <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
@@ -922,7 +922,7 @@ export default function Landing() {
               </p>
             </div>
 
-            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
+            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105">
               <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-red-600 rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"/>
@@ -936,7 +936,7 @@ export default function Landing() {
               </p>
             </div>
 
-            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm shadow-2xl hover:shadow-3xl transition-all duration-300 border border-white/30 hover:scale-105">
+            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105">
               <div className="w-16 h-16 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
@@ -970,7 +970,7 @@ export default function Landing() {
           <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
             {/* Dashboard Preview */}
             <div className="order-2 lg:order-1">
-              <div className="bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200">
+              <div className="bg-white rounded-2xl overflow-hidden border border-gray-200">
                 <div className="bg-gradient-to-r from-edu-blue to-blue-600 px-6 py-4">
                   <div className="flex items-center space-x-2">
                     <div className="w-3 h-3 bg-white/30 rounded-full"></div>
@@ -1109,7 +1109,7 @@ export default function Landing() {
             </div>
 
             <div>
-              <div className="bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200">
+              <div className="bg-white rounded-2xl overflow-hidden border border-gray-200">
                 <div className="bg-gradient-to-r from-green-500 to-green-600 px-6 py-4">
                   <div className="flex items-center justify-between">
                     <div className="text-white text-sm font-semibold">Question 3 of 15</div>
@@ -1166,7 +1166,7 @@ export default function Landing() {
 
           <div className="text-center">
             <Link to="/signup">
-              <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300">
+              <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold hover:transform hover:scale-105 transition-all duration-300">
                 Try It Now <ChevronRight className="w-8 h-8 ml-4" />
               </Button>
             </Link>

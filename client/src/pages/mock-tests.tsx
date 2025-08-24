@@ -401,7 +401,7 @@ export default function MockTests() {
                   {mockTests?.map((test) => (
                     <div 
                       key={test.id}
-                      className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg hover:shadow-sm transition-shadow"
+                      className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg hover:bg-gray-50 transition-colors"
                     >
                       <div className="flex items-center space-x-4">
                         <div className="w-12 h-12 bg-edu-light-blue rounded-lg flex items-center justify-center">
@@ -449,7 +449,7 @@ export default function MockTests() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg bg-green-25 hover:shadow-sm transition-shadow">
+                  <div className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg bg-green-25 hover:bg-green-50 transition-colors">
                     <div className="flex items-center space-x-4">
                       <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
                         <CheckCircle className="w-6 h-6 text-green-600" />

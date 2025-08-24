@@ -166,7 +166,7 @@ export default function QuizPage() {
       <div className="min-h-screen bg-edu-gray-50">
         <Navigation />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <Card className="shadow-lg">
+          <Card className="">
             <CardHeader className="text-center">
               <div className="flex justify-center mb-4">
                 {quizResults.passed ? (
@@ -260,7 +260,7 @@ export default function QuizPage() {
       <Navigation />
       
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <Card className="shadow-lg">
+        <Card className="">
           <CardHeader>
             <div className="flex justify-between items-center mb-4">
               <div className="flex items-center space-x-4">

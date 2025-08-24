@@ -80,7 +80,7 @@ export default function Signup() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-edu-light-blue via-white to-edu-light-green">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b">
+      <div className="bg-white border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <Link to="/" className="flex items-center space-x-2">
@@ -136,7 +136,7 @@ export default function Signup() {
         {/* Right Side - Signup Form */}
         <div className="w-full lg:w-3/5 flex items-center justify-center p-8 bg-gradient-to-bl from-slate-50 to-blue-50">
           <div className="w-full max-w-2xl">
-            <Card className="shadow-xl border-0">
+            <Card className="border">
               <CardHeader className="text-center pb-6">
                 <CardTitle className="text-2xl font-bold text-edu-gray-800 mb-2">
                   Create Your Account
@@ -397,7 +397,7 @@ export default function Signup() {
                   <Button 
                     type="submit" 
                     disabled={isSubmitting}
-                    className="w-full bg-blue-600 text-white hover:bg-blue-700 py-4 text-xl font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300"
+                    className="w-full bg-blue-600 text-white hover:bg-blue-700 py-4 text-xl font-bold transform hover:scale-105 transition-all duration-300"
                   >
                     {isSubmitting ? (
                       <div className="flex items-center space-x-2">

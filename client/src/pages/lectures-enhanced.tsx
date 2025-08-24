@@ -483,7 +483,7 @@ export default function Lectures() {
                   const status = getProgressStatus(lecture);
                   
                   return (
-                    <Card key={lecture.id} className={`hover:shadow-lg transition-shadow flex flex-col h-full ${lecture.locked ? 'bg-gray-50 border-gray-300 opacity-75' : ''}`}>
+                    <Card key={lecture.id} className={`transition-colors hover:bg-gray-50 flex flex-col h-full ${lecture.locked ? 'bg-gray-50 border-gray-300 opacity-75' : ''}`}>
                       <CardHeader className="flex-shrink-0">
                         <div className="flex items-start justify-between">
                           <div className="flex-1">

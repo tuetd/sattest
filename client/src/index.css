@@ -29,6 +29,13 @@
   --ring: hsl(222.2, 84%, 4.9%);
   --radius: 0.5rem;
   
+  /* Remove all shadows globally */
+  --shadow: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  
   /* AcePrep custom colors with enhanced vibrancy */
   --edu-blue: hsl(207, 100%, 54%);
   --edu-green: hsl(158, 77%, 52%);
@@ -122,6 +129,39 @@
   
   .text-edu-gray-800 {
     color: var(--edu-gray-800);
+  }
+  
+  /* Remove all box shadows */
+  * {
+    box-shadow: none !important;
+  }
+  
+  .shadow-none {
+    box-shadow: none !important;
+  }
+  
+  .shadow-sm {
+    box-shadow: none !important;
+  }
+  
+  .shadow {
+    box-shadow: none !important;
+  }
+  
+  .shadow-md {
+    box-shadow: none !important;
+  }
+  
+  .shadow-lg {
+    box-shadow: none !important;
+  }
+  
+  .shadow-xl {
+    box-shadow: none !important;
+  }
+  
+  .shadow-2xl {
+    box-shadow: none !important;
   }
   
   .border-edu-gray-100 {

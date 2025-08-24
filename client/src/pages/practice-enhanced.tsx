@@ -549,7 +549,7 @@ export default function Practice() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg hover:shadow-sm transition-shadow">
+                    <div className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
                       <div className="flex items-center space-x-4">
                         <div className="w-12 h-12 bg-edu-light-blue rounded-lg flex items-center justify-center">
                           <Calculator className="w-6 h-6 text-edu-blue" />
@@ -571,7 +571,7 @@ export default function Practice() {
                       </Button>
                     </div>
 
-                    <div className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg hover:shadow-sm transition-shadow">
+                    <div className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
                       <div className="flex items-center space-x-4">
                         <div className="w-12 h-12 bg-edu-light-green rounded-lg flex items-center justify-center">
                           <Triangle className="w-6 h-6 text-edu-green" />
@@ -593,7 +593,7 @@ export default function Practice() {
                       </Button>
                     </div>
 
-                    <div className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg hover:shadow-sm transition-shadow">
+                    <div className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
                       <div className="flex items-center space-x-4">
                         <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
                           <Target className="w-6 h-6 text-purple-600" />
@@ -924,7 +924,7 @@ export default function Practice() {
               // Minimized chatbot - just a floating button
               <Button
                 onClick={() => setChatbotSize('normal')}
-                className="w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-700 shadow-lg"
+                className="w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-700"
               >
                 <MessageCircle className="w-6 h-6" />
               </Button>

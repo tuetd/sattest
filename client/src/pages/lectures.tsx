@@ -262,7 +262,7 @@ export default function Lectures() {
                 const progressPercentage = Math.round((topic.completed / topic.lessons) * 100);
                 
                 return (
-                  <Card key={topic.id} className="hover:shadow-lg transition-shadow">
+                  <Card key={topic.id} className="transition-colors hover:bg-gray-50">
                     <CardHeader>
                       <div className="flex items-center justify-between mb-2">
                         <div className={`w-12 h-12 ${topic.color} rounded-lg flex items-center justify-center`}>

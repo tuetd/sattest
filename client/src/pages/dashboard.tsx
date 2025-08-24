@@ -776,7 +776,7 @@ export default function Dashboard() {
                     {currentCourses.map((course) => (
                       <div 
                         key={course.id} 
-                        className="flex items-center space-x-4 p-4 border border-edu-gray-100 rounded-lg hover:shadow-sm transition-shadow"
+                        className="flex items-center space-x-4 p-4 border border-edu-gray-100 rounded-lg hover:bg-gray-50 transition-colors"
                       >
                         <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${
                           course.subject.name === 'Programming' 

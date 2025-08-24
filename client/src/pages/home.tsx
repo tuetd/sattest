@@ -181,13 +181,13 @@ export default function Home() {
 
             {/* Enhanced Learning Progress Dashboard */}
             <div className="relative">
-              <Card className="border-0 bg-gradient-to-br from-indigo-50 via-white to-cyan-50 shadow-2xl overflow-hidden">
+              <Card className="border bg-gradient-to-br from-indigo-50 via-white to-cyan-50 overflow-hidden">
 
                 
                 <div className="relative z-10">
                   <CardHeader className="pb-8 pt-8">
                     <div className="text-center">
-                      <div className="inline-flex items-center space-x-3 bg-white/70 backdrop-blur-sm px-6 py-3 rounded-full shadow-lg mb-4">
+                      <div className="inline-flex items-center space-x-3 bg-white/70 backdrop-blur-sm px-6 py-3 rounded-full mb-4">
                         <div className="bg-gradient-to-r from-purple-600 to-blue-600 rounded-full p-2">
                           <Target className="w-6 h-6 text-white" />
                         </div>
@@ -249,11 +249,11 @@ export default function Home() {
                     {/* Course Progress Cards */}
                     <div className="grid md:grid-cols-3 gap-6">
                       {/* Algebra Card */}
-                      <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-blue-50 to-indigo-100 hover:from-blue-100 hover:to-indigo-200 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                      <Card className="group relative overflow-hidden border bg-gradient-to-br from-blue-50 to-indigo-100 hover:from-blue-100 hover:to-indigo-200 transition-all duration-300 hover:scale-105">
                         <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-indigo-600/10"></div>
                         <CardContent className="relative p-6 text-center">
                           <div className="flex justify-center mb-4">
-                            <div className="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full p-3 shadow-lg">
+                            <div className="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full p-3">
                               <Calculator className="w-6 h-6 text-white" />
                             </div>
                           </div>
@@ -270,11 +270,11 @@ export default function Home() {
                       </Card>
 
                       {/* Geometry Card */}
-                      <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-green-50 to-emerald-100 hover:from-green-100 hover:to-emerald-200 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                      <Card className="group relative overflow-hidden border bg-gradient-to-br from-green-50 to-emerald-100 hover:from-green-100 hover:to-emerald-200 transition-all duration-300 hover:scale-105">
                         <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 to-emerald-600/10"></div>
                         <CardContent className="relative p-6 text-center">
                           <div className="flex justify-center mb-4">
-                            <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-full p-3 shadow-lg">
+                            <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-full p-3">
                               <Triangle className="w-6 h-6 text-white" />
                             </div>
                           </div>
@@ -291,11 +291,11 @@ export default function Home() {
                       </Card>
 
                       {/* SAT Prep Card */}
-                      <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-purple-50 to-violet-100 hover:from-purple-100 hover:to-violet-200 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                      <Card className="group relative overflow-hidden border bg-gradient-to-br from-purple-50 to-violet-100 hover:from-purple-100 hover:to-violet-200 transition-all duration-300 hover:scale-105">
                         <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-violet-600/10"></div>
                         <CardContent className="relative p-6 text-center">
                           <div className="flex justify-center mb-4">
-                            <div className="bg-gradient-to-r from-purple-500 to-violet-600 rounded-full p-3 shadow-lg">
+                            <div className="bg-gradient-to-r from-purple-500 to-violet-600 rounded-full p-3">
                               <Target className="w-6 h-6 text-white" />
                             </div>
                           </div>
@@ -616,7 +616,7 @@ export default function Home() {
                     const IconComponent = link.icon;
                     return (
                       <Link key={link.id} to={link.path}>
-                        <Card className="hover:shadow-lg transition-shadow cursor-pointer group">
+                        <Card className="hover:bg-gray-50 transition-colors cursor-pointer group">
                           <CardContent className="p-6 text-center">
                             <div className={`w-12 h-12 ${link.color} rounded-lg flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform`}>
                               <IconComponent className="w-6 h-6" />

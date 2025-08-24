@@ -74,6 +74,7 @@
   --edu-off-white: #FAFAFA;
   --edu-warm-white: #FDF9F5;
   --edu-pearl: #F8F6F2;
+  --edu-card-white: #F9F7F4;
   
   /* Neutral grays */
   --edu-gray-50: hsl(30, 15%, 97%);
@@ -164,6 +165,7 @@
   .bg-edu-off-white { background-color: var(--edu-off-white); }
   .bg-edu-warm-white { background-color: var(--edu-warm-white); }
   .bg-edu-pearl { background-color: var(--edu-pearl); }
+  .bg-edu-card-white { background-color: var(--edu-card-white); }
   
   /* Neutral colors */
   .bg-edu-gray-50 { background-color: var(--edu-gray-50); }

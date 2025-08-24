@@ -437,15 +437,15 @@ export default function Landing() {
 
             {/* Statistics */}
             <div className="grid md:grid-cols-3 gap-8 mt-3">
-              <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
+              <div className="text-center p-6 bg-edu-card-white rounded-xl hover:transition-all duration-300 border border-edu-pearl hover:scale-105 hover:-translate-y-1">
                 <AnimatedCounter end={87} suffix="%" duration={1200} />
                 <div className="text-lg font-semibold text-gray-700">Students improved within 4 weeks</div>
               </div>
-              <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
+              <div className="text-center p-6 bg-edu-card-white rounded-xl hover:transition-all duration-300 border border-edu-pearl hover:scale-105 hover:-translate-y-1">
                 <AnimatedCounter end={320} prefix="+" duration={1000} />
                 <div className="text-lg font-semibold text-gray-700">Average point increase</div>
               </div>
-              <div className="text-center p-6 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105 hover:-translate-y-1">
+              <div className="text-center p-6 bg-edu-card-white rounded-xl hover:transition-all duration-300 border border-edu-pearl hover:scale-105 hover:-translate-y-1">
                 <AnimatedCounter end={15000} suffix="+" duration={1500} />
                 <div className="text-lg font-semibold text-gray-700">Students helped</div>
               </div>
@@ -475,7 +475,7 @@ export default function Landing() {
               animationDuration: `${testimonials.length * 6.8}s`
             }}>
               {testimonials.concat(testimonials).map((testimonial, index) => (
-                <Card key={index} className="bg-white hover:transition-shadow duration-300 flex-shrink-0 w-80">
+                <Card key={index} className="bg-edu-card-white hover:transition-shadow duration-300 flex-shrink-0 w-80">
                   <CardContent className="p-6">
                     <div className="flex items-center mb-4">
                       {[...Array(5)].map((_, i) => (
@@ -510,7 +510,7 @@ export default function Landing() {
           {/* Parent & Teacher Quotes */}
           <div className="grid md:grid-cols-2 gap-8">
             {parentQuotes.map((quote, index) => (
-              <Card key={index} className="bg-white/80 backdrop-blur-sm">
+              <Card key={index} className="bg-edu-card-white backdrop-blur-sm">
                 <CardContent className="p-6">
                   <blockquote className="text-lg text-edu-gray-700 mb-4 italic">
                     "{quote.quote}"
@@ -524,7 +524,7 @@ export default function Landing() {
       </section>
 
       {/* Key Benefits */}
-      <section className="py-16 bg-slate-50">
+      <section className="py-16 bg-edu-off-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold text-gray-900 mb-6">
@@ -537,7 +537,7 @@ export default function Landing() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {benefits.map((benefit, index) => (
-              <Card key={index} className="p-8 border-0 hover:transition-all duration-300 hover:-translate-y-2 bg-white">
+              <Card key={index} className="p-8 border-0 hover:transition-all duration-300 hover:-translate-y-2 bg-edu-card-white">
                 <CardContent className="p-0">
                   <div className="text-center">
                     <h3 className="font-bold text-edu-gray-800 text-xl leading-tight">

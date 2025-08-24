@@ -864,7 +864,7 @@ export default function Practice() {
                   </div>
                   <Progress 
                     value={((sessionStats.questionsAnswered) / (allQuestions?.length || 1)) * 100} 
-                    className="mt-3 bg-white/20 [&>div]:bg-white"
+                    className="mt-3 bg-white/20 [&>div]:bg-edu-card-white"
                   />
                 </CardContent>
               </Card>

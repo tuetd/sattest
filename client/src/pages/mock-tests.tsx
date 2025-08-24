@@ -417,15 +417,49 @@ export default function MockTests() {
 
                         <div>
                           <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Difficulty</label>
-                          <Select value={selectedDifficulties[0] || "mixed"} onValueChange={(value) => setSelectedDifficulties([value])}>
+                          <Select 
+                            value={selectedDifficulties.length === 0 ? undefined : "selected"}
+                            onValueChange={() => {}}
+                          >
                             <SelectTrigger>
-                              <SelectValue />
+                              <SelectValue placeholder="Select Difficulty">
+                                {selectedDifficulties.length === 0 ? undefined :
+                                selectedDifficulties.length === 1 ? difficulties.find(d => d.id === selectedDifficulties[0])?.name :
+                                `${selectedDifficulties.length} selected`}
+                              </SelectValue>
                             </SelectTrigger>
                             <SelectContent>
                               {difficulties.map((difficulty) => (
-                                <SelectItem key={difficulty.id} value={difficulty.id}>
-                                  {difficulty.name}
-                                </SelectItem>
+                                <div key={difficulty.id} className="flex items-center space-x-2 px-2 py-1.5 hover:bg-gray-50">
+                                  <Checkbox 
+                                    id={`difficulty-${difficulty.id}`}
+                                    checked={selectedDifficulties.includes(difficulty.id)}
+                                    onCheckedChange={(e) => {
+                                      e?.preventDefault?.();
+                                      // Toggle individual difficulty
+                                      setSelectedDifficulties(prev => 
+                                        prev.includes(difficulty.id)
+                                          ? prev.filter(d => d !== difficulty.id)
+                                          : [...prev, difficulty.id]
+                                      );
+                                    }}
+                                    data-testid={`checkbox-difficulty-${difficulty.id}`}
+                                  />
+                                  <label 
+                                    htmlFor={`difficulty-${difficulty.id}`}
+                                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer flex-1"
+                                    onClick={(e) => {
+                                      e.preventDefault();
+                                      setSelectedDifficulties(prev => 
+                                        prev.includes(difficulty.id)
+                                          ? prev.filter(d => d !== difficulty.id)
+                                          : [...prev, difficulty.id]
+                                      );
+                                    }}
+                                  >
+                                    {difficulty.name}
+                                  </label>
+                                </div>
                               ))}
                             </SelectContent>
                           </Select>

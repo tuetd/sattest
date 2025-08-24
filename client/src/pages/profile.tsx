@@ -61,14 +61,7 @@ interface UserProfile {
   currentStreak: number;
 }
 
-interface Achievement {
-  id: string;
-  title: string;
-  description: string;
-  icon: string;
-  unlockedDate: string;
-  rarity: 'common' | 'rare' | 'epic' | 'legendary';
-}
+
 
 interface TestResult {
   id: string;
@@ -129,73 +122,7 @@ export default function Profile() {
     currentStreak: 23
   };
 
-  // Mock achievements data
-  const achievements: Achievement[] = [
-    {
-      id: "perfect-score",
-      title: "Perfect Score",
-      description: "Achieved 100% on a practice test",
-      icon: "trophy",
-      unlockedDate: "2025-01-28",
-      rarity: "legendary"
-    },
-    {
-      id: "speed-demon",
-      title: "Speed Demon",
-      description: "Completed 50 questions in under 30 minutes",
-      icon: "zap",
-      unlockedDate: "2025-01-30",
-      rarity: "epic"
-    },
-    {
-      id: "algebra-master",
-      title: "Algebra Master",
-      description: "Completed all algebra fundamentals",
-      icon: "calculator",
-      unlockedDate: "2025-01-20",
-      rarity: "epic"
-    },
-    {
-      id: "geometry-guru",
-      title: "Geometry Guru", 
-      description: "Mastered all geometry concepts",
-      icon: "triangle",
-      unlockedDate: "2025-01-25",
-      rarity: "rare"
-    },
-    {
-      id: "streak-master",
-      title: "Streak Master",
-      description: "Maintained 20+ day study streak",
-      icon: "flame",
-      unlockedDate: "2025-01-29",
-      rarity: "rare"
-    },
-    {
-      id: "first-test",
-      title: "Test Taker",
-      description: "Completed your first mock test",
-      icon: "check",
-      unlockedDate: "2025-01-15",
-      rarity: "common"
-    },
-    {
-      id: "question-master",
-      title: "Question Master",
-      description: "Answered 500 practice questions",
-      icon: "brain",
-      unlockedDate: "2025-01-22",
-      rarity: "rare"
-    },
-    {
-      id: "improvement-star",
-      title: "Improvement Star",
-      description: "Increased accuracy by 20% in one week",
-      icon: "star",
-      unlockedDate: "2025-01-26",
-      rarity: "epic"
-    }
-  ];
+
 
   // Mock test results
   const testResults: TestResult[] = [
@@ -390,14 +317,7 @@ export default function Profile() {
     });
   };
 
-  const getRarityColor = (rarity: string) => {
-    switch (rarity) {
-      case 'legendary': return 'bg-gradient-to-r from-yellow-400 to-orange-500';
-      case 'epic': return 'bg-gradient-to-r from-purple-500 to-pink-500';
-      case 'rare': return 'bg-gradient-to-r from-blue-500 to-indigo-500';
-      default: return 'bg-gradient-to-r from-gray-400 to-gray-600';
-    }
-  };
+
 
   return (
     <div className="min-h-screen bg-edu-gray-50">
@@ -410,10 +330,9 @@ export default function Profile() {
         </div>
 
         <Tabs defaultValue="profile" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-6">
+          <TabsList className="grid w-full grid-cols-5">
             <TabsTrigger value="profile">Profile</TabsTrigger>
             <TabsTrigger value="progress">Progress</TabsTrigger>
-            <TabsTrigger value="achievements">Achievements</TabsTrigger>
             <TabsTrigger value="analytics">Analytics</TabsTrigger>
             <TabsTrigger value="billing">Billing</TabsTrigger>
             <TabsTrigger value="settings">Settings</TabsTrigger>
@@ -501,8 +420,8 @@ export default function Profile() {
                             <div className="text-sm text-edu-gray-600">Day Streak</div>
                           </div>
                           <div className="text-center">
-                            <div className="text-2xl font-bold text-purple-600">{achievements.length}</div>
-                            <div className="text-sm text-edu-gray-600">Achievements</div>
+                            <div className="text-2xl font-bold text-purple-600">{testResults.length}</div>
+                            <div className="text-sm text-edu-gray-600">Tests Taken</div>
                           </div>
                           <div className="text-center">
                             <div className="text-2xl font-bold text-orange-600">
@@ -635,77 +554,7 @@ export default function Profile() {
             </div>
           </TabsContent>
 
-          <TabsContent value="achievements" className="space-y-6">
-            <div className="grid gap-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center justify-between">
-                    <div className="flex items-center space-x-2">
-                      <Trophy className="w-5 h-5" />
-                      <span>Your Achievements</span>
-                    </div>
-                    <Badge variant="secondary">{achievements.length}/12 Unlocked</Badge>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {achievements.map((achievement) => (
-                      <div key={achievement.id} className={`p-4 rounded-lg text-white ${getRarityColor(achievement.rarity)} hover:scale-105 transition-transform cursor-pointer`}>
-                        <div className="flex items-center space-x-3">
-                          <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
-                            <Award className="w-6 h-6" />
-                          </div>
-                          <div className="flex-1">
-                            <div className="flex items-center space-x-2 mb-1">
-                              <h4 className="font-bold">{achievement.title}</h4>
-                              <Badge variant="outline" className="text-xs bg-white/20 border-white/30">
-                                {achievement.rarity}
-                              </Badge>
-                            </div>
-                            <p className="text-sm opacity-90">{achievement.description}</p>
-                            <p className="text-xs opacity-75 mt-1">Unlocked {achievement.unlockedDate}</p>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
 
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center space-x-2">
-                    <Target className="w-5 h-5" />
-                    <span>Next Goals</span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    <div className="p-4 border rounded-lg bg-gradient-to-r from-blue-50 to-indigo-50">
-                      <div className="flex items-center justify-between mb-2">
-                        <h4 className="font-semibold">SAT Score Milestone</h4>
-                        <Badge variant="outline">In Progress</Badge>
-                      </div>
-                      <p className="text-sm text-edu-gray-600 mb-3">Achieve your target SAT score of 1450</p>
-                      <div className="w-full bg-gray-200 rounded-full h-2">
-                        <div className="bg-blue-600 h-2 rounded-full" style={{width: '75%'}}></div>
-                      </div>
-                      <p className="text-xs text-edu-gray-500 mt-1">75% complete</p>
-                    </div>
-                    
-                    <div className="p-4 border rounded-lg">
-                      <div className="flex items-center justify-between mb-2">
-                        <h4 className="font-semibold">Study Streak Champion</h4>
-                        <Badge variant="outline">Locked</Badge>
-                      </div>
-                      <p className="text-sm text-edu-gray-600 mb-1">Maintain a 30-day study streak</p>
-                      <p className="text-xs text-edu-gray-500">{userProfile.currentStreak}/30 days</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </TabsContent>
 
           <TabsContent value="analytics" className="space-y-6">
             <div className="grid gap-6">

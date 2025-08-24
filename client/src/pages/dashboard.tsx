@@ -45,8 +45,8 @@ function GoalProgressCard({
   studyMonths,
   setStudyMonths
 }: { 
-  selectedCourse: 'algebra' | 'geometry' | 'sat';
-  setSelectedCourse: (course: 'algebra' | 'geometry' | 'sat') => void;
+  selectedCourse: 'algebra' | 'geometry' | 'SAT';
+  setSelectedCourse: (course: 'algebra' | 'geometry' | 'SAT') => void;
   goalType: 'score' | 'time';
   setGoalType: (type: 'score' | 'time') => void;
   targetScore: number;
@@ -119,7 +119,7 @@ function GoalProgressCard({
       timeRemaining: '1 month',
       coursesRemaining: 2
     },
-    sat: {
+    SAT: {
       name: 'SAT Prep',
       bgClass: 'bg-edu-purple-ultralight',
       borderClass: 'border-edu-purple',
@@ -165,9 +165,9 @@ function GoalProgressCard({
                 Geometry
               </Button>
               <Button
-                variant={selectedCourse === 'sat' ? 'default' : 'outline'}
+                variant={selectedCourse === 'SAT' ? 'default' : 'outline'}
                 size="sm"
-                onClick={() => setSelectedCourse('sat')}
+                onClick={() => setSelectedCourse('SAT')}
                 className="text-xs"
               >
                 SAT Prep
@@ -179,7 +179,7 @@ function GoalProgressCard({
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Goal Settings for SAT */}
-        {selectedCourse === 'sat' && showSettings && (
+        {selectedCourse === 'SAT' && showSettings && (
           <Card className="border border-edu-gray-200 bg-white">
             <CardHeader className="pb-3">
               <CardTitle className="text-lg">Goal Settings</CardTitle>
@@ -240,7 +240,7 @@ function GoalProgressCard({
               <p className="text-edu-gray-600">Current Level: {currentData.level}</p>
               
               {/* SAT Goal Selection - Compact Inline Version */}
-              {selectedCourse === 'sat' && (
+              {selectedCourse === 'SAT' && (
                 <div className="bg-white border border-edu-gray-200 rounded-lg p-3 mt-3">
                   <div className="text-sm font-medium text-edu-gray-700 mb-2">Goal Settings</div>
                   <div className="grid grid-cols-2 gap-3 text-sm">
@@ -351,7 +351,7 @@ function GoalProgressCard({
 }
 
 export default function Dashboard() {
-  const [selectedCourse, setSelectedCourse] = useState<'algebra' | 'geometry' | 'sat'>('algebra');
+  const [selectedCourse, setSelectedCourse] = useState<'algebra' | 'geometry' | 'SAT'>('algebra');
   const [goalType, setGoalType] = useState<'score' | 'time'>('score');
   const [targetScore, setTargetScore] = useState(1450);
   const [studyMonths, setStudyMonths] = useState(3);
@@ -453,7 +453,7 @@ export default function Dashboard() {
                       bgColors: ['bg-green-100', 'bg-emerald-100', 'bg-teal-100', 'bg-lime-100'],
                       textColors: ['text-green-600', 'text-emerald-600', 'text-teal-600', 'text-lime-600']
                     },
-                    sat: {
+                    SAT: {
                       accuracy: goalType === 'score' ? 76 : 72,
                       avgScore: goalType === 'score' ? 68 : 74,
                       topicsMastered: goalType === 'score' ? 4 : 6,
@@ -536,7 +536,7 @@ export default function Dashboard() {
                         { title: "Area & Volume", status: "upcoming", icon: "circle" }
                       ]
                     },
-                    sat: (() => {
+                    SAT: (() => {
                       const currentScore = goalType === 'score' ? 1200 + ((targetScore - 1200) * 0.68) : 1200 + (studyMonths * 33);
                       const progressPercent = goalType === 'score' 
                         ? Math.round(((currentScore - 1200) / (targetScore - 1200)) * 100)

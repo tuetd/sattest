@@ -501,7 +501,15 @@ export default function MockTests() {
                         {/* SAT Section Scores - Only for SAT tests */}
                         {result.subject === 'sat' && (
                           <div className="mb-6">
-                            <h3 className="text-lg font-semibold mb-4">SAT Section Scores</h3>
+                            {/* Total SAT Score - Headline */}
+                            <div className="text-center mb-8 p-6 bg-gradient-to-r from-edu-purple-ultralight to-edu-blue-ultralight rounded-xl border-2 border-edu-purple-light">
+                              <div className="text-6xl font-bold text-edu-purple mb-2">1370</div>
+                              <div className="text-2xl font-semibold text-edu-gray-800 mb-1">Total SAT Score</div>
+                              <div className="text-lg text-edu-purple font-medium">82nd Percentile</div>
+                              <div className="text-sm text-gray-600 mt-2">Outstanding performance - College ready!</div>
+                            </div>
+                            
+                            <h3 className="text-lg font-semibold mb-4">Section Breakdown</h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                               {/* Reading & Writing Pie Chart */}
                               <Card>
@@ -586,17 +594,6 @@ export default function MockTests() {
                                     <div className="text-sm text-gray-600">Score Range: 200-800</div>
                                     <div className="text-xs text-gray-500 mt-1">88th percentile</div>
                                   </div>
-                                </CardContent>
-                              </Card>
-                            </div>
-                            
-                            {/* Total SAT Score */}
-                            <div className="mt-4 text-center">
-                              <Card className="inline-block">
-                                <CardContent className="p-4">
-                                  <div className="text-3xl font-bold text-edu-purple">1370</div>
-                                  <div className="text-sm text-gray-600">Total SAT Score</div>
-                                  <div className="text-xs text-gray-500">82nd percentile</div>
                                 </CardContent>
                               </Card>
                             </div>

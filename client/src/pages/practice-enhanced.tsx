@@ -720,9 +720,10 @@ export default function Practice() {
                       className={bookmarkedQuestions.has(currentQuestion.id) ? 'text-yellow-600' : ''}
                     >
                       {bookmarkedQuestions.has(currentQuestion.id) ? 
-                        <BookmarkCheck className="w-4 h-4" /> : 
-                        <Bookmark className="w-4 h-4" />
+                        <BookmarkCheck className="w-4 h-4 mr-2" /> : 
+                        <Bookmark className="w-4 h-4 mr-2" />
                       }
+                      Save
                     </Button>
                     
                     {/* Report Question Button */}

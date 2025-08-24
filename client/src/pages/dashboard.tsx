@@ -122,21 +122,48 @@ function GoalProgressCard({
       timeRemaining: '1 month',
       coursesRemaining: 2
     },
-    SAT: {
-      name: 'SAT Prep',
-      bgClass: 'bg-edu-purple-ultralight',
-      borderClass: 'border-edu-purple',
-      iconColorClass: 'text-edu-purple',
-      progressColorClass: 'bg-edu-purple',
-      textColorClass: 'text-edu-purple',
-      progress: 45,
-      target: `Target SAT Score: ${targetScore}`,
-      level: 'Beginner',
-      milestone: `${studyMonths} months to reach target`,
-      milestoneProgress: 45,
-      timeRemaining: `${studyMonths} months`,
-      coursesRemaining: Math.ceil(studyMonths * 1.5) // Estimate 1.5 courses per month
-    }
+    SAT: (() => {
+      // Calculate current score and progress based on goal type
+      const currentScore = goalType === 'score' ? 1200 + ((targetScore - 1200) * 0.68) : 1200 + (studyMonths * 33);
+      const progressPercent = goalType === 'score' 
+        ? Math.round(((currentScore - 1200) / (targetScore - 1200)) * 100)
+        : Math.round((studyMonths <= 3 ? studyMonths / 3 : 1) * 100);
+      
+      // Calculate time remaining based on goal type
+      const timeRemaining = goalType === 'score' 
+        ? `${Math.ceil((targetScore - currentScore) / 33)} months`
+        : `${studyMonths} months`;
+      
+      // Calculate milestone based on goal type
+      const milestone = goalType === 'score'
+        ? `Need +${targetScore - Math.round(currentScore)} points to reach target`
+        : `${studyMonths} months of study to reach ~${Math.round(1200 + studyMonths * 33)}`;
+      
+      // Calculate courses remaining
+      const monthsToTarget = goalType === 'score' 
+        ? Math.ceil((targetScore - currentScore) / 33)
+        : studyMonths;
+      
+      return {
+        name: 'SAT Prep',
+        bgClass: 'bg-edu-purple-ultralight',
+        borderClass: 'border-edu-purple',
+        iconColorClass: 'text-edu-purple',
+        progressColorClass: 'bg-edu-purple',
+        textColorClass: 'text-edu-purple',
+        progress: progressPercent,
+        target: goalType === 'score' 
+          ? `Target SAT Score: ${targetScore}`
+          : `SAT Study Plan: ${studyMonths} Months`,
+        level: goalType === 'score' 
+          ? `Current: ${Math.round(currentScore)}`
+          : `Expected: ~${Math.round(1200 + studyMonths * 33)}`,
+        milestone,
+        milestoneProgress: progressPercent,
+        timeRemaining,
+        coursesRemaining: Math.ceil(monthsToTarget * 1.5) // Estimate 1.5 courses per month
+      };
+    })()
   };
 
   const currentData = courseData[selectedCourse];

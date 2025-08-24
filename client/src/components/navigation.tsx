@@ -1,29 +1,19 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-
-import { 
-  GraduationCap, 
-  Menu, 
-  BookOpen, 
-  BarChart3, 
-  Target,
-  Zap,
-  User,
-  Home
-} from "lucide-react";
+import { Menu } from "lucide-react";
 
 export default function Navigation() {
   const [location] = useLocation();
 
   const navItems = [
-    { path: "/home", label: "Home", icon: Home },
-    { path: "/dashboard", label: "Dashboard", icon: BarChart3 },
-    { path: "/courses", label: "Courses", icon: BookOpen },
-    { path: "/mock-tests", label: "Mock Tests", icon: Target },
-    { path: "/practice", label: "Practice", icon: Zap },
-    { path: "/profile", label: "Profile", icon: User },
-    { path: "/teacher", label: "Teacher Portal", icon: GraduationCap },
+    { path: "/home", label: "Home" },
+    { path: "/dashboard", label: "Dashboard" },
+    { path: "/courses", label: "Courses" },
+    { path: "/mock-tests", label: "Mock Tests" },
+    { path: "/practice", label: "Practice" },
+    { path: "/profile", label: "Profile" },
+    { path: "/teacher", label: "Teacher Portal" },
   ];
 
   return (
@@ -33,11 +23,8 @@ export default function Navigation() {
           <div className="flex items-center space-x-8">
             {/* Logo */}
             <Link to="/home">
-              <div className="flex items-center space-x-2 cursor-pointer">
-                <div className="w-8 h-8 bg-edu-blue rounded-lg flex items-center justify-center">
-                  <GraduationCap className="w-5 h-5 text-white" />
-                </div>
-                <span className="text-xl font-bold text-edu-gray-800">EduTracker</span>
+              <div className="flex items-center cursor-pointer">
+                <span className="text-xl font-bold text-edu-gray-800">AcePrep</span>
               </div>
             </Link>
 
@@ -55,7 +42,6 @@ export default function Navigation() {
                           : 'text-edu-gray-600 hover:text-edu-blue'
                       }`}
                     >
-                      <item.icon className="w-4 h-4 mr-2" />
                       {item.label}
                     </Button>
                   </Link>
@@ -102,7 +88,6 @@ export default function Navigation() {
                               : 'text-edu-gray-600 hover:text-edu-blue'
                           }`}
                         >
-                          <item.icon className="w-4 h-4 mr-2" />
                           {item.label}
                         </Button>
                       </Link>

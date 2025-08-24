@@ -221,6 +221,7 @@ export default function Lesson() {
   
   // Chatbot layout state
   const [chatbotSize, setChatbotSize] = useState<'normal' | 'minimized' | 'maximized'>('normal');
+  const [showChatbot, setShowChatbot] = useState(true);
   
   // Report question state
   const [reportDialogOpen, setReportDialogOpen] = useState(false);

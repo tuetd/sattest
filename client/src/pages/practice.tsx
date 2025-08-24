@@ -340,22 +340,26 @@ export default function Practice() {
     };
 
     const updatedHistory = {
-      similarQuestions: generatedQuestions,
-      selectedAnswers: currentHistory.selectedAnswers,
-      submittedAnswers: currentHistory.submittedAnswers,
-      chatMessages: chatMessages,
-      hintsRevealed: hintsRevealed
+      similarQuestions: [...generatedQuestions], // Create a copy to avoid reference issues
+      selectedAnswers: new Map(currentHistory.selectedAnswers), // Preserve existing answers
+      submittedAnswers: new Set(currentHistory.submittedAnswers), // Preserve existing submissions
+      chatMessages: [...chatMessages], // Create a copy
+      hintsRevealed: [...hintsRevealed] // Create a copy
     };
+
+    // console.log(`Saving state for question ${currentQuestion.id}:`, updatedHistory);
 
     setQuestionHistory(prev => new Map(prev.set(currentQuestion.id, updatedHistory)));
   };
 
   const loadQuestionState = (questionId: string) => {
     const history = questionHistory.get(questionId);
+    // console.log(`Loading state for question ${questionId}:`, history);
+    
     if (history) {
-      setGeneratedQuestions(history.similarQuestions);
-      setChatMessages(history.chatMessages);
-      setHintsRevealed(history.hintsRevealed);
+      setGeneratedQuestions([...history.similarQuestions]); // Create a copy
+      setChatMessages([...history.chatMessages]); // Create a copy
+      setHintsRevealed([...history.hintsRevealed]); // Create a copy
     } else {
       // Reset state for new question
       setGeneratedQuestions([]);
@@ -625,7 +629,32 @@ export default function Practice() {
     
     // Generate 1 similar question based on the current question's category and difficulty
     const newQuestions = generateSimilarQuestions(currentQuestion, 1);
-    setGeneratedQuestions(prev => [...prev, ...newQuestions]);
+    
+    // Update the generated questions state
+    setGeneratedQuestions(prev => {
+      const updatedQuestions = [...prev, ...newQuestions];
+      
+      // Immediately save the updated state to question history
+      setTimeout(() => {
+        const currentHistory = questionHistory.get(currentQuestion.id) || {
+          similarQuestions: [],
+          selectedAnswers: new Map(),
+          submittedAnswers: new Set(),
+          chatMessages: chatMessages,
+          hintsRevealed: hintsRevealed
+        };
+
+        const updatedHistory = {
+          ...currentHistory,
+          similarQuestions: updatedQuestions
+        };
+
+        setQuestionHistory(prev => new Map(prev.set(currentQuestion.id, updatedHistory)));
+      }, 0);
+      
+      return updatedQuestions;
+    });
+    
     setExampleGenerationsUsed(prev => prev + 1);
     
     const remainingGenerations = FREE_TIER_LIMIT - exampleGenerationsUsed - 1;

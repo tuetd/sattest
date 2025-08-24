@@ -7,7 +7,7 @@ export default function Footer() {
           <div className="md:col-span-1">
             <div className="text-2xl font-bold mb-4">AcePrep</div>
             <p className="text-gray-400 mb-4 leading-relaxed">
-              AI-powered mathematics learning platform helping students excel in Algebra, Geometry, and SAT prep with personalized study plans and expert guidance.
+              AI-powered learning platform helping students excel in Algebra, Geometry, and SAT prep with personalized study plans and expert guidance.
             </p>
             <div className="flex space-x-4">
               <a href="#" className="text-gray-400 hover:text-white transition-colors">

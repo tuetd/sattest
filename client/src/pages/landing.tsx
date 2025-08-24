@@ -137,7 +137,7 @@ export default function Landing() {
     },
     {
       question: "What subjects and topics does AcePrep cover?",
-      answer: "AcePrep specializes in mathematics preparation, covering Algebra (linear functions, polynomials, systems of equations), Geometry (triangle theorems, area/perimeter, coordinate geometry), and comprehensive SAT Math prep. We focus deeply on these core areas rather than spreading thin across many subjects, ensuring you get expert-level preparation in the topics that matter most."
+      answer: "AcePrep specializes in preparation, covering Algebra (linear functions, polynomials, systems of equations), Geometry (triangle theorems, area/perimeter, coordinate geometry), and comprehensive SAT Math prep. We focus deeply on these core areas rather than spreading thin across many subjects, ensuring you get expert-level preparation in the topics that matter most."
     },
     {
       question: "Is there a trial or starter version available?",
@@ -1210,7 +1210,7 @@ export default function Landing() {
             <div className="md:col-span-1">
               <div className="text-2xl font-bold mb-4">AcePrep</div>
               <p className="text-gray-400 mb-4 leading-relaxed">
-                AI-powered mathematics learning platform helping students excel in Algebra, Geometry, and SAT prep with personalized study plans and expert guidance.
+                AI-powered learning platform helping students excel in Algebra, Geometry, and SAT prep with personalized study plans and expert guidance.
               </p>
               <div className="flex space-x-4">
                 <a href="#" className="text-gray-400 hover:text-white transition-colors">

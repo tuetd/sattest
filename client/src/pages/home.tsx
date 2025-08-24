@@ -260,7 +260,7 @@ export default function Home() {
                           <h4 className="font-bold text-xl text-gray-800 mb-4">Algebra</h4>
                           <p className="text-sm text-gray-600 mb-6">Test your current understanding of algebra concepts and get personalized study recommendations</p>
                           <Button 
-                            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3"
+                            className="w-full bg-edu-blue hover:bg-edu-cyan text-white font-semibold py-3"
                             onClick={() => handleEvaluateLevel('algebra', 'Algebra')}
                           >
                             <Target className="w-4 h-4 mr-2" />
@@ -270,18 +270,18 @@ export default function Home() {
                       </Card>
 
                       {/* Geometry Card */}
-                      <Card className="group relative overflow-hidden border bg-green-50 hover:bg-green-100 transition-all duration-300 hover:scale-105">
-                        <div className="absolute inset-0 bg-green-500/10"></div>
+                      <Card className="group relative overflow-hidden border bg-edu-green-ultralight hover:bg-edu-green-light transition-all duration-300 hover:scale-105">
+                        <div className="absolute inset-0 bg-edu-green-ultralight"></div>
                         <CardContent className="relative p-6 text-center">
                           <div className="flex justify-center mb-4">
-                            <div className="bg-green-600 rounded-full p-3">
+                            <div className="bg-edu-green rounded-full p-3">
                               <Triangle className="w-6 h-6 text-white" />
                             </div>
                           </div>
                           <h4 className="font-bold text-xl text-gray-800 mb-4">Geometry</h4>
                           <p className="text-sm text-gray-600 mb-6">Assess your geometry skills and discover areas that need improvement with personalized insights</p>
                           <Button 
-                            className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3"
+                            className="w-full bg-edu-green hover:bg-edu-teal text-white font-semibold py-3"
                             onClick={() => handleEvaluateLevel('geometry', 'Geometry')}
                           >
                             <Target className="w-4 h-4 mr-2" />
@@ -291,18 +291,18 @@ export default function Home() {
                       </Card>
 
                       {/* SAT Prep Card */}
-                      <Card className="group relative overflow-hidden border bg-purple-50 hover:bg-purple-100 transition-all duration-300 hover:scale-105">
-                        <div className="absolute inset-0 bg-purple-500/10"></div>
+                      <Card className="group relative overflow-hidden border bg-edu-purple-ultralight hover:bg-edu-purple-light transition-all duration-300 hover:scale-105">
+                        <div className="absolute inset-0 bg-edu-purple-ultralight"></div>
                         <CardContent className="relative p-6 text-center">
                           <div className="flex justify-center mb-4">
-                            <div className="bg-purple-600 rounded-full p-3">
+                            <div className="bg-edu-purple rounded-full p-3">
                               <Target className="w-6 h-6 text-white" />
                             </div>
                           </div>
                           <h4 className="font-bold text-xl text-gray-800 mb-4">SAT Prep</h4>
                           <p className="text-sm text-gray-600 mb-6">Take a quick SAT assessment to gauge your readiness and get personalized study recommendations</p>
                           <Button 
-                            className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3"
+                            className="w-full bg-edu-purple hover:bg-edu-pink text-white font-semibold py-3"
                             onClick={() => handleEvaluateLevel('sat-prep', 'SAT Prep')}
                           >
                             <Target className="w-4 h-4 mr-2" />
@@ -313,10 +313,10 @@ export default function Home() {
                     </div>
 
                     {/* Achievement Banner */}
-                    <div className="bg-amber-100 rounded-2xl p-6 border border-amber-200">
+                    <div className="bg-edu-primary-ultralight rounded-2xl p-6 border border-edu-primary-light">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center space-x-4">
-                          <div className="bg-amber-500 rounded-full p-3">
+                          <div className="bg-edu-primary rounded-full p-3">
                             <Trophy className="w-6 h-6 text-white" />
                           </div>
                           <div>
@@ -562,7 +562,7 @@ export default function Home() {
             </Card>
 
             {/* Quick Test Section */}
-            <Card className="border-2 border-edu-green/20 bg-green-50">
+            <Card className="border-2 border-edu-green-light bg-edu-green-ultralight">
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2 text-edu-green">
                   <Target className="w-5 h-5" />
@@ -646,7 +646,7 @@ export default function Home() {
               <CardContent>
                 <div className="space-y-4">
                   {/* Global AcePrep Ranking */}
-                  <div className="text-center p-4 bg-yellow-200 rounded-lg">
+                  <div className="text-center p-4 bg-edu-primary-light rounded-lg">
                     <div className="mb-2">
                       <span className="text-lg font-bold text-yellow-800">AcePrep Global</span>
                     </div>
@@ -660,7 +660,7 @@ export default function Home() {
                   </div>
 
                   {/* State Ranking */}
-                  <div className="text-center p-3 bg-blue-200 rounded-lg">
+                  <div className="text-center p-3 bg-edu-blue-light rounded-lg">
                     <div className="mb-2">
                       <span className="text-lg font-bold text-blue-800">California State</span>
                     </div>
@@ -670,7 +670,7 @@ export default function Home() {
                   </div>
 
                   {/* School Ranking */}
-                  <div className="text-center p-3 bg-green-200 rounded-lg">
+                  <div className="text-center p-3 bg-edu-green-light rounded-lg">
                     <div className="mb-2">
                       <span className="text-lg font-bold text-green-800">Lincoln High School</span>
                     </div>
@@ -680,7 +680,7 @@ export default function Home() {
                   </div>
 
                   {/* Study Streak */}
-                  <div className="text-center p-3 bg-orange-200 rounded-lg">
+                  <div className="text-center p-3 bg-edu-pink-light rounded-lg">
                     <div className="mb-2">
                       <span className="text-lg font-bold text-orange-800">Study Streak</span>
                     </div>
@@ -690,7 +690,7 @@ export default function Home() {
                   </div>
 
                   {/* Performance Trend */}
-                  <div className="text-center p-3 bg-purple-200 rounded-lg">
+                  <div className="text-center p-3 bg-edu-purple-light rounded-lg">
                     <div className="mb-2">
                       <span className="text-lg font-bold text-purple-800">This Week</span>
                     </div>
@@ -724,7 +724,7 @@ export default function Home() {
             
             <div className="space-y-3">
               <Button 
-                className="w-full p-6 h-auto bg-blue-600 hover:bg-blue-700 text-white"
+                className="w-full p-6 h-auto bg-edu-blue hover:bg-edu-cyan text-white"
                 onClick={() => handleTestChoice('quick')}
               >
                 <div className="flex items-center justify-between w-full">

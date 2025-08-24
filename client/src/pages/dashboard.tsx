@@ -90,7 +90,7 @@ function GoalProgressCard({
   const courseData = {
     algebra: {
       name: 'Algebra',
-      bgClass: 'bg-blue-50',
+      bgClass: 'bg-edu-blue-ultralight',
       borderClass: 'border-edu-blue',
       iconColorClass: 'text-edu-blue',
       progressColorClass: 'bg-edu-blue',
@@ -105,7 +105,7 @@ function GoalProgressCard({
     },
     geometry: {
       name: 'Geometry',
-      bgClass: 'bg-green-50',
+      bgClass: 'bg-edu-green-ultralight',
       borderClass: 'border-edu-green',
       iconColorClass: 'text-edu-green',
       progressColorClass: 'bg-edu-green',
@@ -120,7 +120,7 @@ function GoalProgressCard({
     },
     sat: {
       name: 'SAT Prep',
-      bgClass: 'bg-purple-50',
+      bgClass: 'bg-edu-purple-ultralight',
       borderClass: 'border-purple-600',
       iconColorClass: 'text-purple-600',
       progressColorClass: 'bg-purple-600',
@@ -504,10 +504,10 @@ export default function Dashboard() {
                       currentStatus: "Intermediate Level • Chapter 8 of 12",
                       progressPercent: 72,
                       timeRemaining: "2 months",
-                      bgColor: "bg-blue-500",
+                      bgColor: "bg-edu-blue",
                       textColor: "text-blue-600",
                       borderColor: "border-blue-200",
-                      bgGradient: "bg-blue-50",
+                      bgGradient: "bg-edu-blue-ultralight",
                       lessons: { completed: 15, total: 20, remaining: 5, progress: 75 },
                       practice: { completed: 320, total: 400, remaining: 80, progress: 80 },
                       mockTests: { completed: 3, total: 4, remaining: 1, progress: 75 },
@@ -522,10 +522,10 @@ export default function Dashboard() {
                       currentStatus: "Advanced Level • Chapter 10 of 12", 
                       progressPercent: 85,
                       timeRemaining: "1 month",
-                      bgColor: "bg-green-500",
+                      bgColor: "bg-edu-green",
                       textColor: "text-green-600",
                       borderColor: "border-green-200",
-                      bgGradient: "bg-green-50",
+                      bgGradient: "bg-edu-green-ultralight",
                       lessons: { completed: 18, total: 20, remaining: 2, progress: 90 },
                       practice: { completed: 480, total: 500, remaining: 20, progress: 96 },
                       mockTests: { completed: 5, total: 6, remaining: 1, progress: 83 },
@@ -564,10 +564,10 @@ export default function Dashboard() {
                         timeRemaining: goalType === 'score' 
                           ? `${Math.ceil((targetScore - currentScore) / 33)} months`
                           : `${studyMonths} months`,
-                        bgColor: "bg-purple-500",
+                        bgColor: "bg-edu-purple",
                         textColor: "text-purple-600",
                         borderColor: "border-purple-200", 
-                        bgGradient: "bg-purple-50",
+                        bgGradient: "bg-edu-purple-ultralight",
                         lessons: { 
                           completed: lessonProgress.completed, 
                           total: lessonProgress.total, 

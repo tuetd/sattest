@@ -78,7 +78,7 @@ export default function Signup() {
   ];
 
   return (
-    <div className="min-h-screen bg-blue-50">
+    <div className="min-h-screen bg-edu-blue-ultralight">
       {/* Header */}
       <div className="bg-white border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -103,7 +103,7 @@ export default function Signup() {
 
       <div className="flex min-h-screen">
         {/* Left Side - Welcome Section */}
-        <div className="hidden lg:flex lg:w-2/5 bg-blue-600 p-12 text-white">
+        <div className="hidden lg:flex lg:w-2/5 bg-edu-blue p-12 text-white">
           <div className="flex flex-col justify-center max-w-md mx-auto">
             <div className="mb-8">
               <h1 className="text-4xl font-bold mb-4">Join AcePrep!</h1>

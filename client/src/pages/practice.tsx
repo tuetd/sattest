@@ -754,7 +754,7 @@ export default function Practice() {
             {/* Main Question Area */}
             <div className="lg:col-span-3 space-y-6">
               {/* Progress Tracker */}
-              <Card className="bg-blue-600 text-white">
+              <Card className="bg-edu-blue text-white">
                 <CardContent className="py-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-4">

@@ -1070,13 +1070,16 @@ export default function Practice() {
                                   variant="ghost"
                                   size="sm"
                                   onClick={() => {
-                                    setSimilarQuestions(prev => prev.filter((_, index) => index !== qIndex));
+                                    toast({
+                                      title: "Question Reported",
+                                      description: "Thank you for your feedback. We'll review this question.",
+                                    });
                                   }}
                                   className="text-gray-600 hover:text-gray-800"
-                                  data-testid={`button-remove-example-${qIndex}`}
+                                  data-testid={`button-report-example-${qIndex}`}
                                 >
                                   <Flag className="w-4 h-4 mr-2" />
-                                  Remove
+                                  Report
                                 </Button>
                               </div>
                             </div>

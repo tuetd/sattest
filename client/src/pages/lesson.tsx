@@ -924,7 +924,7 @@ export default function Lesson() {
 
                     {/* Floating AI Chatbot */}
                     <div className="fixed right-4 top-1/2 transform -translate-y-1/2 w-80 z-50">
-                    <Card className="shadow-lg border-2 border-blue-200">
+                    <Card className="border-2 border-blue-200">
                       <CardHeader className="pb-3 bg-blue-50">
                         <div className="flex items-center justify-between">
                           <CardTitle className="text-lg flex items-center text-blue-700">

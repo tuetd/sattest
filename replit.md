@@ -17,6 +17,11 @@ AcePrep is a specialized mathematics learning platform focused on Algebra and Ge
 - **Practice Questions Enhancement**: Removed "Start Adaptive Practice" and added "Generate Full Test" section based on past materials and progress, updated custom practice generator with multiple difficulty level selection using checkboxes
 - **Quick Start Practice Redesign**: Removed icons from Quick Start Practice section, made practice options dynamically change based on selected subject (Algebra, Geometry, SAT Prep) with subject-specific categories and descriptions
 - **Mock Tests Subject Filtering**: Updated Mock Tests page to filter completed tests and recent results based on selected subject, showing only relevant test history for Algebra, Geometry, or SAT Prep
+- **Profile Page Billing Simplification**: Removed Apply Coupon card and Pause/Cancel buttons from billing section, replaced prominent "Manage Plan" button with subtle dropdown containing pause and cancel options for less appealing subscription management
+- **Time/Question Display Removal**: Removed time limits and question counts from "Generate Full Test" and "Generate Full Practice" sections for cleaner, less constraining interface
+- **Tests Completed Counter Fix**: Updated counter to show actual filtered test results based on selected subject rather than total results
+- **SAT Capitalization**: Implemented proper "SAT" capitalization throughout application with formatSubjectName helper function
+- **UI Helper Text Cleanup**: Removed "Min: 1, Max: 50 questions" helper text from custom test generators while maintaining input validation
 
 # User Preferences
 

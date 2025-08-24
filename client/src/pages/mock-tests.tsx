@@ -431,7 +431,6 @@ export default function MockTests() {
                             placeholder="Enter number of questions"
                             className="text-center"
                           />
-                          <p className="text-xs text-edu-gray-500 mt-1">Min: 1, Max: 50 questions</p>
                         </div>
                       </div>
 

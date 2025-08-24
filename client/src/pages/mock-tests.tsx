@@ -498,6 +498,111 @@ export default function MockTests() {
                               </DialogTitle>
                             </DialogHeader>
                         
+                        {/* SAT Section Scores - Only for SAT tests */}
+                        {result.subject === 'sat' && (
+                          <div className="mb-6">
+                            <h3 className="text-lg font-semibold mb-4">SAT Section Scores</h3>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                              {/* Reading & Writing Pie Chart */}
+                              <Card>
+                                <CardHeader>
+                                  <CardTitle className="text-center">Reading & Writing</CardTitle>
+                                </CardHeader>
+                                <CardContent className="flex flex-col items-center">
+                                  <div className="relative w-32 h-32 mb-4">
+                                    <svg className="w-32 h-32 transform -rotate-90" viewBox="0 0 120 120">
+                                      {/* Background circle */}
+                                      <circle
+                                        cx="60"
+                                        cy="60"
+                                        r="54"
+                                        stroke="#f3f4f6"
+                                        strokeWidth="12"
+                                        fill="transparent"
+                                      />
+                                      {/* Progress circle */}
+                                      <circle
+                                        cx="60"
+                                        cy="60"
+                                        r="54"
+                                        stroke="#0066FF"
+                                        strokeWidth="12"
+                                        fill="transparent"
+                                        strokeDasharray={`${(650 - 200) / (800 - 200) * 339.292} 339.292`}
+                                        strokeLinecap="round"
+                                      />
+                                    </svg>
+                                    <div className="absolute inset-0 flex items-center justify-center">
+                                      <div className="text-center">
+                                        <div className="text-2xl font-bold text-edu-blue">650</div>
+                                        <div className="text-xs text-gray-600">out of 800</div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div className="text-center">
+                                    <div className="text-sm text-gray-600">Score Range: 200-800</div>
+                                    <div className="text-xs text-gray-500 mt-1">75th percentile</div>
+                                  </div>
+                                </CardContent>
+                              </Card>
+
+                              {/* Math Pie Chart */}
+                              <Card>
+                                <CardHeader>
+                                  <CardTitle className="text-center">Math</CardTitle>
+                                </CardHeader>
+                                <CardContent className="flex flex-col items-center">
+                                  <div className="relative w-32 h-32 mb-4">
+                                    <svg className="w-32 h-32 transform -rotate-90" viewBox="0 0 120 120">
+                                      {/* Background circle */}
+                                      <circle
+                                        cx="60"
+                                        cy="60"
+                                        r="54"
+                                        stroke="#f3f4f6"
+                                        strokeWidth="12"
+                                        fill="transparent"
+                                      />
+                                      {/* Progress circle */}
+                                      <circle
+                                        cx="60"
+                                        cy="60"
+                                        r="54"
+                                        stroke="#00CC7A"
+                                        strokeWidth="12"
+                                        fill="transparent"
+                                        strokeDasharray={`${(720 - 200) / (800 - 200) * 339.292} 339.292`}
+                                        strokeLinecap="round"
+                                      />
+                                    </svg>
+                                    <div className="absolute inset-0 flex items-center justify-center">
+                                      <div className="text-center">
+                                        <div className="text-2xl font-bold text-edu-green">720</div>
+                                        <div className="text-xs text-gray-600">out of 800</div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div className="text-center">
+                                    <div className="text-sm text-gray-600">Score Range: 200-800</div>
+                                    <div className="text-xs text-gray-500 mt-1">88th percentile</div>
+                                  </div>
+                                </CardContent>
+                              </Card>
+                            </div>
+                            
+                            {/* Total SAT Score */}
+                            <div className="mt-4 text-center">
+                              <Card className="inline-block">
+                                <CardContent className="p-4">
+                                  <div className="text-3xl font-bold text-edu-purple">1370</div>
+                                  <div className="text-sm text-gray-600">Total SAT Score</div>
+                                  <div className="text-xs text-gray-500">82nd percentile</div>
+                                </CardContent>
+                              </Card>
+                            </div>
+                          </div>
+                        )}
+                        
                         {/* Report Overview */}
                         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
                           <Card>

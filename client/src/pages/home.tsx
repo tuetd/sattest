@@ -379,7 +379,7 @@ export default function Home() {
                     <div className="flex items-center justify-between mb-3">
                       <div className="text-sm font-medium text-edu-gray-600">Today's Schedule - Monday, Jan 27</div>
                       <div className="text-xs px-2 py-1 bg-green-100 text-green-700 rounded-full">
-                        ✓ On Track
+                        On Track
                       </div>
                     </div>
                     <div className="space-y-3">
@@ -434,7 +434,7 @@ export default function Home() {
                     <div className="flex items-center justify-between mb-3">
                       <div className="text-sm font-medium text-edu-gray-600">This Week's Progress</div>
                       <div className="text-xs px-2 py-1 bg-green-100 text-green-700 rounded-full">
-                        ✓ Ahead of Schedule
+                        Ahead of Schedule
                       </div>
                     </div>
                     <div className="grid grid-cols-7 gap-2">
@@ -472,7 +472,7 @@ export default function Home() {
                     <div className="flex items-center justify-between mb-3">
                       <div className="text-sm font-medium text-edu-gray-600">30-Day Study Plan Overview</div>
                       <div className="text-xs px-2 py-1 bg-yellow-100 text-yellow-700 rounded-full">
-                        ⚡ Slightly Behind
+                        Slightly Behind
                       </div>
                     </div>
                     <div className="space-y-3">

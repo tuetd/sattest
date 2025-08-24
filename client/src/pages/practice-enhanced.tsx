@@ -584,7 +584,7 @@ export default function Practice() {
     if (chatbotSize === 'minimized') {
       return 'w-12 h-12 fixed bottom-4 right-4 z-50';
     } else {
-      return 'w-96 h-[calc(100vh-10rem)] flex-shrink-0';
+      return 'w-96 h-[calc(100vh-8rem)] fixed top-20 right-4 z-40';
     }
   };
 
@@ -593,7 +593,7 @@ export default function Practice() {
     if (chatbotSize === 'minimized') {
       return 'w-full';
     } else {
-      return 'flex-1';
+      return 'w-full pr-[26rem]'; // Add right padding for fixed chatbot
     }
   };
 
@@ -805,7 +805,7 @@ export default function Practice() {
           <Progress value={((currentQuestionIndex + 1) / mockQuestions.length) * 100} className="mt-4 [&>div]:bg-blue-600" />
         </div>
 
-        <div className="flex gap-6 relative">
+        <div className="relative">
           {/* Main Question Area */}
           <div className={`${getMainContentClass()} transition-all duration-300`}>
             <Card>

@@ -488,7 +488,7 @@ export default function Practice() {
 
                     {showPracticeGenerator && (
                       <div className="space-y-4 p-4 bg-edu-gray-50 rounded-lg">
-                        <div className="grid md:grid-cols-2 gap-4">
+                        <div className="grid md:grid-cols-3 gap-4">
                           <div>
                             <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Category</label>
                             <Select value={selectedCategory} onValueChange={setSelectedCategory}>
@@ -517,22 +517,6 @@ export default function Practice() {
                                     {difficulty.name}
                                   </SelectItem>
                                 ))}
-                              </SelectContent>
-                            </Select>
-                          </div>
-
-                          <div>
-                            <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Time Limit (minutes)</label>
-                            <Select value={timeLimit} onValueChange={setTimeLimit}>
-                              <SelectTrigger>
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                <SelectItem value="unlimited">Unlimited</SelectItem>
-                                <SelectItem value="15">15 minutes</SelectItem>
-                                <SelectItem value="30">30 minutes</SelectItem>
-                                <SelectItem value="45">45 minutes</SelectItem>
-                                <SelectItem value="60">60 minutes</SelectItem>
                               </SelectContent>
                             </Select>
                           </div>

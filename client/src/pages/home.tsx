@@ -244,7 +244,6 @@ export default function Home() {
                               68%
                             </div>
                             <div className="text-sm font-medium text-gray-600">Overall Progress</div>
-                            <div className="text-xs text-gray-500 mt-1">24/38 topics mastered</div>
                           </div>
                         </div>
                       </div>

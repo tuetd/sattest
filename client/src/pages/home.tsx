@@ -53,6 +53,10 @@ interface QuickLink {
 export default function Home() {
   const [isTestModalOpen, setIsTestModalOpen] = useState(false);
   const [selectedSubject, setSelectedSubject] = useState<{id: string, name: string} | null>(null);
+  
+  // Study plan state
+  const [studyPlanView, setStudyPlanView] = useState<'day' | 'week' | 'full'>('day');
+  const [completedTasks, setCompletedTasks] = useState<Set<string>>(new Set(['algebra-practice']));
 
   const handleEvaluateLevel = (subjectId: string, subjectName: string) => {
     setSelectedSubject({ id: subjectId, name: subjectName });
@@ -67,6 +71,18 @@ export default function Home() {
       window.location.href = url;
     }
     setIsTestModalOpen(false);
+  };
+
+  const toggleTask = (taskId: string) => {
+    setCompletedTasks(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(taskId)) {
+        newSet.delete(taskId);
+      } else {
+        newSet.add(taskId);
+      }
+      return newSet;
+    });
   };
 
   // Mock data for personalized dashboard
@@ -320,6 +336,171 @@ export default function Home() {
             </div>
 
 
+
+            {/* Interactive Study Plan */}
+            <Card>
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="flex items-center space-x-2">
+                    <BookOpen className="w-5 h-5" />
+                    <span>Study Plan</span>
+                  </CardTitle>
+                  <div className="flex space-x-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setStudyPlanView('day')}
+                      className={studyPlanView === 'day' ? 'bg-edu-blue text-white' : ''}
+                    >
+                      Today
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setStudyPlanView('week')}
+                      className={studyPlanView === 'week' ? 'bg-edu-blue text-white' : ''}
+                    >
+                      This Week
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setStudyPlanView('full')}
+                      className={studyPlanView === 'full' ? 'bg-edu-blue text-white' : ''}
+                    >
+                      Full Plan
+                    </Button>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                {studyPlanView === 'day' && (
+                  <div className="space-y-3">
+                    <div className="text-sm font-medium text-edu-gray-600 mb-3">Today's Schedule - Monday, Jan 27</div>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg">
+                        <div className="flex items-center space-x-3">
+                          <input 
+                            type="checkbox" 
+                            checked={completedTasks.has('algebra-practice')}
+                            onChange={() => toggleTask('algebra-practice')}
+                            className="w-4 h-4 text-green-600" 
+                          />
+                          <div>
+                            <div className="font-medium text-green-800">Algebra Practice</div>
+                            <div className="text-sm text-green-600">Linear equations - 15 questions</div>
+                          </div>
+                        </div>
+                        <div className="text-sm text-green-600">9:00 AM</div>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                        <div className="flex items-center space-x-3">
+                          <input 
+                            type="checkbox" 
+                            checked={completedTasks.has('geometry-review')}
+                            onChange={() => toggleTask('geometry-review')}
+                            className="w-4 h-4 text-blue-600" 
+                          />
+                          <div>
+                            <div className="font-medium text-blue-800">Geometry Review</div>
+                            <div className="text-sm text-blue-600">Triangle theorems - 20 min study</div>
+                          </div>
+                        </div>
+                        <div className="text-sm text-blue-600">2:30 PM</div>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-purple-50 border border-purple-200 rounded-lg">
+                        <div className="flex items-center space-x-3">
+                          <input 
+                            type="checkbox" 
+                            checked={completedTasks.has('sat-mock')}
+                            onChange={() => toggleTask('sat-mock')}
+                            className="w-4 h-4 text-purple-600" 
+                          />
+                          <div>
+                            <div className="font-medium text-purple-800">SAT Mock Test</div>
+                            <div className="text-sm text-purple-600">Heart of Algebra section</div>
+                          </div>
+                        </div>
+                        <div className="text-sm text-purple-600">7:00 PM</div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {studyPlanView === 'week' && (
+                  <div className="space-y-4">
+                    <div className="text-sm font-medium text-edu-gray-600 mb-3">This Week's Progress</div>
+                    <div className="grid grid-cols-7 gap-2">
+                      {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, index) => (
+                        <div key={day} className="text-center">
+                          <div className="text-xs font-medium text-edu-gray-600 mb-2">{day}</div>
+                          <div className={`h-16 rounded-lg border-2 flex flex-col items-center justify-center text-xs ${
+                            index === 0 ? 'border-green-300 bg-green-50' :
+                            index < 3 ? 'border-blue-300 bg-blue-50' :
+                            'border-gray-300 bg-gray-50'
+                          }`}>
+                            <div className="font-medium">
+                              {index === 0 ? '3/3' : index < 3 ? `${2-index}/3` : '0/3'}
+                            </div>
+                            <div className="text-xs mt-1">
+                              {index === 0 ? '✓' : index < 3 ? '○' : '·'}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="bg-edu-light-blue p-3 rounded-lg">
+                      <div className="text-sm font-medium text-edu-blue mb-1">Week Goal Progress</div>
+                      <div className="flex items-center space-x-2">
+                        <Progress value={67} className="flex-1" />
+                        <span className="text-sm text-edu-blue font-medium">67%</span>
+                      </div>
+                      <div className="text-xs text-edu-gray-600 mt-1">8 of 12 sessions completed</div>
+                    </div>
+                  </div>
+                )}
+
+                {studyPlanView === 'full' && (
+                  <div className="space-y-4">
+                    <div className="text-sm font-medium text-edu-gray-600 mb-3">30-Day Study Plan Overview</div>
+                    <div className="space-y-3">
+                      <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-green-800">Week 1: Algebra Foundations</div>
+                          <Badge className="bg-green-600 text-white">Completed</Badge>
+                        </div>
+                        <div className="text-sm text-green-600">Linear equations, basic polynomials</div>
+                        <Progress value={100} className="mt-2" />
+                      </div>
+                      <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-blue-800">Week 2: Geometry Basics</div>
+                          <Badge className="bg-blue-600 text-white">In Progress</Badge>
+                        </div>
+                        <div className="text-sm text-blue-600">Triangles, area calculations, angle theorems</div>
+                        <Progress value={67} className="mt-2" />
+                      </div>
+                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-gray-800">Week 3: Advanced Algebra</div>
+                          <Badge variant="outline">Upcoming</Badge>
+                        </div>
+                        <div className="text-sm text-gray-600">Quadratic equations, factoring, inequalities</div>
+                        <Progress value={0} className="mt-2" />
+                      </div>
+                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-gray-800">Week 4: SAT Prep Review</div>
+                          <Badge variant="outline">Upcoming</Badge>
+                        </div>
+                        <div className="text-sm text-gray-600">Mixed practice, timed tests, final review</div>
+                        <Progress value={0} className="mt-2" />
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
 
             {/* Weekly Progress Chart */}
             <Card>

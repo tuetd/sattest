@@ -949,8 +949,8 @@ export default function Dashboard() {
                               <div key={index} className="flex items-center justify-between p-3 bg-white rounded-lg border border-edu-gray-100">
                                 <div className="flex items-center space-x-3">
                                   <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
-                                    unit.status === 'completed' ? 'bg-green-100 text-green-600' :
-                                    unit.status === 'progress' ? 'bg-blue-100 text-blue-600' :
+                                    unit.status === 'completed' ? 'bg-edu-green-light text-edu-green' :
+                                    unit.status === 'progress' ? 'bg-edu-blue-light text-edu-blue' :
                                     'bg-orange-100 text-orange-600'
                                   }`}>
                                     {unit.status === 'completed' ? <CheckCircle className="w-4 h-4" /> :
@@ -960,8 +960,8 @@ export default function Dashboard() {
                                   <span className="text-sm font-medium text-edu-gray-800">{unit.unit}</span>
                                 </div>
                                 <span className={`text-xs px-2 py-1 rounded ${
-                                  unit.status === 'completed' ? 'bg-green-100 text-green-700' :
-                                  unit.status === 'progress' ? 'bg-blue-100 text-blue-700' :
+                                  unit.status === 'completed' ? 'bg-edu-green-light text-edu-green' :
+                                  unit.status === 'progress' ? 'bg-edu-blue-light text-edu-blue' :
                                   'bg-orange-100 text-orange-700'
                                 }`}>
                                   {unit.status === 'completed' ? 'Completed' :
@@ -977,8 +977,8 @@ export default function Dashboard() {
                                 >
                                   <div className="flex items-center space-x-3">
                                     <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
-                                      dayData.status === 'completed' ? 'bg-green-100 text-green-600' :
-                                      dayData.status === 'progress' ? 'bg-blue-100 text-blue-600' :
+                                      dayData.status === 'completed' ? 'bg-edu-green-light text-edu-green' :
+                                      dayData.status === 'progress' ? 'bg-edu-blue-light text-edu-blue' :
                                       'bg-gray-100 text-gray-400'
                                     }`}>
                                       {dayData.status === 'completed' ? <CheckCircle className="w-4 h-4" /> :
@@ -994,8 +994,8 @@ export default function Dashboard() {
                                   </div>
                                   <div className="flex items-center space-x-2">
                                     <span className={`text-xs px-2 py-1 rounded ${
-                                      dayData.status === 'completed' ? 'bg-green-100 text-green-700' :
-                                      dayData.status === 'progress' ? 'bg-blue-100 text-blue-700' :
+                                      dayData.status === 'completed' ? 'bg-edu-green-light text-edu-green' :
+                                      dayData.status === 'progress' ? 'bg-edu-blue-light text-edu-blue' :
                                       'bg-gray-100 text-gray-700'
                                     }`}>
                                       {dayData.status === 'completed' ? 'Completed' :
@@ -1017,8 +1017,8 @@ export default function Dashboard() {
                                         <div key={unitIndex} className="flex items-center justify-between p-2 bg-white rounded border border-edu-gray-100">
                                           <div className="flex items-center space-x-2">
                                             <div className={`w-4 h-4 rounded-full flex items-center justify-center ${
-                                              unit.status === 'completed' ? 'bg-green-100 text-green-600' :
-                                              unit.status === 'progress' ? 'bg-blue-100 text-blue-600' :
+                                              unit.status === 'completed' ? 'bg-edu-green-light text-edu-green' :
+                                              unit.status === 'progress' ? 'bg-edu-blue-light text-edu-blue' :
                                               'bg-orange-100 text-orange-600'
                                             }`}>
                                               {unit.status === 'completed' ? <CheckCircle className="w-3 h-3" /> :
@@ -1028,8 +1028,8 @@ export default function Dashboard() {
                                             <span className="text-xs text-edu-gray-800">{unit.name}</span>
                                           </div>
                                           <span className={`text-xs px-1.5 py-0.5 rounded ${
-                                            unit.status === 'completed' ? 'bg-green-100 text-green-700' :
-                                            unit.status === 'progress' ? 'bg-blue-100 text-blue-700' :
+                                            unit.status === 'completed' ? 'bg-edu-green-light text-edu-green' :
+                                            unit.status === 'progress' ? 'bg-edu-blue-light text-edu-blue' :
                                             'bg-orange-100 text-orange-700'
                                           }`}>
                                             {unit.status === 'completed' ? 'Done' :
@@ -1045,8 +1045,8 @@ export default function Dashboard() {
                               <div key={index} className="flex items-center justify-between p-3 bg-white rounded-lg border border-edu-gray-100">
                                 <div className="flex items-center space-x-3">
                                   <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
-                                    task.status === 'completed' ? 'bg-green-100 text-green-600' :
-                                    task.status === 'progress' ? 'bg-blue-100 text-blue-600' :
+                                    task.status === 'completed' ? 'bg-edu-green-light text-edu-green' :
+                                    task.status === 'progress' ? 'bg-edu-blue-light text-edu-blue' :
                                     'bg-gray-100 text-gray-400'
                                   }`}>
                                     {task.status === 'completed' ? <CheckCircle className="w-4 h-4" /> :

@@ -156,7 +156,7 @@ function GoalProgressCard({
           ? `Target SAT Score: ${targetScore}`
           : `SAT Study Plan: ${studyMonths} Months`,
         level: goalType === 'score' 
-          ? `Current: ${Math.round(currentScore)}`
+          ? `Current: ${Math.round(currentScore)} (${Math.round((currentScore/targetScore)*100)}% of target)`
           : `Expected: ~${Math.round(1200 + studyMonths * 33)}`,
         milestone,
         milestoneProgress: progressPercent,
@@ -647,7 +647,7 @@ export default function Dashboard() {
                           ? `SAT Math Target: ${targetScore}`
                           : `SAT Study Plan: ${studyMonths} Months`,
                         currentStatus: goalType === 'score'
-                          ? `Current Score: ${Math.round(currentScore)} • Need: +${targetScore - Math.round(currentScore)} points`
+                          ? `Current Score: ${Math.round(currentScore)} • ${Math.round((currentScore/targetScore)*100)}% of target goal`
                           : `Study Duration: ${studyMonths} months • Expected Score: ~${Math.round(1200 + studyMonths * 33)}`,
                         progressPercent,
                         timeRemaining: goalType === 'score' 

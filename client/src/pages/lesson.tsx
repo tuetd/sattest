@@ -401,70 +401,60 @@ export default function Lesson() {
                 </Card>
               ) : (
                 /* Practice Session Screen - Matching Practice Page Layout */
-                <div className="grid lg:grid-cols-4 gap-6">
-                  {/* Main Question Area */}
-                  <div className="lg:col-span-3 space-y-6">
-                    {/* Progress Tracker */}
-                    <Card className="bg-gradient-to-r from-blue-600 to-green-600 text-white">
-                      <CardContent className="py-4">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center space-x-4">
-                            <div className="text-2xl font-bold">
-                              {currentQuestionIndex + 1}/{totalQuestions}
-                            </div>
-                            <div>
-                              <div className="text-sm opacity-90">Questions Completed</div>
-                              <div className="text-xs opacity-75">
-                                {totalQuestions - currentQuestionIndex - 1 > 0 
-                                  ? `${totalQuestions - currentQuestionIndex - 1} more to complete`
-                                  : 'Practice session complete! 🎉'
-                                }
-                              </div>
-                            </div>
-                          </div>
-                          <div className="text-right">
-                            <div className="text-lg font-semibold">Practice Mode</div>
-                            <div className="text-xs opacity-75">{lesson.subject}</div>
-                          </div>
-                        </div>
-                        <Progress 
-                          value={progress} 
-                          className="mt-3 bg-white/20 [&>div]:bg-white"
-                        />
-                      </CardContent>
-                    </Card>
+                <div>
+                  {/* Header - Matching Practice Page */}
+                  <div className="mb-6">
+                    <div className="flex items-center justify-between">
+                      <h1 className="text-3xl font-bold text-gray-900">Practice Questions</h1>
+                      <div className="flex items-center space-x-4">
+                        <Badge variant="outline">
+                          Question {currentQuestionIndex + 1} of {totalQuestions}
+                        </Badge>
+                        <Badge variant="outline">
+                          <Clock className="w-4 h-4 mr-1" />
+                          {lesson.subject}
+                        </Badge>
+                      </div>
+                    </div>
+                    <Progress value={((currentQuestionIndex + 1) / totalQuestions) * 100} className="mt-4 [&>div]:bg-blue-600" />
+                  </div>
 
-                    {/* Question Card */}
-                    <Card>
-                      <CardHeader>
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center space-x-4">
-                            <Badge variant="outline" className="capitalize">
-                              {currentQuestion.subject}
-                            </Badge>
-                            <Badge variant="secondary" className="capitalize">
-                              {currentQuestion.difficulty}
-                            </Badge>
+                  <div className="flex gap-6 relative">
+                    {/* Main Question Area */}
+                    <div className="flex-1 transition-all duration-300">
+
+                      <Card>
+                        <CardHeader>
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center space-x-2">
+                              <Badge className={
+                                currentQuestion.difficulty === 'Easy' ? 'bg-green-100 text-green-800' :
+                                currentQuestion.difficulty === 'Medium' ? 'bg-yellow-100 text-yellow-800' :
+                                'bg-red-100 text-red-800'
+                              }>
+                                {currentQuestion.difficulty}
+                              </Badge>
+                              <Badge variant="outline">{currentQuestion.subject}</Badge>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={toggleBookmark}
+                                className={bookmarkedQuestions.has(currentQuestion.id) ? 'text-yellow-600' : ''}
+                              >
+                                {bookmarkedQuestions.has(currentQuestion.id) ? (
+                                  <BookmarkCheck className="w-4 h-4" />
+                                ) : (
+                                  <Bookmark className="w-4 h-4" />
+                                )}
+                              </Button>
+                              <Button variant="ghost" size="sm">
+                                <Flag className="w-4 h-4" />
+                              </Button>
+                            </div>
                           </div>
-                          <div className="flex items-center space-x-2">
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={toggleBookmark}
-                              className={bookmarkedQuestions.has(currentQuestion.id) ? 'text-yellow-600' : ''}
-                            >
-                              {bookmarkedQuestions.has(currentQuestion.id) ? (
-                                <BookmarkCheck className="w-4 h-4" />
-                              ) : (
-                                <Bookmark className="w-4 h-4" />
-                              )}
-                            </Button>
-                            <Button variant="ghost" size="sm">
-                              <Flag className="w-4 h-4" />
-                            </Button>
-                          </div>
-                        </div>
-                      </CardHeader>
+                        </CardHeader>
                       
                       <CardContent>
                         <div className="space-y-6">
@@ -578,12 +568,12 @@ export default function Lesson() {
                             </div>
                           )}
                         </div>
-                      </CardContent>
-                    </Card>
-                  </div>
+                        </CardContent>
+                      </Card>
+                    </div>
 
-                  {/* AI Chatbot */}
-                  <div className="lg:col-span-1">
+                    {/* AI Chatbot */}
+                    <div className="w-80 flex-shrink-0">
                     <Card className="h-full flex flex-col" style={{ minHeight: '600px' }}>
                       <CardHeader className="pb-3">
                         <CardTitle className="text-lg flex items-center">
@@ -640,8 +630,9 @@ export default function Lesson() {
                             </Button>
                           </div>
                         </div>
-                      </CardContent>
-                    </Card>
+                        </CardContent>
+                      </Card>
+                    </div>
                   </div>
                 </div>
               )}

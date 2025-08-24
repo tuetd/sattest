@@ -652,9 +652,11 @@ export default function Home() {
                     </div>
                     <div className="text-2xl font-bold text-yellow-700">#{dashboardData.rank}</div>
                     <div className="text-sm text-yellow-600">out of 12,847 students</div>
-                    <Badge className="bg-yellow-600 text-white mt-2">
-                      {dashboardData.currentLevel}
-                    </Badge>
+                    <div className="flex justify-center mt-2">
+                      <Badge className="bg-yellow-600 text-white">
+                        {dashboardData.currentLevel}
+                      </Badge>
+                    </div>
                   </div>
 
                   {/* State Ranking */}

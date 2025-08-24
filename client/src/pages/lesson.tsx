@@ -285,12 +285,14 @@ export default function Lesson() {
                       <CardContent className="space-y-4">
                         <p className="text-gray-800 font-medium">{question.question}</p>
                         
-                        <div className="space-y-2">
+                        {/* Answer Options - Matching Practice Page Style */}
+                        <div className="space-y-3">
                           {question.options.map((option, optionIndex) => (
                             <button
                               key={optionIndex}
                               onClick={() => selectAnswer(question.id, optionIndex)}
-                              className={`w-full p-3 text-left border-2 rounded-lg transition-all ${
+                              disabled={showAnswers[question.id]}
+                              className={`w-full p-4 text-left border-2 rounded-lg transition-all ${
                                 selectedAnswers[question.id] === optionIndex
                                   ? showAnswers[question.id]
                                     ? optionIndex === question.correctAnswer
@@ -326,17 +328,24 @@ export default function Lesson() {
                           ))}
                         </div>
 
+                        {/* Submit Button - Matching Practice Page Style */}
                         {!showAnswers[question.id] && selectedAnswers[question.id] !== undefined && (
                           <Button
                             onClick={() => submitAnswer(question.id)}
+                            disabled={selectedAnswers[question.id] === null}
                             className="bg-blue-600 hover:bg-blue-700"
                           >
                             Submit Answer
                           </Button>
                         )}
 
+                        {/* Answer Explanation - Matching Practice Page Style */}
                         {showAnswers[question.id] && (
-                          <div className="p-4 bg-gray-50 rounded-lg">
+                          <div className={`p-4 rounded-lg border ${
+                            selectedAnswers[question.id] === question.correctAnswer
+                              ? 'bg-green-50 border-green-200'
+                              : 'bg-red-50 border-red-200'
+                          }`}>
                             <div className="flex items-center mb-2">
                               <span className="font-semibold">
                                 {selectedAnswers[question.id] === question.correctAnswer ? '✅ Correct!' : '❌ Incorrect'}

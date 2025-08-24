@@ -10,7 +10,8 @@ import {
   Target,
   Zap,
   User,
-  Home
+  Home,
+  Trophy
 } from "lucide-react";
 
 export default function Navigation() {
@@ -22,6 +23,7 @@ export default function Navigation() {
     { path: "/courses", label: "Courses", icon: BookOpen },
     { path: "/mock-tests", label: "Mock Tests", icon: Target },
     { path: "/practice", label: "Practice", icon: Zap },
+    { path: "/milestones", label: "Milestones", icon: Trophy },
     { path: "/profile", label: "Profile", icon: User },
     { path: "/teacher", label: "Teacher Portal", icon: GraduationCap },
   ];

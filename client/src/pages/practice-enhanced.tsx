@@ -49,6 +49,8 @@ import {
 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
+import BadgeCelebration from "@/components/badge-celebration";
+import { useAchievements } from "@/hooks/use-achievements";
 import type { Quiz, PracticeResult } from "@shared/schema";
 
 interface ChatMessage {
@@ -74,6 +76,9 @@ export default function Practice() {
   const [selectedSubject, setSelectedSubject] = useState("algebra");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedDifficulties, setSelectedDifficulties] = useState<string[]>(["mixed"]);
+  
+  // Achievement system
+  const { newAchievements, dismissNewAchievements, updateProgress } = useAchievements();
   
   // Practice generator state
   const [showPracticeGenerator, setShowPracticeGenerator] = useState(false);
@@ -253,8 +258,26 @@ export default function Practice() {
       setShowAnswer(true);
       setIsTimerRunning(false);
       
-      // Add AI feedback to chat
+      // Check for achievements when answering questions
       const isCorrect = selectedAnswer === currentQuestion.correctAnswer;
+      if (isCorrect) {
+        // Simulate achievement progress update
+        const newStats = {
+          questionsAnswered: 48, // Increment
+          correctAnswers: 39, // Increment if correct
+          currentStreak: isCorrect ? 4 : 0,
+          longestStreak: 8,
+          testsCompleted: 2,
+          perfectScores: 0,
+          daysActive: 5,
+          algebraProgress: 87,
+          geometryProgress: 72,
+          satProgress: 45
+        };
+        updateProgress(newStats);
+      }
+      
+      // Add AI feedback to chat
       const feedbackMessage: ChatMessage = {
         id: Date.now().toString(),
         type: 'ai',
@@ -1056,6 +1079,16 @@ export default function Practice() {
           </div>
         </div>
       </div>
+      
+      {/* Achievement Celebrations */}
+      {newAchievements.map((achievement, index) => (
+        <BadgeCelebration
+          key={achievement.id}
+          achievement={achievement}
+          isVisible={true}
+          onClose={() => dismissNewAchievements()}
+        />
+      ))}
     </div>
   );
 }

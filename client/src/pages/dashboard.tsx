@@ -355,6 +355,7 @@ export default function Dashboard() {
   const [goalType, setGoalType] = useState<'score' | 'time'>('score');
   const [targetScore, setTargetScore] = useState(1450);
   const [studyMonths, setStudyMonths] = useState(3);
+  const [progressView, setProgressView] = useState<'today' | 'week' | 'full'>('full');
   
   const { data: dashboardData, isLoading } = useQuery<DashboardData>({
     queryKey: ["/api/dashboard"],
@@ -492,10 +493,38 @@ export default function Dashboard() {
             {/* Study Plan & Progress Visualization */}
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center space-x-2">
-                  <Target className="w-5 h-5" />
-                  <span>Study Plan & Progress - {selectedCourse === 'algebra' ? 'Algebra' : selectedCourse === 'geometry' ? 'Geometry' : 'SAT Prep'}</span>
-                </CardTitle>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="flex items-center space-x-2">
+                    <Target className="w-5 h-5" />
+                    <span>Study Plan & Progress - {selectedCourse === 'algebra' ? 'Algebra' : selectedCourse === 'geometry' ? 'Geometry' : 'SAT Prep'}</span>
+                  </CardTitle>
+                  <div className="flex items-center space-x-2">
+                    <Button
+                      variant={progressView === 'today' ? 'default' : 'outline'}
+                      size="sm"
+                      onClick={() => setProgressView('today')}
+                      className={progressView === 'today' ? 'bg-edu-blue hover:bg-blue-700' : ''}
+                    >
+                      Today
+                    </Button>
+                    <Button
+                      variant={progressView === 'week' ? 'default' : 'outline'}
+                      size="sm"
+                      onClick={() => setProgressView('week')}
+                      className={progressView === 'week' ? 'bg-edu-blue hover:bg-blue-700' : ''}
+                    >
+                      This Week
+                    </Button>
+                    <Button
+                      variant={progressView === 'full' ? 'default' : 'outline'}
+                      size="sm"
+                      onClick={() => setProgressView('full')}
+                      className={progressView === 'full' ? 'bg-edu-blue hover:bg-blue-700' : ''}
+                    >
+                      Full Plan
+                    </Button>
+                  </div>
+                </div>
               </CardHeader>
               <CardContent className="space-y-6">
                 {(() => {
@@ -601,19 +630,95 @@ export default function Dashboard() {
                   };
                   
                   const data = studyPlanData[selectedCourse];
+
+                  // Define view-specific data
+                  const getViewSpecificData = () => {
+                    switch (progressView) {
+                      case 'today':
+                        return {
+                          title: `Today's ${selectedCourse === 'algebra' ? 'Algebra' : selectedCourse === 'geometry' ? 'Geometry' : 'SAT'} Plan`,
+                          tasks: [
+                            { name: "Complete 15 practice questions", completed: 12, total: 15, status: "progress" },
+                            { name: "Review yesterday's mistakes", completed: 1, total: 1, status: "completed" },
+                            { name: "Watch theory video", completed: 0, total: 1, status: "pending" }
+                          ],
+                          timeSpent: "1h 25m",
+                          targetTime: "2h 0m"
+                        };
+                      case 'week':
+                        return {
+                          title: `This Week's ${selectedCourse === 'algebra' ? 'Algebra' : selectedCourse === 'geometry' ? 'Geometry' : 'SAT'} Progress`,
+                          tasks: [
+                            { name: "Monday: Linear equations", completed: 1, total: 1, status: "completed" },
+                            { name: "Tuesday: Quadratic functions", completed: 1, total: 1, status: "completed" },
+                            { name: "Wednesday: Practice test", completed: 1, total: 1, status: "progress" },
+                            { name: "Thursday: Review session", completed: 0, total: 1, status: "pending" },
+                            { name: "Friday: Mock test", completed: 0, total: 1, status: "pending" }
+                          ],
+                          timeSpent: "6h 45m",
+                          targetTime: "10h 0m"
+                        };
+                      default:
+                        return null;
+                    }
+                  };
+
+                  const viewData = getViewSpecificData();
                   
                   return (
                     <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <h3 className="text-lg font-semibold text-edu-gray-800">{data.targetTitle}</h3>
-                          <p className="text-sm text-edu-gray-600">{data.currentStatus}</p>
+                      {viewData ? (
+                        // Today/This Week View
+                        <div className="space-y-4">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <h3 className="text-lg font-semibold text-edu-gray-800">{viewData.title}</h3>
+                              <p className="text-sm text-edu-gray-600">Time spent: {viewData.timeSpent} / {viewData.targetTime}</p>
+                            </div>
+                            <div className="text-right">
+                              <div className={`text-2xl font-bold ${data.textColor}`}>
+                                {Math.round((viewData.tasks.filter(t => t.status === 'completed').length / viewData.tasks.length) * 100)}%
+                              </div>
+                              <div className="text-xs text-edu-gray-500">Complete</div>
+                            </div>
+                          </div>
+
+                          {/* Task List */}
+                          <div className="space-y-2">
+                            {viewData.tasks.map((task, index) => (
+                              <div key={index} className="flex items-center justify-between p-3 bg-white rounded-lg border border-edu-gray-100">
+                                <div className="flex items-center space-x-3">
+                                  <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
+                                    task.status === 'completed' ? 'bg-green-100 text-green-600' :
+                                    task.status === 'progress' ? 'bg-blue-100 text-blue-600' :
+                                    'bg-gray-100 text-gray-400'
+                                  }`}>
+                                    {task.status === 'completed' ? <CheckCircle className="w-4 h-4" /> :
+                                     task.status === 'progress' ? <Clock className="w-4 h-4" /> :
+                                     <span className="w-2 h-2 bg-gray-400 rounded-full"></span>}
+                                  </div>
+                                  <span className="text-sm font-medium text-edu-gray-800">{task.name}</span>
+                                </div>
+                                <span className="text-xs text-edu-gray-500">
+                                  {task.completed}/{task.total}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
                         </div>
-                        <div className="text-right">
-                          <div className={`text-2xl font-bold ${data.textColor}`}>{data.progressPercent}%</div>
-                          <div className="text-xs text-edu-gray-500">Complete</div>
-                        </div>
-                      </div>
+                      ) : (
+                        // Full Plan View
+                        <div className="space-y-4">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <h3 className="text-lg font-semibold text-edu-gray-800">{data.targetTitle}</h3>
+                              <p className="text-sm text-edu-gray-600">{data.currentStatus}</p>
+                            </div>
+                            <div className="text-right">
+                              <div className={`text-2xl font-bold ${data.textColor}`}>{data.progressPercent}%</div>
+                              <div className="text-xs text-edu-gray-500">Complete</div>
+                            </div>
+                          </div>
                       
                       {/* Progress Bar with Segments */}
                       <div className="space-y-2">
@@ -717,6 +822,8 @@ export default function Dashboard() {
                           ))}
                         </div>
                       </div>
+                        </div>
+                      )}
                     </div>
                   );
                 })()}

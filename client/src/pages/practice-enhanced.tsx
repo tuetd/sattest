@@ -920,15 +920,15 @@ export default function Practice() {
 
                   {/* Action Buttons */}
                   <div className="flex items-center justify-between space-x-3">
-                    <Button variant="outline" onClick={askForHint} disabled={submittedQuestions.has(currentQuestionIndex)} className="flex-1">
+                    <Button variant="outline" onClick={askForHint} className="flex-1">
                       <Lightbulb className="w-4 h-4 mr-2" />
                       Ask for Hint
                     </Button>
-                    <Button variant="outline" onClick={explainQuestion} disabled={submittedQuestions.has(currentQuestionIndex)} className="flex-1">
+                    <Button variant="outline" onClick={explainQuestion} className="flex-1">
                       <HelpCircle className="w-4 h-4 mr-2" />
                       Explain Question
                     </Button>
-                    <Button variant="outline" onClick={showSimilarExample} disabled={submittedQuestions.has(currentQuestionIndex)} className="flex-1">
+                    <Button variant="outline" onClick={showSimilarExample} className="flex-1">
                       <BookOpenCheck className="w-4 h-4 mr-2" />
                       Similar Example
                     </Button>
@@ -1116,7 +1116,6 @@ export default function Practice() {
                                     };
                                     setChatMessages(prev => [...prev, hintMessage]);
                                   }}
-                                  disabled={similarSubmitted.has(similarQuestion.id)} 
                                   className="flex-1"
                                   data-testid={`button-hint-similar-${qIndex}`}
                                 >
@@ -1134,7 +1133,6 @@ export default function Practice() {
                                     };
                                     setChatMessages(prev => [...prev, explanationMessage]);
                                   }}
-                                  disabled={similarSubmitted.has(similarQuestion.id)} 
                                   className="flex-1"
                                   data-testid={`button-explain-similar-${qIndex}`}
                                 >
@@ -1144,7 +1142,6 @@ export default function Practice() {
                                 <Button 
                                   variant="outline" 
                                   onClick={addAnotherExample}
-                                  disabled={similarSubmitted.has(similarQuestion.id)} 
                                   className="flex-1"
                                   data-testid={`button-similar-similar-${qIndex}`}
                                 >

@@ -702,18 +702,46 @@ export default function Practice() {
 
                           <div>
                             <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Difficulty</label>
-                            <Select value={selectedDifficulties[0] || "mixed"} onValueChange={(value) => setSelectedDifficulties([value])}>
-                              <SelectTrigger>
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                {difficulties.map((difficulty) => (
-                                  <SelectItem key={difficulty.id} value={difficulty.id}>
+                            <div className="space-y-2">
+                              {difficulties.map((difficulty) => (
+                                <div key={difficulty.id} className="flex items-center space-x-2">
+                                  <Checkbox 
+                                    id={`difficulty-${difficulty.id}`}
+                                    checked={
+                                      difficulty.id === "mixed" 
+                                        ? selectedDifficulties.includes("easy") && selectedDifficulties.includes("medium") && selectedDifficulties.includes("hard")
+                                        : selectedDifficulties.includes(difficulty.id)
+                                    }
+                                    onCheckedChange={() => {
+                                      if (difficulty.id === "mixed") {
+                                        // Toggle all difficulties when "Mixed Levels" is clicked
+                                        const allIndividual = ["easy", "medium", "hard"];
+                                        const hasAll = allIndividual.every(d => selectedDifficulties.includes(d));
+                                        if (hasAll) {
+                                          setSelectedDifficulties([]);
+                                        } else {
+                                          setSelectedDifficulties(allIndividual);
+                                        }
+                                      } else {
+                                        // Toggle individual difficulty
+                                        setSelectedDifficulties(prev => 
+                                          prev.includes(difficulty.id)
+                                            ? prev.filter(d => d !== difficulty.id)
+                                            : [...prev.filter(d => d !== "mixed"), difficulty.id]
+                                        );
+                                      }
+                                    }}
+                                    data-testid={`checkbox-difficulty-${difficulty.id}`}
+                                  />
+                                  <label 
+                                    htmlFor={`difficulty-${difficulty.id}`}
+                                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                                  >
                                     {difficulty.name}
-                                  </SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
+                                  </label>
+                                </div>
+                              ))}
+                            </div>
                           </div>
 
                           <div>

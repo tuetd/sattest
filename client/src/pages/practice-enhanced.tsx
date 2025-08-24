@@ -995,150 +995,192 @@ export default function Practice() {
                       </div>
                       
                       {similarQuestions.map((similarQuestion, qIndex) => (
-                        <div key={similarQuestion.id} className="p-4 rounded-lg border border-blue-200 bg-blue-50">
-                          <div className="space-y-4">
+                        <Card key={similarQuestion.id} className="border-blue-200 bg-blue-50">
+                          <CardHeader className="pb-3">
                             <div className="flex items-center justify-between">
-                              <h4 className="text-lg font-medium text-blue-900">
-                                Example {qIndex + 1}: {similarQuestion.question}
-                              </h4>
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => {
-                                  setSimilarQuestions(prev => prev.filter((_, index) => index !== qIndex));
-                                }}
-                                className="text-blue-600 hover:text-blue-800"
-                                data-testid={`button-remove-example-${qIndex}`}
-                              >
-                                <X className="w-4 h-4" />
-                              </Button>
+                              <div className="flex items-center space-x-3">
+                                <div className="text-sm font-medium text-blue-700">Question {currentQuestionIndex + 1}.{qIndex + 1}</div>
+                                <Badge variant="outline" className="text-xs bg-blue-100 text-blue-700 border-blue-300">
+                                  {similarQuestion.difficulty}
+                                </Badge>
+                                <Badge variant="outline" className="text-xs bg-blue-100 text-blue-700 border-blue-300">{similarQuestion.subject}</Badge>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => {
+                                    // Add to bookmarks
+                                    setBookmarkedQuestions(prev => new Set(prev.add(similarQuestion.id)));
+                                  }}
+                                  className={bookmarkedQuestions.has(similarQuestion.id) ? 'text-yellow-600' : 'text-blue-600'}
+                                  data-testid={`button-save-similar-${qIndex}`}
+                                >
+                                  {bookmarkedQuestions.has(similarQuestion.id) ? (
+                                    <>
+                                      <BookmarkCheck className="w-4 h-4 mr-2" />
+                                      Saved
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Bookmark className="w-4 h-4 mr-2" />
+                                      Save
+                                    </>
+                                  )}
+                                </Button>
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => {
+                                    setSimilarQuestions(prev => prev.filter((_, index) => index !== qIndex));
+                                  }}
+                                  className="text-blue-600 hover:text-blue-800"
+                                  data-testid={`button-remove-example-${qIndex}`}
+                                >
+                                  <Flag className="w-4 h-4 mr-2" />
+                                  Remove
+                                </Button>
+                              </div>
                             </div>
-                            
-                            <div className="space-y-2">
-                              {similarQuestion.options.map((option, index) => {
-                                const selectedAnswer = similarAnswers.get(similarQuestion.id);
-                                const isSubmitted = similarSubmitted.has(similarQuestion.id);
-                                return (
-                                  <button
-                                    key={index}
-                                    onClick={() => selectSimilarAnswer(similarQuestion.id, index)}
-                                    disabled={isSubmitted}
-                                    className={`w-full p-3 text-left rounded-lg border-2 transition-all ${
-                                      selectedAnswer === index
-                                        ? isSubmitted
-                                          ? index === similarQuestion.correctAnswer
-                                            ? 'border-green-500 bg-green-50'
-                                            : 'border-red-500 bg-red-50'
-                                          : 'border-blue-500 bg-blue-50'
-                                        : 'border-gray-300 hover:border-gray-400'
-                                    } ${
-                                      isSubmitted && index === similarQuestion.correctAnswer
-                                        ? 'border-green-500 bg-green-50'
-                                        : ''
-                                    }`}
-                                  >
-                                    <div className="flex items-center space-x-3">
-                                      <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center text-sm font-medium ${
+                          </CardHeader>
+                          
+                          <CardContent>
+                            <div className="space-y-6">
+                              {/* Question */}
+                              <div>
+                                <h3 className="text-xl font-semibold mb-4">{similarQuestion.question}</h3>
+                              </div>
+                              
+                              {/* Answer Options */}
+                              <div className="space-y-2">
+                                {similarQuestion.options.map((option, index) => {
+                                  const selectedAnswer = similarAnswers.get(similarQuestion.id);
+                                  const isSubmitted = similarSubmitted.has(similarQuestion.id);
+                                  return (
+                                    <button
+                                      key={index}
+                                      onClick={() => selectSimilarAnswer(similarQuestion.id, index)}
+                                      disabled={isSubmitted}
+                                      className={`w-full p-3 text-left rounded-lg border-2 transition-all ${
                                         selectedAnswer === index
                                           ? isSubmitted
                                             ? index === similarQuestion.correctAnswer
-                                              ? 'border-green-500 bg-green-500 text-white'
-                                              : 'border-red-500 bg-red-500 text-white'
-                                            : 'border-blue-500 bg-blue-500 text-white'
-                                          : 'border-gray-400'
+                                              ? 'border-green-500 bg-green-50'
+                                              : 'border-red-500 bg-red-50'
+                                            : 'border-blue-500 bg-blue-50'
+                                          : 'border-gray-300 hover:border-gray-400'
                                       } ${
                                         isSubmitted && index === similarQuestion.correctAnswer
-                                          ? 'border-green-500 bg-green-500 text-white'
+                                          ? 'border-green-500 bg-green-50'
                                           : ''
-                                      }`}>
-                                        {String.fromCharCode(65 + index)}
+                                      }`}
+                                    >
+                                      <div className="flex items-center space-x-3">
+                                        <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center text-sm font-medium ${
+                                          selectedAnswer === index
+                                            ? isSubmitted
+                                              ? index === similarQuestion.correctAnswer
+                                                ? 'border-green-500 bg-green-500 text-white'
+                                                : 'border-red-500 bg-red-500 text-white'
+                                              : 'border-blue-500 bg-blue-500 text-white'
+                                            : 'border-gray-400'
+                                        } ${
+                                          isSubmitted && index === similarQuestion.correctAnswer
+                                            ? 'border-green-500 bg-green-500 text-white'
+                                            : ''
+                                        }`}>
+                                          {String.fromCharCode(65 + index)}
+                                        </div>
+                                        <span className={isSubmitted && index === similarQuestion.correctAnswer ? 'font-medium' : ''}>
+                                          {option}
+                                        </span>
+                                        {isSubmitted && index === similarQuestion.correctAnswer && (
+                                          <CheckCircle className="w-4 h-4 text-green-600 ml-auto" />
+                                        )}
                                       </div>
-                                      <span className={isSubmitted && index === similarQuestion.correctAnswer ? 'font-medium' : ''}>
-                                        {option}
-                                      </span>
-                                      {isSubmitted && index === similarQuestion.correctAnswer && (
-                                        <CheckCircle className="w-4 h-4 text-green-600 ml-auto" />
-                                      )}
-                                    </div>
-                                  </button>
-                                );
-                              })}
-                            </div>
-                            
-                            {/* Action Buttons for Similar Question */}
-                            <div className="flex items-center justify-between space-x-3">
-                              <Button 
-                                variant="outline" 
-                                onClick={() => {
-                                  const hintMessage: ChatMessage = {
-                                    id: Date.now().toString(),
-                                    type: 'ai',
-                                    content: `Hint for Example ${qIndex + 1}: Look at the structure of the equation. What operation will help you isolate the variable?`,
-                                    timestamp: new Date()
-                                  };
-                                  setChatMessages(prev => [...prev, hintMessage]);
-                                }}
-                                disabled={similarSubmitted.has(similarQuestion.id)} 
-                                className="flex-1"
-                              >
-                                <Lightbulb className="w-4 h-4 mr-2" />
-                                Ask for Hint
-                              </Button>
-                              <Button 
-                                variant="outline" 
-                                onClick={() => {
-                                  const explanationMessage: ChatMessage = {
-                                    id: Date.now().toString(),
-                                    type: 'ai',
-                                    content: `This Example ${qIndex + 1} is a ${similarQuestion.difficulty} level ${similarQuestion.category} question. Focus on applying the same solving techniques as the main question.`,
-                                    timestamp: new Date()
-                                  };
-                                  setChatMessages(prev => [...prev, explanationMessage]);
-                                }}
-                                disabled={similarSubmitted.has(similarQuestion.id)} 
-                                className="flex-1"
-                              >
-                                <HelpCircle className="w-4 h-4 mr-2" />
-                                Explain Question
-                              </Button>
-                              <Button 
-                                variant="outline" 
-                                onClick={addAnotherExample}
-                                disabled={similarSubmitted.has(similarQuestion.id)} 
-                                className="flex-1"
-                              >
-                                <BookOpenCheck className="w-4 h-4 mr-2" />
-                                Similar Example
-                              </Button>
-                              {!similarSubmitted.has(similarQuestion.id) && (
-                                <Button
-                                  onClick={() => submitSimilarAnswer(similarQuestion.id)}
-                                  disabled={!similarAnswers.has(similarQuestion.id)}
-                                  className="bg-blue-600 hover:bg-blue-700 flex-1"
-                                  data-testid={`button-submit-similar-${qIndex}`}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                              
+                              {/* Action Buttons */}
+                              <div className="flex items-center justify-between space-x-3">
+                                <Button 
+                                  variant="outline" 
+                                  onClick={() => {
+                                    const hintMessage: ChatMessage = {
+                                      id: Date.now().toString(),
+                                      type: 'ai',
+                                      content: `Hint for Example ${qIndex + 1}: Look at the structure of the equation. What operation will help you isolate the variable?`,
+                                      timestamp: new Date()
+                                    };
+                                    setChatMessages(prev => [...prev, hintMessage]);
+                                  }}
+                                  disabled={similarSubmitted.has(similarQuestion.id)} 
+                                  className="flex-1"
+                                  data-testid={`button-hint-similar-${qIndex}`}
                                 >
-                                  Submit Answer
+                                  <Lightbulb className="w-4 h-4 mr-2" />
+                                  Ask for Hint
                                 </Button>
+                                <Button 
+                                  variant="outline" 
+                                  onClick={() => {
+                                    const explanationMessage: ChatMessage = {
+                                      id: Date.now().toString(),
+                                      type: 'ai',
+                                      content: `This Example ${qIndex + 1} is a ${similarQuestion.difficulty} level ${similarQuestion.category} question. Focus on applying the same solving techniques as the main question.`,
+                                      timestamp: new Date()
+                                    };
+                                    setChatMessages(prev => [...prev, explanationMessage]);
+                                  }}
+                                  disabled={similarSubmitted.has(similarQuestion.id)} 
+                                  className="flex-1"
+                                  data-testid={`button-explain-similar-${qIndex}`}
+                                >
+                                  <HelpCircle className="w-4 h-4 mr-2" />
+                                  Explain Question
+                                </Button>
+                                <Button 
+                                  variant="outline" 
+                                  onClick={addAnotherExample}
+                                  disabled={similarSubmitted.has(similarQuestion.id)} 
+                                  className="flex-1"
+                                  data-testid={`button-similar-similar-${qIndex}`}
+                                >
+                                  <BookOpenCheck className="w-4 h-4 mr-2" />
+                                  Similar Example
+                                </Button>
+                                {!similarSubmitted.has(similarQuestion.id) && (
+                                  <Button
+                                    onClick={() => submitSimilarAnswer(similarQuestion.id)}
+                                    disabled={!similarAnswers.has(similarQuestion.id)}
+                                    className="bg-blue-600 hover:bg-blue-700 flex-1"
+                                    data-testid={`button-submit-similar-${qIndex}`}
+                                  >
+                                    Submit Answer
+                                  </Button>
+                                )}
+                              </div>
+                              
+                              {/* Solution Explanation - only show after submission */}
+                              {similarSubmitted.has(similarQuestion.id) && (
+                                <div className={`p-3 rounded-lg border ${
+                                  similarAnswers.get(similarQuestion.id) === similarQuestion.correctAnswer
+                                    ? 'bg-green-50 border-green-200'
+                                    : 'bg-red-50 border-red-200'
+                                }`}>
+                                  <div className="flex items-center mb-2">
+                                    <span className="font-semibold">
+                                      {similarAnswers.get(similarQuestion.id) === similarQuestion.correctAnswer ? '✅ Correct!' : '❌ Incorrect'}
+                                    </span>
+                                  </div>
+                                  <p className="text-gray-700">{similarQuestion.explanation}</p>
+                                </div>
                               )}
                             </div>
-                            
-                            {/* Solution Explanation - only show after submission */}
-                            {similarSubmitted.has(similarQuestion.id) && (
-                              <div className={`p-3 rounded-lg border ${
-                                similarAnswers.get(similarQuestion.id) === similarQuestion.correctAnswer
-                                  ? 'bg-green-50 border-green-200'
-                                  : 'bg-red-50 border-red-200'
-                              }`}>
-                                <div className="flex items-center mb-2">
-                                  <span className="font-semibold">
-                                    {similarAnswers.get(similarQuestion.id) === similarQuestion.correctAnswer ? '✅ Correct!' : '❌ Incorrect'}
-                                  </span>
-                                </div>
-                                <p className="text-gray-700">{similarQuestion.explanation}</p>
-                              </div>
-                            )}
-                          </div>
-                        </div>
+                          </CardContent>
+                        </Card>
                       ))}
                     </div>
                   )}

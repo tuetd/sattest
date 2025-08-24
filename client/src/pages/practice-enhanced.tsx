@@ -618,12 +618,12 @@ export default function Practice() {
                       <div className="text-2xl font-bold text-edu-blue mb-1">87%</div>
                       <div className="text-sm text-edu-gray-600">Overall Accuracy</div>
                     </div>
-                    <div className="text-center p-3 bg-edu-light-green rounded-lg">
+                    <div className="text-center p-3 bg-edu-green-light rounded-lg">
                       <div className="text-2xl font-bold text-edu-green mb-1">142</div>
                       <div className="text-sm text-edu-gray-600">Questions Completed</div>
                     </div>
-                    <div className="text-center p-3 bg-purple-100 rounded-lg">
-                      <div className="text-2xl font-bold text-purple-600 mb-1">12</div>
+                    <div className="text-center p-3 bg-edu-purple-light rounded-lg">
+                      <div className="text-2xl font-bold text-edu-purple mb-1">12</div>
                       <div className="text-sm text-edu-gray-600">Topics Mastered</div>
                     </div>
                   </div>

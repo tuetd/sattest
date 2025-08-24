@@ -376,7 +376,12 @@ export default function Home() {
               <CardContent>
                 {studyPlanView === 'day' && (
                   <div className="space-y-3">
-                    <div className="text-sm font-medium text-edu-gray-600 mb-3">Today's Schedule - Monday, Jan 27</div>
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="text-sm font-medium text-edu-gray-600">Today's Schedule - Monday, Jan 27</div>
+                      <div className="text-xs px-2 py-1 bg-green-100 text-green-700 rounded-full">
+                        ✓ On Track
+                      </div>
+                    </div>
                     <div className="space-y-3">
                       <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg">
                         <div className="flex items-center space-x-3">
@@ -429,7 +434,12 @@ export default function Home() {
 
                 {studyPlanView === 'week' && (
                   <div className="space-y-4">
-                    <div className="text-sm font-medium text-edu-gray-600 mb-3">This Week's Progress</div>
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="text-sm font-medium text-edu-gray-600">This Week's Progress</div>
+                      <div className="text-xs px-2 py-1 bg-green-100 text-green-700 rounded-full">
+                        ✓ Ahead of Schedule
+                      </div>
+                    </div>
                     <div className="grid grid-cols-7 gap-2">
                       {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, index) => (
                         <div key={day} className="text-center">
@@ -462,7 +472,12 @@ export default function Home() {
 
                 {studyPlanView === 'full' && (
                   <div className="space-y-4">
-                    <div className="text-sm font-medium text-edu-gray-600 mb-3">30-Day Study Plan Overview</div>
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="text-sm font-medium text-edu-gray-600">30-Day Study Plan Overview</div>
+                      <div className="text-xs px-2 py-1 bg-yellow-100 text-yellow-700 rounded-full">
+                        ⚡ Slightly Behind
+                      </div>
+                    </div>
                     <div className="space-y-3">
                       <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
                         <div className="flex items-center justify-between mb-2">

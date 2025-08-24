@@ -712,12 +712,12 @@ export default function Practice() {
                               onValueChange={() => {}}
                             >
                               <SelectTrigger>
-                                <SelectValue placeholder={
-                                  selectedDifficulties.length === 0 ? "Select difficulty" :
+                                <SelectValue placeholder="Select Difficulty">
+                                  {selectedDifficulties.length === 0 ? "Select Difficulty" :
                                   selectedDifficulties.includes("easy") && selectedDifficulties.includes("medium") && selectedDifficulties.includes("hard") ? "Mixed Levels" :
                                   selectedDifficulties.length === 1 ? difficulties.find(d => d.id === selectedDifficulties[0])?.name :
-                                  `${selectedDifficulties.length} selected`
-                                } />
+                                  `${selectedDifficulties.length} selected`}
+                                </SelectValue>
                               </SelectTrigger>
                               <SelectContent>
                                 {difficulties.map((difficulty) => (

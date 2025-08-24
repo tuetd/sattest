@@ -94,10 +94,13 @@ export default function Practice() {
   const [similarAnswers, setSimilarAnswers] = useState<Map<string, number>>(new Map());
   const [similarSubmitted, setSimilarSubmitted] = useState<Set<string>>(new Set());
   
-  // Timer state
+  // Timer state - includes countdown timer for suggested time per question (2 minutes = 120 seconds)
+  const SUGGESTED_TIME_PER_QUESTION = 120;
   const [timeSpent, setTimeSpent] = useState(0);
   const [isTimerRunning, setIsTimerRunning] = useState(false);
   const [questionStartTime, setQuestionStartTime] = useState<Date | null>(null);
+  const [questionCountdown, setQuestionCountdown] = useState<number>(SUGGESTED_TIME_PER_QUESTION);
+  const [similarCountdowns, setSimilarCountdowns] = useState<Map<string, number>>(new Map());
   
   // AI Chatbot state
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
@@ -155,22 +158,41 @@ export default function Practice() {
 
   const currentQuestion = mockQuestions[currentQuestionIndex];
 
-  // Timer effect
+  // Timer effect with countdown
   useEffect(() => {
     let interval: NodeJS.Timeout;
-    if (isTimerRunning) {
+    if (isTimerRunning && questionStartTime) {
       interval = setInterval(() => {
-        setTimeSpent(prev => prev + 1);
+        const now = new Date();
+        const elapsed = Math.floor((now.getTime() - questionStartTime.getTime()) / 1000);
+        setTimeSpent(elapsed);
+        
+        // Update countdown timer
+        const remaining = Math.max(0, SUGGESTED_TIME_PER_QUESTION - elapsed);
+        setQuestionCountdown(remaining);
+
+        // Update similar question countdown timers
+        setSimilarCountdowns(prev => {
+          const updated = new Map(prev);
+          similarQuestions.forEach(question => {
+            if (updated.has(question.id)) {
+              const currentCountdown = updated.get(question.id)!;
+              updated.set(question.id, Math.max(0, currentCountdown - 1));
+            }
+          });
+          return updated;
+        });
       }, 1000);
     }
     return () => clearInterval(interval);
-  }, [isTimerRunning]);
+  }, [isTimerRunning, questionStartTime, SUGGESTED_TIME_PER_QUESTION, similarQuestions]);
 
   // Start session
   const startSession = () => {
     setSessionStarted(true);
     setIsTimerRunning(true);
     setQuestionStartTime(new Date());
+    setQuestionCountdown(SUGGESTED_TIME_PER_QUESTION);
   };
 
   const generateCustomPractice = () => {
@@ -315,6 +337,7 @@ export default function Practice() {
       if (!wasSubmitted) {
         setQuestionStartTime(new Date());
         setIsTimerRunning(true);
+        setQuestionCountdown(SUGGESTED_TIME_PER_QUESTION);
       }
     }
   };
@@ -336,6 +359,7 @@ export default function Practice() {
       if (!wasSubmitted) {
         setQuestionStartTime(new Date());
         setIsTimerRunning(true);
+        setQuestionCountdown(SUGGESTED_TIME_PER_QUESTION);
       }
     }
   };
@@ -498,11 +522,15 @@ export default function Practice() {
     const newQuestion = generateSimilarQuestion(similarQuestions.length);
     setSimilarQuestions(prev => [...prev, newQuestion]);
     setShowSimilarQuestion(true);
+    // Initialize countdown timer for new similar question
+    setSimilarCountdowns(prev => new Map(prev.set(newQuestion.id, SUGGESTED_TIME_PER_QUESTION)));
   };
 
   const addAnotherExample = () => {
     const newQuestion = generateSimilarQuestion(similarQuestions.length);
     setSimilarQuestions(prev => [...prev, newQuestion]);
+    // Initialize countdown timer for new similar question
+    setSimilarCountdowns(prev => new Map(prev.set(newQuestion.id, SUGGESTED_TIME_PER_QUESTION)));
   };
 
   const selectSimilarAnswer = (questionId: string, answerIndex: number) => {
@@ -793,6 +821,16 @@ export default function Practice() {
                     </Badge>
                     <Badge variant="outline">{currentQuestion.subject}</Badge>
                     <Badge variant="outline">{currentQuestion.category}</Badge>
+                    <div className={`flex items-center text-xs px-2 py-1 rounded-full border ${
+                      questionCountdown <= 30 
+                        ? 'bg-red-50 border-red-200 text-red-700' 
+                        : questionCountdown <= 60
+                          ? 'bg-yellow-50 border-yellow-200 text-yellow-700'
+                          : 'bg-blue-50 border-blue-200 text-blue-700'
+                    }`}>
+                      <Clock className="w-3 h-3 mr-1" />
+                      Suggested: {Math.floor(questionCountdown / 60)}:{(questionCountdown % 60).toString().padStart(2, '0')}
+                    </div>
                   </div>
                   <div className="flex items-center space-x-2">
                     {/* Bookmark Button */}
@@ -970,16 +1008,6 @@ export default function Practice() {
                         </div>
                         <div className="flex items-center space-x-2">
                           <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={addAnotherExample}
-                            className="text-blue-600 border-blue-200 hover:bg-blue-50"
-                            data-testid="button-add-example"
-                          >
-                            <BookOpenCheck className="w-4 h-4 mr-2" />
-                            Generate Another
-                          </Button>
-                          <Button
                             variant="ghost"
                             size="sm"
                             onClick={() => {
@@ -1004,6 +1032,16 @@ export default function Practice() {
                                   {similarQuestion.difficulty}
                                 </Badge>
                                 <Badge variant="outline" className="text-xs">{similarQuestion.subject}</Badge>
+                                <div className={`flex items-center text-xs px-2 py-1 rounded-full border ${
+                                  (similarCountdowns.get(similarQuestion.id) || 0) <= 30 
+                                    ? 'bg-red-50 border-red-200 text-red-700' 
+                                    : (similarCountdowns.get(similarQuestion.id) || 0) <= 60
+                                      ? 'bg-yellow-50 border-yellow-200 text-yellow-700'
+                                      : 'bg-blue-50 border-blue-200 text-blue-700'
+                                }`}>
+                                  <Clock className="w-3 h-3 mr-1" />
+                                  {Math.floor((similarCountdowns.get(similarQuestion.id) || 0) / 60)}:{((similarCountdowns.get(similarQuestion.id) || 0) % 60).toString().padStart(2, '0')}
+                                </div>
                               </div>
                               <div className="flex items-center space-x-2">
                                 <Button

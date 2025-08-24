@@ -206,6 +206,7 @@ export default function Practice() {
   const [selectedSubject, setSelectedSubject] = useState("algebra");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedDifficulties, setSelectedDifficulties] = useState<string[]>(["easy", "medium", "hard"]);
+  const [customQuestionCount, setCustomQuestionCount] = useState(15);
   
   // Practice session state
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -692,7 +693,7 @@ export default function Practice() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid md:grid-cols-3 gap-4 mb-6">
+                  <div className="grid md:grid-cols-4 gap-4 mb-6">
                     <div>
                       <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Subject</label>
                       <Select value={selectedSubject} onValueChange={setSelectedSubject}>
@@ -745,6 +746,20 @@ export default function Practice() {
                         ))}
                       </div>
                     </div>
+                    
+                    <div>
+                      <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Number of Questions</label>
+                      <Input
+                        type="number"
+                        value={customQuestionCount}
+                        onChange={(e) => setCustomQuestionCount(Math.max(1, Math.min(50, parseInt(e.target.value) || 1)))}
+                        min="1"
+                        max="50"
+                        placeholder="Enter number"
+                        className="text-center"
+                      />
+                      <p className="text-xs text-edu-gray-500 mt-1">Min: 1, Max: 50</p>
+                    </div>
                   </div>
                   
                   <Button 
@@ -753,7 +768,7 @@ export default function Practice() {
                     disabled={!practiceQuestions || practiceQuestions.length === 0}
                   >
                     <Play className="w-5 h-5 mr-2" />
-                    Start Practice Session ({practiceQuestions?.length || 0} questions)
+                    Start Practice Session ({customQuestionCount} questions)
                   </Button>
                 </CardContent>
               </Card>

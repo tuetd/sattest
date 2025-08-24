@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -123,8 +124,7 @@ export default function MockTests() {
   const [showTestPlanGenerator, setShowTestPlanGenerator] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedDifficulties, setSelectedDifficulties] = useState<string[]>(["easy", "medium", "hard"]);
-  const [testDuration, setTestDuration] = useState("30");
-  const [questionCount, setQuestionCount] = useState("20");
+  const [questionCount, setQuestionCount] = useState(20);
 
   const { data: mockTests, isLoading } = useQuery<QuizWithResults[]>({
     queryKey: ["/api/mock-tests", selectedSubject],
@@ -425,34 +425,17 @@ export default function MockTests() {
                         </div>
 
                         <div>
-                          <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Duration (minutes)</label>
-                          <Select value={testDuration} onValueChange={setTestDuration}>
-                            <SelectTrigger>
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              <SelectItem value="15">15 minutes</SelectItem>
-                              <SelectItem value="30">30 minutes</SelectItem>
-                              <SelectItem value="45">45 minutes</SelectItem>
-                              <SelectItem value="60">60 minutes</SelectItem>
-                            </SelectContent>
-                          </Select>
-                        </div>
-
-                        <div>
-                          <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Questions</label>
-                          <Select value={questionCount} onValueChange={setQuestionCount}>
-                            <SelectTrigger>
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              <SelectItem value="10">10 questions</SelectItem>
-                              <SelectItem value="15">15 questions</SelectItem>
-                              <SelectItem value="20">20 questions</SelectItem>
-                              <SelectItem value="25">25 questions</SelectItem>
-                              <SelectItem value="30">30 questions</SelectItem>
-                            </SelectContent>
-                          </Select>
+                          <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Number of Questions</label>
+                          <Input
+                            type="number"
+                            value={questionCount}
+                            onChange={(e) => setQuestionCount(Math.max(1, Math.min(50, parseInt(e.target.value) || 1)))}
+                            min="1"
+                            max="50"
+                            placeholder="Enter number of questions"
+                            className="text-center"
+                          />
+                          <p className="text-xs text-edu-gray-500 mt-1">Min: 1, Max: 50 questions</p>
                         </div>
                       </div>
 

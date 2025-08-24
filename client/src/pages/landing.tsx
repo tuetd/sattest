@@ -375,12 +375,12 @@ export default function Landing() {
             
             <div className="flex items-center space-x-4">
               <Link to="/login">
-                <Button variant="ghost" className="text-gray-700 hover:text-blue-600 font-medium">
+                <Button variant="ghost" className="text-edu-gray-600 hover:text-edu-blue font-medium">
                   Log In
                 </Button>
               </Link>
               <Link to="/signup">
-                <Button className="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2">
+                <Button className="bg-edu-blue hover:bg-blue-700 text-white font-medium px-6 py-2">
                   Sign Up
                 </Button>
               </Link>
@@ -399,25 +399,25 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-4xl mx-auto">
             <div className="mb-6 leading-tight">
-              <div className="text-5xl md:text-6xl font-bold text-gray-800 mb-3">Study Less.</div>
-              <div className="text-7xl md:text-8xl font-black" style={{ background: 'linear-gradient(to right, #00bf8f, #0074ff)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+              <div className="text-5xl md:text-6xl font-bold text-edu-gray-800 mb-3">Study Less.</div>
+              <div className="text-7xl md:text-8xl font-black" style={{ background: 'linear-gradient(to right, #00CC7A, #0066FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
                 Score More
               </div>
             </div>
             
-            <p className="text-xl text-gray-700 mb-8 leading-relaxed max-w-3xl mx-auto">
+            <p className="text-xl text-edu-gray-600 mb-8 leading-relaxed max-w-3xl mx-auto">
               No random drills. No generic reviews. Every session is designed to improve your score. 
               Our system learns what you need and gives you only the most effective questions and lessons.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
               <Link to="/dashboard">
-                <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold transform hover:scale-105 transition-all duration-300">
+                <Button size="lg" className="bg-edu-blue text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold transform hover:scale-105 transition-all duration-300">
                   Try Dashboard Now <ChevronRight className="w-8 h-8 ml-4" />
                 </Button>
               </Link>
               <Link to="/signup">
-                <Button size="lg" variant="outline" className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 px-24 py-12 text-3xl font-bold transform hover:scale-105 transition-all duration-300">
+                <Button size="lg" variant="outline" className="border-2 border-edu-blue text-edu-blue hover:bg-edu-blue-ultralight px-24 py-12 text-3xl font-bold transform hover:scale-105 transition-all duration-300">
                   Sign Up Free <ChevronRight className="w-8 h-8 ml-4" />
                 </Button>
               </Link>
@@ -425,13 +425,13 @@ export default function Landing() {
 
             <div className="grid md:grid-cols-3 gap-6 mt-10">
               <div className="text-center p-8">
-                <div className="text-gray-800 font-bold text-lg leading-tight">Unlimited Practice Questions</div>
+                <div className="text-edu-gray-800 font-bold text-lg leading-tight">Unlimited Practice Questions</div>
               </div>
               <div className="text-center p-8">
-                <div className="text-gray-800 font-bold text-lg leading-tight">Significant Score Boost in Under 3 Weeks</div>
+                <div className="text-edu-gray-800 font-bold text-lg leading-tight">Significant Score Boost in Under 3 Weeks</div>
               </div>
               <div className="text-center p-8">
-                <div className="text-gray-800 font-bold text-lg leading-tight">On-Demand Tutor Support</div>
+                <div className="text-edu-gray-800 font-bold text-lg leading-tight">On-Demand Tutor Support</div>
               </div>
             </div>
 
@@ -439,15 +439,15 @@ export default function Landing() {
             <div className="grid md:grid-cols-3 gap-8 mt-3">
               <div className="text-center p-6 bg-edu-card-white rounded-xl hover:transition-all duration-300 border border-edu-pearl hover:scale-105 hover:-translate-y-1">
                 <AnimatedCounter end={87} suffix="%" duration={1200} />
-                <div className="text-lg font-semibold text-gray-700">Students improved within 4 weeks</div>
+                <div className="text-lg font-semibold text-edu-gray-600">Students improved within 4 weeks</div>
               </div>
               <div className="text-center p-6 bg-edu-card-white rounded-xl hover:transition-all duration-300 border border-edu-pearl hover:scale-105 hover:-translate-y-1">
                 <AnimatedCounter end={320} prefix="+" duration={1000} />
-                <div className="text-lg font-semibold text-gray-700">Average point increase</div>
+                <div className="text-lg font-semibold text-edu-gray-600">Average point increase</div>
               </div>
               <div className="text-center p-6 bg-edu-card-white rounded-xl hover:transition-all duration-300 border border-edu-pearl hover:scale-105 hover:-translate-y-1">
                 <AnimatedCounter end={15000} suffix="+" duration={1500} />
-                <div className="text-lg font-semibold text-gray-700">Students helped</div>
+                <div className="text-lg font-semibold text-edu-gray-600">Students helped</div>
               </div>
             </div>
           </div>
@@ -458,7 +458,7 @@ export default function Landing() {
       <section className="py-14 bg-edu-blue-ultralight -mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 pt-16">
-            <h2 className="text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="text-5xl font-bold text-edu-gray-800 mb-6">
               Proven Results from <span className="text-edu-green">Real Students</span>
             </h2>
           </div>
@@ -527,7 +527,7 @@ export default function Landing() {
       <section className="py-16 bg-edu-off-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="text-5xl font-bold text-edu-gray-800 mb-6">
               Everything You Need to <span className="text-edu-blue">Excel</span>
             </h2>
             <p className="text-xl text-edu-gray-600 max-w-2xl mx-auto">
@@ -552,18 +552,18 @@ export default function Landing() {
       </section>
 
       {/* How It Works */}
-      <section className="py-16 bg-gray-50 relative overflow-hidden">
+      <section className="py-16 bg-edu-pearl relative overflow-hidden">
         {/* Background decorations */}
-        <div className="absolute top-20 left-10 w-32 h-32 bg-blue-300/20 rounded-full blur-2xl"></div>
-        <div className="absolute bottom-20 right-10 w-40 h-40 bg-purple-300/20 rounded-full blur-2xl"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-indigo-300/20 rounded-full blur-xl"></div>
+        <div className="absolute top-20 left-10 w-32 h-32 bg-edu-blue/20 rounded-full blur-2xl"></div>
+        <div className="absolute bottom-20 right-10 w-40 h-40 bg-edu-purple/20 rounded-full blur-2xl"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-edu-primary/20 rounded-full blur-xl"></div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
-            <h2 className="text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="text-5xl font-bold text-edu-gray-800 mb-6">
               How It <span className="text-edu-blue">Works</span>
             </h2>
-            <p className="text-xl text-gray-700 max-w-2xl mx-auto">
+            <p className="text-xl text-edu-gray-600 max-w-2xl mx-auto">
               Get started in minutes with our proven 4-step process
             </p>
           </div>
@@ -573,10 +573,10 @@ export default function Landing() {
               <div key={index} className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
                 {/* Content Side */}
                 <div className={`lg:w-1/3 text-center lg:text-left ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                  <h3 className="text-2xl font-bold text-edu-gray-800 mb-4">
                     {step.title.replace(/^\d+\.\s*/, '')}
                   </h3>
-                  <p className="text-lg text-gray-700 leading-relaxed mb-6">
+                  <p className="text-lg text-edu-gray-600 leading-relaxed mb-6">
                     {step.description}
                   </p>
                   {index < howItWorks.length - 1 && (
@@ -845,7 +845,7 @@ export default function Landing() {
           
           <div className="flex justify-center mt-16">
             <Link to="/signup">
-              <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold hover:transform hover:scale-105 transition-all duration-300">
+              <Button size="lg" className="bg-edu-blue text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold hover:transform hover:scale-105 transition-all duration-300">
                 Start Now <ChevronRight className="w-8 h-8 ml-4" />
               </Button>
             </Link>
@@ -857,95 +857,95 @@ export default function Landing() {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="text-5xl font-bold text-edu-gray-800 mb-6">
               Trusted by <span className="text-edu-blue">Education Professionals</span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-xl text-edu-gray-600 max-w-3xl mx-auto">
               Our platform is designed and validated by experienced educators who understand what students need to succeed
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105">
+            <div className="text-center p-8 bg-edu-card-white rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-edu-pearl hover:scale-105">
               <div className="w-16 h-16 bg-edu-blue rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold text-gray-800 mb-4">
+              <h3 className="text-xl font-semibold text-edu-gray-800 mb-4">
                 Expert-Validated Content
               </h3>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-edu-gray-600 leading-relaxed">
                 All practice questions and study materials reviewed by former SAT instructors with 10+ years of experience
               </p>
             </div>
 
-            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105">
+            <div className="text-center p-8 bg-edu-card-white rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-edu-pearl hover:scale-105">
               <div className="w-16 h-16 bg-edu-green rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C20.832 18.477 19.246 18 17.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold text-gray-800 mb-4">
+              <h3 className="text-xl font-semibold text-edu-gray-800 mb-4">
                 Curriculum-Aligned Learning
               </h3>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-edu-gray-600 leading-relaxed">
                 Built by certified math educators following Common Core and state standards for maximum effectiveness
               </p>
             </div>
 
-            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105">
+            <div className="text-center p-8 bg-edu-card-white rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-edu-pearl hover:scale-105">
               <div className="w-16 h-16 bg-edu-purple rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 515.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold text-gray-800 mb-4">
+              <h3 className="text-xl font-semibold text-edu-gray-800 mb-4">
                 Teacher-Recommended Platform
               </h3>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-edu-gray-600 leading-relaxed">
                 Trusted by top math teachers and academic coaches nationwide for student preparation and progress tracking
               </p>
             </div>
 
-            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105">
+            <div className="text-center p-8 bg-edu-card-white rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-edu-pearl hover:scale-105">
               <div className="w-16 h-16 bg-edu-orange rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold text-gray-800 mb-4">
+              <h3 className="text-xl font-semibold text-edu-gray-800 mb-4">
                 Proven Results & Analytics
               </h3>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-edu-gray-600 leading-relaxed">
                 Research-backed methodologies with detailed analytics trusted by education professionals for measurable outcomes
               </p>
             </div>
 
-            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105">
+            <div className="text-center p-8 bg-edu-card-white rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-edu-pearl hover:scale-105">
               <div className="w-16 h-16 bg-edu-cyan rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"/>
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold text-gray-800 mb-4">
+              <h3 className="text-xl font-semibold text-edu-gray-800 mb-4">
                 Adaptive Learning Technology
               </h3>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-edu-gray-600 leading-relaxed">
                 AI-powered personalization developed with input from cognitive scientists and educational technology experts
               </p>
             </div>
 
-            <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105">
+            <div className="text-center p-8 bg-edu-card-white rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-edu-pearl hover:scale-105">
               <div className="w-16 h-16 bg-edu-primary rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold text-gray-800 mb-4">
+              <h3 className="text-xl font-semibold text-edu-gray-800 mb-4">
                 Student-Centered Design
               </h3>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-edu-gray-600 leading-relaxed">
                 Every feature designed with student wellness and engagement in mind, guided by experienced counselors and educators
               </p>
             </div>
@@ -956,13 +956,13 @@ export default function Landing() {
       </section>
 
       {/* Platform Preview/Demo Section */}
-      <section className="py-20 bg-gradient-to-b from-white to-gray-50">
+      <section className="py-20 bg-gradient-to-b from-edu-cream to-edu-pearl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="text-5xl font-bold text-edu-gray-800 mb-6">
               See Inside <span className="text-edu-blue">AcePrep</span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-xl text-edu-gray-600 max-w-3xl mx-auto">
               Take a look at the actual platform your student will be using. No surprises, just powerful learning tools.
             </p>
           </div>

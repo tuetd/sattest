@@ -222,10 +222,6 @@ export default function Practice() {
 
   const generateFullTest = () => {
     // Logic to generate comprehensive test based on user's past materials and progress
-    toast({
-      title: "Full Test Generated!",
-      description: "Your personalized test is ready with 35 questions covering all your studied topics",
-    });
     startSession();
   };
 

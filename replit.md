@@ -12,6 +12,7 @@ AcePrep is a specialized mathematics learning platform focused on Algebra and Ge
 - **Flat Design Implementation**: Removed all box shadows throughout application for complete flat design aesthetic, updated global CSS to disable shadow utilities, replaced shadow effects with subtle color transitions for interactive elements
 - **Practice Questions Enhancement**: Removed "Start Adaptive Practice" and added "Generate Full Test" section based on past materials and progress, updated custom practice generator with multiple difficulty level selection using checkboxes
 - **Quick Start Practice Redesign**: Removed icons from Quick Start Practice section, made practice options dynamically change based on selected subject (Algebra, Geometry, SAT Prep) with subject-specific categories and descriptions
+- **Mock Tests Subject Filtering**: Updated Mock Tests page to filter completed tests and recent results based on selected subject, showing only relevant test history for Algebra, Geometry, or SAT Prep
 
 # User Preferences
 

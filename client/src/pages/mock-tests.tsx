@@ -129,6 +129,67 @@ export default function MockTests() {
     queryFn: () => fetch(`/api/mock-tests?subject=${selectedSubject}`).then(res => res.json()),
   });
 
+  // Mock completed test results for all subjects
+  const allResults: MockTestResult[] = [
+    {
+      id: "result-1",
+      testId: "algebra-1",
+      subject: "algebra",
+      score: 85,
+      totalQuestions: 15,
+      timeSpent: 1800,
+      completedAt: "2025-01-30T10:30:00Z"
+    },
+    {
+      id: "result-2",
+      testId: "algebra-2",
+      subject: "algebra",
+      score: 92,
+      totalQuestions: 20,
+      timeSpent: 2100,
+      completedAt: "2025-01-28T14:15:00Z"
+    },
+    {
+      id: "result-3",
+      testId: "geometry-1",
+      subject: "geometry",
+      score: 78,
+      totalQuestions: 12,
+      timeSpent: 1500,
+      completedAt: "2025-01-29T16:45:00Z"
+    },
+    {
+      id: "result-4",
+      testId: "geometry-2",
+      subject: "geometry",
+      score: 88,
+      totalQuestions: 18,
+      timeSpent: 1950,
+      completedAt: "2025-01-27T11:20:00Z"
+    },
+    {
+      id: "result-5",
+      testId: "sat-1",
+      subject: "sat",
+      score: 74,
+      totalQuestions: 40,
+      timeSpent: 3600,
+      completedAt: "2025-01-26T09:00:00Z"
+    },
+    {
+      id: "result-6",
+      testId: "sat-2",
+      subject: "sat",
+      score: 82,
+      totalQuestions: 35,
+      timeSpent: 3200,
+      completedAt: "2025-01-24T13:30:00Z"
+    }
+  ];
+
+  // Filter results based on selected subject
+  const filteredResults = allResults.filter(result => result.subject === selectedSubject);
+
   const { data: results } = useQuery<MockTestResult[]>({
     queryKey: ["/api/mock-test-results", selectedSubject],
     queryFn: () => fetch(`/api/mock-test-results?subject=${selectedSubject}`).then(res => res.json()),
@@ -443,53 +504,55 @@ export default function MockTests() {
             </Card>
 
             {/* Completed Tests Section */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Completed Tests</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg bg-green-25 hover:bg-green-50 transition-colors">
-                    <div className="flex items-center space-x-4">
-                      <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                        <CheckCircle className="w-6 h-6 text-green-600" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold text-edu-gray-800">Algebra Assessment</h3>
-                        <div className="flex items-center space-x-4 text-sm text-edu-gray-600">
-                          <div className="flex items-center space-x-1">
-                            <Clock className="w-4 h-4" />
-                            <span>30 minutes</span>
+            {filteredResults.length > 0 && (
+              <Card>
+                <CardHeader>
+                  <CardTitle>Completed {subjects.find(s => s.id === selectedSubject)?.name} Tests</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {filteredResults.map((result) => (
+                      <div key={result.id} className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg bg-green-25 hover:bg-green-50 transition-colors">
+                        <div className="flex items-center space-x-4">
+                          <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <CheckCircle className="w-6 h-6 text-green-600" />
                           </div>
-                          <div className="flex items-center space-x-1">
-                            <BookOpen className="w-4 h-4" />
-                            <span>15 questions</span>
+                          <div>
+                            <h3 className="font-semibold text-edu-gray-800">
+                              {result.subject.charAt(0).toUpperCase() + result.subject.slice(1)} Assessment
+                            </h3>
+                            <div className="flex items-center space-x-4 text-sm text-edu-gray-600">
+                              <div className="flex items-center space-x-1">
+                                <Clock className="w-4 h-4" />
+                                <span>{Math.floor(result.timeSpent / 60)} minutes</span>
+                              </div>
+                              <div className="flex items-center space-x-1">
+                                <BookOpen className="w-4 h-4" />
+                                <span>{result.totalQuestions} questions</span>
+                              </div>
+                              <Badge variant="secondary">Mixed</Badge>
+                            </div>
+                            <div className="text-sm text-green-600 mt-1 font-medium">
+                              ✓ Completed • Score: {result.score}% • {new Date(result.completedAt).toLocaleDateString()}
+                            </div>
                           </div>
-                          <Badge variant="secondary" className="capitalize">
-                            Mixed
-                          </Badge>
                         </div>
-                        <div className="text-sm text-green-600 mt-1 font-medium">
-                          ✓ Completed • Score: 80% • 3 days ago
-                        </div>
-                      </div>
-                    </div>
-                    <Dialog>
-                      <DialogTrigger asChild>
-                        <Button 
-                          className="bg-green-600 hover:bg-green-700 text-white"
-                          data-testid="report-summary-button"
-                        >
-                          <BarChart3 className="w-4 h-4 mr-2" />
-                          Report Summary
-                        </Button>
-                      </DialogTrigger>
-                      <DialogContent className="max-w-6xl max-h-[80vh] overflow-y-auto">
-                        <DialogHeader>
-                          <DialogTitle className="text-2xl font-bold">
-                            Test Report: Algebra Assessment
-                          </DialogTitle>
-                        </DialogHeader>
+                        <Dialog>
+                          <DialogTrigger asChild>
+                            <Button 
+                              className="bg-green-600 hover:bg-green-700 text-white"
+                              data-testid={`report-summary-${result.id}`}
+                            >
+                              <BarChart3 className="w-4 h-4 mr-2" />
+                              Report Summary
+                            </Button>
+                          </DialogTrigger>
+                          <DialogContent className="max-w-6xl max-h-[80vh] overflow-y-auto">
+                            <DialogHeader>
+                              <DialogTitle className="text-2xl font-bold">
+                                Test Report: {result.subject.charAt(0).toUpperCase() + result.subject.slice(1)} Assessment
+                              </DialogTitle>
+                            </DialogHeader>
                         
                         {/* Report Overview */}
                         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
@@ -567,24 +630,80 @@ export default function MockTests() {
                           </Table>
                         </div>
 
-                        {/* Performance Summary */}
+                            {/* Report Overview */}
+                            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                              <Card>
+                                <CardContent className="p-4 text-center">
+                                  <div className="text-2xl font-bold text-edu-blue">{result.score}%</div>
+                                  <div className="text-sm text-gray-600">Final Score</div>
+                                </CardContent>
+                              </Card>
+                              <Card>
+                                <CardContent className="p-4 text-center">
+                                  <div className="text-2xl font-bold text-edu-green">{Math.round(result.score * result.totalQuestions / 100)}</div>
+                                  <div className="text-sm text-gray-600">Correct Answers</div>
+                                </CardContent>
+                              </Card>
+                              <Card>
+                                <CardContent className="p-4 text-center">
+                                  <div className="text-2xl font-bold text-edu-gray-800">{result.totalQuestions}</div>
+                                  <div className="text-sm text-gray-600">Total Questions</div>
+                                </CardContent>
+                              </Card>
+                              <Card>
+                                <CardContent className="p-4 text-center">
+                                  <div className="text-2xl font-bold text-edu-warning">
+                                    {Math.floor(result.timeSpent / 60)}m {result.timeSpent % 60}s
+                                  </div>
+                                  <div className="text-sm text-gray-600">Time Spent</div>
+                                </CardContent>
+                              </Card>
+                            </div>
 
-                      </DialogContent>
-                    </Dialog>
+                            {/* Performance Summary */}
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                              <Card>
+                                <CardHeader>
+                                  <CardTitle>Performance Summary</CardTitle>
+                                </CardHeader>
+                                <CardContent>
+                                  <div className="space-y-3">
+                                    <div className="flex justify-between items-center">
+                                      <span>Overall Performance</span>
+                                      <span className={`font-bold ${result.score >= 80 ? 'text-green-600' : result.score >= 60 ? 'text-yellow-600' : 'text-red-600'}`}>
+                                        {result.score >= 80 ? 'Excellent' : result.score >= 60 ? 'Good' : 'Needs Improvement'}
+                                      </span>
+                                    </div>
+                                    <div className="flex justify-between items-center">
+                                      <span>Time Management</span>
+                                      <span className="font-bold text-blue-600">Efficient</span>
+                                    </div>
+                                    <div className="flex justify-between items-center">
+                                      <span>Accuracy Rate</span>
+                                      <span className="font-bold text-green-600">{result.score}%</span>
+                                    </div>
+                                  </div>
+                                </CardContent>
+                              </Card>
+                            </div>
+                          </DialogContent>
+                        </Dialog>
+                      </div>
+                    ))}
                   </div>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            )}
 
             {/* Recent Results */}
-            {results && results.length > 0 && (
+            {filteredResults.length > 0 && (
               <Card>
                 <CardHeader>
-                  <CardTitle>Recent Results</CardTitle>
+                  <CardTitle>Recent {subjects.find(s => s.id === selectedSubject)?.name} Results</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    {results.slice(0, 5).map((result) => (
+                    {filteredResults.slice(0, 5).map((result) => (
                       <div 
                         key={result.id}
                         className="flex items-center justify-between p-3 bg-edu-gray-50 rounded-lg"

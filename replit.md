@@ -23,6 +23,7 @@ AcePrep is a specialized mathematics learning platform focused on Algebra and Ge
 - **SAT Capitalization**: Implemented proper "SAT" capitalization throughout application with formatSubjectName helper function
 - **UI Helper Text Cleanup**: Removed "Min: 1, Max: 50 questions" helper text from custom test generators while maintaining input validation
 - **Custom Question Input Enhancement**: Replaced Questions dropdown with custom number input field allowing users to type any number of questions (1-50) in practice generator
+- **Design Consistency Improvement**: Updated Mock Tests Custom Test Generator to match Practice page layout with 3-column grid, single difficulty dropdown, and consistent field arrangement
 
 # User Preferences
 

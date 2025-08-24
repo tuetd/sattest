@@ -143,57 +143,63 @@ export default function MockTests() {
   const allResults: MockTestResult[] = [
     {
       id: "result-1",
-      testId: "algebra-1",
       subject: "algebra",
+      userId: "user-1",
       score: 85,
       totalQuestions: 15,
       timeSpent: 1800,
-      completedAt: "2025-01-30T10:30:00Z"
+      weakAreas: ["quadratic_equations"],
+      completedAt: new Date("2025-01-30T10:30:00Z")
     },
     {
       id: "result-2",
-      testId: "algebra-2",
       subject: "algebra",
+      userId: "user-1",
       score: 92,
       totalQuestions: 20,
       timeSpent: 2100,
-      completedAt: "2025-01-28T14:15:00Z"
+      weakAreas: ["factoring"],
+      completedAt: new Date("2025-01-28T14:15:00Z")
     },
     {
       id: "result-3",
-      testId: "geometry-1",
       subject: "geometry",
+      userId: "user-1",
       score: 78,
       totalQuestions: 12,
       timeSpent: 1500,
-      completedAt: "2025-01-29T16:45:00Z"
+      weakAreas: ["area_perimeter", "angles"],
+      completedAt: new Date("2025-01-29T16:45:00Z")
     },
     {
       id: "result-4",
-      testId: "geometry-2",
       subject: "geometry",
+      userId: "user-1",
       score: 88,
       totalQuestions: 18,
       timeSpent: 1950,
-      completedAt: "2025-01-27T11:20:00Z"
+      weakAreas: ["triangles"],
+      completedAt: new Date("2025-01-27T11:20:00Z")
     },
     {
       id: "result-5",
-      testId: "sat-1",
       subject: "sat",
+      userId: "user-1",
       score: 74,
       totalQuestions: 40,
       timeSpent: 3600,
-      completedAt: "2025-01-26T09:00:00Z"
+      weakAreas: ["calculator_section", "no_calculator_section"],
+      completedAt: new Date("2025-01-26T09:00:00Z")
     },
     {
       id: "result-6",
-      testId: "sat-2",
       subject: "sat",
+      userId: "user-1",
       score: 82,
       totalQuestions: 35,
       timeSpent: 3200,
-      completedAt: "2025-01-24T13:30:00Z"
+      weakAreas: ["heart_of_algebra"],
+      completedAt: new Date("2025-01-24T13:30:00Z")
     }
   ];
 
@@ -213,15 +219,14 @@ export default function MockTests() {
     const params = new URLSearchParams({
       subject: selectedSubject,
       category: selectedCategory,
-      difficulty: selectedDifficulty,
-      duration: testDuration,
-      questions: questionCount,
+      difficulty: selectedDifficulties[0] || "mixed",
+      questions: questionCount.toString(),
       type: 'custom'
     });
     
     toast({
       title: "Generating Custom Test",
-      description: `Creating ${questionCount} questions for ${testDuration} minutes`
+      description: `Creating ${questionCount} questions`
     });
     
     // Navigate to generated test
@@ -382,57 +387,50 @@ export default function MockTests() {
 
                   {showTestPlanGenerator && (
                     <div className="space-y-4 p-4 bg-edu-gray-50 rounded-lg">
-                      <div className="space-y-4">
-                        <div className="grid md:grid-cols-2 gap-3">
-                          <div>
-                            <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Category</label>
-                            <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                              <SelectTrigger>
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                {categories[selectedSubject as keyof typeof categories]?.map((category) => (
-                                  <SelectItem key={category.id} value={category.id}>
-                                    {category.name}
-                                  </SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
-                          </div>
-
-                          <div>
-                            <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Number of Questions</label>
-                            <Input
-                              type="number"
-                              value={questionCount}
-                              onChange={(e) => setQuestionCount(Math.max(1, Math.min(50, parseInt(e.target.value) || 1)))}
-                              min="1"
-                              max="50"
-                              placeholder="Enter number of questions"
-                              className="text-center"
-                            />
-                          </div>
+                      <div className="grid md:grid-cols-3 gap-4">
+                        <div>
+                          <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Category</label>
+                          <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+                            <SelectTrigger>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {categories[selectedSubject as keyof typeof categories]?.map((category) => (
+                                <SelectItem key={category.id} value={category.id}>
+                                  {category.name}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
                         </div>
 
                         <div>
                           <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Difficulty</label>
-                          <div className="space-y-2">
-                            {difficulties.map((difficulty) => (
-                              <div key={difficulty.id} className="flex items-center space-x-2">
-                                <Checkbox 
-                                  id={`test-difficulty-${difficulty.id}`}
-                                  checked={selectedDifficulties.includes(difficulty.id)}
-                                  onCheckedChange={() => toggleDifficulty(difficulty.id)}
-                                />
-                                <label 
-                                  htmlFor={`test-difficulty-${difficulty.id}`}
-                                  className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                                >
+                          <Select value={selectedDifficulties[0] || "mixed"} onValueChange={(value) => setSelectedDifficulties([value])}>
+                            <SelectTrigger>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {difficulties.map((difficulty) => (
+                                <SelectItem key={difficulty.id} value={difficulty.id}>
                                   {difficulty.name}
-                                </label>
-                              </div>
-                            ))}
-                          </div>
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        <div>
+                          <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Number of Questions</label>
+                          <Input
+                            type="number"
+                            value={questionCount}
+                            onChange={(e) => setQuestionCount(Math.max(1, Math.min(50, parseInt(e.target.value) || 1)))}
+                            min="1"
+                            max="50"
+                            placeholder="Enter number of questions"
+                            className="text-center"
+                          />
                         </div>
                       </div>
 
@@ -479,7 +477,7 @@ export default function MockTests() {
                               <Badge variant="secondary">Mixed</Badge>
                             </div>
                             <div className="text-sm text-green-600 mt-1 font-medium">
-                              ✓ Completed • Score: {result.score}% • {new Date(result.completedAt).toLocaleDateString()}
+                              ✓ Completed • Score: {result.score}% • {result.completedAt?.toLocaleDateString()}
                             </div>
                           </div>
                         </div>

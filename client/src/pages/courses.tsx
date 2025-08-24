@@ -37,12 +37,7 @@ export default function Courses() {
     // Search is handled by the query key change
   };
 
-  const clearFilters = () => {
-    setSelectedSubject("");
-    setSearchQuery("");
-  };
 
-  const activeFiltersCount = (selectedSubject ? 1 : 0) + (searchQuery ? 1 : 0);
 
   return (
     <div className="min-h-screen bg-edu-gray-50">
@@ -80,11 +75,7 @@ export default function Courses() {
                 {subject.name}
               </Button>
             ))}
-            {activeFiltersCount > 0 && (
-              <Button variant="ghost" size="sm" onClick={clearFilters}>
-                Clear Filters ({activeFiltersCount})
-              </Button>
-            )}
+
           </div>
         </div>
 
@@ -109,12 +100,9 @@ export default function Courses() {
           <div className="text-center py-12">
             <div className="text-6xl mb-4">📚</div>
             <h3 className="text-xl font-semibold text-edu-gray-800 mb-2">No courses found</h3>
-            <p className="text-edu-gray-600 mb-4">
+            <p className="text-edu-gray-600">
               Try adjusting your search or filter criteria
             </p>
-            <Button onClick={clearFilters} variant="outline">
-              Clear Filters
-            </Button>
           </div>
         )}
       </div>

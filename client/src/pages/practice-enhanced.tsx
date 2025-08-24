@@ -93,6 +93,7 @@ export default function Practice() {
   const [similarQuestions, setSimilarQuestions] = useState<Question[]>([]);
   const [similarAnswers, setSimilarAnswers] = useState<Map<string, number>>(new Map());
   const [similarSubmitted, setSimilarSubmitted] = useState<Set<string>>(new Set());
+  const [similarQuestionsSource, setSimilarQuestionsSource] = useState<number | null>(null); // Track which question generated similar questions
   
   // Timer state - includes countdown timer for suggested time per question (2 minutes = 120 seconds)
   const SUGGESTED_TIME_PER_QUESTION = 120;
@@ -324,6 +325,17 @@ export default function Practice() {
   const nextQuestion = () => {
     if (currentQuestionIndex < mockQuestions.length - 1) {
       const nextIndex = currentQuestionIndex + 1;
+      
+      // Clear similar questions unless moving to the question that generated them
+      if (similarQuestionsSource !== nextIndex) {
+        setSimilarQuestions([]);
+        setShowSimilarQuestion(false);
+        setSimilarAnswers(new Map());
+        setSimilarSubmitted(new Set());
+        setSimilarCountdowns(new Map());
+        setSimilarQuestionsSource(null);
+      }
+      
       setCurrentQuestionIndex(nextIndex);
       
       // Load saved answer for next question
@@ -346,6 +358,17 @@ export default function Practice() {
   const previousQuestion = () => {
     if (currentQuestionIndex > 0) {
       const prevIndex = currentQuestionIndex - 1;
+      
+      // Clear similar questions unless moving to the question that generated them
+      if (similarQuestionsSource !== prevIndex) {
+        setSimilarQuestions([]);
+        setShowSimilarQuestion(false);
+        setSimilarAnswers(new Map());
+        setSimilarSubmitted(new Set());
+        setSimilarCountdowns(new Map());
+        setSimilarQuestionsSource(null);
+      }
+      
       setCurrentQuestionIndex(prevIndex);
       
       // Load saved answer for previous question
@@ -522,6 +545,7 @@ export default function Practice() {
     const newQuestion = generateSimilarQuestion(similarQuestions.length);
     setSimilarQuestions(prev => [...prev, newQuestion]);
     setShowSimilarQuestion(true);
+    setSimilarQuestionsSource(currentQuestionIndex); // Track which question generated similar questions
     // Initialize countdown timer for new similar question
     setSimilarCountdowns(prev => new Map(prev.set(newQuestion.id, SUGGESTED_TIME_PER_QUESTION)));
   };

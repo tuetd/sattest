@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
@@ -72,7 +73,7 @@ export default function Practice() {
   const [, setLocation] = useLocation();
   const [selectedSubject, setSelectedSubject] = useState("algebra");
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [selectedDifficulty, setSelectedDifficulty] = useState("all");
+  const [selectedDifficulties, setSelectedDifficulties] = useState<string[]>(["mixed"]);
   
   // Practice generator state
   const [showPracticeGenerator, setShowPracticeGenerator] = useState(false);
@@ -168,9 +169,15 @@ export default function Practice() {
 
   const generateCustomPractice = () => {
     // Logic to generate custom practice session based on selected options
+    const difficultyText = selectedDifficulties.length === 1 
+      ? selectedDifficulties[0] 
+      : selectedDifficulties.length === difficulties.length 
+        ? "all difficulty levels"
+        : `${selectedDifficulties.length} difficulty levels`;
+    
     toast({
       title: "Practice Session Generated!",
-      description: `Starting ${questionCount} ${selectedDifficulty} questions in ${selectedSubject}`,
+      description: `Starting ${questionCount} questions with ${difficultyText} in ${selectedSubject}`,
     });
     startSession();
   };
@@ -508,19 +515,30 @@ export default function Practice() {
                           </div>
 
                           <div>
-                            <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Difficulty</label>
-                            <Select value={selectedDifficulty} onValueChange={setSelectedDifficulty}>
-                              <SelectTrigger>
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                {difficulties.map((difficulty) => (
-                                  <SelectItem key={difficulty.id} value={difficulty.id}>
+                            <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Difficulty Levels</label>
+                            <div className="space-y-2 p-3 border rounded-lg bg-white">
+                              {difficulties.map((difficulty) => (
+                                <div key={difficulty.id} className="flex items-center space-x-2">
+                                  <Checkbox
+                                    id={`difficulty-${difficulty.id}`}
+                                    checked={selectedDifficulties.includes(difficulty.id)}
+                                    onCheckedChange={(checked) => {
+                                      if (checked) {
+                                        setSelectedDifficulties(prev => [...prev, difficulty.id]);
+                                      } else {
+                                        setSelectedDifficulties(prev => prev.filter(d => d !== difficulty.id));
+                                      }
+                                    }}
+                                  />
+                                  <label 
+                                    htmlFor={`difficulty-${difficulty.id}`}
+                                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
+                                  >
                                     {difficulty.name}
-                                  </SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
+                                  </label>
+                                </div>
+                              ))}
+                            </div>
                           </div>
 
                           <div>

@@ -635,13 +635,26 @@ export default function Dashboard() {
                   const getViewSpecificData = () => {
                     switch (progressView) {
                       case 'today':
-                        return {
-                          title: `Today's ${selectedCourse === 'algebra' ? 'Algebra' : selectedCourse === 'geometry' ? 'Geometry' : 'SAT'} Plan`,
-                          tasks: [
-                            { name: "Complete 15 practice questions", completed: 12, total: 15, status: "progress" },
-                            { name: "Review yesterday's mistakes", completed: 1, total: 1, status: "completed" },
-                            { name: "Watch theory video", completed: 0, total: 1, status: "pending" }
+                        const todayUnits = {
+                          algebra: [
+                            { unit: "Linear Equations - Chapter 3", status: "completed" },
+                            { unit: "Quadratic Functions - Chapter 4", status: "progress" },
+                            { unit: "Polynomial Operations - Chapter 5", status: "pending" }
                           ],
+                          geometry: [
+                            { unit: "Triangle Properties - Chapter 8", status: "completed" },
+                            { unit: "Circle Theorems - Chapter 9", status: "progress" },
+                            { unit: "Area & Perimeter - Chapter 10", status: "pending" }
+                          ],
+                          SAT: [
+                            { unit: "Algebra Review - Functions", status: "completed" },
+                            { unit: "Geometry - Coordinate Plane", status: "progress" },
+                            { unit: "Data Analysis - Statistics", status: "pending" }
+                          ]
+                        };
+                        return {
+                          title: `Today's Study Units - ${selectedCourse === 'algebra' ? 'Algebra' : selectedCourse === 'geometry' ? 'Geometry' : 'SAT Prep'}`,
+                          units: todayUnits[selectedCourse],
                           timeSpent: "1h 25m",
                           targetTime: "2h 0m"
                         };
@@ -677,15 +690,43 @@ export default function Dashboard() {
                             </div>
                             <div className="text-right">
                               <div className={`text-2xl font-bold ${data.textColor}`}>
-                                {Math.round((viewData.tasks.filter(t => t.status === 'completed').length / viewData.tasks.length) * 100)}%
+                                {viewData.units ? 
+                                  Math.round((viewData.units.filter(u => u.status === 'completed').length / viewData.units.length) * 100) :
+                                  viewData.tasks ? 
+                                    Math.round((viewData.tasks.filter(t => t.status === 'completed').length / viewData.tasks.length) * 100) :
+                                    0
+                                }%
                               </div>
                               <div className="text-xs text-edu-gray-500">Complete</div>
                             </div>
                           </div>
 
-                          {/* Task List */}
+                          {/* Study Units List */}
                           <div className="space-y-2">
-                            {viewData.tasks.map((task, index) => (
+                            {viewData.units ? viewData.units.map((unit, index) => (
+                              <div key={index} className="flex items-center justify-between p-3 bg-white rounded-lg border border-edu-gray-100">
+                                <div className="flex items-center space-x-3">
+                                  <div className={`w-6 h-6 rounded-full flex items-center justify-center ${
+                                    unit.status === 'completed' ? 'bg-green-100 text-green-600' :
+                                    unit.status === 'progress' ? 'bg-blue-100 text-blue-600' :
+                                    'bg-orange-100 text-orange-600'
+                                  }`}>
+                                    {unit.status === 'completed' ? <CheckCircle className="w-4 h-4" /> :
+                                     unit.status === 'progress' ? <Clock className="w-4 h-4" /> :
+                                     <BookOpen className="w-4 h-4" />}
+                                  </div>
+                                  <span className="text-sm font-medium text-edu-gray-800">{unit.unit}</span>
+                                </div>
+                                <span className={`text-xs px-2 py-1 rounded ${
+                                  unit.status === 'completed' ? 'bg-green-100 text-green-700' :
+                                  unit.status === 'progress' ? 'bg-blue-100 text-blue-700' :
+                                  'bg-orange-100 text-orange-700'
+                                }`}>
+                                  {unit.status === 'completed' ? 'Completed' :
+                                   unit.status === 'progress' ? 'In Progress' : 'To Study'}
+                                </span>
+                              </div>
+                            )) : viewData.tasks && viewData.tasks.map((task, index) => (
                               <div key={index} className="flex items-center justify-between p-3 bg-white rounded-lg border border-edu-gray-100">
                                 <div className="flex items-center space-x-3">
                                   <div className={`w-6 h-6 rounded-full flex items-center justify-center ${

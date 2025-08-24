@@ -416,11 +416,18 @@ export default function Lesson() {
                                 size="sm"
                                 onClick={toggleBookmark}
                                 className={bookmarkedQuestions.has(currentQuestion.id) ? 'text-yellow-600' : ''}
+                                data-testid="button-save-question"
                               >
                                 {bookmarkedQuestions.has(currentQuestion.id) ? (
-                                  <BookmarkCheck className="w-4 h-4" />
+                                  <>
+                                    <BookmarkCheck className="w-4 h-4 mr-2" />
+                                    Saved
+                                  </>
                                 ) : (
-                                  <Bookmark className="w-4 h-4" />
+                                  <>
+                                    <Bookmark className="w-4 h-4 mr-2" />
+                                    Save
+                                  </>
                                 )}
                               </Button>
                               <Button variant="ghost" size="sm">

@@ -11,6 +11,7 @@ AcePrep is a specialized mathematics learning platform focused on Algebra and Ge
 - **Design Consistency**: Maintained privacy-focused testimonials with first name + last initial format, applied seamless gradient transitions throughout landing page, removed icons from footer for minimalist design
 - **Flat Design Implementation**: Removed all box shadows throughout application for complete flat design aesthetic, updated global CSS to disable shadow utilities, replaced shadow effects with subtle color transitions for interactive elements
 - **Practice Questions Enhancement**: Removed "Start Adaptive Practice" and added "Generate Full Test" section based on past materials and progress, updated custom practice generator with multiple difficulty level selection using checkboxes
+- **Quick Start Practice Redesign**: Removed icons from Quick Start Practice section, made practice options dynamically change based on selected subject (Algebra, Geometry, SAT Prep) with subject-specific categories and descriptions
 
 # User Preferences
 

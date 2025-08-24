@@ -240,6 +240,28 @@ export default function Practice() {
     { id: "hard", name: "Hard" }
   ];
 
+  // Quick Start Practice options that change based on selected subject
+  const quickStartOptions = {
+    algebra: [
+      { title: "Linear Equations", description: "Solve basic linear equations", questionCount: 8, difficulty: "Easy" },
+      { title: "Polynomial Operations", description: "Add, subtract, and multiply polynomials", questionCount: 10, difficulty: "Medium" },
+      { title: "Quadratic Functions", description: "Graph and solve quadratic equations", questionCount: 12, difficulty: "Medium" },
+      { title: "Systems of Equations", description: "Solve systems using various methods", questionCount: 10, difficulty: "Hard" }
+    ],
+    geometry: [
+      { title: "Triangle Properties", description: "Angles and side relationships", questionCount: 8, difficulty: "Easy" },
+      { title: "Circle Theorems", description: "Arc length, area, and chord properties", questionCount: 10, difficulty: "Medium" },
+      { title: "Coordinate Geometry", description: "Distance, midpoint, and slope formulas", questionCount: 12, difficulty: "Medium" },
+      { title: "3D Shapes & Volume", description: "Surface area and volume calculations", questionCount: 10, difficulty: "Hard" }
+    ],
+    "sat-prep": [
+      { title: "Heart of Algebra", description: "Linear equations and systems", questionCount: 15, difficulty: "Medium" },
+      { title: "Problem Solving", description: "Data analysis and advanced math", questionCount: 18, difficulty: "Medium" },
+      { title: "Passport to Advanced Math", description: "Complex equations and functions", questionCount: 16, difficulty: "Hard" },
+      { title: "Additional Topics", description: "Geometry, trigonometry, and complex numbers", questionCount: 12, difficulty: "Hard" }
+    ]
+  };
+
   // Answer selection
   const selectAnswer = (answerIndex: number) => {
     if (!showAnswer) {
@@ -252,25 +274,6 @@ export default function Practice() {
     if (selectedAnswer !== null) {
       setShowAnswer(true);
       setIsTimerRunning(false);
-      
-      // Check for achievements when answering questions
-      const isCorrect = selectedAnswer === currentQuestion.correctAnswer;
-      if (isCorrect) {
-        // Simulate achievement progress update
-        const newStats = {
-          questionsAnswered: 48, // Increment
-          correctAnswers: 39, // Increment if correct
-          currentStreak: isCorrect ? 4 : 0,
-          longestStreak: 8,
-          testsCompleted: 2,
-          perfectScores: 0,
-          daysActive: 5,
-          algebraProgress: 87,
-          geometryProgress: 72,
-          satProgress: 45
-        };
-        updateProgress(newStats);
-      }
       
       // Add AI feedback to chat
       const feedbackMessage: ChatMessage = {
@@ -609,71 +612,21 @@ export default function Practice() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
-                      <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-edu-light-blue rounded-lg flex items-center justify-center">
-                          <Calculator className="w-6 h-6 text-edu-blue" />
-                        </div>
+                    {quickStartOptions[selectedSubject as keyof typeof quickStartOptions]?.map((option, index) => (
+                      <div key={index} className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
                         <div>
-                          <h3 className="font-semibold text-edu-gray-800">Basic Algebra Review</h3>
+                          <h3 className="font-semibold text-edu-gray-800 mb-1">{option.title}</h3>
+                          <p className="text-sm text-edu-gray-600 mb-2">{option.description}</p>
                           <div className="flex items-center space-x-4 text-sm text-edu-gray-600">
-                            <div className="flex items-center space-x-1">
-                              <ListChecks className="w-4 h-4" />
-                              <span>10 questions</span>
-                            </div>
-                            <Badge variant="secondary">Easy</Badge>
+                            <span>{option.questionCount} questions</span>
+                            <Badge variant="secondary">{option.difficulty}</Badge>
                           </div>
                         </div>
+                        <Button onClick={startSession} variant="outline">
+                          Start
+                        </Button>
                       </div>
-                      <Button onClick={startSession} variant="outline">
-                        <Play className="w-4 h-4 mr-2" />
-                        Start
-                      </Button>
-                    </div>
-
-                    <div className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
-                      <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-edu-light-green rounded-lg flex items-center justify-center">
-                          <Triangle className="w-6 h-6 text-edu-green" />
-                        </div>
-                        <div>
-                          <h3 className="font-semibold text-edu-gray-800">Geometry Fundamentals</h3>
-                          <div className="flex items-center space-x-4 text-sm text-edu-gray-600">
-                            <div className="flex items-center space-x-1">
-                              <ListChecks className="w-4 h-4" />
-                              <span>8 questions</span>
-                            </div>
-                            <Badge variant="secondary">Medium</Badge>
-                          </div>
-                        </div>
-                      </div>
-                      <Button onClick={startSession} variant="outline">
-                        <Play className="w-4 h-4 mr-2" />
-                        Start
-                      </Button>
-                    </div>
-
-                    <div className="flex items-center justify-between p-4 border border-edu-gray-100 rounded-lg hover:bg-gray-50 transition-colors">
-                      <div className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-                          <Target className="w-6 h-6 text-purple-600" />
-                        </div>
-                        <div>
-                          <h3 className="font-semibold text-edu-gray-800">SAT Math Practice</h3>
-                          <div className="flex items-center space-x-4 text-sm text-edu-gray-600">
-                            <div className="flex items-center space-x-1">
-                              <ListChecks className="w-4 h-4" />
-                              <span>15 questions</span>
-                            </div>
-                            <Badge variant="secondary">Mixed</Badge>
-                          </div>
-                        </div>
-                      </div>
-                      <Button onClick={startSession} variant="outline">
-                        <Play className="w-4 h-4 mr-2" />
-                        Start
-                      </Button>
-                    </div>
+                    ))}
                   </div>
                 </CardContent>
               </Card>

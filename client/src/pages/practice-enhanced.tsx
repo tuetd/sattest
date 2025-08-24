@@ -463,40 +463,27 @@ export default function Practice() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  {/* Generate Full Test Option */}
-                  <div className="p-4 border border-blue-200 bg-blue-50 rounded-lg">
+                  {/* Comprehensive Practice Option */}
+                  <div className="p-4 border border-edu-blue/40 bg-edu-light-blue rounded-lg">
                     <div className="flex items-center justify-between mb-3">
                       <div>
-                        <h3 className="font-semibold text-edu-gray-800 mb-1">Generate Full Test</h3>
-                        <p className="text-sm text-edu-gray-600">Create a comprehensive test based on your learning history and progress</p>
+                        <h3 className="font-semibold text-edu-gray-800 mb-1">Comprehensive Practice</h3>
+                        <p className="text-sm text-edu-gray-600">Based on all your past material and progress</p>
                       </div>
-                      <Badge variant="secondary" className="bg-blue-100 text-blue-700">
-                        Personalized
-                      </Badge>
-                    </div>
-                    
-                    <div className="grid grid-cols-4 gap-3 mb-4">
-                      <div className="text-center p-2 bg-white rounded-lg">
-                        <div className="text-lg font-bold text-blue-600">87%</div>
-                        <div className="text-xs text-gray-600">Algebra</div>
-                      </div>
-                      <div className="text-center p-2 bg-white rounded-lg">
-                        <div className="text-lg font-bold text-green-600">72%</div>
-                        <div className="text-xs text-gray-600">Geometry</div>
-                      </div>
-                      <div className="text-center p-2 bg-white rounded-lg">
-                        <div className="text-lg font-bold text-purple-600">45%</div>
-                        <div className="text-xs text-gray-600">SAT Prep</div>
-                      </div>
-                      <div className="text-center p-2 bg-white rounded-lg">
-                        <div className="text-lg font-bold text-orange-600">35</div>
-                        <div className="text-xs text-gray-600">Questions</div>
+                      <div className="text-right text-sm text-edu-gray-600">
+                        <div className="flex items-center space-x-2">
+                          <Timer className="w-4 h-4" />
+                          <span>Unlimited time</span>
+                        </div>
+                        <div className="flex items-center space-x-2 mt-1">
+                          <ListChecks className="w-4 h-4" />
+                          <span>35 questions</span>
+                        </div>
                       </div>
                     </div>
-                    
-                    <Button onClick={() => generateFullTest()} className="w-full bg-blue-600 hover:bg-blue-700 text-white">
-                      <FileText className="w-4 h-4 mr-2" />
-                      Generate My Personal Test
+                    <Button onClick={generateFullTest} className="w-full bg-edu-blue hover:bg-blue-700">
+                      <Zap className="w-4 h-4 mr-2" />
+                      Generate Full Practice
                     </Button>
                   </div>
 
@@ -536,50 +523,23 @@ export default function Practice() {
                           </div>
 
                           <div>
-                            <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Difficulty Levels</label>
-                            <div className="space-y-2 p-3 border rounded-lg bg-white">
-                              {difficulties.map((difficulty) => (
-                                <div key={difficulty.id} className="flex items-center space-x-2">
-                                  <Checkbox
-                                    id={`difficulty-${difficulty.id}`}
-                                    checked={selectedDifficulties.includes(difficulty.id)}
-                                    onCheckedChange={(checked) => {
-                                      if (checked) {
-                                        setSelectedDifficulties(prev => [...prev, difficulty.id]);
-                                      } else {
-                                        setSelectedDifficulties(prev => prev.filter(d => d !== difficulty.id));
-                                      }
-                                    }}
-                                  />
-                                  <label 
-                                    htmlFor={`difficulty-${difficulty.id}`}
-                                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
-                                  >
-                                    {difficulty.name}
-                                  </label>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-
-                          <div>
-                            <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Number of Questions</label>
-                            <Select value={questionCount} onValueChange={setQuestionCount}>
+                            <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Difficulty</label>
+                            <Select value={selectedDifficulties[0] || "mixed"} onValueChange={(value) => setSelectedDifficulties([value])}>
                               <SelectTrigger>
                                 <SelectValue />
                               </SelectTrigger>
                               <SelectContent>
-                                <SelectItem value="5">5 questions</SelectItem>
-                                <SelectItem value="10">10 questions</SelectItem>
-                                <SelectItem value="15">15 questions</SelectItem>
-                                <SelectItem value="20">20 questions</SelectItem>
-                                <SelectItem value="25">25 questions</SelectItem>
+                                {difficulties.map((difficulty) => (
+                                  <SelectItem key={difficulty.id} value={difficulty.id}>
+                                    {difficulty.name}
+                                  </SelectItem>
+                                ))}
                               </SelectContent>
                             </Select>
                           </div>
 
                           <div>
-                            <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Time Limit</label>
+                            <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Time Limit (minutes)</label>
                             <Select value={timeLimit} onValueChange={setTimeLimit}>
                               <SelectTrigger>
                                 <SelectValue />
@@ -593,9 +553,25 @@ export default function Practice() {
                               </SelectContent>
                             </Select>
                           </div>
+
+                          <div>
+                            <label className="text-sm font-medium text-edu-gray-600 mb-2 block">Questions</label>
+                            <Select value={questionCount} onValueChange={setQuestionCount}>
+                              <SelectTrigger>
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="5">5 questions</SelectItem>
+                                <SelectItem value="10">10 questions</SelectItem>
+                                <SelectItem value="15">15 questions</SelectItem>
+                                <SelectItem value="20">20 questions</SelectItem>
+                                <SelectItem value="25">25 questions</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
                         </div>
 
-                        <Button onClick={generateCustomPractice} className="w-full bg-edu-blue hover:bg-blue-700">
+                        <Button onClick={generateCustomPractice} className="w-full bg-edu-green hover:bg-green-700">
                           <Target className="w-4 h-4 mr-2" />
                           Generate Custom Practice
                         </Button>

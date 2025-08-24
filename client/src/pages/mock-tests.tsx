@@ -506,7 +506,7 @@ export default function MockTests() {
                               <div className="text-6xl font-bold text-edu-purple mb-2">1370</div>
                               <div className="text-2xl font-semibold text-edu-gray-800 mb-1">Total SAT Score</div>
                               <div className="text-lg text-edu-purple font-medium">82nd Percentile</div>
-                              <div className="text-sm text-gray-600 mt-2">Outstanding performance - College ready!</div>
+                              <div className="text-sm text-gray-600 mt-2">137% over target goal (1000)</div>
                             </div>
                             
                             <h3 className="text-lg font-semibold mb-4">Section Breakdown</h3>

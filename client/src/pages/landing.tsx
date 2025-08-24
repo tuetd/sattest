@@ -390,12 +390,12 @@ export default function Landing() {
       </div>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-b from-blue-200 to-blue-50 py-24 relative overflow-hidden">
+      <section className="bg-blue-50 py-24 relative overflow-hidden">
         {/* Background decoration */}
         <div className="absolute inset-0 bg-grid-white/[0.1] [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))]" />
-        <div className="absolute top-10 right-10 w-72 h-72 bg-gradient-to-l from-blue-400/30 to-indigo-400/30 rounded-full blur-3xl" />
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-gradient-to-r from-purple-400/35 to-blue-400/35 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-indigo-400/25 to-purple-400/25 rounded-full blur-2xl" />
+        <div className="absolute top-10 right-10 w-72 h-72 bg-blue-400/30 rounded-full blur-3xl" />
+        <div className="absolute bottom-10 left-10 w-96 h-96 bg-purple-400/35 rounded-full blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-indigo-400/25 rounded-full blur-2xl" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-4xl mx-auto">
             <div className="mb-6 leading-tight">
@@ -455,7 +455,7 @@ export default function Landing() {
       </section>
 
       {/* Social Proof & Reviews */}
-      <section className="py-14 bg-gradient-to-b from-blue-50 to-slate-50 -mt-24">
+      <section className="py-14 bg-blue-50 -mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 pt-16">
             <h2 className="text-5xl font-bold text-gray-900 mb-6">
@@ -524,7 +524,7 @@ export default function Landing() {
       </section>
 
       {/* Key Benefits */}
-      <section className="py-16 bg-gradient-to-b from-slate-50 to-indigo-50">
+      <section className="py-16 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold text-gray-900 mb-6">
@@ -537,7 +537,7 @@ export default function Landing() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {benefits.map((benefit, index) => (
-              <Card key={index} className="p-8 border-0 hover:transition-all duration-300 hover:-translate-y-2 bg-gradient-to-br from-white to-gray-50">
+              <Card key={index} className="p-8 border-0 hover:transition-all duration-300 hover:-translate-y-2 bg-white">
                 <CardContent className="p-0">
                   <div className="text-center">
                     <h3 className="font-bold text-edu-gray-800 text-xl leading-tight">
@@ -552,7 +552,7 @@ export default function Landing() {
       </section>
 
       {/* How It Works */}
-      <section className="py-16 bg-gradient-to-b from-indigo-50 to-gray-50 relative overflow-hidden">
+      <section className="py-16 bg-gray-50 relative overflow-hidden">
         {/* Background decorations */}
         <div className="absolute top-20 left-10 w-32 h-32 bg-blue-300/20 rounded-full blur-2xl"></div>
         <div className="absolute bottom-20 right-10 w-40 h-40 bg-purple-300/20 rounded-full blur-2xl"></div>
@@ -581,7 +581,7 @@ export default function Landing() {
                   </p>
                   {index < howItWorks.length - 1 && (
                     <div className="flex justify-center lg:justify-start">
-                      <div className="w-12 h-1 bg-gradient-to-r from-edu-blue to-edu-green rounded-full"></div>
+                      <div className="w-12 h-1 bg-edu-blue rounded-full"></div>
                     </div>
                   )}
                 </div>
@@ -854,7 +854,7 @@ export default function Landing() {
       </section>
 
       {/* Validation & Trust Markers */}
-      <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold text-gray-900 mb-6">
@@ -867,7 +867,7 @@ export default function Landing() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
             <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105">
-              <div className="w-16 h-16 bg-gradient-to-br from-edu-blue to-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
@@ -881,7 +881,7 @@ export default function Landing() {
             </div>
 
             <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105">
-              <div className="w-16 h-16 bg-gradient-to-br from-edu-green to-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C20.832 18.477 19.246 18 17.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                 </svg>
@@ -895,7 +895,7 @@ export default function Landing() {
             </div>
 
             <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105">
-              <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
                 </svg>
@@ -909,7 +909,7 @@ export default function Landing() {
             </div>
 
             <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105">
-              <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-16 h-16 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                 </svg>
@@ -923,7 +923,7 @@ export default function Landing() {
             </div>
 
             <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105">
-              <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-red-600 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"/>
                 </svg>
@@ -937,7 +937,7 @@ export default function Landing() {
             </div>
 
             <div className="text-center p-8 bg-white/95 rounded-xl backdrop-blur-sm hover:transition-all duration-300 border border-white/30 hover:scale-105">
-              <div className="w-16 h-16 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-16 h-16 bg-indigo-600 rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
                 </svg>
@@ -971,7 +971,7 @@ export default function Landing() {
             {/* Dashboard Preview */}
             <div className="order-2 lg:order-1">
               <div className="bg-white rounded-2xl overflow-hidden border border-gray-200">
-                <div className="bg-gradient-to-r from-edu-blue to-blue-600 px-6 py-4">
+                <div className="bg-blue-600 px-6 py-4">
                   <div className="flex items-center space-x-2">
                     <div className="w-3 h-3 bg-white/30 rounded-full"></div>
                     <div className="w-3 h-3 bg-white/30 rounded-full"></div>
@@ -1175,7 +1175,7 @@ export default function Landing() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
+      <section className="py-20 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold text-gray-900 mb-6">

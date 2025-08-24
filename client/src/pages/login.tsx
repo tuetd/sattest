@@ -29,7 +29,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-edu-light-blue via-white to-edu-light-green">
+    <div className="min-h-screen bg-blue-50">
       {/* Header */}
       <div className="bg-white border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -54,7 +54,7 @@ export default function Login() {
 
       <div className="flex min-h-screen">
         {/* Left Side - Welcome Section */}
-        <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-blue-400 to-green-400 p-12 text-white">
+        <div className="hidden lg:flex lg:w-1/2 bg-blue-600 p-12 text-white">
           <div className="flex flex-col justify-center max-w-md mx-auto">
             <div className="mb-8">
               <h1 className="text-4xl font-bold mb-4">Welcome Back!</h1>
@@ -85,7 +85,7 @@ export default function Login() {
         </div>
 
         {/* Right Side - Login Form */}
-        <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-gradient-to-bl from-slate-50 to-blue-50">
+        <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-white">
           <div className="w-full max-w-md">
             <Card className="border">
               <CardHeader className="text-center pb-6">

@@ -504,11 +504,10 @@ export default function Dashboard() {
                       currentStatus: "Intermediate Level • Chapter 8 of 12",
                       progressPercent: 72,
                       timeRemaining: "2 months",
-                      gradientFrom: "from-blue-500",
-                      gradientTo: "to-blue-600",
+                      bgColor: "bg-blue-500",
                       textColor: "text-blue-600",
                       borderColor: "border-blue-200",
-                      bgGradient: "from-blue-50 to-indigo-50",
+                      bgGradient: "bg-blue-50",
                       lessons: { completed: 15, total: 20, remaining: 5, progress: 75 },
                       practice: { completed: 320, total: 400, remaining: 80, progress: 80 },
                       mockTests: { completed: 3, total: 4, remaining: 1, progress: 75 },
@@ -523,11 +522,10 @@ export default function Dashboard() {
                       currentStatus: "Advanced Level • Chapter 10 of 12", 
                       progressPercent: 85,
                       timeRemaining: "1 month",
-                      gradientFrom: "from-green-500",
-                      gradientTo: "to-emerald-600",
+                      bgColor: "bg-green-500",
                       textColor: "text-green-600",
                       borderColor: "border-green-200",
-                      bgGradient: "from-green-50 to-emerald-50",
+                      bgGradient: "bg-green-50",
                       lessons: { completed: 18, total: 20, remaining: 2, progress: 90 },
                       practice: { completed: 480, total: 500, remaining: 20, progress: 96 },
                       mockTests: { completed: 5, total: 6, remaining: 1, progress: 83 },
@@ -566,11 +564,10 @@ export default function Dashboard() {
                         timeRemaining: goalType === 'score' 
                           ? `${Math.ceil((targetScore - currentScore) / 33)} months`
                           : `${studyMonths} months`,
-                        gradientFrom: "from-purple-500",
-                        gradientTo: "to-violet-600",
+                        bgColor: "bg-purple-500",
                         textColor: "text-purple-600",
                         borderColor: "border-purple-200", 
-                        bgGradient: "from-purple-50 to-violet-50",
+                        bgGradient: "bg-purple-50",
                         lessons: { 
                           completed: lessonProgress.completed, 
                           total: lessonProgress.total, 
@@ -626,7 +623,7 @@ export default function Dashboard() {
                         <div className="relative">
                           <Progress value={data.progressPercent} className="h-3 bg-edu-gray-100" />
                           <div className="absolute inset-0 h-3 rounded-full overflow-hidden">
-                            <div className={`h-full bg-gradient-to-r ${data.gradientFrom} ${data.gradientTo} rounded-full relative`} 
+                            <div className={`h-full ${data.bgColor} rounded-full relative`} 
                                  style={{width: `${data.progressPercent}%`}}>
                               <div className="absolute inset-0 bg-white/20 animate-pulse rounded-full"></div>
                             </div>
@@ -635,10 +632,10 @@ export default function Dashboard() {
                       </div>
 
                       {/* Countdown Timer */}
-                      <div className={`bg-gradient-to-r ${data.bgGradient} border ${data.borderColor} rounded-lg p-4`}>
+                      <div className={`${data.bgGradient} border ${data.borderColor} rounded-lg p-4`}>
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-3">
-                            <div className={`w-10 h-10 bg-gradient-to-r ${data.gradientFrom} ${data.gradientTo} rounded-full flex items-center justify-center`}>
+                            <div className={`w-10 h-10 ${data.bgColor} rounded-full flex items-center justify-center`}>
                               <Clock className="w-5 h-5 text-white" />
                             </div>
                             <div>

@@ -1255,8 +1255,8 @@ export default function Practice() {
               </Card>
             </div>
 
-            {/* Floating AI Chatbot - Matching Lesson Page Design */}
-            <div className="fixed right-4 top-1/2 transform -translate-y-1/2 w-80 z-50">
+            {/* Floating AI Chatbot - Aligned with Practice Question Box */}
+            <div className="fixed right-4 top-32 w-80 z-50">
               <Card className="border-2 border-blue-200">
                 <CardHeader className="pb-3 bg-blue-50">
                   <div className="flex items-center justify-between">
@@ -1276,7 +1276,7 @@ export default function Practice() {
                 </CardHeader>
                 
                 {showMobileChatbot && (
-                  <CardContent className="flex flex-col" style={{ height: '400px' }}>
+                  <CardContent className="flex flex-col" style={{ height: '300px' }}>
                     {/* Chat Messages */}
                     <ScrollArea className="flex-1 pr-2 mb-4">
                       <div className="space-y-3">

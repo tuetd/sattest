@@ -11,6 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { 
   User, 
   Edit, 
@@ -44,7 +45,8 @@ import {
   AlertTriangle,
   Pause,
   Play,
-  RotateCcw
+  RotateCcw,
+  MoreVertical
 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import Footer from "@/components/footer";
@@ -472,9 +474,27 @@ export default function Profile() {
                   <div className="text-right">
                     <div className="text-2xl font-bold text-blue-700">${currentPlan.price}</div>
                     <div className="text-sm text-edu-gray-600">per {currentPlan.period}</div>
-                    <Button className="mt-2 bg-blue-600 hover:bg-blue-700">
-                      Manage Plan
-                    </Button>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="sm" className="mt-2 text-xs text-gray-500 hover:text-gray-700">
+                          <MoreVertical className="w-3 h-3" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="w-40">
+                        <DropdownMenuItem className="text-sm">
+                          <Settings className="w-3 h-3 mr-2" />
+                          Manage Plan
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="text-sm text-orange-600">
+                          <Pause className="w-3 h-3 mr-2" />
+                          Pause Plan
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="text-sm text-red-600">
+                          <X className="w-3 h-3 mr-2" />
+                          Cancel Plan
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   </div>
                 </div>
 

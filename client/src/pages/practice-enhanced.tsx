@@ -66,7 +66,7 @@ interface Question {
   explanation: string;
   subject: string;
   category: string;
-  difficulty: 'easy' | 'medium' | 'hard';
+  difficulty: 'Easy' | 'Medium' | 'Hard';
 }
 
 export default function Practice() {
@@ -123,7 +123,7 @@ export default function Practice() {
       explanation: "To solve 3x + 7 = 16, subtract 7 from both sides: 3x = 9, then divide by 3: x = 3.",
       subject: "Algebra",
       category: "Linear Equations",
-      difficulty: "easy"
+      difficulty: "Easy"
     },
     {
       id: "q2",
@@ -133,7 +133,7 @@ export default function Practice() {
       explanation: "The area of a triangle is (1/2) × base × height = (1/2) × 8 × 6 = 24.",
       subject: "Geometry",
       category: "Area and Perimeter",
-      difficulty: "easy"
+      difficulty: "Easy"
     },
     {
       id: "q3",
@@ -143,7 +143,7 @@ export default function Practice() {
       explanation: "Substitute x = 2: f(2) = 2(2)² - 5(2) + 3 = 2(4) - 10 + 3 = 8 - 10 + 3 = 1.",
       subject: "Algebra",
       category: "Functions",
-      difficulty: "medium"
+      difficulty: "Medium"
     }
   ];
 
@@ -707,7 +707,7 @@ export default function Practice() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
                     <Badge className={
-                      currentQuestion.difficulty === 'easy' ? 'bg-green-100 text-green-800' :
+                      currentQuestion.difficulty === 'Easy' ? 'bg-green-100 text-green-800' :
                       currentQuestion.difficulty === 'medium' ? 'bg-yellow-100 text-yellow-800' :
                       'bg-red-100 text-red-800'
                     }>

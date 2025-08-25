@@ -39,43 +39,28 @@ export class LandingComponent implements OnInit {
 
   faqs: FAQ[] = [
     {
-      question: "How does the AI tutoring system work?",
-      answer: "Our AI analyzes your responses and learning patterns to provide personalized hints, explanations, and similar problems. It adapts to your learning style and helps you understand concepts step-by-step, just like having a personal tutor available 24/7.",
+      question: "How does AcePrep's AI tutoring work?",
+      answer: "Our AI tutor analyzes your performance patterns and provides personalized hints, explanations, and similar practice problems. It's designed to guide you to the answer without giving it away, helping you truly understand the concepts.",
       isOpen: false
     },
     {
-      question: "What subjects and grade levels do you cover?",
-      answer: "We specialize in Algebra, Geometry, and SAT Math preparation for grades 9-12. Our content aligns with Common Core standards and covers everything from basic concepts to advanced problem-solving techniques.",
+      question: "What subjects does AcePrep cover?",
+      answer: "AcePrep specializes in Algebra, Geometry, and comprehensive SAT preparation. Our curriculum covers all essential topics within these subjects with adaptive difficulty levels.",
       isOpen: false
     },
     {
-      question: "How quickly will I see improvement in my scores?",
-      answer: "Most students see noticeable improvement within 2-3 weeks of consistent practice. Our adaptive system ensures you're always working on the right level of difficulty to maximize learning efficiency and score gains.",
+      question: "How much improvement can I expect?",
+      answer: "Students typically see significant improvements within 3-4 weeks. Our data shows an average SAT score increase of 320+ points, with 87% of students improving within the first month.",
       isOpen: false
     },
     {
-      question: "Can I use this alongside my regular math classes?",
-      answer: "Absolutely! AcePrep is designed to complement your classroom learning. Use it for homework help, test preparation, or to get ahead on upcoming topics. Many teachers recommend our platform to their students.",
+      question: "Is there a free trial available?",
+      answer: "Yes! We offer a comprehensive free trial that includes access to practice questions, AI tutoring, and personalized study plans so you can experience the full AcePrep difference.",
       isOpen: false
     },
     {
-      question: "What makes AcePrep different from other math platforms?",
-      answer: "Our AI provides instant, personalized explanations that adapt to your learning style. Unlike generic platforms, we create custom study plans, offer unlimited practice with detailed analytics, and provide 24/7 support exactly when you need it.",
-      isOpen: false
-    },
-    {
-      question: "Is there a basic account option available?",
-      answer: "Yes! You can start with our basic account to explore the platform. This includes access to fundamental practice questions and basic progress tracking to help you get familiar with our learning approach.",
-      isOpen: false
-    },
-    {
-      question: "How does the progress tracking work?",
-      answer: "Our detailed analytics track your accuracy, speed, and learning patterns across all topics. You'll see exactly which areas need improvement, how much time you spend studying, and your progress toward your target scores.",
-      isOpen: false
-    },
-    {
-      question: "Do you offer support for parents and teachers?",
-      answer: "Yes! Parents can monitor their child's progress through detailed reports, and we offer special teacher accounts for classroom management. Our platform includes features designed specifically for educational professionals.",
+      question: "How does the personalized study plan work?",
+      answer: "Our AI analyzes your performance, identifies knowledge gaps, and creates a customized daily study plan. It adapts in real-time based on your progress and focuses on areas where you need the most improvement.",
       isOpen: false
     }
   ];

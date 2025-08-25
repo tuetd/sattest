@@ -105,7 +105,7 @@ function AnimatedCounter({ end, duration = 2000, suffix = "", prefix = "" }: {
   }, [isVisible, end, duration]);
 
   return (
-    <div ref={ref} className="text-6xl font-black text-white mb-4 flex items-center justify-center min-h-[80px]">
+    <div ref={ref} className="text-5xl font-bold text-white mb-2 flex items-center justify-center min-h-[60px]">
       {prefix}{count.toLocaleString()}{suffix}
     </div>
   );
@@ -466,14 +466,6 @@ export default function Landing() {
               Our system learns what you need and gives you only the most effective questions and lessons.
             </p>
             
-            <div className="flex justify-center mb-8">
-              <Link to="/dashboard">
-                <Button size="lg" className="bg-edu-blue text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold transform hover:scale-105 transition-all duration-300">
-                  Increase Your Score Now <ChevronRight className="w-8 h-8 ml-4" />
-                </Button>
-              </Link>
-            </div>
-
             <div className="grid md:grid-cols-3 gap-6 mt-10">
               <div className="text-center p-8">
                 <div className="text-edu-gray-800 font-bold text-lg leading-tight">Unlimited Practice Questions</div>
@@ -486,17 +478,25 @@ export default function Landing() {
               </div>
             </div>
 
+            <div className="flex justify-center mb-12">
+              <Link to="/dashboard">
+                <Button size="lg" className="bg-edu-blue text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold transform hover:scale-105 transition-all duration-300">
+                  Increase Your Score Now <ChevronRight className="w-8 h-8 ml-4" />
+                </Button>
+              </Link>
+            </div>
+
             {/* Statistics */}
-            <div className="grid md:grid-cols-3 gap-8 mt-3">
-              <div className="text-center p-6 bg-edu-green rounded-xl hover:transition-all duration-300 border-0 hover:scale-105 hover:-translate-y-1">
+            <div className="grid md:grid-cols-3 gap-8 mt-8">
+              <div className="text-center p-8 bg-edu-green rounded-xl hover:transition-all duration-300 border-0 hover:scale-105 hover:-translate-y-1">
                 <AnimatedCounter end={87} suffix="%" duration={1200} />
                 <div className="text-sm font-medium text-white opacity-90">Students improved within 4 weeks</div>
               </div>
-              <div className="text-center p-6 bg-edu-green rounded-xl hover:transition-all duration-300 border-0 hover:scale-105 hover:-translate-y-1">
+              <div className="text-center p-8 bg-edu-green rounded-xl hover:transition-all duration-300 border-0 hover:scale-105 hover:-translate-y-1">
                 <AnimatedCounter end={320} prefix="+" duration={1000} />
                 <div className="text-sm font-medium text-white opacity-90">Average point increase</div>
               </div>
-              <div className="text-center p-6 bg-edu-green rounded-xl hover:transition-all duration-300 border-0 hover:scale-105 hover:-translate-y-1">
+              <div className="text-center p-8 bg-edu-green rounded-xl hover:transition-all duration-300 border-0 hover:scale-105 hover:-translate-y-1">
                 <AnimatedCounter end={15000} suffix="+" duration={1500} />
                 <div className="text-sm font-medium text-white opacity-90">Students helped</div>
               </div>

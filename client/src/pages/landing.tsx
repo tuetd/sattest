@@ -137,7 +137,7 @@ export default function Landing() {
     },
     {
       question: "How long does it typically take to see score improvements?",
-      answer: "Most students see measurable improvements within 2-4 weeks of consistent practice. Our data shows an average improvement of 150+ points over 8 weeks for students who follow their personalized study plans. However, everyone learns at their own pace - some students see gains in just days, while others take a few months to reach their target scores."
+      answer: "Most students see measurable improvements within 2-4 weeks of consistent practice. Our data shows an average improvement of 320+ points over 8 weeks for students who follow their personalized study plans. However, everyone learns at their own pace - some students see gains in just days, while others take a few months to reach their target scores."
     },
     {
       question: "What subjects and topics does AcePrep cover?",

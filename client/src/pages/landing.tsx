@@ -1190,10 +1190,15 @@ export default function Landing() {
                     </div>
                   </div>
 
-                  <div className="flex justify-between items-center">
-                    <button className="px-4 py-2 text-edu-blue border border-edu-blue rounded-lg hover:bg-edu-blue hover:text-white transition-colors">
-                      💡 Ask for Hint
-                    </button>
+                  <div className="flex justify-between items-center gap-3">
+                    <div className="flex gap-2">
+                      <button className="px-4 py-2 text-edu-blue border border-edu-blue rounded-lg hover:bg-edu-blue hover:text-white transition-colors">
+                        💡 Ask for Hint
+                      </button>
+                      <button className="px-4 py-2 text-edu-green border border-edu-green rounded-lg hover:bg-edu-green hover:text-white transition-colors">
+                        📚 Show Similar Examples
+                      </button>
+                    </div>
                     <button className="px-6 py-2 bg-edu-blue text-white rounded-lg hover:bg-edu-blue/90">
                       Submit Answer
                     </button>

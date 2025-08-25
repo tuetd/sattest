@@ -529,7 +529,7 @@ export default function Landing() {
             animationDuration: `${Math.max(120, testimonials.length * 4)}s`
           }}>
             {testimonials.concat(testimonials).concat(testimonials).map((testimonial, index) => (
-              <Card key={index} className="bg-edu-card-white hover:transition-shadow duration-300 flex-shrink-0 w-72 border-0 shadow-none">
+              <Card key={index} className="bg-white hover:transition-shadow duration-300 flex-shrink-0 w-72 border-0 shadow-none">
                 <CardContent className="p-5">
                   <div className="flex items-center mb-3">
                     {[...Array(5)].map((_, i) => (
@@ -565,7 +565,7 @@ export default function Landing() {
           {/* Parent & Teacher Quotes */}
           <div className="grid md:grid-cols-2 gap-8">
             {parentQuotes.map((quote, index) => (
-              <Card key={index} className="bg-edu-card-white backdrop-blur-sm border-0 shadow-none">
+              <Card key={index} className="bg-white backdrop-blur-sm border-0 shadow-none">
                 <CardContent className="p-6">
                   <blockquote className="text-lg text-edu-gray-700 mb-4 italic">
                     "{quote.quote}"

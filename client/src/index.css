@@ -64,8 +64,8 @@
   --edu-purple-ultralight: #CC00CC1F;
   --edu-orange-ultralight: #FF57221F;
   
-  /* Dark variants (15% darker than ultralight) */
-  --edu-blue-dark: #0056D8;
+  /* Dark variants (15% darker than ultralight with increased saturation) */
+  --edu-blue-dark: #0047FF;
   
   /* Status colors */
   --edu-success: #00CC7A;

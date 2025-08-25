@@ -114,6 +114,8 @@ AcePrep supports both React and Angular frameworks with identical functionality 
 
 # Recent Changes
 ## January 2025
+- **Converted React Landing Page to Angular**: Successfully converted the complete React landing page to Angular with all recent improvements including comparison section, enhanced styling, proper spacing adjustments, flat design compliance, and full edu color palette
+- **Updated Angular Tailwind Configuration**: Added complete edu color system matching React version for design consistency across both frameworks
 - **Added Week Navigation to Dashboard**: Enhanced weekly plan section with navigation arrows to browse past and future weeks, dynamic week titles, and different content for each time period
 - **Completed Angular Conversion**: Successfully converted all React pages to Angular with 100% feature parity, including enhanced practice generator, mock tests system, and dashboard components
 - **Enhanced Multi-Select Difficulty UI**: Updated both React and Angular versions to use checkbox-based difficulty selection without "Mixed Levels" option

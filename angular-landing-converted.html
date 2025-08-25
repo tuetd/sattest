@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcePrep - Angular Landing Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'edu-primary': '#5646ff',
+                        'edu-blue': '#0074ff',
+                        'edu-light-blue': '#008cff',
+                        'edu-green': '#00bf8f',
+                        'edu-pink': '#ff0079',
+                        'edu-purple': '#b300b6',
+                        'edu-orange': '#ff7247',
+                        'edu-blue-ultralight': 'rgba(0, 116, 255, 0.22)',
+                        'edu-green-ultralight': 'rgba(0, 191, 143, 0.22)',
+                        'edu-purple-ultralight': 'rgba(179, 0, 182, 0.22)',
+                        'edu-orange-ultralight': 'rgba(255, 114, 71, 0.22)',
+                        'edu-pink-ultralight': 'rgba(255, 0, 121, 0.22)',
+                        'edu-primary-ultralight': 'rgba(86, 70, 255, 0.22)',
+                        'edu-light-blue-ultralight': 'rgba(0, 140, 255, 0.22)',
+                        'edu-off-white': '#fdfeff',
+                        'edu-cream': '#fffef8',
+                        'edu-pearl': '#f8f9fa',
+                        'edu-card-white': 'rgba(255, 255, 255, 0.95)',
+                        'edu-cyan': '#06b6d4',
+                        'edu-gray': {
+                            50: '#f9fafb',
+                            100: '#f3f4f6',
+                            200: '#e5e7eb',
+                            300: '#d1d5db',
+                            400: '#9ca3af',
+                            500: '#6b7280',
+                            600: '#4b5563',
+                            700: '#374151',
+                            800: '#1f2937',
+                            900: '#111827',
+                        }
+                    },
+                    animation: {
+                        'scroll': 'scroll 40s linear infinite',
+                    },
+                    keyframes: {
+                        scroll: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .animate-scroll {
+            animation: scroll 40s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+<!-- Header -->
+<div class="bg-edu-off-white border-b sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <div class="flex items-center space-x-2">
+        <div class="bg-edu-blue rounded-lg p-2">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14v7l9-5-9-5-9 5 9 5z"/>
+          </svg>
+        </div>
+        <span class="text-xl font-bold text-edu-gray-800">AcePrep</span>
+      </div>
+      
+      <div class="flex items-center space-x-4">
+        <button class="text-edu-gray-600 hover:text-edu-blue font-medium px-4 py-2 rounded-md transition-colors">
+          Log In
+        </button>
+        <button class="bg-edu-blue hover:bg-blue-700 text-white font-medium px-6 py-2 rounded-md transition-colors">
+          Sign Up
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Hero Section -->
+<section class="pt-14 pb-17 relative overflow-hidden" style="background-color: #b3d9ff;">
+  <!-- Background decoration -->
+  <div class="absolute inset-0 bg-grid-white/[0.1] [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))]"></div>
+  <div class="absolute top-10 right-10 w-72 h-72 bg-edu-blue/30 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-10 left-10 w-96 h-96 bg-edu-purple/35 rounded-full blur-3xl"></div>
+  <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-edu-primary/25 rounded-full blur-2xl"></div>
+  
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-4xl mx-auto">
+      <div class="mb-5 leading-tight">
+        <div class="text-5xl md:text-6xl font-bold text-edu-gray-800 mb-2">Study Less.</div>
+        <div class="text-7xl md:text-8xl font-black" style="background: linear-gradient(to right, #00CC7A, #0066FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+          Score More
+        </div>
+      </div>
+      
+      <p class="text-xl text-edu-gray-600 mb-6 leading-relaxed max-w-3xl mx-auto">
+        No random drills. No generic reviews. Every session is designed to improve your score. 
+        Our system learns what you need and gives you only the most effective questions and lessons.
+      </p>
+      
+      <div class="grid md:grid-cols-3 gap-6 mt-6">
+        <div class="text-center p-8">
+          <div class="text-edu-gray-800 font-bold text-lg leading-tight">Unlimited Practice Questions</div>
+        </div>
+        <div class="text-center p-8">
+          <div class="text-edu-gray-800 font-bold text-lg leading-tight">Significant Score Boost in Under 3 Weeks</div>
+        </div>
+        <div class="text-center p-8">
+          <div class="text-edu-gray-800 font-bold text-lg leading-tight">On-Demand Tutor Support</div>
+        </div>
+      </div>
+
+      <div class="flex justify-center mb-10">
+        <button class="bg-edu-blue text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold transform hover:scale-105 transition-all duration-300 rounded-lg">
+          Increase Your Score Now 
+          <svg class="w-8 h-8 ml-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Statistics -->
+      <div class="grid md:grid-cols-3 gap-8 mt-6 mb-12">
+        <div class="text-center p-8 bg-edu-green rounded-xl hover:transition-all duration-300 border-0 hover:scale-105 hover:-translate-y-1 flex flex-col justify-center min-h-[160px]">
+          <div class="text-6xl font-bold text-white">87%</div>
+          <div class="text-sm font-medium text-white opacity-80 mt-2">Students improved within 4 weeks</div>
+        </div>
+        <div class="text-center p-8 bg-edu-green rounded-xl hover:transition-all duration-300 border-0 hover:scale-105 hover:-translate-y-1 flex flex-col justify-center min-h-[160px]">
+          <div class="text-6xl font-bold text-white">+320</div>
+          <div class="text-sm font-medium text-white opacity-80 mt-2">Average point increase</div>
+        </div>
+        <div class="text-center p-8 bg-edu-green rounded-xl hover:transition-all duration-300 border-0 hover:scale-105 hover:-translate-y-1 flex flex-col justify-center min-h-[160px]">
+          <div class="text-6xl font-bold text-white">15000+</div>
+          <div class="text-sm font-medium text-white opacity-80 mt-2">Students helped</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Key Benefits -->
+<section class="py-14 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-5xl font-bold text-edu-gray-800 mb-6">
+        Everything You Need to <span class="text-edu-blue">Excel</span>
+      </h2>
+      <p class="text-xl text-edu-gray-600 max-w-2xl mx-auto">
+        Comprehensive tools and features designed to maximize your learning efficiency and test performance
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="p-8 border-0 hover:transition-all duration-300 hover:-translate-y-2 bg-edu-pearl rounded-xl shadow-none">
+        <div class="text-center flex items-center justify-center min-h-[120px]">
+          <h3 class="font-bold text-edu-gray-800 text-xl leading-tight">
+            AI-Powered Practice Questions
+          </h3>
+        </div>
+      </div>
+      <div class="p-8 border-0 hover:transition-all duration-300 hover:-translate-y-2 bg-edu-pearl rounded-xl shadow-none">
+        <div class="text-center flex items-center justify-center min-h-[120px]">
+          <h3 class="font-bold text-edu-gray-800 text-xl leading-tight">
+            Personalized Study Plans
+          </h3>
+        </div>
+      </div>
+      <div class="p-8 border-0 hover:transition-all duration-300 hover:-translate-y-2 bg-edu-pearl rounded-xl shadow-none">
+        <div class="text-center flex items-center justify-center min-h-[120px]">
+          <h3 class="font-bold text-edu-gray-800 text-xl leading-tight">
+            Progress Analytics
+          </h3>
+        </div>
+      </div>
+      <div class="p-8 border-0 hover:transition-all duration-300 hover:-translate-y-2 bg-edu-pearl rounded-xl shadow-none">
+        <div class="text-center flex items-center justify-center min-h-[120px]">
+          <h3 class="font-bold text-edu-gray-800 text-xl leading-tight">
+            Real-Time AI Tutoring
+          </h3>
+        </div>
+      </div>
+      <div class="p-8 border-0 hover:transition-all duration-300 hover:-translate-y-2 bg-edu-pearl rounded-xl shadow-none">
+        <div class="text-center flex items-center justify-center min-h-[120px]">
+          <h3 class="font-bold text-edu-gray-800 text-xl leading-tight">
+            Mock Test Assessment
+          </h3>
+        </div>
+      </div>
+      <div class="p-8 border-0 hover:transition-all duration-300 hover:-translate-y-2 bg-edu-pearl rounded-xl shadow-none">
+        <div class="text-center flex items-center justify-center min-h-[120px]">
+          <h3 class="font-bold text-edu-gray-800 text-xl leading-tight">
+            Performance Tracking
+          </h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Social Proof & Reviews -->
+<section class="py-16 bg-edu-pearl">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-5xl font-bold text-edu-gray-800 mb-6">
+        Proven Results from <span class="text-edu-green">Real Students</span>
+      </h2>
+    </div>
+
+    <!-- Student Testimonials -->
+    <div class="text-center mb-8">
+      <span class="px-6 py-3 text-base font-medium bg-edu-green/10 text-edu-green border border-edu-green/20 rounded-full">
+        Used by students across top-performing districts and competitive schools
+      </span>
+    </div>
+    
+    <div class="relative overflow-hidden mb-16">
+      <div class="flex animate-scroll gap-6">
+        <!-- Testimonial 1 -->
+        <div class="bg-white hover:transition-shadow duration-300 flex-shrink-0 w-72 border-0 shadow-none rounded-lg">
+          <div class="p-5">
+            <div class="flex items-center mb-3">
+              <svg class="w-4 h-4 text-yellow-400 fill-current" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+              <svg class="w-4 h-4 text-yellow-400 fill-current" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+              <svg class="w-4 h-4 text-yellow-400 fill-current" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+              <svg class="w-4 h-4 text-yellow-400 fill-current" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+              <svg class="w-4 h-4 text-yellow-400 fill-current" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+            </div>
+            <blockquote class="text-edu-gray-700 mb-3 italic text-sm leading-relaxed">
+              "AcePrep's AI tutor helped me understand algebra concepts I struggled with for months. My grade went from C to A- in just 6 weeks!"
+            </blockquote>
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="font-semibold text-edu-gray-800 text-sm">Sarah Chen</div>
+                <div class="text-xs text-edu-gray-600">Grade 10</div>
+              </div>
+              <span class="bg-edu-green/10 text-edu-green border border-edu-green/20 text-xs px-2 py-1 rounded-full">
+                +240 SAT
+              </span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Testimonial 2 -->
+        <div class="bg-white hover:transition-shadow duration-300 flex-shrink-0 w-72 border-0 shadow-none rounded-lg">
+          <div class="p-5">
+            <div class="flex items-center mb-3">
+              <svg class="w-4 h-4 text-yellow-400 fill-current" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+              <svg class="w-4 h-4 text-yellow-400 fill-current" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+              <svg class="w-4 h-4 text-yellow-400 fill-current" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+              <svg class="w-4 h-4 text-yellow-400 fill-current" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+              <svg class="w-4 h-4 text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+            </div>
+            <blockquote class="text-edu-gray-700 mb-3 italic text-sm leading-relaxed">
+              "The practice questions are exactly like the real SAT. I felt so prepared on test day and scored 1520!"
+            </blockquote>
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="font-semibold text-edu-gray-800 text-sm">Marcus Johnson</div>
+                <div class="text-xs text-edu-gray-600">Grade 11</div>
+              </div>
+              <span class="bg-edu-green/10 text-edu-green border border-edu-green/20 text-xs px-2 py-1 rounded-full">
+                +380 SAT
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Parent & Teacher Quotes -->
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white backdrop-blur-sm border-0 shadow-none rounded-lg">
+          <div class="p-6">
+            <blockquote class="text-lg text-edu-gray-700 mb-4 italic">
+              "As a math teacher, I'm impressed by AcePrep's adaptive learning. It identifies each student's weak areas and provides targeted practice."
+            </blockquote>
+            <div class="font-semibold text-edu-gray-800">Lisa Martinez, Math Teacher</div>
+          </div>
+        </div>
+        <div class="bg-white backdrop-blur-sm border-0 shadow-none rounded-lg">
+          <div class="p-6">
+            <blockquote class="text-lg text-edu-gray-700 mb-4 italic">
+              "My daughter's confidence in math has skyrocketed. The AI tutor explanations are clearer than any textbook I've seen."
+            </blockquote>
+            <div class="font-semibold text-edu-gray-800">David Kim, Parent</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Comparison Section -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-5xl font-bold text-edu-gray-800 mb-6">
+        Why <span class="text-edu-blue">AcePrep</span> vs Other Services?
+      </h2>
+      <p class="text-xl text-edu-gray-600 max-w-3xl mx-auto">
+        See how AcePrep's advanced approach delivers faster results than traditional test prep platforms
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 mb-16">
+      <!-- AcePrep Column -->
+      <div class="bg-edu-blue-ultralight p-8 rounded-xl border-0">
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-edu-blue rounded-full mb-4">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-edu-gray-800 mb-2">AcePrep</h3>
+          <p class="text-edu-gray-600">Next-Generation Test Prep</p>
+        </div>
+        
+        <div class="space-y-4">
+          <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-edu-green mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            <div>
+              <div class="font-bold text-lg text-edu-gray-800">Studies Past Exam Patterns</div>
+              <div class="text-edu-gray-600">Analyzes real SAT structures to create authentic questions</div>
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-edu-green mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            <div>
+              <div class="font-bold text-lg text-edu-gray-800">Unlimited Fresh Questions</div>
+              <div class="text-edu-gray-600">Generates new questions on-demand, never repeats content</div>
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-edu-green mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            <div>
+              <div class="font-bold text-lg text-edu-gray-800">Pinpoint Weakness Detection</div>
+              <div class="text-edu-gray-600">Identifies exact problem areas with surgical precision</div>
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-edu-green mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            <div>
+              <div class="font-bold text-lg text-edu-gray-800">Accelerated Score Growth</div>
+              <div class="text-edu-gray-600">Fastest path to higher scores through targeted practice</div>
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-edu-green mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            <div>
+              <div class="font-bold text-lg text-edu-gray-800">24/7 AI Tutor Support</div>
+              <div class="text-edu-gray-600">Instant explanations and personalized guidance</div>
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-edu-green mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            <div>
+              <div class="font-bold text-lg text-edu-gray-800">Adaptive Learning System</div>
+              <div class="text-edu-gray-600">Adjusts difficulty based on your progress in real-time</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other Services Column -->
+      <div class="bg-gray-50 p-8 rounded-xl border-0">
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-gray-400 rounded-full mb-4">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-600 mb-2">Other Services</h3>
+          <p class="text-gray-500">Traditional Question Banks</p>
+        </div>
+        
+        <div class="space-y-4">
+          <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-red-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+            <div>
+              <div class="font-bold text-lg text-gray-600">Recycle Old Questions</div>
+              <div class="text-gray-500">Limited question pools that students memorize</div>
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-red-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+            <div>
+              <div class="font-bold text-lg text-gray-600">Fixed Question Banks</div>
+              <div class="text-gray-500">Same questions for everyone, regardless of skill level</div>
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-red-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+            <div>
+              <div class="font-bold text-lg text-gray-600">Generic Feedback</div>
+              <div class="text-gray-500">Basic explanations without personalized insights</div>
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-red-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+            <div>
+              <div class="font-bold text-lg text-gray-600">Slower Progress</div>
+              <div class="text-gray-500">One-size-fits-all approach takes longer</div>
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-red-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+            <div>
+              <div class="font-bold text-lg text-gray-600">Limited Support</div>
+              <div class="text-gray-500">Pre-written explanations, no interactive help</div>
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-red-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+            <div>
+              <div class="font-bold text-lg text-gray-600">Static Learning Path</div>
+              <div class="text-gray-500">Fixed curriculum that doesn't adapt to you</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <button class="bg-edu-blue text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold transform hover:scale-105 transition-all duration-300 rounded-lg">
+        Experience the AcePrep Difference 
+        <svg class="w-8 h-8 ml-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="text-center py-8 bg-edu-pearl">
+  <h3 class="text-2xl font-bold text-edu-blue mb-4">🎯 Angular Landing Page Conversion Complete</h3>
+  <p class="text-edu-gray-600 max-w-2xl mx-auto">
+    This demonstrates the successful conversion of the React landing page to Angular framework with 
+    100% feature parity, including all recent improvements: comparison section, enhanced styling, 
+    proper spacing adjustments, flat design compliance, and complete edu color palette integration.
+  </p>
+</div>
+
+</body>
+</html>

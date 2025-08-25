@@ -222,6 +222,77 @@ interface GoalProgress {
                 </div>
               </app-card-content>
             </app-card>
+
+            <!-- Weekly Plan with Navigation -->
+            <app-card>
+              <app-card-header>
+                <div class="flex items-center justify-between">
+                  <app-card-title>{{ getWeekTitle() }}</app-card-title>
+                  <div class="flex items-center space-x-2">
+                    <app-button
+                      variant="ghost"
+                      size="sm"
+                      (click)="navigateWeek('backward')"
+                      class="h-7 w-7 p-0"
+                      data-testid="previous-week">
+                      <span>←</span>
+                    </app-button>
+                    <app-button
+                      variant="ghost"
+                      size="sm"
+                      (click)="currentWeekOffset = 0"
+                      [class]="'h-7 px-2 text-xs ' + (currentWeekOffset === 0 ? 'bg-edu-blue-light text-edu-blue' : '')"
+                      data-testid="current-week">
+                      Today
+                    </app-button>
+                    <app-button
+                      variant="ghost"
+                      size="sm"
+                      (click)="navigateWeek('forward')"
+                      class="h-7 w-7 p-0"
+                      data-testid="next-week">
+                      <span>→</span>
+                    </app-button>
+                  </div>
+                </div>
+              </app-card-header>
+              <app-card-content>
+                <div class="space-y-2">
+                  <div *ngFor="let item of getWeeklyPlan()" 
+                       [class]="'flex items-center justify-between p-2 rounded ' + 
+                                (item.status === 'completed' ? 'bg-green-50 border border-green-200' :
+                                 item.status === 'progress' ? 'bg-yellow-50 border border-yellow-200' :
+                                 'bg-edu-gray-50')">
+                    <div class="flex items-center space-x-2">
+                      <span *ngIf="item.icon === 'check'" class="text-green-500">✅</span>
+                      <span *ngIf="item.icon === 'clock'" class="text-orange-500">🕐</span>
+                      <span *ngIf="item.icon === 'circle'" class="w-4 h-4 rounded-full border-2 border-edu-gray-300 inline-block"></span>
+                      <span class="text-sm">{{ item.title }}</span>
+                    </div>
+                    <span [class]="'text-xs px-2 py-1 rounded ' + 
+                                  (item.status === 'completed' ? 'bg-edu-green-light text-edu-green' :
+                                   item.status === 'progress' ? 'bg-edu-blue-light text-edu-blue' :
+                                   'bg-gray-100 text-gray-700')">
+                      {{ item.status === 'completed' ? 'Completed' : 
+                         item.status === 'progress' ? 'In Progress' : 'Upcoming' }}
+                    </span>
+                  </div>
+                </div>
+                <div *ngIf="currentWeekOffset !== 0" class="mt-3 pt-3 border-t border-edu-gray-100">
+                  <div class="flex items-center justify-center">
+                    <app-button
+                      variant="outline"
+                      size="sm"
+                      (click)="currentWeekOffset = 0"
+                      class="text-xs"
+                      data-testid="back-to-current-week">
+                      <span class="mr-1">📅</span>
+                      Back to Current Week
+                    </app-button>
+                  </div>
+                </div>
+              </app-card-content>
+            </app-card>
           </div>
 
           <!-- Sidebar -->
@@ -314,6 +385,7 @@ export class DashboardEnhancedComponent implements OnInit {
   private http = inject(HttpClient);
 
   dashboardData: DashboardData | null = null;
+  currentWeekOffset = 0; // 0 = this week, -1 = last week, 1 = next week
   
   goalProgress: GoalProgress = {
     targetSATScore: 1450,
@@ -428,6 +500,73 @@ export class DashboardEnhancedComponent implements OnInit {
       case 'test': return 'bg-edu-blue-light text-edu-blue';
       case 'assignment': return 'bg-edu-warning-light text-edu-warning';
       default: return 'bg-edu-gray-100 text-edu-gray-800';
+    }
+  }
+
+  // Week navigation methods
+  navigateWeek(direction: 'forward' | 'backward') {
+    if (direction === 'forward') {
+      this.currentWeekOffset += 1;
+    } else {
+      this.currentWeekOffset -= 1;
+    }
+  }
+
+  getWeekTitle(): string {
+    if (this.currentWeekOffset === 0) return "This Week's Plan";
+    if (this.currentWeekOffset === -1) return "Last Week's Plan";
+    if (this.currentWeekOffset === 1) return "Next Week's Plan";
+    if (this.currentWeekOffset < 0) return `${Math.abs(this.currentWeekOffset)} Weeks Ago`;
+    return `${this.currentWeekOffset} Weeks Ahead`;
+  }
+
+  getWeeklyPlan(): Array<{title: string, status: string, icon: string}> {
+    if (this.currentWeekOffset === 0) {
+      // Current week data
+      return [
+        { title: 'Linear Equations Review', status: 'completed', icon: 'check' },
+        { title: 'Quadratic Functions', status: 'progress', icon: 'clock' },
+        { title: 'Polynomial Operations', status: 'upcoming', icon: 'circle' }
+      ];
+    } else if (this.currentWeekOffset === -1) {
+      // Last week - mostly completed
+      return [
+        { title: 'Linear Systems Review', status: 'completed', icon: 'check' },
+        { title: 'Graphing Functions', status: 'completed', icon: 'check' },
+        { title: 'Word Problems Practice', status: 'completed', icon: 'check' },
+        { title: 'Quiz: Linear Algebra', status: 'completed', icon: 'check' }
+      ];
+    } else if (this.currentWeekOffset === 1) {
+      // Next week - all upcoming
+      return [
+        { title: 'Exponential Functions', status: 'upcoming', icon: 'circle' },
+        { title: 'Logarithmic Functions', status: 'upcoming', icon: 'circle' },
+        { title: 'Function Transformations', status: 'upcoming', icon: 'circle' },
+        { title: 'Practice Test #3', status: 'upcoming', icon: 'circle' }
+      ];
+    } else if (this.currentWeekOffset === -2) {
+      // Two weeks ago
+      return [
+        { title: 'Factoring Review', status: 'completed', icon: 'check' },
+        { title: 'Quadratic Formula', status: 'completed', icon: 'check' },
+        { title: 'Completing the Square', status: 'completed', icon: 'check' },
+        { title: 'Mock Test #1', status: 'completed', icon: 'check' }
+      ];
+    } else if (this.currentWeekOffset === 2) {
+      // Two weeks ahead
+      return [
+        { title: 'Rational Functions', status: 'upcoming', icon: 'circle' },
+        { title: 'Sequences and Series', status: 'upcoming', icon: 'circle' },
+        { title: 'Probability Basics', status: 'upcoming', icon: 'circle' },
+        { title: 'Comprehensive Review', status: 'upcoming', icon: 'circle' }
+      ];
+    } else {
+      // Default plan for other weeks
+      return [
+        { title: 'Topic Review', status: 'upcoming', icon: 'circle' },
+        { title: 'Practice Problems', status: 'upcoming', icon: 'circle' },
+        { title: 'Assessment', status: 'upcoming', icon: 'circle' }
+      ];
     }
   }
 }

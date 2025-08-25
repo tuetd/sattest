@@ -1232,33 +1232,136 @@ export default function Dashboard() {
                         </div>
                       </div>
 
-                      {/* Weekly Schedule */}
+                      {/* Weekly Schedule with Navigation */}
                       <div className="bg-white border border-edu-gray-200 rounded-lg p-4">
-                        <h4 className="font-semibold text-edu-gray-800 mb-3">This Week's Plan</h4>
-                        <div className="space-y-2">
-                          {data.weeklyPlan.map((item, index) => (
-                            <div key={index} className={`flex items-center justify-between p-2 rounded ${
-                              item.status === 'completed' ? 'bg-green-50 border border-green-200' :
-                              item.status === 'progress' ? 'bg-yellow-50 border border-yellow-200' :
-                              'bg-edu-gray-50'
-                            }`}>
-                              <div className="flex items-center space-x-2">
-                                {item.icon === 'check' && <CheckCircle className="w-4 h-4 text-green-500" />}
-                                {item.icon === 'clock' && <Clock className="w-4 h-4 text-orange-500" />}
-                                {item.icon === 'circle' && <div className="w-4 h-4 rounded-full border-2 border-edu-gray-300"></div>}
-                                <span className="text-sm">{item.title}</span>
-                              </div>
-                              <span className={`text-xs px-2 py-1 rounded ${
-                                item.status === 'completed' ? 'bg-edu-green-light text-edu-green' :
-                                item.status === 'progress' ? 'bg-edu-blue-light text-edu-blue' :
-                                'bg-gray-100 text-gray-700'
-                              }`}>
-                                {item.status === 'completed' ? 'Completed' : 
-                                 item.status === 'progress' ? 'In Progress' : 'Upcoming'}
-                              </span>
-                            </div>
-                          ))}
+                        <div className="flex items-center justify-between mb-3">
+                          <h4 className="font-semibold text-edu-gray-800">
+                            {currentWeekOffset === 0 ? "This Week's Plan" :
+                             currentWeekOffset === -1 ? "Last Week's Plan" :
+                             currentWeekOffset === 1 ? "Next Week's Plan" :
+                             currentWeekOffset < 0 ? `${Math.abs(currentWeekOffset)} Weeks Ago` :
+                             `${currentWeekOffset} Weeks Ahead`}
+                          </h4>
+                          <div className="flex items-center space-x-2">
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => navigateWeek('backward')}
+                              className="h-7 w-7 p-0"
+                              data-testid="previous-week"
+                            >
+                              <ChevronLeft className="w-4 h-4" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => setCurrentWeekOffset(0)}
+                              className={`h-7 px-2 text-xs ${currentWeekOffset === 0 ? 'bg-edu-blue-light text-edu-blue' : ''}`}
+                              data-testid="current-week"
+                            >
+                              Today
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => navigateWeek('forward')}
+                              className="h-7 w-7 p-0"
+                              data-testid="next-week"
+                            >
+                              <ChevronRight className="w-4 h-4" />
+                            </Button>
+                          </div>
                         </div>
+                        <div className="space-y-2">
+                          {(() => {
+                            // Generate weekly plan based on current week offset
+                            const getWeeklyPlan = (weekOffset: number) => {
+                              if (weekOffset === 0) {
+                                return data.weeklyPlan; // Current week data
+                              } else if (weekOffset === -1) {
+                                // Last week - mostly completed
+                                return [
+                                  { title: 'Linear Systems Review', status: 'completed', icon: 'check' },
+                                  { title: 'Graphing Functions', status: 'completed', icon: 'check' },
+                                  { title: 'Word Problems Practice', status: 'completed', icon: 'check' },
+                                  { title: 'Quiz: Linear Algebra', status: 'completed', icon: 'check' }
+                                ];
+                              } else if (weekOffset === 1) {
+                                // Next week - all upcoming
+                                return [
+                                  { title: 'Exponential Functions', status: 'upcoming', icon: 'circle' },
+                                  { title: 'Logarithmic Functions', status: 'upcoming', icon: 'circle' },
+                                  { title: 'Function Transformations', status: 'upcoming', icon: 'circle' },
+                                  { title: 'Practice Test #3', status: 'upcoming', icon: 'circle' }
+                                ];
+                              } else if (weekOffset === -2) {
+                                // Two weeks ago
+                                return [
+                                  { title: 'Factoring Review', status: 'completed', icon: 'check' },
+                                  { title: 'Quadratic Formula', status: 'completed', icon: 'check' },
+                                  { title: 'Completing the Square', status: 'completed', icon: 'check' },
+                                  { title: 'Mock Test #1', status: 'completed', icon: 'check' }
+                                ];
+                              } else if (weekOffset === 2) {
+                                // Two weeks ahead
+                                return [
+                                  { title: 'Rational Functions', status: 'upcoming', icon: 'circle' },
+                                  { title: 'Sequences and Series', status: 'upcoming', icon: 'circle' },
+                                  { title: 'Probability Basics', status: 'upcoming', icon: 'circle' },
+                                  { title: 'Comprehensive Review', status: 'upcoming', icon: 'circle' }
+                                ];
+                              } else {
+                                // Default plan for other weeks
+                                return [
+                                  { title: 'Topic Review', status: 'upcoming', icon: 'circle' },
+                                  { title: 'Practice Problems', status: 'upcoming', icon: 'circle' },
+                                  { title: 'Assessment', status: 'upcoming', icon: 'circle' }
+                                ];
+                              }
+                            };
+
+                            const weekPlan = getWeeklyPlan(currentWeekOffset);
+                            
+                            return weekPlan.map((item, index) => (
+                              <div key={index} className={`flex items-center justify-between p-2 rounded ${
+                                item.status === 'completed' ? 'bg-green-50 border border-green-200' :
+                                item.status === 'progress' ? 'bg-yellow-50 border border-yellow-200' :
+                                'bg-edu-gray-50'
+                              }`}>
+                                <div className="flex items-center space-x-2">
+                                  {item.icon === 'check' && <CheckCircle className="w-4 h-4 text-green-500" />}
+                                  {item.icon === 'clock' && <Clock className="w-4 h-4 text-orange-500" />}
+                                  {item.icon === 'circle' && <div className="w-4 h-4 rounded-full border-2 border-edu-gray-300"></div>}
+                                  <span className="text-sm">{item.title}</span>
+                                </div>
+                                <span className={`text-xs px-2 py-1 rounded ${
+                                  item.status === 'completed' ? 'bg-edu-green-light text-edu-green' :
+                                  item.status === 'progress' ? 'bg-edu-blue-light text-edu-blue' :
+                                  'bg-gray-100 text-gray-700'
+                                }`}>
+                                  {item.status === 'completed' ? 'Completed' : 
+                                   item.status === 'progress' ? 'In Progress' : 'Upcoming'}
+                                </span>
+                              </div>
+                            ));
+                          })()}
+                        </div>
+                        {currentWeekOffset !== 0 && (
+                          <div className="mt-3 pt-3 border-t border-edu-gray-100">
+                            <div className="flex items-center justify-center">
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setCurrentWeekOffset(0)}
+                                className="text-xs"
+                                data-testid="back-to-current-week"
+                              >
+                                <Calendar className="w-3 h-3 mr-1" />
+                                Back to Current Week
+                              </Button>
+                            </div>
+                          </div>
+                        )}
                       </div>
                         </div>
                       )}

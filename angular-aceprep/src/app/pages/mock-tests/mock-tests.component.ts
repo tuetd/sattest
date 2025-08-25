@@ -1,14 +1,38 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { ButtonComponent } from '@components/ui/button.component';
-import { CardComponent, CardContentComponent, CardHeaderComponent, CardTitleComponent } from '@components/ui/card.component';
-import { BadgeComponent } from '@components/ui/badge.component';
+import { FormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
+import { ButtonComponent } from '../../components/ui/button.component';
+import { CardComponent, CardContentComponent, CardHeaderComponent, CardTitleComponent } from '../../components/ui/card.component';
+import { BadgeComponent } from '../../components/ui/badge.component';
+import { SelectComponent } from '../../components/ui/select.component';
+import { CheckboxComponent } from '../../components/ui/checkbox.component';
+import { InputComponent } from '../../components/ui/input.component';
+import { ProgressComponent } from '../../components/ui/progress.component';
+import { SeparatorComponent } from '../../components/ui/separator.component';
+import { DialogComponent } from '../../components/ui/dialog.component';
 
 @Component({
   selector: 'app-mock-tests',
   standalone: true,
-  imports: [CommonModule, RouterModule, ButtonComponent, CardComponent, CardContentComponent, CardHeaderComponent, CardTitleComponent, BadgeComponent],
+  imports: [
+    CommonModule, 
+    RouterModule, 
+    FormsModule,
+    ButtonComponent, 
+    CardComponent, 
+    CardContentComponent, 
+    CardHeaderComponent, 
+    CardTitleComponent, 
+    BadgeComponent,
+    SelectComponent,
+    CheckboxComponent,
+    InputComponent,
+    ProgressComponent,
+    SeparatorComponent,
+    DialogComponent
+  ],
   template: `
     <div class="min-h-screen bg-gray-50">
       <!-- Navigation -->

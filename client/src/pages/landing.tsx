@@ -413,7 +413,7 @@ export default function Landing() {
             <div className="flex justify-center mb-8">
               <Link to="/dashboard">
                 <Button size="lg" className="bg-edu-blue text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold transform hover:scale-105 transition-all duration-300">
-                  Try Dashboard Now <ChevronRight className="w-8 h-8 ml-4" />
+                  Increase Your Score Now <ChevronRight className="w-8 h-8 ml-4" />
                 </Button>
               </Link>
             </div>

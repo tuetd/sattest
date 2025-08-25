@@ -529,7 +529,7 @@ export default function Landing() {
             animationDuration: `${Math.max(120, testimonials.length * 4)}s`
           }}>
             {testimonials.concat(testimonials).concat(testimonials).map((testimonial, index) => (
-              <Card key={index} className="bg-edu-blue-ultralight hover:transition-shadow duration-300 flex-shrink-0 w-72 border-0 shadow-none">
+              <Card key={index} className="bg-edu-green hover:transition-shadow duration-300 flex-shrink-0 w-72 border-0 shadow-none">
                 <CardContent className="p-5">
                   <div className="flex items-center mb-3">
                     {[...Array(5)].map((_, i) => (
@@ -543,15 +543,15 @@ export default function Landing() {
                       />
                     ))}
                   </div>
-                  <blockquote className="text-edu-gray-700 mb-3 italic text-sm leading-relaxed">
+                  <blockquote className="text-white mb-3 italic text-sm leading-relaxed">
                     "{testimonial.quote}"
                   </blockquote>
                   <div className="flex items-center justify-between">
                     <div>
-                      <div className="font-semibold text-edu-gray-800 text-sm">{testimonial.name}</div>
-                      <div className="text-xs text-edu-gray-600">{testimonial.grade}</div>
+                      <div className="font-semibold text-white text-sm">{testimonial.name}</div>
+                      <div className="text-xs text-white/80">{testimonial.grade}</div>
                     </div>
-                    <Badge variant="secondary" className="bg-edu-green/10 text-edu-green border-edu-green/20 text-xs">
+                    <Badge variant="secondary" className="bg-white/20 text-white border-white/30 text-xs">
                       {testimonial.improvement}
                     </Badge>
                   </div>
@@ -565,12 +565,12 @@ export default function Landing() {
           {/* Parent & Teacher Quotes */}
           <div className="grid md:grid-cols-2 gap-8">
             {parentQuotes.map((quote, index) => (
-              <Card key={index} className="bg-edu-blue-ultralight backdrop-blur-sm border-0 shadow-none">
+              <Card key={index} className="bg-edu-green backdrop-blur-sm border-0 shadow-none">
                 <CardContent className="p-6">
-                  <blockquote className="text-lg text-edu-gray-700 mb-4 italic">
+                  <blockquote className="text-lg text-white mb-4 italic">
                     "{quote.quote}"
                   </blockquote>
-                  <div className="font-semibold text-edu-gray-800">{quote.name}</div>
+                  <div className="font-semibold text-white">{quote.name}</div>
                 </CardContent>
               </Card>
             ))}

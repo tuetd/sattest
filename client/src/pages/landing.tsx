@@ -579,7 +579,7 @@ export default function Landing() {
       </section>
 
       {/* Key Benefits */}
-      <section className="py-16 bg-edu-off-white">
+      <section className="py-16 bg-edu-pearl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold text-edu-gray-800 mb-6">

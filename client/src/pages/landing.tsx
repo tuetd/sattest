@@ -466,7 +466,7 @@ export default function Landing() {
               Our system learns what you need and gives you only the most effective questions and lessons.
             </p>
             
-            <div className="grid md:grid-cols-3 gap-6 mt-8">
+            <div className="grid md:grid-cols-3 gap-6 mt-6">
               <div className="text-center p-8">
                 <div className="text-edu-gray-800 font-bold text-lg leading-tight">Unlimited Practice Questions</div>
               </div>

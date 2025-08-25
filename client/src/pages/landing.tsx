@@ -32,10 +32,10 @@ function FAQItem({ question, answer, isOpen, onToggle }: {
   onToggle: () => void;
 }) {
   return (
-    <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
+    <div className="bg-edu-pearl rounded-xl border border-gray-100 overflow-hidden">
       <button
         onClick={onToggle}
-        className="w-full px-8 py-6 text-left flex justify-between items-center hover:bg-gray-50 transition-colors"
+        className="w-full px-8 py-6 text-left flex justify-between items-center hover:bg-edu-cream transition-colors"
       >
         <h3 className="text-xl font-bold text-gray-900 pr-4">{question}</h3>
         <ChevronDown

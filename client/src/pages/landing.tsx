@@ -129,7 +129,7 @@ export default function Landing() {
     },
     {
       question: "Does AcePrep work on mobile devices?",
-      answer: "Yes! AcePrep is fully optimized for mobile, tablet, and desktop. You can study anywhere - on the bus, during lunch break, or at home. The AI chat, practice questions, and progress tracking all work seamlessly across all devices. Your progress syncs automatically, so you can start a practice session on your phone and finish it on your computer."
+      answer: "Yes! AcePrep is fully optimized for mobile, tablet, and desktop. You can study anywhere - on the bus, during lunch break, or at home. The AI chat, practice questions, and progress tracking all work seamlessly across all devices. Your progress syncs automatically, so you can start a practice session on your phone and finish it on your computer. For the best experience with detailed explanations and complex math problems, we recommend using desktop when possible."
     },
     {
       question: "Can I cancel my subscription anytime?",

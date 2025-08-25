@@ -286,6 +286,62 @@ export default function Landing() {
       quote: "I didn't expect much, but this works way better than YouTube or any app I tried.",
       rating: 5,
       improvement: "+280 points"
+    },
+    {
+      name: "Zoe L.",
+      grade: "11th Grade",
+      quote: "Finally broke through my 1300 ceiling! The AI explanations are game-changing.",
+      rating: 5,
+      improvement: "+350 points"
+    },
+    {
+      name: "Dylan R.",
+      grade: "10th Grade",
+      quote: "My friends couldn't believe I went from failing to acing my math tests.",
+      rating: 5,
+      improvement: "+400 points"
+    },
+    {
+      name: "Aria K.",
+      grade: "12th Grade",
+      quote: "Best investment I made for college prep. Worth every penny.",
+      rating: 5,
+      improvement: "+290 points"
+    },
+    {
+      name: "Parker S.",
+      grade: "9th Grade",
+      quote: "Love how it doesn't feel like studying. More like solving puzzles!",
+      rating: 5,
+      improvement: "+180 points"
+    },
+    {
+      name: "Skylar T.",
+      grade: "11th Grade",
+      quote: "The practice tests are harder than the real SAT, which made me overprepared.",
+      rating: 5,
+      improvement: "+320 points"
+    },
+    {
+      name: "River P.",
+      grade: "12th Grade",
+      quote: "Saved me thousands on tutoring and got better results than my friends who had private tutors.",
+      rating: 5,
+      improvement: "+370 points"
+    },
+    {
+      name: "Sage M.",
+      grade: "10th Grade",
+      quote: "The AI knows exactly what I need to work on. It's like having a mind reader as a tutor.",
+      rating: 5,
+      improvement: "+250 points"
+    },
+    {
+      name: "Phoenix W.",
+      grade: "11th Grade",
+      quote: "Went from dreading math to actually enjoying it. That's a miracle!",
+      rating: 5,
+      improvement: "+310 points"
     }
   ];
 
@@ -464,44 +520,48 @@ export default function Landing() {
               Used by students across top-performing districts and competitive schools
             </Badge>
           </div>
-          <div className="relative overflow-hidden mb-16">
-            <div className="flex animate-scroll gap-8" style={{
-              width: `${testimonials.length * 320}px`,
-              animationDuration: `${testimonials.length * 6.8}s`
-            }}>
-              {testimonials.concat(testimonials).map((testimonial, index) => (
-                <Card key={index} className="bg-edu-card-white hover:transition-shadow duration-300 flex-shrink-0 w-80">
-                  <CardContent className="p-6">
-                    <div className="flex items-center mb-4">
-                      {[...Array(5)].map((_, i) => (
-                        <Star 
-                          key={i} 
-                          className={`w-5 h-5 ${
-                            i < testimonial.rating 
-                              ? 'text-yellow-400 fill-current' 
-                              : 'text-gray-300'
-                          }`} 
-                        />
-                      ))}
-                    </div>
-                    <blockquote className="text-edu-gray-700 mb-4 italic">
-                      "{testimonial.quote}"
-                    </blockquote>
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <div className="font-semibold text-edu-gray-800">{testimonial.name}</div>
-                        <div className="text-sm text-edu-gray-600">{testimonial.grade}</div>
-                      </div>
-                      <Badge variant="secondary" className="bg-edu-green/10 text-edu-green border-edu-green/20">
-                        {testimonial.improvement}
-                      </Badge>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
+        </div>
 
+        {/* Full Width Scrolling Testimonials */}
+        <div className="testimonials-container mb-16">
+          <div className="flex animate-scroll gap-6" style={{
+            width: `${testimonials.length * 3 * 300}px`,
+            animationDuration: `${Math.max(60, testimonials.length * 2)}s`
+          }}>
+            {testimonials.concat(testimonials).concat(testimonials).map((testimonial, index) => (
+              <Card key={index} className="bg-edu-card-white hover:transition-shadow duration-300 flex-shrink-0 w-72">
+                <CardContent className="p-5">
+                  <div className="flex items-center mb-3">
+                    {[...Array(5)].map((_, i) => (
+                      <Star 
+                        key={i} 
+                        className={`w-4 h-4 ${
+                          i < testimonial.rating 
+                            ? 'text-yellow-400 fill-current' 
+                            : 'text-gray-300'
+                        }`} 
+                      />
+                    ))}
+                  </div>
+                  <blockquote className="text-edu-gray-700 mb-3 italic text-sm leading-relaxed">
+                    "{testimonial.quote}"
+                  </blockquote>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="font-semibold text-edu-gray-800 text-sm">{testimonial.name}</div>
+                      <div className="text-xs text-edu-gray-600">{testimonial.grade}</div>
+                    </div>
+                    <Badge variant="secondary" className="bg-edu-green/10 text-edu-green border-edu-green/20 text-xs">
+                      {testimonial.improvement}
+                    </Badge>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Parent & Teacher Quotes */}
           <div className="grid md:grid-cols-2 gap-8">
             {parentQuotes.map((quote, index) => (

@@ -55,14 +55,14 @@
   --edu-purple-light: #CC00CC4D;
   --edu-orange-light: #FF57224D;
   
-  /* Ultra light variants (12% opacity) */
-  --edu-primary-ultralight: #4A37FF1F;
-  --edu-blue-ultralight: #0066FF1F;
-  --edu-cyan-ultralight: #0099FF1F;
-  --edu-green-ultralight: #00CC7A1F;
-  --edu-pink-ultralight: #FF00661F;
-  --edu-purple-ultralight: #CC00CC1F;
-  --edu-orange-ultralight: #FF57221F;
+  /* Ultra light variants (22% opacity for enhanced vibrancy) */
+  --edu-primary-ultralight: #4A37FF38;
+  --edu-blue-ultralight: #0066FF38;
+  --edu-cyan-ultralight: #0099FF38;
+  --edu-green-ultralight: #00CC7A38;
+  --edu-pink-ultralight: #FF006638;
+  --edu-purple-ultralight: #CC00CC38;
+  --edu-orange-ultralight: #FF572238;
   
   /* Status colors */
   --edu-success: #00CC7A;

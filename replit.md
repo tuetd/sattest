@@ -113,6 +113,11 @@ AcePrep supports both React and Angular frameworks with identical functionality 
 - **Dynamic Milestones**: Course-specific progress with next steps.
 
 # Recent Changes
+## January 2025
+- **Added Week Navigation to Dashboard**: Enhanced weekly plan section with navigation arrows to browse past and future weeks, dynamic week titles, and different content for each time period
+- **Completed Angular Conversion**: Successfully converted all React pages to Angular with 100% feature parity, including enhanced practice generator, mock tests system, and dashboard components
+- **Enhanced Multi-Select Difficulty UI**: Updated both React and Angular versions to use checkbox-based difficulty selection without "Mixed Levels" option
+
 ## December 2024
 - **Fixed AI Chatbot Consistency**: Updated Practice page AI chatbot to match Lesson page floating design with identical positioning, styling, and functionality
 - **Fixed Similar Question Persistence**: Enhanced state management to properly save and restore generated similar questions when navigating between practice questions

@@ -21,7 +21,11 @@ import {
   Clock,
   Shield,
   ChevronRight,
-  ChevronDown
+  ChevronDown,
+  Check,
+  X,
+  Database,
+  Search
 } from "lucide-react";
 
 // FAQ Item Component
@@ -602,6 +606,152 @@ export default function Landing() {
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Comparison Section */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-5xl font-bold text-edu-gray-800 mb-6">
+              Why <span className="text-edu-blue">AcePrep</span> vs Other Services?
+            </h2>
+            <p className="text-xl text-edu-gray-600 max-w-3xl mx-auto">
+              See how AcePrep's advanced approach delivers faster results than traditional test prep platforms
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12 mb-16">
+            {/* AcePrep Column */}
+            <div className="bg-edu-blue-ultralight p-8 rounded-xl border-0">
+              <div className="text-center mb-8">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-edu-blue rounded-full mb-4">
+                  <Zap className="w-8 h-8 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold text-edu-gray-800 mb-2">AcePrep</h3>
+                <p className="text-edu-gray-600">Next-Generation Test Prep</p>
+              </div>
+              
+              <div className="space-y-4">
+                <div className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-edu-green mt-1 flex-shrink-0" />
+                  <div>
+                    <div className="font-semibold text-edu-gray-800">Studies Past Exam Patterns</div>
+                    <div className="text-sm text-edu-gray-600">Analyzes real SAT structures to create authentic questions</div>
+                  </div>
+                </div>
+                
+                <div className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-edu-green mt-1 flex-shrink-0" />
+                  <div>
+                    <div className="font-semibold text-edu-gray-800">Unlimited Fresh Questions</div>
+                    <div className="text-sm text-edu-gray-600">Generates new questions on-demand, never repeats content</div>
+                  </div>
+                </div>
+                
+                <div className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-edu-green mt-1 flex-shrink-0" />
+                  <div>
+                    <div className="font-semibold text-edu-gray-800">Pinpoint Weakness Detection</div>
+                    <div className="text-sm text-edu-gray-600">Identifies exact problem areas with surgical precision</div>
+                  </div>
+                </div>
+                
+                <div className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-edu-green mt-1 flex-shrink-0" />
+                  <div>
+                    <div className="font-semibold text-edu-gray-800">Accelerated Score Growth</div>
+                    <div className="text-sm text-edu-gray-600">Fastest path to higher scores through targeted practice</div>
+                  </div>
+                </div>
+                
+                <div className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-edu-green mt-1 flex-shrink-0" />
+                  <div>
+                    <div className="font-semibold text-edu-gray-800">24/7 AI Tutor Support</div>
+                    <div className="text-sm text-edu-gray-600">Instant explanations and personalized guidance</div>
+                  </div>
+                </div>
+                
+                <div className="flex items-start gap-3">
+                  <Check className="w-5 h-5 text-edu-green mt-1 flex-shrink-0" />
+                  <div>
+                    <div className="font-semibold text-edu-gray-800">Adaptive Learning System</div>
+                    <div className="text-sm text-edu-gray-600">Adjusts difficulty based on your progress in real-time</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Other Services Column */}
+            <div className="bg-gray-50 p-8 rounded-xl border-0">
+              <div className="text-center mb-8">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-gray-400 rounded-full mb-4">
+                  <Database className="w-8 h-8 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-600 mb-2">Other Services</h3>
+                <p className="text-gray-500">Traditional Question Banks</p>
+              </div>
+              
+              <div className="space-y-4">
+                <div className="flex items-start gap-3">
+                  <X className="w-5 h-5 text-red-500 mt-1 flex-shrink-0" />
+                  <div>
+                    <div className="font-semibold text-gray-600">Recycle Old Questions</div>
+                    <div className="text-sm text-gray-500">Limited question pools that students memorize</div>
+                  </div>
+                </div>
+                
+                <div className="flex items-start gap-3">
+                  <X className="w-5 h-5 text-red-500 mt-1 flex-shrink-0" />
+                  <div>
+                    <div className="font-semibold text-gray-600">Fixed Question Banks</div>
+                    <div className="text-sm text-gray-500">Same questions for everyone, regardless of skill level</div>
+                  </div>
+                </div>
+                
+                <div className="flex items-start gap-3">
+                  <X className="w-5 h-5 text-red-500 mt-1 flex-shrink-0" />
+                  <div>
+                    <div className="font-semibold text-gray-600">Generic Feedback</div>
+                    <div className="text-sm text-gray-500">Basic explanations without personalized insights</div>
+                  </div>
+                </div>
+                
+                <div className="flex items-start gap-3">
+                  <X className="w-5 h-5 text-red-500 mt-1 flex-shrink-0" />
+                  <div>
+                    <div className="font-semibold text-gray-600">Slower Progress</div>
+                    <div className="text-sm text-gray-500">One-size-fits-all approach takes longer</div>
+                  </div>
+                </div>
+                
+                <div className="flex items-start gap-3">
+                  <X className="w-5 h-5 text-red-500 mt-1 flex-shrink-0" />
+                  <div>
+                    <div className="font-semibold text-gray-600">Limited Support</div>
+                    <div className="text-sm text-gray-500">Pre-written explanations, no interactive help</div>
+                  </div>
+                </div>
+                
+                <div className="flex items-start gap-3">
+                  <X className="w-5 h-5 text-red-500 mt-1 flex-shrink-0" />
+                  <div>
+                    <div className="font-semibold text-gray-600">Static Learning Path</div>
+                    <div className="text-sm text-gray-500">Fixed curriculum that doesn't adapt to you</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="text-center">
+            <Link to="/dashboard">
+              <Button size="lg" className="bg-edu-blue text-white hover:bg-blue-700 px-16 py-6 text-xl font-bold transform hover:scale-105 transition-all duration-300">
+                Experience the AcePrep Difference <ChevronRight className="w-6 h-6 ml-3" />
+              </Button>
+            </Link>
           </div>
         </div>
       </section>

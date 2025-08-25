@@ -446,7 +446,7 @@ export default function Landing() {
       </div>
 
       {/* Hero Section */}
-      <section className="bg-edu-blue-ultralight py-24 relative overflow-hidden">
+      <section className="bg-edu-blue-ultralight py-19 relative overflow-hidden">
         {/* Background decoration */}
         <div className="absolute inset-0 bg-grid-white/[0.1] [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))]" />
         <div className="absolute top-10 right-10 w-72 h-72 bg-edu-blue/30 rounded-full blur-3xl" />
@@ -506,9 +506,9 @@ export default function Landing() {
       </section>
 
       {/* Social Proof & Reviews */}
-      <section className="py-16 bg-edu-pearl">
+      <section className="py-13 bg-edu-pearl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-center mb-13">
             <h2 className="text-5xl font-bold text-edu-gray-800 mb-6">
               Proven Results from <span className="text-edu-green">Real Students</span>
             </h2>
@@ -579,7 +579,7 @@ export default function Landing() {
       </section>
 
       {/* Key Benefits */}
-      <section className="py-16 bg-white">
+      <section className="py-13 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold text-edu-gray-800 mb-6">
@@ -607,7 +607,7 @@ export default function Landing() {
       </section>
 
       {/* How It Works */}
-      <section className="py-16 bg-edu-pearl relative overflow-hidden">
+      <section className="py-13 bg-edu-pearl relative overflow-hidden">
         {/* Background decorations */}
         <div className="absolute top-20 left-10 w-32 h-32 bg-edu-blue/20 rounded-full blur-2xl"></div>
         <div className="absolute bottom-20 right-10 w-40 h-40 bg-edu-purple/20 rounded-full blur-2xl"></div>
@@ -911,7 +911,7 @@ export default function Landing() {
       </section>
 
       {/* Validation & Trust Markers */}
-      <section className="py-20 bg-white">
+      <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold text-edu-gray-800 mb-6">
@@ -1013,7 +1013,7 @@ export default function Landing() {
       </section>
 
       {/* Platform Preview/Demo Section */}
-      <section className="py-20 bg-gradient-to-b from-edu-cream to-edu-pearl">
+      <section className="py-16 bg-gradient-to-b from-edu-cream to-edu-pearl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold text-edu-gray-800 mb-6">
@@ -1253,7 +1253,7 @@ export default function Landing() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold text-gray-900 mb-6">
@@ -1281,7 +1281,7 @@ export default function Landing() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-slate-900 text-white py-16">
+      <footer className="bg-slate-900 text-white py-13">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             {/* Company Info */}

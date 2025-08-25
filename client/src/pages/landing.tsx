@@ -628,17 +628,19 @@ export default function Landing() {
               <div key={index} className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
                 {/* Content Side */}
                 <div className={`lg:w-1/3 text-center lg:text-left ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
-                  <h3 className="text-2xl font-bold text-edu-gray-800 mb-4">
-                    {step.title.replace(/^\d+\.\s*/, '')}
-                  </h3>
-                  <p className="text-lg text-edu-gray-600 leading-relaxed mb-6">
-                    {step.description}
-                  </p>
-                  {index < howItWorks.length - 1 && (
-                    <div className="flex justify-center lg:justify-start">
-                      <div className="w-12 h-1 bg-edu-primary rounded-full"></div>
-                    </div>
-                  )}
+                  <div className="bg-white p-8 rounded-xl border-0 shadow-none">
+                    <h3 className="text-2xl font-bold text-edu-gray-800 mb-4">
+                      {step.title.replace(/^\d+\.\s*/, '')}
+                    </h3>
+                    <p className="text-lg text-edu-gray-600 leading-relaxed mb-6">
+                      {step.description}
+                    </p>
+                    {index < howItWorks.length - 1 && (
+                      <div className="flex justify-center lg:justify-start">
+                        <div className="w-12 h-1 bg-edu-primary rounded-full"></div>
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 {/* Screenshot Side */}

@@ -46,14 +46,14 @@
   --edu-orange: #FF5722;
   --edu-teal: #00CC7A;
   
-  /* Light variants (25% opacity for more vibrancy) */
-  --edu-primary-light: #4A37FF40;
-  --edu-blue-light: #0066FF40;
-  --edu-cyan-light: #0099FF40;
-  --edu-green-light: #00CC7A40;
-  --edu-pink-light: #FF006640;
-  --edu-purple-light: #CC00CC40;
-  --edu-orange-light: #FF572240;
+  /* Light variants (30% opacity for enhanced saturation) */
+  --edu-primary-light: #4A37FF4D;
+  --edu-blue-light: #0066FF4D;
+  --edu-cyan-light: #0099FF4D;
+  --edu-green-light: #00CC7A4D;
+  --edu-pink-light: #FF00664D;
+  --edu-purple-light: #CC00CC4D;
+  --edu-orange-light: #FF57224D;
   
   /* Ultra light variants (12% opacity) */
   --edu-primary-ultralight: #4A37FF1F;

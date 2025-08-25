@@ -1255,15 +1255,6 @@ export default function Dashboard() {
                             <Button
                               variant="ghost"
                               size="sm"
-                              onClick={() => setCurrentWeekOffset(0)}
-                              className={`h-7 px-2 text-xs ${currentWeekOffset === 0 ? 'bg-edu-blue-light text-edu-blue' : ''}`}
-                              data-testid="current-week"
-                            >
-                              Today
-                            </Button>
-                            <Button
-                              variant="ghost"
-                              size="sm"
                               onClick={() => navigateWeek('forward')}
                               className="h-7 w-7 p-0"
                               data-testid="next-week"

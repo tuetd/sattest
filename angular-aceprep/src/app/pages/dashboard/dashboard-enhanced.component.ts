@@ -240,14 +240,6 @@ interface GoalProgress {
                     <app-button
                       variant="ghost"
                       size="sm"
-                      (click)="currentWeekOffset = 0"
-                      [class]="'h-7 px-2 text-xs ' + (currentWeekOffset === 0 ? 'bg-edu-blue-light text-edu-blue' : '')"
-                      data-testid="current-week">
-                      Today
-                    </app-button>
-                    <app-button
-                      variant="ghost"
-                      size="sm"
                       (click)="navigateWeek('forward')"
                       class="h-7 w-7 p-0"
                       data-testid="next-week">

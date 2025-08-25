@@ -635,50 +635,50 @@ export default function Landing() {
               
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <Check className="w-5 h-5 text-edu-green mt-1 flex-shrink-0" />
+                  <Check className="w-6 h-6 text-edu-green mt-1 flex-shrink-0" />
                   <div>
-                    <div className="font-semibold text-edu-gray-800">Studies Past Exam Patterns</div>
-                    <div className="text-sm text-edu-gray-600">Analyzes real SAT structures to create authentic questions</div>
+                    <div className="font-bold text-lg text-edu-gray-800">Studies Past Exam Patterns</div>
+                    <div className="text-edu-gray-600">Analyzes real SAT structures to create authentic questions</div>
                   </div>
                 </div>
                 
                 <div className="flex items-start gap-3">
-                  <Check className="w-5 h-5 text-edu-green mt-1 flex-shrink-0" />
+                  <Check className="w-6 h-6 text-edu-green mt-1 flex-shrink-0" />
                   <div>
-                    <div className="font-semibold text-edu-gray-800">Unlimited Fresh Questions</div>
-                    <div className="text-sm text-edu-gray-600">Generates new questions on-demand, never repeats content</div>
+                    <div className="font-bold text-lg text-edu-gray-800">Unlimited Fresh Questions</div>
+                    <div className="text-edu-gray-600">Generates new questions on-demand, never repeats content</div>
                   </div>
                 </div>
                 
                 <div className="flex items-start gap-3">
-                  <Check className="w-5 h-5 text-edu-green mt-1 flex-shrink-0" />
+                  <Check className="w-6 h-6 text-edu-green mt-1 flex-shrink-0" />
                   <div>
-                    <div className="font-semibold text-edu-gray-800">Pinpoint Weakness Detection</div>
-                    <div className="text-sm text-edu-gray-600">Identifies exact problem areas with surgical precision</div>
+                    <div className="font-bold text-lg text-edu-gray-800">Pinpoint Weakness Detection</div>
+                    <div className="text-edu-gray-600">Identifies exact problem areas with surgical precision</div>
                   </div>
                 </div>
                 
                 <div className="flex items-start gap-3">
-                  <Check className="w-5 h-5 text-edu-green mt-1 flex-shrink-0" />
+                  <Check className="w-6 h-6 text-edu-green mt-1 flex-shrink-0" />
                   <div>
-                    <div className="font-semibold text-edu-gray-800">Accelerated Score Growth</div>
-                    <div className="text-sm text-edu-gray-600">Fastest path to higher scores through targeted practice</div>
+                    <div className="font-bold text-lg text-edu-gray-800">Accelerated Score Growth</div>
+                    <div className="text-edu-gray-600">Fastest path to higher scores through targeted practice</div>
                   </div>
                 </div>
                 
                 <div className="flex items-start gap-3">
-                  <Check className="w-5 h-5 text-edu-green mt-1 flex-shrink-0" />
+                  <Check className="w-6 h-6 text-edu-green mt-1 flex-shrink-0" />
                   <div>
-                    <div className="font-semibold text-edu-gray-800">24/7 AI Tutor Support</div>
-                    <div className="text-sm text-edu-gray-600">Instant explanations and personalized guidance</div>
+                    <div className="font-bold text-lg text-edu-gray-800">24/7 AI Tutor Support</div>
+                    <div className="text-edu-gray-600">Instant explanations and personalized guidance</div>
                   </div>
                 </div>
                 
                 <div className="flex items-start gap-3">
-                  <Check className="w-5 h-5 text-edu-green mt-1 flex-shrink-0" />
+                  <Check className="w-6 h-6 text-edu-green mt-1 flex-shrink-0" />
                   <div>
-                    <div className="font-semibold text-edu-gray-800">Adaptive Learning System</div>
-                    <div className="text-sm text-edu-gray-600">Adjusts difficulty based on your progress in real-time</div>
+                    <div className="font-bold text-lg text-edu-gray-800">Adaptive Learning System</div>
+                    <div className="text-edu-gray-600">Adjusts difficulty based on your progress in real-time</div>
                   </div>
                 </div>
               </div>
@@ -696,50 +696,50 @@ export default function Landing() {
               
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <X className="w-5 h-5 text-red-500 mt-1 flex-shrink-0" />
+                  <X className="w-6 h-6 text-red-500 mt-1 flex-shrink-0" />
                   <div>
-                    <div className="font-semibold text-gray-600">Recycle Old Questions</div>
-                    <div className="text-sm text-gray-500">Limited question pools that students memorize</div>
+                    <div className="font-bold text-lg text-gray-600">Recycle Old Questions</div>
+                    <div className="text-gray-500">Limited question pools that students memorize</div>
                   </div>
                 </div>
                 
                 <div className="flex items-start gap-3">
-                  <X className="w-5 h-5 text-red-500 mt-1 flex-shrink-0" />
+                  <X className="w-6 h-6 text-red-500 mt-1 flex-shrink-0" />
                   <div>
-                    <div className="font-semibold text-gray-600">Fixed Question Banks</div>
-                    <div className="text-sm text-gray-500">Same questions for everyone, regardless of skill level</div>
+                    <div className="font-bold text-lg text-gray-600">Fixed Question Banks</div>
+                    <div className="text-gray-500">Same questions for everyone, regardless of skill level</div>
                   </div>
                 </div>
                 
                 <div className="flex items-start gap-3">
-                  <X className="w-5 h-5 text-red-500 mt-1 flex-shrink-0" />
+                  <X className="w-6 h-6 text-red-500 mt-1 flex-shrink-0" />
                   <div>
-                    <div className="font-semibold text-gray-600">Generic Feedback</div>
-                    <div className="text-sm text-gray-500">Basic explanations without personalized insights</div>
+                    <div className="font-bold text-lg text-gray-600">Generic Feedback</div>
+                    <div className="text-gray-500">Basic explanations without personalized insights</div>
                   </div>
                 </div>
                 
                 <div className="flex items-start gap-3">
-                  <X className="w-5 h-5 text-red-500 mt-1 flex-shrink-0" />
+                  <X className="w-6 h-6 text-red-500 mt-1 flex-shrink-0" />
                   <div>
-                    <div className="font-semibold text-gray-600">Slower Progress</div>
-                    <div className="text-sm text-gray-500">One-size-fits-all approach takes longer</div>
+                    <div className="font-bold text-lg text-gray-600">Slower Progress</div>
+                    <div className="text-gray-500">One-size-fits-all approach takes longer</div>
                   </div>
                 </div>
                 
                 <div className="flex items-start gap-3">
-                  <X className="w-5 h-5 text-red-500 mt-1 flex-shrink-0" />
+                  <X className="w-6 h-6 text-red-500 mt-1 flex-shrink-0" />
                   <div>
-                    <div className="font-semibold text-gray-600">Limited Support</div>
-                    <div className="text-sm text-gray-500">Pre-written explanations, no interactive help</div>
+                    <div className="font-bold text-lg text-gray-600">Limited Support</div>
+                    <div className="text-gray-500">Pre-written explanations, no interactive help</div>
                   </div>
                 </div>
                 
                 <div className="flex items-start gap-3">
-                  <X className="w-5 h-5 text-red-500 mt-1 flex-shrink-0" />
+                  <X className="w-6 h-6 text-red-500 mt-1 flex-shrink-0" />
                   <div>
-                    <div className="font-semibold text-gray-600">Static Learning Path</div>
-                    <div className="text-sm text-gray-500">Fixed curriculum that doesn't adapt to you</div>
+                    <div className="font-bold text-lg text-gray-600">Static Learning Path</div>
+                    <div className="text-gray-500">Fixed curriculum that doesn't adapt to you</div>
                   </div>
                 </div>
               </div>

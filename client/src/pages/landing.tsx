@@ -491,7 +491,7 @@ export default function Landing() {
             </div>
 
             {/* Statistics */}
-            <div className="grid md:grid-cols-3 gap-8 mt-6 mb-8">
+            <div className="grid md:grid-cols-3 gap-8 mt-6 mb-12">
               <div className="text-center p-8 bg-edu-green rounded-xl hover:transition-all duration-300 border-0 hover:scale-105 hover:-translate-y-1 flex flex-col justify-center min-h-[160px]">
                 <AnimatedCounter end={87} suffix="%" duration={1200} />
                 <div className="text-sm font-medium text-white opacity-80 mt-2">Students improved within 4 weeks</div>

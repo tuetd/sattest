@@ -1277,7 +1277,7 @@ export default function Landing() {
           <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
             {/* Practice Interface Preview */}
             <div>
-              <div className="bg-edu-pearl p-8 rounded-xl border-0 shadow-none">
+              <div className="bg-white p-8 rounded-xl border-0 shadow-none">
                 <h3 className="text-3xl font-bold text-gray-900 mb-6">AI-Powered Practice</h3>
                 <div className="space-y-4">
                   <div className="flex items-start">

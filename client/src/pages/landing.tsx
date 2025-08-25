@@ -526,7 +526,7 @@ export default function Landing() {
         <div className="testimonials-container mb-16">
           <div className="flex animate-scroll gap-6" style={{
             width: `${testimonials.length * 3 * 300}px`,
-            animationDuration: `${Math.max(60, testimonials.length * 2)}s`
+            animationDuration: `${Math.max(120, testimonials.length * 4)}s`
           }}>
             {testimonials.concat(testimonials).concat(testimonials).map((testimonial, index) => (
               <Card key={index} className="bg-edu-card-white hover:transition-shadow duration-300 flex-shrink-0 w-72">

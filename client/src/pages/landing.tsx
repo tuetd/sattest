@@ -592,7 +592,7 @@ export default function Landing() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {benefits.map((benefit, index) => (
-              <Card key={index} className="p-8 border-0 hover:transition-all duration-300 hover:-translate-y-2 bg-edu-blue-ultralight rounded-xl shadow-none">
+              <Card key={index} className="p-8 border-0 hover:transition-all duration-300 hover:-translate-y-2 bg-edu-pearl rounded-xl shadow-none">
                 <CardContent className="p-0">
                   <div className="text-center flex items-center justify-center min-h-[120px]">
                     <h3 className="font-bold text-edu-gray-800 text-xl leading-tight">

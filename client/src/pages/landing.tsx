@@ -1231,7 +1231,7 @@ export default function Landing() {
             </div>
 
             <div className="order-1 lg:order-2">
-              <div className="bg-edu-pearl p-8 rounded-xl border-0 shadow-none">
+              <div className="bg-white p-8 rounded-xl border-0 shadow-none">
                 <h3 className="text-3xl font-bold text-gray-900 mb-6">Personalized Dashboard</h3>
                 <div className="space-y-4">
                   <div className="flex items-start">

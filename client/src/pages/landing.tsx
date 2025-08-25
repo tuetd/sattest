@@ -748,8 +748,8 @@ export default function Landing() {
 
           <div className="text-center">
             <Link to="/dashboard">
-              <Button size="lg" className="bg-edu-blue text-white hover:bg-blue-700 px-16 py-6 text-xl font-bold transform hover:scale-105 transition-all duration-300">
-                Experience the AcePrep Difference <ChevronRight className="w-6 h-6 ml-3" />
+              <Button size="lg" className="bg-edu-blue text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold transform hover:scale-105 transition-all duration-300">
+                Experience the AcePrep Difference <ChevronRight className="w-8 h-8 ml-4" />
               </Button>
             </Link>
           </div>

@@ -143,18 +143,12 @@ export default function Landing() {
       question: "What subjects and topics does AcePrep cover?",
       answer: "AcePrep specializes in preparation, covering Algebra (linear functions, polynomials, systems of equations), Geometry (triangle theorems, area/perimeter, coordinate geometry), and comprehensive SAT Math prep. We focus deeply on these core areas rather than spreading thin across many subjects, ensuring you get expert-level preparation in the topics that matter most."
     },
-    {
-      question: "Is there a trial or starter version available?",
-      answer: "Yes! You can start with our basic account that includes access to practice questions, essential progress tracking, and limited AI assistance. This lets you experience the platform and see if it's a good fit. When you're ready for unlimited practice, full AI tutoring, and personalized study plans, you can upgrade to premium at any time."
-    },
+
     {
       question: "How does the AI tutoring actually work?",
       answer: "Our AI tutor uses advanced language models trained specifically on math education. When you're stuck on a question, you can ask for hints (it won't give away the answer), request step-by-step explanations, or ask to see similar example problems. The AI understands your learning progress and adapts its teaching style to match how you learn best. It's like having a personal tutor available 24/7."
     },
-    {
-      question: "What if I'm not satisfied with my progress?",
-      answer: "We're confident in our platform, but we understand that every student is different. If you're not seeing the progress you expected after following your study plan consistently for 30 days, reach out to our support team. We'll review your usage patterns, adjust your study plan, and provide additional resources. Your success is our priority, and we'll work with you to achieve your goals."
-    }
+
   ];
 
   const testimonials = [

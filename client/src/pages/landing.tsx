@@ -446,7 +446,7 @@ export default function Landing() {
       </div>
 
       {/* Hero Section */}
-      <section className="bg-edu-blue-ultralight py-24 relative overflow-hidden">
+      <section className="bg-gradient-to-br from-edu-blue-ultralight via-edu-pearl to-edu-cream py-24 relative overflow-hidden">
         {/* Background decoration */}
         <div className="absolute inset-0 bg-grid-white/[0.1] [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))]" />
         <div className="absolute top-10 right-10 w-72 h-72 bg-edu-blue/30 rounded-full blur-3xl" />

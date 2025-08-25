@@ -64,6 +64,9 @@
   --edu-purple-ultralight: #CC00CC1F;
   --edu-orange-ultralight: #FF57221F;
   
+  /* Dark variants (15% darker than ultralight) */
+  --edu-blue-dark: #0056D8;
+  
   /* Status colors */
   --edu-success: #00CC7A;
   --edu-warning: #FF5722;
@@ -174,6 +177,9 @@
   .bg-edu-pink-ultralight { background-color: var(--edu-pink-ultralight); }
   .bg-edu-purple-ultralight { background-color: var(--edu-purple-ultralight); }
   .bg-edu-orange-ultralight { background-color: var(--edu-orange-ultralight); }
+  
+  /* Background colors - Dark variants */
+  .bg-edu-blue-dark { background-color: var(--edu-blue-dark); }
   
   /* Status colors */
   .bg-edu-success { background-color: var(--edu-success); }

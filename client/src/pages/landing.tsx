@@ -505,6 +505,34 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* Key Benefits */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-5xl font-bold text-edu-gray-800 mb-6">
+              Everything You Need to <span className="text-edu-blue">Excel</span>
+            </h2>
+            <p className="text-xl text-edu-gray-600 max-w-2xl mx-auto">
+              Comprehensive tools and features designed to maximize your learning efficiency and test performance
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {benefits.map((benefit, index) => (
+              <Card key={index} className="p-8 border-0 hover:transition-all duration-300 hover:-translate-y-2 bg-edu-pearl rounded-xl shadow-none">
+                <CardContent className="p-0">
+                  <div className="text-center flex items-center justify-center min-h-[120px]">
+                    <h3 className="font-bold text-edu-gray-800 text-xl leading-tight">
+                      {benefit.title}
+                    </h3>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Social Proof & Reviews */}
       <section className="py-16 bg-edu-pearl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -571,34 +599,6 @@ export default function Landing() {
                     "{quote.quote}"
                   </blockquote>
                   <div className="font-semibold text-edu-gray-800">{quote.name}</div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Key Benefits */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-5xl font-bold text-edu-gray-800 mb-6">
-              Everything You Need to <span className="text-edu-blue">Excel</span>
-            </h2>
-            <p className="text-xl text-edu-gray-600 max-w-2xl mx-auto">
-              Comprehensive tools and features designed to maximize your learning efficiency and test performance
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {benefits.map((benefit, index) => (
-              <Card key={index} className="p-8 border-0 hover:transition-all duration-300 hover:-translate-y-2 bg-edu-pearl rounded-xl shadow-none">
-                <CardContent className="p-0">
-                  <div className="text-center flex items-center justify-center min-h-[120px]">
-                    <h3 className="font-bold text-edu-gray-800 text-xl leading-tight">
-                      {benefit.title}
-                    </h3>
-                  </div>
                 </CardContent>
               </Card>
             ))}

@@ -454,19 +454,19 @@ export default function Landing() {
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-edu-primary/25 rounded-full blur-2xl" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-4xl mx-auto">
-            <div className="mb-6 leading-tight">
-              <div className="text-5xl md:text-6xl font-bold text-edu-gray-800 mb-3">Study Less.</div>
+            <div className="mb-5 leading-tight">
+              <div className="text-5xl md:text-6xl font-bold text-edu-gray-800 mb-2">Study Less.</div>
               <div className="text-7xl md:text-8xl font-black" style={{ background: 'linear-gradient(to right, #00CC7A, #0066FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
                 Score More
               </div>
             </div>
             
-            <p className="text-xl text-edu-gray-600 mb-8 leading-relaxed max-w-3xl mx-auto">
+            <p className="text-xl text-edu-gray-600 mb-6 leading-relaxed max-w-3xl mx-auto">
               No random drills. No generic reviews. Every session is designed to improve your score. 
               Our system learns what you need and gives you only the most effective questions and lessons.
             </p>
             
-            <div className="grid md:grid-cols-3 gap-6 mt-10">
+            <div className="grid md:grid-cols-3 gap-6 mt-8">
               <div className="text-center p-8">
                 <div className="text-edu-gray-800 font-bold text-lg leading-tight">Unlimited Practice Questions</div>
               </div>
@@ -478,7 +478,7 @@ export default function Landing() {
               </div>
             </div>
 
-            <div className="flex justify-center mb-12">
+            <div className="flex justify-center mb-10">
               <Link to="/dashboard">
                 <Button size="lg" className="bg-edu-blue text-white hover:bg-blue-700 px-24 py-12 text-3xl font-bold transform hover:scale-105 transition-all duration-300">
                   Increase Your Score Now <ChevronRight className="w-8 h-8 ml-4" />
@@ -487,7 +487,7 @@ export default function Landing() {
             </div>
 
             {/* Statistics */}
-            <div className="grid md:grid-cols-3 gap-8 mt-8">
+            <div className="grid md:grid-cols-3 gap-8 mt-6">
               <div className="text-center p-8 bg-edu-green rounded-xl hover:transition-all duration-300 border-0 hover:scale-105 hover:-translate-y-1 flex flex-col justify-center min-h-[160px]">
                 <AnimatedCounter end={87} suffix="%" duration={1200} />
                 <div className="text-sm font-medium text-white opacity-80 mt-2">Students improved within 4 weeks</div>

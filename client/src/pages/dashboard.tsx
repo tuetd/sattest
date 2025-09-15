@@ -439,8 +439,80 @@ export default function Dashboard() {
     return `${offset} Weeks From Now`;
   };
   
+  // Mock data for when API is not available
+  const mockDashboardData: DashboardData = {
+    stats: {
+      totalHours: 45,
+      completedCourses: 3,
+      currentStreak: 7,
+      certificates: 2,
+      weeklyProgress: [2, 3, 1, 4, 2, 1, 0],
+      mockTestsCompleted: 5,
+      practiceQuestions: 150
+    },
+    currentCourses: [
+      {
+        id: "1",
+        title: "Algebra Fundamentals",
+        description: "Master the basics of algebra",
+        subject: { 
+          id: "1",
+          name: "Algebra",
+          description: "Algebraic concepts and operations",
+          icon: "📐",
+          color: "#3B82F6"
+        },
+        lessonsRemaining: 5,
+        progress: 75
+      },
+      {
+        id: "2", 
+        title: "Geometry Essentials",
+        description: "Learn geometric concepts and proofs",
+        subject: { 
+          id: "2",
+          name: "Geometry",
+          description: "Geometric shapes and properties",
+          icon: "📏",
+          color: "#10B981"
+        },
+        lessonsRemaining: 3,
+        progress: 85
+      }
+    ],
+    recentAchievements: [
+      {
+        id: "1",
+        title: "First Steps",
+        description: "Complete your first lesson",
+        icon: "🎯",
+        earnedAt: new Date()
+      },
+      {
+        id: "2",
+        title: "Streak Master",
+        description: "Maintain a 7-day study streak",
+        icon: "🔥",
+        earnedAt: new Date()
+      }
+    ]
+  };
+
   const { data: dashboardData, isLoading } = useQuery<DashboardData>({
     queryKey: ["/api/dashboard"],
+    queryFn: async () => {
+      try {
+        const response = await fetch("http://localhost:3001/api/dashboard");
+        if (response.ok) {
+          return response.json();
+        }
+      } catch (error) {
+        console.log("API not available, using mock data");
+      }
+      return mockDashboardData;
+    },
+    retry: false,
+    refetchOnWindowFocus: false,
   });
 
   if (isLoading) {

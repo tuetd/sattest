@@ -9,7 +9,7 @@ export default function Navigation() {
   const navItems = [
     { path: "/home", label: "Home" },
     { path: "/dashboard", label: "Dashboard" },
-    { path: "/courses", label: "Courses" },
+    { path: "/courses", label: "Lectures" },
     { path: "/mock-tests", label: "Mock Tests" },
     { path: "/practice", label: "Practice" },
     { path: "/profile", label: "Profile" },

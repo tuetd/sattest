@@ -15,7 +15,7 @@ import Quiz from "@/pages/quiz";
 import Dashboard from "@/pages/dashboard";
 import MockTests from "@/pages/mock-tests";
 import Practice from "@/pages/practice-enhanced";
-import Lectures from "@/pages/lectures-enhanced";
+
 import Profile from "@/pages/profile";
 import TeacherDashboard from "@/pages/teacher-dashboard";
 import TeacherClasses from "@/pages/teacher-classes";
@@ -36,7 +36,7 @@ function Router() {
       <Route path="/lessons/:id/quiz" component={Quiz} />
       <Route path="/mock-tests" component={MockTests} />
       <Route path="/practice" component={Practice} />
-      <Route path="/lectures" component={Lectures} />
+
       <Route path="/profile" component={Profile} />
       <Route path="/teacher" component={TeacherDashboard} />
       <Route path="/teacher/classes" component={TeacherClasses} />

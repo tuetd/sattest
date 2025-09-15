@@ -1,0 +1,827 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTracker - Learn Anything, Anytime</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'edu-blue': '#1865F2',
+                        'edu-green': '#14A085',
+                        'edu-light-blue': '#E3F2FD',
+                        'edu-light-green': '#E8F5E8',
+                        'edu-success': '#00C896',
+                        'edu-warning': '#FFA500',
+                        'edu-gray-50': '#F7F8FA',
+                        'edu-gray-100': '#E3E5E8',
+                        'edu-gray-600': '#5D6B83',
+                        'edu-gray-800': '#1D2129',
+                    },
+                    animation: {
+                        'progress': 'progress 1s ease-out',
+                        'badge-bounce': 'badge-bounce 0.6s ease-out',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        @keyframes progress {
+            from { width: 0%; }
+        }
+        @keyframes badge-bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        .progress-fill {
+            transition: width 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="font-inter bg-edu-gray-50 text-edu-gray-800">
+    <!-- @COMPONENT: NavigationHeader -->
+    <header class="bg-white shadow-sm border-b border-edu-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-edu-blue rounded-lg flex items-center justify-center">
+                            <i class="fas fa-graduation-cap text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-bold text-edu-gray-800">EduTracker</span>
+                    </div>
+                    <nav class="hidden md:flex space-x-6">
+                        <a href="#courses" class="text-edu-gray-600 hover:text-edu-blue font-medium transition-colors">Courses</a>
+                        <a href="#dashboard" class="text-edu-gray-600 hover:text-edu-blue font-medium transition-colors">Dashboard</a>
+                        <a href="#subjects" class="text-edu-gray-600 hover:text-edu-blue font-medium transition-colors">Subjects</a>
+                        <a href="#achievements" class="text-edu-gray-600 hover:text-edu-blue font-medium transition-colors">Achievements</a>
+                    </nav>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative hidden sm:block">
+                        <input type="text" placeholder="Search courses..." 
+                               class="w-64 pl-10 pr-4 py-2 border border-edu-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-edu-blue focus:border-transparent"
+                               data-mock="true">
+                        <i class="fas fa-search absolute left-3 top-3 text-edu-gray-600 text-sm"></i>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-edu-green rounded-full flex items-center justify-center">
+                            <span class="text-white text-sm font-semibold" data-bind="user.initials">JD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: NavigationHeader -->
+
+    <!-- @COMPONENT: HeroSection -->
+    <section class="bg-gradient-to-br from-edu-blue to-edu-green text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">Learn Anything,<br>Anytime</h1>
+                <p class="text-xl md:text-2xl text-blue-100 mb-8 max-w-3xl mx-auto">
+                    Master new skills with our comprehensive courses. Track your progress, earn achievements, and unlock your potential.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-white text-edu-blue px-8 py-3 rounded-lg font-semibold hover:bg-gray-50 transition-colors">
+                        Start Learning Today
+                    </button>
+                    <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-edu-blue transition-colors">
+                        Browse Courses
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HeroSection -->
+
+    <!-- @COMPONENT: StatsSection -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="space-y-2">
+                    <div class="text-3xl font-bold text-edu-blue" data-bind="stats.totalCourses">150+</div>
+                    <div class="text-edu-gray-600">Courses Available</div>
+                </div>
+                <div class="space-y-2">
+                    <div class="text-3xl font-bold text-edu-green" data-bind="stats.totalStudents">50K+</div>
+                    <div class="text-edu-gray-600">Active Learners</div>
+                </div>
+                <div class="space-y-2">
+                    <div class="text-3xl font-bold text-edu-blue" data-bind="stats.completionRate">95%</div>
+                    <div class="text-edu-gray-600">Completion Rate</div>
+                </div>
+                <div class="space-y-2">
+                    <div class="text-3xl font-bold text-edu-green" data-bind="stats.certificates">25K+</div>
+                    <div class="text-edu-gray-600">Certificates Earned</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: StatsSection -->
+
+    <!-- @COMPONENT: SubjectCategories -->
+    <section id="subjects" class="py-16 bg-edu-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-edu-gray-800 mb-4">Explore Subjects</h2>
+                <p class="text-xl text-edu-gray-600">Choose from our comprehensive range of subjects</p>
+            </div>
+            
+            <!-- @MAP: subjects.map(subject => ( -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <div class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow cursor-pointer group">
+                    <div class="w-16 h-16 bg-edu-light-blue rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-edu-blue transition-colors">
+                        <i class="fas fa-calculator text-edu-blue text-2xl group-hover:text-white"></i>
+                    </div>
+                    <h3 class="font-semibold text-edu-gray-800 mb-2" data-mock="true">Mathematics</h3>
+                    <p class="text-sm text-edu-gray-600" data-bind="subject.courseCount">24 courses</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow cursor-pointer group">
+                    <div class="w-16 h-16 bg-edu-light-green rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-edu-green transition-colors">
+                        <i class="fas fa-flask text-edu-green text-2xl group-hover:text-white"></i>
+                    </div>
+                    <h3 class="font-semibold text-edu-gray-800 mb-2" data-mock="true">Science</h3>
+                    <p class="text-sm text-edu-gray-600" data-bind="subject.courseCount">18 courses</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow cursor-pointer group">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-purple-500 transition-colors">
+                        <i class="fas fa-code text-purple-500 text-2xl group-hover:text-white"></i>
+                    </div>
+                    <h3 class="font-semibold text-edu-gray-800 mb-2" data-mock="true">Programming</h3>
+                    <p class="text-sm text-edu-gray-600" data-bind="subject.courseCount">32 courses</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow cursor-pointer group">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-orange-500 transition-colors">
+                        <i class="fas fa-language text-orange-500 text-2xl group-hover:text-white"></i>
+                    </div>
+                    <h3 class="font-semibold text-edu-gray-800 mb-2" data-mock="true">Languages</h3>
+                    <p class="text-sm text-edu-gray-600" data-bind="subject.courseCount">15 courses</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow cursor-pointer group">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-red-500 transition-colors">
+                        <i class="fas fa-chart-line text-red-500 text-2xl group-hover:text-white"></i>
+                    </div>
+                    <h3 class="font-semibold text-edu-gray-800 mb-2" data-mock="true">Business</h3>
+                    <p class="text-sm text-edu-gray-600" data-bind="subject.courseCount">21 courses</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow cursor-pointer group">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-indigo-500 transition-colors">
+                        <i class="fas fa-paint-brush text-indigo-500 text-2xl group-hover:text-white"></i>
+                    </div>
+                    <h3 class="font-semibold text-edu-gray-800 mb-2" data-mock="true">Arts</h3>
+                    <p class="text-sm text-edu-gray-600" data-bind="subject.courseCount">12 courses</p>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+        </div>
+    </section>
+    <!-- @END_COMPONENT: SubjectCategories -->
+
+    <!-- @COMPONENT: FeaturedCourses -->
+    <section id="courses" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center mb-12">
+                <div>
+                    <h2 class="text-3xl font-bold text-edu-gray-800 mb-4">Featured Courses</h2>
+                    <p class="text-xl text-edu-gray-600">Popular courses to accelerate your learning</p>
+                </div>
+                <button class="text-edu-blue font-semibold hover:text-edu-green transition-colors">
+                    View All Courses <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+            
+            <!-- @MAP: featuredCourses.map(course => ( -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white border border-edu-gray-100 rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
+                    <!-- Modern laptop displaying code editor with Python syntax highlighting -->
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=200" 
+                         alt="Python programming course" 
+                         class="w-full h-48 object-cover"
+                         data-mock-image="true">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-purple-100 text-purple-800 text-xs font-semibold px-3 py-1 rounded-full" data-mock="true">Programming</span>
+                            <div class="flex items-center text-edu-gray-600">
+                                <i class="fas fa-clock text-xs mr-1"></i>
+                                <span class="text-sm" data-bind="course.duration">8 weeks</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-edu-gray-800 mb-2" data-mock="true">Python for Beginners</h3>
+                        <p class="text-edu-gray-600 text-sm mb-4" data-mock="true">Learn Python programming from scratch with hands-on projects and real-world examples.</p>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-medium text-edu-gray-600">Progress</span>
+                                <span class="text-sm text-edu-blue font-semibold" data-bind="course.progress">65%</span>
+                            </div>
+                            <div class="w-full bg-edu-gray-100 rounded-full h-2">
+                                <div class="bg-edu-blue h-2 rounded-full progress-fill" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="flex -space-x-2">
+                                    <div class="w-6 h-6 bg-edu-blue rounded-full border-2 border-white"></div>
+                                    <div class="w-6 h-6 bg-edu-green rounded-full border-2 border-white"></div>
+                                    <div class="w-6 h-6 bg-edu-warning rounded-full border-2 border-white"></div>
+                                </div>
+                                <span class="text-sm text-edu-gray-600" data-bind="course.studentCount">2.3k students</span>
+                            </div>
+                            <button class="bg-edu-blue text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                                Continue
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white border border-edu-gray-100 rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
+                    <!-- Mathematical equations and graphs on a blackboard -->
+                    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=200" 
+                         alt="Advanced calculus course" 
+                         class="w-full h-48 object-cover"
+                         data-mock-image="true">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-edu-light-blue text-edu-blue text-xs font-semibold px-3 py-1 rounded-full" data-mock="true">Mathematics</span>
+                            <div class="flex items-center text-edu-gray-600">
+                                <i class="fas fa-clock text-xs mr-1"></i>
+                                <span class="text-sm" data-bind="course.duration">12 weeks</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-edu-gray-800 mb-2" data-mock="true">Advanced Calculus</h3>
+                        <p class="text-edu-gray-600 text-sm mb-4" data-mock="true">Master differential and integral calculus with step-by-step explanations and practice problems.</p>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-medium text-edu-gray-600">Progress</span>
+                                <span class="text-sm text-edu-blue font-semibold" data-bind="course.progress">30%</span>
+                            </div>
+                            <div class="w-full bg-edu-gray-100 rounded-full h-2">
+                                <div class="bg-edu-blue h-2 rounded-full progress-fill" style="width: 30%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="flex -space-x-2">
+                                    <div class="w-6 h-6 bg-edu-blue rounded-full border-2 border-white"></div>
+                                    <div class="w-6 h-6 bg-edu-green rounded-full border-2 border-white"></div>
+                                </div>
+                                <span class="text-sm text-edu-gray-600" data-bind="course.studentCount">1.8k students</span>
+                            </div>
+                            <button class="bg-edu-blue text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                                Continue
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white border border-edu-gray-100 rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
+                    <!-- Laboratory setting with scientific equipment and molecular models -->
+                    <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=200" 
+                         alt="Chemistry fundamentals course" 
+                         class="w-full h-48 object-cover"
+                         data-mock-image="true">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-edu-light-green text-edu-green text-xs font-semibold px-3 py-1 rounded-full" data-mock="true">Science</span>
+                            <div class="flex items-center text-edu-gray-600">
+                                <i class="fas fa-clock text-xs mr-1"></i>
+                                <span class="text-sm" data-bind="course.duration">10 weeks</span>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-edu-gray-800 mb-2" data-mock="true">Chemistry Fundamentals</h3>
+                        <p class="text-edu-gray-600 text-sm mb-4" data-mock="true">Explore the building blocks of matter through interactive experiments and clear explanations.</p>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-medium text-edu-gray-600">Progress</span>
+                                <span class="text-sm text-edu-green font-semibold" data-bind="course.progress">100%</span>
+                            </div>
+                            <div class="w-full bg-edu-gray-100 rounded-full h-2">
+                                <div class="bg-edu-green h-2 rounded-full progress-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-certificate text-edu-success text-lg"></i>
+                                <span class="text-sm text-edu-success font-semibold">Completed</span>
+                            </div>
+                            <button class="bg-edu-green text-white px-4 py-2 rounded-lg font-medium hover:bg-green-700 transition-colors">
+                                Certificate
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+        </div>
+    </section>
+    <!-- @END_COMPONENT: FeaturedCourses -->
+
+    <!-- @COMPONENT: LessonPage -->
+    <section class="py-16 bg-edu-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-edu-gray-800 mb-4">Lesson Preview</h2>
+                <p class="text-xl text-edu-gray-600">Experience our interactive learning environment</p>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="lg:flex">
+                    <div class="lg:w-2/3">
+                        <div class="p-6 border-b border-edu-gray-100">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-edu-gray-800" data-mock="true">Introduction to Variables</h3>
+                                    <p class="text-edu-gray-600" data-mock="true">Python for Beginners • Lesson 3 of 24</p>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button class="p-2 text-edu-gray-600 hover:text-edu-blue transition-colors">
+                                        <i class="fas fa-bookmark"></i>
+                                    </button>
+                                    <button class="p-2 text-edu-gray-600 hover:text-edu-blue transition-colors">
+                                        <i class="fas fa-share"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="w-full bg-edu-gray-100 rounded-full h-2 mb-4">
+                                <div class="bg-edu-blue h-2 rounded-full progress-fill" style="width: 12.5%"></div>
+                            </div>
+                            <p class="text-sm text-edu-gray-600">3 of 24 lessons completed</p>
+                        </div>
+                        
+                        <div class="aspect-video bg-black relative">
+                            <!-- Programming tutorial video showing Python code examples -->
+                            <iframe 
+                                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                class="w-full h-full"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen
+                                data-mock-video="true"
+                                data-implementation="Replace with actual lesson video content">
+                            </iframe>
+                            <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50" data-mock="true">
+                                <div class="text-center text-white">
+                                    <i class="fas fa-play-circle text-6xl mb-4 opacity-80"></i>
+                                    <p class="text-lg">Video: Introduction to Variables (12:34)</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <button class="flex items-center space-x-2 bg-edu-gray-100 text-edu-gray-600 px-4 py-2 rounded-lg hover:bg-edu-gray-200 transition-colors">
+                                    <i class="fas fa-chevron-left"></i>
+                                    <span>Previous</span>
+                                </button>
+                                <div class="flex space-x-2">
+                                    <button class="bg-edu-blue text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                                        Mark Complete
+                                    </button>
+                                    <button class="flex items-center space-x-2 bg-edu-green text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                                        <span>Next</span>
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-edu-gray-50 rounded-lg p-4">
+                                <h4 class="font-semibold text-edu-gray-800 mb-2">Lesson Summary</h4>
+                                <p class="text-edu-gray-600 text-sm" data-mock="true">
+                                    In this lesson, you learned about Python variables, how to create them, and different data types. 
+                                    Practice creating variables with different names and values to reinforce your understanding.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-1/3 bg-edu-gray-50 p-6">
+                        <h4 class="font-semibold text-edu-gray-800 mb-4">Course Content</h4>
+                        <div class="space-y-2">
+                            <!-- @MAP: lessons.map(lesson => ( -->
+                            <div class="flex items-center space-x-3 p-3 bg-white rounded-lg">
+                                <div class="w-6 h-6 bg-edu-success rounded-full flex items-center justify-center">
+                                    <i class="fas fa-check text-white text-xs"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-edu-gray-800" data-mock="true">Getting Started</p>
+                                    <p class="text-xs text-edu-gray-600">8:45</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3 p-3 bg-white rounded-lg">
+                                <div class="w-6 h-6 bg-edu-success rounded-full flex items-center justify-center">
+                                    <i class="fas fa-check text-white text-xs"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-edu-gray-800" data-mock="true">Python Basics</p>
+                                    <p class="text-xs text-edu-gray-600">15:22</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3 p-3 bg-edu-blue bg-opacity-10 rounded-lg border-2 border-edu-blue">
+                                <div class="w-6 h-6 bg-edu-blue rounded-full flex items-center justify-center">
+                                    <i class="fas fa-play text-white text-xs"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-edu-blue" data-mock="true">Introduction to Variables</p>
+                                    <p class="text-xs text-edu-gray-600">12:34</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3 p-3 bg-white rounded-lg opacity-60">
+                                <div class="w-6 h-6 bg-edu-gray-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-lock text-edu-gray-600 text-xs"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-edu-gray-600" data-mock="true">Data Types</p>
+                                    <p class="text-xs text-edu-gray-600">18:15</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3 p-3 bg-white rounded-lg opacity-60">
+                                <div class="w-6 h-6 bg-edu-gray-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-lock text-edu-gray-600 text-xs"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-edu-gray-600" data-mock="true">Working with Strings</p>
+                                    <p class="text-xs text-edu-gray-600">22:08</p>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-edu-light-blue rounded-lg">
+                            <h5 class="font-semibold text-edu-blue mb-2">Quick Exercise</h5>
+                            <p class="text-sm text-edu-gray-600 mb-3" data-mock="true">Test your knowledge with a quick question!</p>
+                            <button class="w-full bg-edu-blue text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                                Start Exercise
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: LessonPage -->
+
+    <!-- @COMPONENT: QuizSection -->
+    <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-edu-gray-800 mb-4">Interactive Quiz</h2>
+                <p class="text-xl text-edu-gray-600">Test your understanding with our smart quiz system</p>
+            </div>
+            
+            <div class="bg-white border border-edu-gray-100 rounded-xl shadow-lg p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm font-medium text-edu-gray-600">Question 2 of 5</span>
+                        <div class="w-32 bg-edu-gray-100 rounded-full h-2">
+                            <div class="bg-edu-green h-2 rounded-full" style="width: 40%"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2 text-edu-gray-600">
+                        <i class="fas fa-clock"></i>
+                        <span class="text-sm font-medium" data-bind="quiz.timeRemaining">2:45</span>
+                    </div>
+                </div>
+                
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold text-edu-gray-800 mb-4" data-mock="true">
+                        Which of the following is the correct way to create a variable in Python?
+                    </h3>
+                    
+                    <div class="space-y-3">
+                        <label class="flex items-center p-4 border border-edu-gray-100 rounded-lg hover:bg-edu-gray-50 cursor-pointer transition-colors">
+                            <input type="radio" name="quiz-answer" class="text-edu-blue focus:ring-edu-blue" data-mock="true">
+                            <span class="ml-3 text-edu-gray-800" data-mock="true">var my_variable = 10</span>
+                        </label>
+                        
+                        <label class="flex items-center p-4 border border-edu-blue bg-edu-light-blue rounded-lg cursor-pointer">
+                            <input type="radio" name="quiz-answer" checked class="text-edu-blue focus:ring-edu-blue" data-mock="true">
+                            <span class="ml-3 text-edu-gray-800 font-medium" data-mock="true">my_variable = 10</span>
+                        </label>
+                        
+                        <label class="flex items-center p-4 border border-edu-gray-100 rounded-lg hover:bg-edu-gray-50 cursor-pointer transition-colors">
+                            <input type="radio" name="quiz-answer" class="text-edu-blue focus:ring-edu-blue" data-mock="true">
+                            <span class="ml-3 text-edu-gray-800" data-mock="true">let my_variable = 10;</span>
+                        </label>
+                        
+                        <label class="flex items-center p-4 border border-edu-gray-100 rounded-lg hover:bg-edu-gray-50 cursor-pointer transition-colors">
+                            <input type="radio" name="quiz-answer" class="text-edu-blue focus:ring-edu-blue" data-mock="true">
+                            <span class="ml-3 text-edu-gray-800" data-mock="true">int my_variable = 10;</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between items-center">
+                    <button class="text-edu-gray-600 hover:text-edu-blue transition-colors">
+                        <i class="fas fa-lightbulb mr-2"></i>Hint
+                    </button>
+                    <div class="space-x-3">
+                        <button class="px-6 py-2 border border-edu-gray-200 text-edu-gray-600 rounded-lg hover:bg-edu-gray-50 transition-colors">
+                            Skip
+                        </button>
+                        <button class="px-6 py-2 bg-edu-blue text-white rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                            Next Question
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: QuizSection -->
+
+    <!-- @COMPONENT: DashboardSection -->
+    <section id="dashboard" class="py-16 bg-edu-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-edu-gray-800 mb-4">Learning Dashboard</h2>
+                <p class="text-xl text-edu-gray-600">Track your progress and achievements</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <h3 class="text-xl font-semibold text-edu-gray-800 mb-4">Weekly Progress</h3>
+                        <div class="grid grid-cols-7 gap-2 mb-4">
+                            <div class="text-center">
+                                <div class="text-xs text-edu-gray-600 mb-2">Mon</div>
+                                <div class="w-8 h-8 bg-edu-green rounded-lg flex items-center justify-center">
+                                    <span class="text-white text-xs font-bold">3</span>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xs text-edu-gray-600 mb-2">Tue</div>
+                                <div class="w-8 h-8 bg-edu-blue rounded-lg flex items-center justify-center">
+                                    <span class="text-white text-xs font-bold">2</span>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xs text-edu-gray-600 mb-2">Wed</div>
+                                <div class="w-8 h-8 bg-edu-warning rounded-lg flex items-center justify-center">
+                                    <span class="text-white text-xs font-bold">1</span>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xs text-edu-gray-600 mb-2">Thu</div>
+                                <div class="w-8 h-8 bg-edu-green rounded-lg flex items-center justify-center">
+                                    <span class="text-white text-xs font-bold">4</span>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xs text-edu-gray-600 mb-2">Fri</div>
+                                <div class="w-8 h-8 bg-edu-blue rounded-lg flex items-center justify-center">
+                                    <span class="text-white text-xs font-bold">2</span>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xs text-edu-gray-600 mb-2">Sat</div>
+                                <div class="w-8 h-8 bg-edu-gray-100 rounded-lg flex items-center justify-center">
+                                    <span class="text-edu-gray-600 text-xs font-bold">0</span>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xs text-edu-gray-600 mb-2">Sun</div>
+                                <div class="w-8 h-8 bg-edu-success rounded-lg flex items-center justify-center">
+                                    <span class="text-white text-xs font-bold">5</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-edu-gray-600">17 lessons completed this week • <span class="text-edu-green font-semibold">+12%</span> from last week</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <h3 class="text-xl font-semibold text-edu-gray-800 mb-4">Current Courses</h3>
+                        <div class="space-y-4">
+                            <!-- @MAP: currentCourses.map(course => ( -->
+                            <div class="flex items-center space-x-4 p-4 border border-edu-gray-100 rounded-lg">
+                                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-code text-purple-500"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-edu-gray-800" data-mock="true">Python for Beginners</h4>
+                                    <p class="text-sm text-edu-gray-600">Next: Data Types and Variables</p>
+                                    <div class="w-full bg-edu-gray-100 rounded-full h-2 mt-2">
+                                        <div class="bg-edu-blue h-2 rounded-full" style="width: 65%"></div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-lg font-bold text-edu-blue" data-bind="course.progress">65%</div>
+                                    <div class="text-xs text-edu-gray-600" data-bind="course.lessonsRemaining">8 lessons left</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-4 p-4 border border-edu-gray-100 rounded-lg">
+                                <div class="w-12 h-12 bg-edu-light-blue rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-calculator text-edu-blue"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-edu-gray-800" data-mock="true">Advanced Calculus</h4>
+                                    <p class="text-sm text-edu-gray-600">Next: Differential Equations</p>
+                                    <div class="w-full bg-edu-gray-100 rounded-full h-2 mt-2">
+                                        <div class="bg-edu-blue h-2 rounded-full" style="width: 30%"></div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-lg font-bold text-edu-blue" data-bind="course.progress">30%</div>
+                                    <div class="text-xs text-edu-gray-600" data-bind="course.lessonsRemaining">17 lessons left</div>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <h3 class="text-xl font-semibold text-edu-gray-800 mb-4">Learning Stats</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-edu-gray-600">Total Hours</span>
+                                <span class="font-bold text-edu-gray-800" data-bind="stats.totalHours">47.5</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-edu-gray-600">Courses Completed</span>
+                                <span class="font-bold text-edu-gray-800" data-bind="stats.completedCourses">12</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-edu-gray-600">Current Streak</span>
+                                <span class="font-bold text-edu-warning" data-bind="stats.currentStreak">7 days</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-edu-gray-600">Certificates Earned</span>
+                                <span class="font-bold text-edu-green" data-bind="stats.certificates">8</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 shadow-sm" id="achievements">
+                        <h3 class="text-xl font-semibold text-edu-gray-800 mb-4">Recent Achievements</h3>
+                        <div class="space-y-3">
+                            <!-- @MAP: achievements.map(achievement => ( -->
+                            <div class="flex items-center space-x-3 p-3 bg-edu-light-green rounded-lg animate-badge-bounce">
+                                <div class="w-10 h-10 bg-edu-success rounded-full flex items-center justify-center">
+                                    <i class="fas fa-trophy text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-edu-gray-800" data-mock="true">Course Completion</p>
+                                    <p class="text-xs text-edu-gray-600" data-mock="true">Completed Chemistry Fundamentals</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3 p-3 bg-edu-light-blue rounded-lg">
+                                <div class="w-10 h-10 bg-edu-blue rounded-full flex items-center justify-center">
+                                    <i class="fas fa-fire text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-edu-gray-800" data-mock="true">7-Day Streak</p>
+                                    <p class="text-xs text-edu-gray-600" data-mock="true">Studied for 7 consecutive days</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3 p-3 bg-orange-50 rounded-lg">
+                                <div class="w-10 h-10 bg-edu-warning rounded-full flex items-center justify-center">
+                                    <i class="fas fa-medal text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-edu-gray-800" data-mock="true">Quiz Master</p>
+                                    <p class="text-xs text-edu-gray-600" data-mock="true">Scored 100% on 5 quizzes</p>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: DashboardSection -->
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-edu-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-edu-blue rounded-lg flex items-center justify-center">
+                            <i class="fas fa-graduation-cap text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-bold">EduTracker</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">Empowering learners worldwide with quality education and personalized learning experiences.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Courses</h4>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors" data-mock="true">Mathematics</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors" data-mock="true">Science</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors" data-mock="true">Programming</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors" data-mock="true">Languages</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors" data-mock="true">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors" data-mock="true">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors" data-mock="true">Community</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors" data-mock="true">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors" data-mock="true">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors" data-mock="true">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors" data-mock="true">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors" data-mock="true">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300 text-sm">&copy; 2024 EduTracker. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        (function() {
+            // TODO: Implement progress tracking, course navigation, quiz functionality, and user authentication
+            
+            // Mock interactive elements for demonstration
+            document.addEventListener('DOMContentLoaded', function() {
+                // Simulate progress animations
+                const progressBars = document.querySelectorAll('.progress-fill');
+                progressBars.forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 100);
+                });
+                
+                // Mock search functionality
+                const searchInput = document.querySelector('input[placeholder="Search courses..."]');
+                if (searchInput) {
+                    searchInput.addEventListener('input', function() {
+                        // TODO: Implement course search functionality
+                        console.log('Searching for:', this.value);
+                    });
+                }
+                
+                // Mock quiz interaction
+                const quizOptions = document.querySelectorAll('input[name="quiz-answer"]');
+                quizOptions.forEach(option => {
+                    option.addEventListener('change', function() {
+                        // TODO: Implement quiz validation and feedback
+                        console.log('Answer selected:', this.value);
+                    });
+                });
+                
+                // Mock course card interactions
+                const courseCards = document.querySelectorAll('.hover\\:shadow-lg');
+                courseCards.forEach(card => {
+                    card.addEventListener('click', function() {
+                        // TODO: Navigate to course detail page
+                        console.log('Course card clicked');
+                    });
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

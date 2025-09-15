@@ -1,0 +1,7 @@
+{
+  "terminal.integrated.env.windows": {
+    "PATH": "${env:PATH};D:\\node-v22.4.1\\"
+  },
+  "node.debugPath": "D:\\node-v22.4.1\\node.exe",
+  "node.path": "D:\\node-v22.4.1\\node.exe"
+}
